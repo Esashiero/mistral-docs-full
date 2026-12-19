@@ -1,0 +1,163 @@
+# Browser (TypeScript) guide
+
+This guide runs a voice agent in a web page with the TypeScript SDK. The difference with the local path is security: your API key must never reach the browser, so your server creates the session, and the page connects with the credentials the server returns. The browser records and plays audio itself with `getUserMedia()`, so there's no audio tool to install.
+
+## How the browser flow works
+
+```text
+Browser  --(1) ask for a session-->  Your server  --(2) create session, with the API key-->  Mistral
+Browser  <--(3) session credentials--  Your server
+Browser  <=====(4) audio, in real time=====>  Mistral
+```
+
+1. The page asks your server for a session.
+2. Your server creates it with its API key.
+3. Your server returns the session ID and connection credentials to the page.
+4. The page connects with them and streams audio directly. When the conversation ends, the page asks your server to close the session.
+
+## Prerequisites
+
+- The browser SDK is TypeScript only.
+- A server, or serverless route, that holds your API key and creates sessions.
+- A secure context for the page, HTTPS or `localhost`, so the browser can access the microphone.
+
+## Create the session on your server
+
+`Mistral` exposes the session endpoints through `client.audio.sessions`. This Next.js route handler creates a session with the options sent by the page, returns what the page needs to connect, and closes the session on request:
+
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY! });
+
+export async function POST(request: Request) {
+  const body = await request.json();
+  const session = await client.audio.sessions.create({
+    instructions: body.instructions,
+    llm: body.llm,
+    stt: body.stt,
+    tts: body.tts,
+    tools: body.tools,
+  });
+  return Response.json({
+    id: session.id,
+    participantToken: session.participantToken,
+    serverUrl: session.serverUrl,
+  });
+}
+
+export async function DELETE(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const sessionId = searchParams.get("sessionId")!;
+  await client.audio.sessions.close(sessionId);
+  return new Response(null, { status: 204 });
+}
+```
+
+## Connect, talk, and close
+
+In the page, `initSession()` connects to the session. You give it two callbacks that call your server: one to create the session, one to close it. Then subscribe to the events you need, here the transcript:
+
+```typescript
+import { initSession } from "@mistralai/mistralai/extra/voice-agents/browser";
+import type { VoiceAgentTranscriptEvent } from "@mistralai/mistralai/extra/voice-agents";
+
+const session = await initSession({
+  createSession: () =>
+    fetch("/api/voice-session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        llm: { model: "mistral-small-latest" },
+        tts: { voiceId: "gb_oliver_excited" },
+      }),
+    }).then((res) => res.json()),
+  deleteSession: (sessionId) =>
+    fetch(`/api/voice-session?sessionId=${sessionId}`, {
+      method: "DELETE",
+    }).then(() => {}),
+});
+
+session.on("transcript", (e: VoiceAgentTranscriptEvent) => {
+  console.log(`${e.role}: ${e.content}`);
+});
+```
+
+The page asks for microphone access, the user speaks, and the transcript lines arrive as the conversation goes. The returned session is the same `VoiceAgentSession` as in Node.js, so `wait()` and `close()` work the same way:
+
+```typescript
+await session.wait();  // resolves when the session disconnects
+await session.close(); // disconnect the media plane, then delete server-side
+```
+
+`close()` stops the microphone track, leaves the real-time room, then calls your `deleteSession` callback so your server closes the session. The browser never holds the API key.
+
+:::warning
+Keeping the API key on your server isn't enough on its own: the route that creates sessions is public to anyone who can reach your page. Protect it with your app's own authentication, and don't rely on a browser tool handler to authorize anything.
+:::
+
+## Client-side tools
+
+In the browser, you define client-side tools in the page with `functionTool`. `initSession()` passes their declarations to your `createSession` callback, so your server can forward them in the session request. The handler runs in the browser: your server only relays the declaration, and the API key stays on the server.
+
+```typescript
+import { initSession } from "@mistralai/mistralai/extra/voice-agents/browser";
+import { functionTool } from "@mistralai/mistralai/extra/voice-agents";
+import { z } from "zod";
+
+const getWeather = functionTool({
+  name: "getWeather",
+  description: "Return the current weather for a city.",
+  parameters: z.object({ city: z.string() }),
+  handler: ({ city }) => ({ city, tempC: 21 }),
+});
+
+const session = await initSession({
+  tools: [getWeather],
+  createSession: (tools) =>
+    fetch("/api/voice-session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        llm: { model: "mistral-small-latest" },
+        tts: { voiceId: "gb_oliver_excited" },
+        tools,
+      }),
+    }).then((res) => res.json()),
+  deleteSession: (sessionId) =>
+    fetch(`/api/voice-session?sessionId=${sessionId}`, {
+      method: "DELETE",
+    }).then(() => {}),
+});
+```
+
+Your server route passes `tools` straight to `client.audio.sessions.create()`, as in the [server example](#server).
+
+## Audio tracks
+
+The microphone and the agent's voice are available as standard `MediaStreamTrack` objects, for visualization, recording, or custom processing:
+
+- The microphone track is available right after connecting, as `session.localTrack`.
+- The agent's track arrives later, in an `audio_track` event with `source: "remote"`.
+
+```typescript
+import type { AudioTrackEvent } from "@mistralai/mistralai/extra/voice-agents";
+
+// Local mic track — available right away
+const micTrack = session.localTrack as MediaStreamTrack;
+
+// Remote agent track — arrives asynchronously
+session.on("audio_track", (event: AudioTrackEvent) => {
+  if (event.source === "remote") {
+    const agentTrack = event.track as MediaStreamTrack;
+  }
+});
+```
+
+## Going further
+
+<UsefullLinkContainer>
+  <LinkCard href="/studio/audio/voice-agents/sessions" title="Manage agent sessions" />
+  <LinkCard href="/studio/audio/voice-agents/tools" title="Tools" />
+  <LinkCard href="/studio/audio/voice-agents/quickstarts/build-a-voice-agent" title="Build a voice agent (local path)" />
+</UsefullLinkContainer>

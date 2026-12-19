@@ -1,0 +1,364 @@
+# File transcription
+
+File transcription turns a recording you already have, such as a call, a meeting, or a podcast episode, into text with a single request. This page shows how to send the audio, which request fields change the result, and how to get timestamps or a streamed response.
+
+<CtaButton href="/api/endpoint/audio/transcriptions#operation-audio_api_v1_transcriptions_post">API reference — POST /v1/audio/transcriptions</CtaButton>
+
+:::info
+File transcription is the offline mode: the whole recording exists before you send it. For audio that's still being recorded, such as a microphone or a phone line, use [Realtime transcription](/studio/audio/speech-to-text/transcribe-in-realtime). [Offline and realtime audio](/studio/audio/concepts/offline-and-realtime) explains how the two modes differ.
+:::
+
+## Choose your audio input
+
+The audio reaches the API in one of three ways, and each request uses exactly one of them:
+
+| Input | Field | Use it when |
+| --- | --- | --- |
+| Audio file | `file` | The recording is on your machine or your server. |
+| Audio URL | `file_url` | The recording is already hosted at a URL the API can reach. |
+| Uploaded file | `file_id` | You uploaded the recording to the Files API with `purpose=audio`, for example to transcribe it several times. |
+
+Each tab shows only the part of the request that changes. The rest of the request is the same as in [Make a request and read the result](#make-a-request).
+
+<Tabs groupId="input">
+  <TabItem value="file" label="Audio file" default>
+
+```bash
+  -F file=@obama.mp3
+```
+
+  </TabItem>
+  <TabItem value="url" label="Audio URL">
+
+```bash
+  -F file_url=https://docs.mistral.ai/audio/obama.mp3
+```
+
+  </TabItem>
+  <TabItem value="uploaded" label="Uploaded file ID">
+
+```bash
+# Upload the file once with purpose=audio, then pass the returned id
+curl https://api.mistral.ai/v1/files \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
+  -F purpose=audio \
+  -F file=@obama.mp3
+
+  -F file_id=$FILE_ID
+```
+
+  </TabItem>
+</Tabs>
+
+:::tip
+When you no longer need an uploaded recording, delete it with `DELETE /v1/files/{file_id}`.
+:::
+
+For the accepted audio formats and the maximum file size, see [Audio formats](/studio/audio/specs-and-limits/audio-formats) and [Limits](/studio/audio/specs-and-limits/limits).
+
+## Make a request and read the result
+
+This request sends a local recording of a support call and returns its transcript:
+
+<Tabs groupId="code">
+  <TabItem value="curl" label="curl" default>
+
+```bash
+curl https://api.mistral.ai/v1/audio/transcriptions \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
+  -F model=voxtral-mini-transcribe-3 \
+  -F file=@customer_call.wav
+```
+
+  </TabItem>
+  <TabItem value="python" label="python">
+
+```python
+import os
+
+from mistralai.client import Mistral
+
+client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+
+with open("customer_call.wav", "rb") as audio:
+    transcription = client.audio.transcriptions.complete(
+        model="voxtral-mini-transcribe-3",
+        file={"file_name": "customer_call.wav", "content": audio},
+    )
+
+print(transcription.model_dump_json(indent=2))
+```
+
+  </TabItem>
+  <TabItem value="typescript" label="typescript">
+
+```typescript
+import { readFile } from "node:fs/promises";
+
+import { Mistral } from "@mistralai/mistralai";
+
+const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
+
+const transcription = await client.audio.transcriptions.complete({
+  model: "voxtral-mini-transcribe-3",
+  file: { fileName: "customer_call.wav", content: await readFile("customer_call.wav") },
+});
+
+console.log(JSON.stringify(transcription, null, 2));
+```
+
+  </TabItem>
+</Tabs>
+
+The response holds the full transcript in `text`:
+
+```json
+{
+  "model": "voxtral-mini-transcribe-3",
+  "text": "Thanks for calling Northwind Support. This is Daniel. How can I help you today? Hi Daniel. I ordered two Quilliera headsets last week. Order 4417. And the tracking page still says pending. [...] Of course. I will email the tracking link today and ask billing to issue the invoice by Friday. Perfect. Thank you.",
+  "language": null,
+  "segments": [],
+  "usage": {
+    "prompt_audio_seconds": 34,
+    "prompt_tokens": 3,
+    "total_tokens": 879,
+    "completion_tokens": 126,
+    "prompt_tokens_details": {
+      "cached_tokens": 1,
+      "audio_tokens": 750
+    },
+    "service_tier": "standard"
+  },
+  "finish_reason": null
+}
+```
+
+The other fields:
+
+- `segments` stays empty unless you ask for [timestamps](#timestamps). When you do, it's a list of transcript segments, each with its start and end time, and with a speaker label in `speaker_id` when you also set `diarize`.
+- `language` is `null`, even when you pin the language. To get the detected language in the response when you don't pin it, set `return_language` to `true`.
+- `usage.prompt_audio_seconds` is the duration of the audio the model processed, in seconds.
+
+### Useful request fields
+
+These fields change what you get back. Send them as multipart form fields. For every field, see the [API reference](/api/endpoint/audio/transcriptions#operation-audio_api_v1_transcriptions_post).
+
+| Field | What it does | Details |
+| --- | --- | --- |
+| `model` | Required. `voxtral-mini-transcribe-3` or `voxtral-small-transcribe-3`. | [Choose your model](/studio/audio/speech-to-text/overview#choose-your-model) |
+| `file`, `file_url`, or `file_id` | The audio to transcribe. Send exactly one. | [Choose your audio input](#choose-input) |
+| `language` | The language of the audio, as a two-letter code such as `fr`. Leave it out to let the model detect it. | [Pin the language](#pin-the-language) |
+| `timestamp_granularities` | Set it to `segment` to get each segment of the transcript with its start and end time. Leave it out for text only. Word-level timestamps aren't available. | [Timestamps](#timestamps) |
+| `diarize` | Set it to `true` to label each segment with its speaker. Requires `timestamp_granularities=segment`. | [Diarize speakers](/studio/audio/speech-to-text/diarize-speakers) |
+| `context_bias` | Names and terms the model should spell right, or free-form text that gives context about the recording. Repeat the field once per entry. [Custom vocabulary](/studio/audio/concepts/custom-vocabulary) explains when it helps. | [Context bias](/studio/audio/speech-to-text/bias-context-and-vocabulary) |
+| `stream` | Set it to `true` to receive the transcript in pieces as server-sent events. | [Stream the response](#stream-the-response) |
+
+### Pin the language
+
+By default, the model detects the language of the recording. When you know it in advance, pass it in `language` as a two-letter ISO 639-1 code:
+
+```bash
+curl https://api.mistral.ai/v1/audio/transcriptions \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
+  -F model=voxtral-mini-transcribe-3 \
+  -F file=@meeting_fr.wav \
+  -F language=fr
+```
+
+Pinning the language can improve accuracy. Leave it out when you don't know the language ahead of time. For the supported languages and their codes, see [Languages](/studio/audio/specs-and-limits/languages).
+
+## Timestamps
+
+Segment timestamps tell you when each part of the transcript was spoken, which you need for subtitles, for speaker labels, and to jump to a moment in the recording. Add `timestamp_granularities=segment` to the request:
+
+```bash
+curl https://api.mistral.ai/v1/audio/transcriptions \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
+  -F model=voxtral-mini-transcribe-3 \
+  -F file=@customer_call.wav \
+  -F timestamp_granularities=segment
+```
+
+The response keeps the full `text` and fills `segments`. Here are the first three:
+
+```json
+{
+  "segments": [
+    {
+      "type": "transcription_segment",
+      "text": "Thanks for calling Northwind Support.",
+      "start": 0.0,
+      "end": 1.6,
+      "speaker_id": null
+    },
+    {
+      "type": "transcription_segment",
+      "text": " This is Daniel.",
+      "start": 1.7,
+      "end": 2.4,
+      "speaker_id": null
+    },
+    {
+      "type": "transcription_segment",
+      "text": " How can I help you today?",
+      "start": 2.6,
+      "end": 3.5,
+      "speaker_id": null
+    }
+  ]
+}
+```
+
+Each segment has:
+
+- `text`: the words of the segment. It keeps its leading space, so you can join the segments back into the full transcript.
+- `start` and `end`: the time of the segment in the recording, in seconds.
+- `speaker_id`: `null` unless you also set `diarize`, see [Diarize speakers](/studio/audio/speech-to-text/diarize-speakers).
+
+:::note
+Timestamps are available per segment only. A request for word-level timestamps returns an error.
+:::
+
+## Label the speakers
+
+To know who said each segment, add `diarize=true` to a request with segment timestamps. Each segment then carries a speaker label, such as `speaker_1`, in `speaker_id`:
+
+```bash
+curl https://api.mistral.ai/v1/audio/transcriptions \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
+  -F model=voxtral-mini-transcribe-3 \
+  -F file=@customer_call.wav \
+  -F timestamp_granularities=segment \
+  -F diarize=true
+```
+
+To name the speakers instead, read overlapping segments, or diarize in realtime, see [Diarize speakers](/studio/audio/speech-to-text/diarize-speakers).
+
+## Spell names and terms right
+
+When the recording has names, product terms, or jargon, list them in `context_bias`, one entry per term. The model favors these spellings as it transcribes:
+
+```bash
+curl https://api.mistral.ai/v1/audio/transcriptions \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
+  -F model=voxtral-mini-transcribe-3 \
+  -F file=@customer_call.wav \
+  -F context_bias=Northwind \
+  -F context_bias=Quillara \
+  -F "context_bias=Alder Creek Design"
+```
+
+For free-form text as context, the limits, and realtime sessions, see [Context bias](/studio/audio/speech-to-text/bias-context-and-vocabulary).
+
+## Stream the response
+
+With `stream=true`, the API sends the transcript in pieces as it's written, so your application can show the first words of a long recording without waiting for the full result:
+
+<Tabs groupId="code">
+  <TabItem value="curl" label="curl" default>
+
+```bash
+curl -N https://api.mistral.ai/v1/audio/transcriptions \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
+  -F model=voxtral-mini-transcribe-3 \
+  -F file=@customer_call.wav \
+  -F stream=true
+```
+
+  </TabItem>
+  <TabItem value="python" label="python">
+
+```python
+import os
+
+from mistralai.client import Mistral
+
+client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+
+with open("customer_call.wav", "rb") as audio:
+    with client.audio.transcriptions.stream(
+        model="voxtral-mini-transcribe-3",
+        file={"file_name": "customer_call.wav", "content": audio},
+    ) as events:
+        for event in events:
+            if event.event == "transcription.text.delta":
+                print(event.data.text, end="", flush=True)
+            elif event.event == "transcription.done":
+                print(f"\n\nDone: {event.data.usage.prompt_audio_seconds} s of audio")
+```
+
+  </TabItem>
+  <TabItem value="typescript" label="typescript">
+
+```typescript
+import { readFile } from "node:fs/promises";
+
+import { Mistral } from "@mistralai/mistralai";
+
+const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
+
+const events = await client.audio.transcriptions.stream({
+  model: "voxtral-mini-transcribe-3",
+  file: { fileName: "customer_call.wav", content: await readFile("customer_call.wav") },
+});
+
+for await (const event of events) {
+  if (event.data.type === "transcription.text.delta") {
+    process.stdout.write(event.data.text);
+  } else if (event.data.type === "transcription.done") {
+    console.log(`\n\nDone: ${event.data.usage.promptAudioSeconds} s of audio`);
+  }
+}
+```
+
+  </TabItem>
+</Tabs>
+
+The stream is a series of server-sent events:
+
+```text
+event: transcription.text.delta
+data: {"type":"transcription.text.delta","text":"Thanks"}
+
+event: transcription.text.delta
+data: {"type":"transcription.text.delta","text":" for"}
+
+...
+
+event: transcription.done
+data: {"model":"voxtral-mini-transcribe-3","text":"Thanks for calling Northwind Support. [...]","language":null,"segments":[],"usage":{"prompt_audio_seconds":34,...},"finish_reason":null,"type":"transcription.done"}
+```
+
+To consume it:
+
+1. Append the `text` of each `transcription.text.delta` event to what you display.
+2. On `transcription.done`, use its payload as the final result: it has the same fields as a response without streaming, including `usage`.
+
+The API reference lists the other event types a stream can carry: `transcription.language`, `transcription.segment.delta` (with `speaker_id`, `start`, and `end`), and `transcription.done`.
+
+:::info
+Streaming doesn't make the transcription itself faster, and it isn't realtime transcription: the whole recording is sent first, and only the result arrives in pieces. See [Latency](/studio/audio/concepts/latency#offline-requests).
+:::
+
+## Common issues
+
+These errors come from a request field. Fix the field and send the request again:
+
+| Error | Cause | Fix |
+| --- | --- | --- |
+| 400 `Word-level segments are not enabled for this model` | `timestamp_granularities=word` | Use `segment`. |
+| 422 when you set `diarize` | Diarization without segment timestamps | Add `timestamp_granularities=segment`. |
+| 422 `Invalid language alpha2 code` | `language` isn't a two-letter code | Use a code from [Languages](/studio/audio/specs-and-limits/languages), such as `en` or `fr`. |
+| 400 `maximum context length` | The audio and the `context_bias` entries together are over the model's context. Nothing is cut: the request fails. | Shorten the `context_bias` list, see [Context bias](/studio/audio/speech-to-text/bias-context-and-vocabulary). |
+
+:::tip
+For problems with the transcript itself, such as noisy audio, overlapping speakers, or misspelled names, see [Speech to Text troubleshooting](/studio/audio/speech-to-text/troubleshooting).
+:::
+
+## Going further
+
+<UsefullLinkContainer>
+  <LinkCard href="/studio/audio/speech-to-text/diarize-speakers" title="Diarize speakers" />
+  <LinkCard href="/studio/audio/speech-to-text/bias-context-and-vocabulary" title="Context bias" />
+  <LinkCard href="/studio/audio/speech-to-text/troubleshooting" title="Troubleshooting" />
+</UsefullLinkContainer>

@@ -1,0 +1,20 @@
+<div className="space-y-14 not-prose">
+  <div className="relative flex flex-col gap-10 md:flex-row items-center justify-center md:justify-between !mt-4 mb-16">
+    <Heading className="max-w-2xl max-md:max-w-xl">
+      <HeadingTitle
+        className="text-balance max-md:text-center"
+        size="h1"
+        as="h1"
+      >
+        Inference
+      </HeadingTitle>
+      <span className="block text-muted-foreground text-lg max-md:text-center">
+        Use Mistral models through the API, compare model options, route requests, and tune generation behavior.
+      </span>
+    </Heading>
+  </div>
+
+  <section id="explore" className="flex flex-col gap-6">
+    <InferenceOverview showHeader={false} />
+  </section>
+</div>

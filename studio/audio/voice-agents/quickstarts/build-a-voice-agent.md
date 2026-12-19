@@ -1,0 +1,137 @@
+# Quickstart: build a voice agent
+
+This quickstart creates a complete voice agent.
+The Voice Agents API handles the whole pipeline. It captures your voice, transcribes it, generates an answer with a model, and speaks that answer.
+
+To make this work, you need a Mistral API key, a microphone, speakers, and Python or Node.js. To run an agent in a web page instead, follow the [Browser guide](/studio/audio/voice-agents/browser).
+
+## Install audio tools and the SDK
+
+The Python SDK uses [`PyAudio`](https://pypi.org/project/PyAudio/). As `PyAudio` uses [`PortAudio`](https://portaudio.com/), you'll need to install `PortAudio`. Include the `voice-agents` extra when you install the SDK, which pulls in the audio stack (`PyAudio`, LiveKit, NumPy) so the SDK can use your microphone and speaker.
+
+For JavaScript or TypeScript, you'll need to install `SoX` and `FFmpeg`.
+
+<Tabs groupId="code">
+  <TabItem value="python" label="python" default>
+
+```bash
+# macOS
+brew install portaudio
+# Linux
+sudo apt install libportaudio2 libportaudiocpp0 portaudio19-dev libasound-dev libsndfile1-dev -y
+
+pip install "mistralai[voice-agents]"
+```
+
+  </TabItem>
+  <TabItem value="typescript" label="typescript">
+
+```bash
+# macOS
+brew install sox ffmpeg
+# Linux
+sudo apt install sox ffmpeg
+
+npm install @mistralai/mistralai
+```
+
+  </TabItem>
+</Tabs>
+
+## Set your API key
+
+Store your API key in the `MISTRAL_API_KEY` environment variable. To create an API key, see [Create your first API key](/getting-started/quickstarts/studio/activate-and-generate-api-key).
+
+```bash
+export MISTRAL_API_KEY="your-api-key"
+```
+
+## Chat with your agent
+
+Now save this code to a file, and run it with Python or Node.js.
+
+<Tabs groupId="code">
+  <TabItem value="python" label="python" default>
+
+```python
+import asyncio
+import os
+
+from mistralai.client import Mistral
+from mistralai.extra.voice_agents import DefaultAudioInterface
+
+MISTRAL_API_KEY = os.environ["MISTRAL_API_KEY"]
+
+async def main():
+    async with Mistral(api_key=MISTRAL_API_KEY) as client:
+        session = await client.audio.sessions.init(
+            audio_interface=DefaultAudioInterface(),
+            instructions="Please respond to me in the most dramatic way possible."
+        )
+
+        def on_transcript(event):
+            print(f"{event.role}: {event.content}")
+
+        session.on("transcript", on_transcript)
+
+        async with session:
+            await session.wait()
+
+asyncio.run(main())
+```
+
+  </TabItem>
+  <TabItem value="typescript" label="typescript">
+
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+import { DefaultAudioInterface } from "@mistralai/mistralai/extra/voice-agents/audio/node";
+
+const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
+
+await using session = await client.audio.sessions.init({
+  audioInterface: new DefaultAudioInterface(),
+  instructions: "Please respond to me in the most dramatic way possible."
+});
+
+session.on("transcript", (event) => {
+  console.log(`${event.role}: ${event.content}`);
+});
+
+await session.wait();
+```
+
+  </TabItem>
+</Tabs>
+
+## You should see
+Start talking, and you'll see your words appear on the screen. When you pause, the agent will respond. Your words will be prefaced with "user:", and the agents' will start with "assistant:".
+
+Press Ctrl+C to stop.
+
+## Going further
+
+This example only uses two parameters: `"audio_interface"` / `audioInterface` and `"instructions"`. There are many more! For example, to change the agent's voice, use the `"tts"` parameter:
+
+<Tabs groupId="code">
+  <TabItem value="python" label="python" default>
+
+  ```python
+  tts={"voice_id": "fr_marie_neutral"}
+  ```
+
+  </TabItem>
+  <TabItem value="typescript" label="typescript">
+
+  ```typescript
+  tts: { voiceId: "fr_marie_neutral" }
+  ```
+
+  </TabItem>
+</Tabs>
+
+<UsefullLinkContainer>
+  <LinkCard href="/studio/audio/voice-agents/agents" title="Save and version your agent" />
+  <LinkCard href="/studio/audio/voice-agents/tools" title="Give your agent tools" />
+  <LinkCard href="/studio/audio/voice-agents/browser" title="Run an agent in the browser" />
+</UsefullLinkContainer>

@@ -1,0 +1,129 @@
+# Enterprise Accounts
+
+Enterprise Accounts sit above Organizations. They let existing Organization admins create and manage linked Organizations from the Admin Panel.
+
+<AppLink href="https://admin.mistral.ai/" path={["Admin Panel"]} /> is where Enterprise Account admins manage the Enterprise Account layer and administer one Organization.
+
+## How Enterprise Accounts fit into Admin
+
+The Admin hierarchy has three layers:
+
+1. **Enterprise Account**: the top-level account that links one or more Organizations.
+2. **Organization**: the account that contains members, Workspaces, billing, access settings, and policies.
+3. **Workspace**: a shared environment inside an Organization for product usage, resources, access, and limits.
+
+<div className="[&>div>img]:!border-0 [&>div>img]:!rounded-none [&>div>img]:!shadow-none">
+<Image
+  url={'/img/admin_enterprise_hierarchy.svg'}
+  alt="Admin hierarchy: Enterprise Account links one or more Organizations, and each Organization contains one or more Workspaces."
+  centered
+  className="border-none!"
+/>
+</div>
+
+The Admin Panel manages the Enterprise Account and the Organizations under it. Workspaces still organize teams, environments, products, and budgets inside one Organization.
+
+:::note
+An **Enterprise Account** is not the same as an Organization on an **Enterprise plan**. The Enterprise plan is a billing tier that unlocks features like the Admin API, audit logs, and SSO for a single Organization. An Enterprise Account is an administrative layer that links multiple Organizations and is only available to Enterprise plan customers. You can be on an Enterprise plan without having an Enterprise Account.
+:::
+
+## When you need an Enterprise Account
+
+Enterprise Accounts are available to admins of an existing linked Organization. Use them to generate Admin API keys, or when your company needs more than one Organization.
+
+:::note
+Enterprise Accounts and Admin API keys are available only on Enterprise plans. To get initial access, contact your Mistral account team or [our sales team](https://mistral.ai/contact). A Mistral team member needs to create the first Enterprise Account for your company.
+:::
+
+Create separate Organizations when different groups need their own:
+
+- Organization settings;
+- members and access model;
+- Workspaces;
+- Admin API keys;
+- usage, billing, or operational boundaries.
+
+:::note
+You don't need multiple Organizations to have an Enterprise Account. Enterprise Account access also doesn't replace Organization roles.
+:::
+
+## Manage an Enterprise Account
+
+Use the Admin Panel to manage Enterprise Account members, linked Organizations, and Admin API keys from one place.
+
+### Open the Admin Panel
+
+Open <AppLink href="https://admin.mistral.ai/" path={["Admin Panel"]} /> and go to the enterprise section.
+
+You need Enterprise Account admin access to use the enterprise section. Existing Enterprise Account admins can add other existing Organization admins to the Enterprise Account.
+
+:::warning
+If you try to add a user who is not an Organization admin in a linked Organization, the invitation fails.
+:::
+
+The left navigation includes:
+
+- **Enterprise Account Members**;
+- **Organizations**;
+- **API Keys**.
+
+### Manage members
+
+Use **Enterprise Account Members** to review and manage people who can access the Enterprise Account in the Admin Panel. Enterprise Account members must already be admins of a linked Organization.
+
+The member list shows:
+
+- name and email;
+- account ID;
+- Organizations associated with the member;
+- last login;
+- available actions.
+
+You can add a new member from this page. Pending invitations appear in the list with an **Invite pending** status.
+
+### Manage Organizations
+
+Use **Organizations** to review the Organizations linked to the Enterprise Account. The list shows each Organization name, Organization ID, member count, and available actions.
+
+You can create an Organization from this page.
+
+:::note
+Enterprise Account admins can see linked Organizations, but they cannot administer every linked Organization by default. Use **Promote to admin** to promote the current Enterprise Account admin to Organization admin on the selected Organization.
+:::
+
+### Manage Admin API keys
+
+Use **API Keys** to create and review Admin API keys for the Organizations under the Enterprise Account.
+
+Admin API keys are scoped to one Organization. A key can administer only the Organization selected when you create it. Admin API keys can have an expiration date or no expiration date.
+
+The key list shows:
+
+- key name;
+- Organization;
+- masked key value;
+- creation date;
+- last used date;
+- expiration date;
+- available actions.
+
+To create an Admin API key:
+
+1. Open **API Keys** in the Admin Panel enterprise section.
+2. Click **Create Key**.
+3. Enter a **Name**.
+4. Select the **Organization** the key belongs to.
+5. Optionally set an **Expiration** date.
+6. Create the key and copy it immediately.
+
+:::warning
+The full Admin API key is only shown at creation. If you lose it, you'll need to create a new one.
+:::
+
+## Next steps
+
+<UsefullLinkContainer>
+  <LinkCard href="/admin/admin-api/authentication" title="Authentication and Admin API keys" />
+  <LinkCard href="/admin/set-up-organization/create-organization" title="Create your Organization" />
+  <LinkCard href="/admin/workspaces/your-first-workspace" title="Create your first Workspace" />
+</UsefullLinkContainer>

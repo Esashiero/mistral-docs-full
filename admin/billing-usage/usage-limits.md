@@ -1,0 +1,115 @@
+# Usage and limits
+
+Use **Usage and limits** to understand how your Organization consumes Mistral services and which limits apply. This page covers the global usage dashboard, Organization spending limits, Workspace spending limits, and API rate limits.
+
+## Open usage and limits
+
+Use these Admin Panel pages depending on what you need to check or change:
+
+| Task | Admin Panel page |
+| --- | --- |
+| Review usage and cost breakdowns | <AppLink href="https://admin.mistral.ai/organization/usage" path={["Admin Panel", "API", "Usage"]} /> |
+| Review API rate limits | <AppLink href="https://admin.mistral.ai/plateforme/limits" path={["Admin Panel", "API", "Limits"]} /> |
+| Set the Organization spending limit | <AppLink href="https://admin.mistral.ai/organization/billing" path={["Admin Panel", "Subscriptions", "Billing"]} /> |
+| Set a Workspace spending limit | <AppLink href="https://admin.mistral.ai/organization/workspaces" path={["Admin Panel", "Administration", "Workspaces"]} /> |
+
+## Usage dashboard
+
+The usage dashboard shows Organization usage for a selected billing period. Use it to understand spend, identify heavy usage areas, and decide whether to adjust Workspace caps or API limits.
+
+The dashboard can show:
+
+- total cost;
+- cost per day;
+- completion usage;
+- Vibe usage beyond quota;
+- OCR usage;
+- Agents and Connectors usage;
+- Libraries API usage;
+- Audio usage;
+- Document Library storage.
+
+### Usage breakdowns
+
+Use breakdowns to find where usage comes from. Depending on the service, the dashboard can break usage down by:
+
+- model;
+- input and output tokens;
+- API or capability;
+- Workspace;
+- storage and Libraries.
+
+:::note
+On Enterprise plans, you can also retrieve usage programmatically with the [Admin API](/admin/admin-api/usage-metrics). The Admin API isn't available on other plans. Use the usage dashboard instead.
+:::
+
+## Organization spending limit
+
+The Organization monthly spending limit caps API and Vibe consumption across the Organization. It uses the Organization billing currency.
+
+:::warning
+If the Organization reaches its monthly spending limit, API access can be suspended until the next month begins or an admin increases the limit. If recent invoice payments fail, access can also be affected until the payments are processed again.
+:::
+
+Workspace spending limits cannot exceed the Organization spending limit. To manage payments, credits, billing information, and invoices, see [Billing](/admin/billing-usage/billing).
+
+## Workspace spending limits
+
+A Workspace spending limit caps API and Vibe consumption for one Workspace. Use Workspace caps to model team budgets, project budgets, or environment boundaries.
+
+To configure a Workspace cap:
+
+1. Open <AppLink href="https://admin.mistral.ai/organization/workspaces" path={["Admin Panel", "Administration", "Workspaces"]} />.
+2. Select the Workspace.
+3. Open the **Settings** tab.
+4. Set **Monthly spending limit**.
+5. Save your changes.
+
+For a full Workspace-focused guide, see [Workspace usage and limits](/admin/workspaces/usage-limits).
+
+## API rate limits
+
+API rate limits define how much traffic your Organization can send. They are shown in <AppLink href="https://admin.mistral.ai/plateforme/limits" path={["Admin Panel", "API", "Limits"]} />.
+
+### Completion rate limits
+
+Completion rate limits are listed per model and include:
+
+- **Tokens per minute**: the token throughput limit for the model.
+- **Requests per second**: the request throughput limit for the model.
+
+### Audio rate limits
+
+Audio limits apply to audio API consumption and can include:
+
+- audio seconds per minute;
+- audio seconds per month.
+
+### Document OCR rate limits
+
+Document OCR limits apply to OCR API consumption and can include pages per minute.
+
+### Document limits
+
+Document limits control document upload and download behavior. They can include:
+
+- maximum file size for document uploads;
+- whether users can download documents from Libraries.
+
+## Plan, usage, and limits
+
+Your Mistral plan defines the included monthly usage and limits available to your Organization.
+
+- **Free mode** includes a monthly usage budget for trying Vibe and Studio. It doesn't include API access. Creating API keys and using the API require billing activation and pay-as-you-go.
+- **Pay-as-you-go** lets you extend usage beyond included monthly usage, and this extra usage draws from your [prepaid credits](/admin/billing-usage/billing#credits). It isn't a separate plan for the API.
+
+For current pricing and model availability, see [Mistral pricing](https://mistral.ai/pricing/). To review your plan, included monthly usage, and pay-as-you-go settings, see [Subscriptions](/admin/billing-usage/subscriptions).
+
+## Request higher limits
+
+If you need higher limits, contact [support](https://help.mistral.ai) with:
+
+- the models or APIs you plan to use;
+- the target requests per second;
+- the expected tokens per minute and tokens per month;
+- a short description of your use case.

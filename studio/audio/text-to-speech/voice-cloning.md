@@ -1,0 +1,187 @@
+# Voice cloning
+
+Voice cloning generates speech in the voice of a recording that you provide, with no training. Clone a voice for a single request, or save it in your workspace and reuse it by its ID.
+
+:::info
+For how a cloned voice compares with a preset voice, and what it keeps from its recording, see [Voices](/studio/audio/concepts/voices) in Concepts.
+:::
+
+<CtaButton href="/api/endpoint/audio/speech#operation-speech_v1_audio_speech_post">API reference — POST /v1/audio/speech</CtaButton>
+<CtaButton href="/api/endpoint/audio/voices#operation-create_voice_v1_audio_voices_post">API reference — POST /v1/audio/voices</CtaButton>
+
+## Prepare a reference clip
+
+The reference clip is the recording of the voice to clone. Check it before you send it:
+
+- **Format:** an MP3 or WAV file.
+- **Encoding:** the audio itself, base64-encoded. A URL isn't accepted.
+- **Content:**
+
+## Zero-shot cloning
+
+Zero-shot cloning reproduces a voice from a short recording, without training. Use the recording for a single request, or save it as a voice in your workspace and reuse it by ID.
+
+### Clone a voice for one request
+
+Pass the recording, base64-encoded, as `ref_audio`. The voice isn't saved.
+
+<Tabs groupId="code">
+  <TabItem value="curl" label="curl" default>
+
+```bash
+jq -n --arg ref_audio "$(base64 < voice_sample.mp3 | tr -d '\n')" '{
+  model: "voxtral-mini-tts-3-0",
+  input: "Your order shipped this morning and should arrive on Thursday.",
+  ref_audio: $ref_audio,
+  response_format: "wav"
+}' | curl -s https://api.mistral.ai/v1/audio/speech \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d @- | jq -r '.audio_data' | base64 --decode > cloned_one_off.wav
+```
+
+  </TabItem>
+  <TabItem value="python" label="python">
+
+```python
+import base64
+import os
+from pathlib import Path
+
+from mistralai.client import Mistral
+
+client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+
+reference = Path("voice_sample.mp3")
+response = client.audio.speech.complete(
+    model="voxtral-mini-tts-3-0",
+    input="Your order shipped this morning and should arrive on Thursday.",
+    ref_audio=base64.b64encode(reference.read_bytes()).decode(),
+    response_format="wav",
+)
+
+output = Path("cloned_one_off.wav")
+output.write_bytes(base64.b64decode(response.audio_data))
+print(f"Saved {output.resolve()}")
+```
+
+  </TabItem>
+  <TabItem value="typescript" label="typescript">
+
+```typescript
+import { readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
+import { Mistral } from "@mistralai/mistralai";
+
+const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
+
+const reference = "voice_sample.mp3";
+const response = await client.audio.speech.complete({
+  model: "voxtral-mini-tts-3-0",
+  input: "Your order shipped this morning and should arrive on Thursday.",
+  refAudio: (await readFile(reference)).toString("base64"),
+  responseFormat: "wav",
+});
+
+const output = "cloned_one_off.wav";
+await writeFile(output, Buffer.from(response.audioData, "base64"));
+console.log(`Saved ${resolve(output)}`);
+```
+
+  </TabItem>
+</Tabs>
+
+### Save a cloned voice
+
+Create a voice from the recording, then pass its ID as `voice_id`. Saved voices carry a `retention_notice` field (default 30 days, min 1, max 365). Set it when creating or updating a voice via the API. Voices created from the AI Studio UI default to 30 days.
+
+<Tabs groupId="code">
+  <TabItem value="python" label="python" default>
+
+```python
+import base64
+import os
+from pathlib import Path
+
+from mistralai.client import Mistral
+
+client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+
+sample = Path("voice_sample.mp3")
+voice = client.audio.voices.create(
+    name="Support agent",
+    sample_audio=base64.b64encode(sample.read_bytes()).decode(),
+    sample_filename=sample.name,
+    languages=["en"],
+)
+print(f"Created voice {voice.id}")
+
+response = client.audio.speech.complete(
+    model="voxtral-mini-tts-3-0",
+    input="Your order shipped this morning and should arrive on Thursday.",
+    voice_id=voice.id,
+    response_format="wav",
+)
+
+output = Path("cloned_saved_voice.wav")
+output.write_bytes(base64.b64decode(response.audio_data))
+print(f"Saved {output.resolve()}")
+```
+
+  </TabItem>
+  <TabItem value="typescript" label="typescript">
+
+```typescript
+import { readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
+import { Mistral } from "@mistralai/mistralai";
+
+const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
+
+const sample = "voice_sample.mp3";
+const voice = await client.audio.voices.create({
+  name: "Support agent",
+  sampleAudio: (await readFile(sample)).toString("base64"),
+  sampleFilename: sample,
+  languages: ["en"],
+});
+console.log(`Created voice ${voice.id}`);
+
+const response = await client.audio.speech.complete({
+  model: "voxtral-mini-tts-3-0",
+  input: "Your order shipped this morning and should arrive on Thursday.",
+  voiceId: voice.id,
+  responseFormat: "wav",
+});
+
+const output = "cloned_saved_voice.wav";
+await writeFile(output, Buffer.from(response.audioData, "base64"));
+console.log(`Saved ${resolve(output)}`);
+```
+
+  </TabItem>
+</Tabs>
+
+The examples read the recording from `voice_sample.mp3` in the working directory.
+
+:::info
+To list, rename, or delete a saved voice, see [Manage voices](/studio/audio/text-to-speech/voices#manage-voices).
+:::
+
+## Use a cloned voice in other languages
+
+A cloned voice isn't limited to the language of its recording.  For the supported languages, see [Languages](/studio/audio/specs-and-limits/languages).
+
+### Professional voice cloning
+
+For best results with professional voice cloning, we recommend 30 minutes to 3 hours of clean, high-quality audio featuring only one speaker. Record in a quiet room with minimal echo, using the same microphone, distance, and setup throughout, because consistency matters more than length. Speak naturally in the style you want the voice to reproduce, and depending on your application, include a range of emotions and expressions; a single flat tone throughout can make the cloned voice sound robotic. Avoid background noise, music, long pauses, or heavy audio processing such as noise reduction or effects.
+
+## Going further
+
+<UsefullLinkContainer>
+  <LinkCard href="/studio/audio/text-to-speech/voices" title="Browse voices" />
+  <LinkCard href="/studio/audio/text-to-speech/style-instructions" title="Style instructions" />
+  <LinkCard href="/studio/audio/text-to-speech/troubleshooting" title="Troubleshooting" />
+</UsefullLinkContainer>

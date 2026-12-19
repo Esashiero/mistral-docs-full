@@ -1,0 +1,67 @@
+# Authentication and Admin API keys
+
+Admin API requests authenticate with a dedicated **Admin API key**. Learn how those keys work and how to call the API.
+
+:::info[Enterprise plans only]
+The Admin API is available only on Enterprise plans, and access isn't self-serve. On other plans, you can't create an Admin API key, and a standard API key doesn't work with admin endpoints. To request access, contact your Mistral account team or [our sales team](https://mistral.ai/contact).
+:::
+
+## Admin API keys
+
+An Admin API key is created and managed in the <AppLink href="https://admin.mistral.ai/" path={["Admin Panel"]} /> (enterprise section). Each key is tied to a **single Organization** and grants access to that Organization's admin endpoints. Keys are managed from the Enterprise Account section for convenience, but their scope is always one Organization. For the model, see [Enterprise Accounts](/admin/set-up-organization/enterprise-accounts).
+
+:::warning
+A user's standard API key never grants admin access, regardless of the user's role. Admin endpoints require an Admin API key **created in the Admin Panel** (enterprise section). This is different from the regular [API keys](/admin/identity-access/api-keys) used for the inference API.
+:::
+
+## Create an Admin API key
+
+You need Enterprise Account admin access to create a key. If you don't see the enterprise section in the Admin Panel, contact your Mistral account team or [our sales team](https://mistral.ai/contact) to request access.
+
+1. Open the <AppLink href="https://admin.mistral.ai/" path={["Admin Panel"]} /> and go to **API keys** in the enterprise section.
+2. Click **Create key**.
+3. Choose a name, select the Organization the key belongs to, and optionally set an expiration date.
+4. Copy the key and store it securely.
+
+:::warning
+The key is only shown at creation. If you lose it, you'll need to create a new one.
+:::
+
+## Make a request
+
+Send Admin API requests to the Admin API base URL and pass your Admin API key in the `x-api-key` header.
+
+- **Base URL**: `https://api.mistral.ai/v1/admin`
+- **Authentication header**: `x-api-key: <ADMIN_API_KEY>`
+
+Set the key as an environment variable before you make requests:
+
+```bash
+export ADMIN_API_KEY="your-admin-api-key"
+```
+
+Then call an endpoint. For example, list users in the Organization tied to the key:
+
+```bash
+curl "https://api.mistral.ai/v1/admin/users?page=1&page_size=50" \
+  -H "x-api-key: $ADMIN_API_KEY"
+```
+
+For requests with a JSON body, also include the `Content-Type` header:
+
+```bash
+curl -X POST https://api.mistral.ai/v1/admin/users-invite \
+  -H "x-api-key: $ADMIN_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"email": "ada@example.com"}'
+```
+
+See the [Admin API reference](/admin/admin-api/api-reference) for available endpoints, parameters, and response fields.
+
+## Next steps
+
+<UsefullLinkContainer>
+  <LinkCard href="/admin/admin-api/user-provisioning" title="User provisioning" />
+  <LinkCard href="/admin/admin-api/manage-users" title="Manage users" />
+  <LinkCard href="/admin/admin-api/api-reference" title="API reference" />
+</UsefullLinkContainer>

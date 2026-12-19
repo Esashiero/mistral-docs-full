@@ -1,0 +1,664 @@
+# Mistral AI — docs mirror (canonical markdown)
+
+Source: <https://docs.mistral.ai> · Pages: 619 · Updated: 2026-11-24
+
+Built from the site's own LLM exports (`llms-full.txt`), so the markdown is the
+published source, not an HTML re-render. One file per page, path mirrors the URL.
+
+Update with `./update.sh`.
+
+`openapi.yaml` is the source the `/api/*` reference pages are generated from.
+
+## Sections
+
+- **studio/** — 311 pages
+- **models/** — 78 pages
+- **vibe/** — 69 pages
+- **api/** — 56 pages
+- **admin/** — 38 pages
+- **inference/** — 31 pages
+- **resources/** — 23 pages
+- **getting-started/** — 13 pages
+
+## admin/ (38)
+
+- [admin](admin.md) — `/admin`
+- [API reference](admin/admin-api/api-reference.md) — `/admin/admin-api/api-reference`
+- [Authentication and Admin API keys](admin/admin-api/authentication.md) — `/admin/admin-api/authentication`
+- [Manage groups and roles with the Admin API](admin/admin-api/manage-groups-roles.md) — `/admin/admin-api/manage-groups-roles`
+- [Manage users with the Admin API](admin/admin-api/manage-users.md) — `/admin/admin-api/manage-users`
+- [Manage Workspaces with the Admin API](admin/admin-api/manage-workspaces.md) — `/admin/admin-api/manage-workspaces`
+- [Admin API overview](admin/admin-api/overview.md) — `/admin/admin-api/overview`
+- [Usage metrics with the Admin API](admin/admin-api/usage-metrics.md) — `/admin/admin-api/usage-metrics`
+- [User provisioning with the Admin API](admin/admin-api/user-provisioning.md) — `/admin/admin-api/user-provisioning`
+- [Billing](admin/billing-usage/billing.md) — `/admin/billing-usage/billing`
+- [Invoices](admin/billing-usage/invoices.md) — `/admin/billing-usage/invoices`
+- [Subscription](admin/billing-usage/subscriptions.md) — `/admin/billing-usage/subscriptions`
+- [Usage and limits](admin/billing-usage/usage-limits.md) — `/admin/billing-usage/usage-limits`
+- [API keys](admin/identity-access/api-keys.md) — `/admin/identity-access/api-keys`
+- [Connectors](admin/identity-access/connectors.md) — `/admin/identity-access/connectors`
+- [User groups](admin/identity-access/groups.md) — `/admin/identity-access/groups`
+- [Roles and permissions (RBAC)](admin/identity-access/roles-permissions.md) — `/admin/identity-access/roles-permissions`
+- [Set up SCIM with Microsoft Entra ID](admin/identity-access/scim/microsoft-entra.md) — `/admin/identity-access/scim/microsoft-entra`
+- [SCIM provisioning](admin/identity-access/scim/overview.md) — `/admin/identity-access/scim/overview`
+- [Service accounts](admin/identity-access/service-accounts.md) — `/admin/identity-access/service-accounts`
+- [User management](admin/identity-access/user-management.md) — `/admin/identity-access/user-management`
+- [Web search domain filtering](admin/identity-access/web-search-domain-filtering.md) — `/admin/identity-access/web-search-domain-filtering`
+- [Workload identity federation](admin/identity-access/workload-identity.md) — `/admin/identity-access/workload-identity`
+- [Managed deployments audit logs](admin/monitor-comply/audit-logs/managed-deployments.md) — `/admin/monitor-comply/audit-logs/managed-deployments`
+- [Audit logs](admin/monitor-comply/audit-logs/overview.md) — `/admin/monitor-comply/audit-logs/overview`
+- [Audit logs reference](admin/monitor-comply/audit-logs/reference.md) — `/admin/monitor-comply/audit-logs/reference`
+- [Workflows audit logs](admin/monitor-comply/audit-logs/workflows.md) — `/admin/monitor-comply/audit-logs/workflows`
+- [Zero data retention](admin/monitor-comply/zero-data-retention.md) — `/admin/monitor-comply/zero-data-retention`
+- [Admin overview](admin/overview.md) — `/admin/overview`
+- [Create your Organization](admin/set-up-organization/create-organization.md) — `/admin/set-up-organization/create-organization`
+- [Enterprise Accounts](admin/set-up-organization/enterprise-accounts.md) — `/admin/set-up-organization/enterprise-accounts`
+- [Email domain authentication](admin/set-up-organization/sign-in-method/email-domain-authentication.md) — `/admin/set-up-organization/sign-in-method/email-domain-authentication`
+- [Single sign-on (SSO)](admin/set-up-organization/sign-in-method/saml-sso.md) — `/admin/set-up-organization/sign-in-method/saml-sso`
+- [Verify your domain](admin/set-up-organization/verify-domain.md) — `/admin/set-up-organization/verify-domain`
+- [Manage Workspace usage and limits](admin/workspaces/usage-limits.md) — `/admin/workspaces/usage-limits`
+- [Workspaces in Studio](admin/workspaces/workspaces-in-studio.md) — `/admin/workspaces/workspaces-in-studio`
+- [Workspaces in Vibe](admin/workspaces/workspaces-in-vibe.md) — `/admin/workspaces/workspaces-in-vibe`
+- [Create your first Workspace](admin/workspaces/your-first-workspace.md) — `/admin/workspaces/your-first-workspace`
+
+## api/ (56)
+
+- [API reference](api/index.md) — `/api`
+- [Audio Speech Endpoints](api/endpoint/audio/speech.md) — `/api/endpoint/audio/speech`
+- [Audio Transcriptions Endpoints](api/endpoint/audio/transcriptions.md) — `/api/endpoint/audio/transcriptions`
+- [Audio Voices Endpoints](api/endpoint/audio/voices.md) — `/api/endpoint/audio/voices`
+- [Batch Endpoints](api/endpoint/batch.md) — `/api/endpoint/batch`
+- [Beta Admin Api Keys Endpoints](api/endpoint/beta/admin/api-keys.md) — `/api/endpoint/beta/admin/api-keys`
+- [Beta Admin Audit Logs Endpoints](api/endpoint/beta/admin/audit-logs.md) — `/api/endpoint/beta/admin/audit-logs`
+- [Beta Admin Billing Endpoints](api/endpoint/beta/admin/billing.md) — `/api/endpoint/beta/admin/billing`
+- [Beta Admin Scim Endpoints](api/endpoint/beta/admin/scim.md) — `/api/endpoint/beta/admin/scim`
+- [Beta Admin User Groups Endpoints](api/endpoint/beta/admin/user-groups.md) — `/api/endpoint/beta/admin/user-groups`
+- [Beta Admin Users Endpoints](api/endpoint/beta/admin/users.md) — `/api/endpoint/beta/admin/users`
+- [Beta Admin Vibe Code Analytics Endpoints](api/endpoint/beta/admin/vibe-code-analytics.md) — `/api/endpoint/beta/admin/vibe-code-analytics`
+- [Beta Admin Vibe Work Analytics Endpoints](api/endpoint/beta/admin/vibe-work-analytics.md) — `/api/endpoint/beta/admin/vibe-work-analytics`
+- [Beta Admin Workspaces Endpoints](api/endpoint/beta/admin/workspaces.md) — `/api/endpoint/beta/admin/workspaces`
+- [Beta Agents Endpoints](api/endpoint/beta/agents.md) — `/api/endpoint/beta/agents`
+- [Beta Connectors Endpoints](api/endpoint/beta/connectors.md) — `/api/endpoint/beta/connectors`
+- [Search Index API](api/endpoint/beta/context/search_indexes.md) — `/api/endpoint/beta/context/search_indexes`
+- [Beta Conversations Endpoints](api/endpoint/beta/conversations.md) — `/api/endpoint/beta/conversations`
+- [Beta Libraries Endpoints](api/endpoint/beta/libraries.md) — `/api/endpoint/beta/libraries`
+- [Beta Libraries Accesses Endpoints](api/endpoint/beta/libraries/accesses.md) — `/api/endpoint/beta/libraries/accesses`
+- [Beta Libraries Documents Endpoints](api/endpoint/beta/libraries/documents.md) — `/api/endpoint/beta/libraries/documents`
+- [Beta Observability Datasets Endpoints](api/endpoint/beta/observability/datasets.md) — `/api/endpoint/beta/observability/datasets`
+- [Beta Observability Datasets Records Endpoints](api/endpoint/beta/observability/datasets/records.md) — `/api/endpoint/beta/observability/datasets/records`
+- [Beta Observability Evaluations Endpoints](api/endpoint/beta/observability/evaluations.md) — `/api/endpoint/beta/observability/evaluations`
+- [Beta Observability Evaluations Optimizations Endpoints](api/endpoint/beta/observability/evaluations/optimizations.md) — `/api/endpoint/beta/observability/evaluations/optimizations`
+- [Beta Observability Evaluations Projects Endpoints](api/endpoint/beta/observability/evaluations/projects.md) — `/api/endpoint/beta/observability/evaluations/projects`
+- [Beta Observability Evaluations Records Endpoints](api/endpoint/beta/observability/evaluations/records.md) — `/api/endpoint/beta/observability/evaluations/records`
+- [Beta Observability Evaluations Runs Endpoints](api/endpoint/beta/observability/evaluations/runs.md) — `/api/endpoint/beta/observability/evaluations/runs`
+- [Beta Observability Evaluations Scorers Endpoints](api/endpoint/beta/observability/evaluations/scorers.md) — `/api/endpoint/beta/observability/evaluations/scorers`
+- [Beta Observability Logs Endpoints](api/endpoint/beta/observability/logs.md) — `/api/endpoint/beta/observability/logs`
+- [Beta Observability Spans Endpoints](api/endpoint/beta/observability/spans.md) — `/api/endpoint/beta/observability/spans`
+- [Beta Observability Traces Endpoints](api/endpoint/beta/observability/traces.md) — `/api/endpoint/beta/observability/traces`
+- [Beta Prompts Endpoints](api/endpoint/beta/prompts.md) — `/api/endpoint/beta/prompts`
+- [Beta Rag Ingestion Pipeline Configurations Endpoints](api/endpoint/beta/rag/ingestion_pipeline_configurations.md) — `/api/endpoint/beta/rag/ingestion_pipeline_configurations`
+- [Beta Rag Search Indexes Endpoints](api/endpoint/beta/rag/search_indexes.md) — `/api/endpoint/beta/rag/search_indexes`
+- [Beta Service Accounts Endpoints](api/endpoint/beta/service_accounts.md) — `/api/endpoint/beta/service_accounts`
+- [Beta Skills Endpoints](api/endpoint/beta/skills.md) — `/api/endpoint/beta/skills`
+- [Beta Users Endpoints](api/endpoint/beta/users.md) — `/api/endpoint/beta/users`
+- [Chat Endpoints](api/endpoint/chat.md) — `/api/endpoint/chat`
+- [Classifiers Endpoints](api/endpoint/classifiers.md) — `/api/endpoint/classifiers`
+- [Deprecated Agents Endpoints](api/endpoint/deprecated/agents.md) — `/api/endpoint/deprecated/agents`
+- [Embeddings Endpoints](api/endpoint/embeddings.md) — `/api/endpoint/embeddings`
+- [Events Endpoints](api/endpoint/events.md) — `/api/endpoint/events`
+- [Files Endpoints](api/endpoint/files.md) — `/api/endpoint/files`
+- [Fim Endpoints](api/endpoint/fim.md) — `/api/endpoint/fim`
+- [Models Endpoints](api/endpoint/models.md) — `/api/endpoint/models`
+- [OCR Endpoints](api/endpoint/ocr.md) — `/api/endpoint/ocr`
+- [Realtime Sessions Endpoints](api/endpoint/realtime/sessions.md) — `/api/endpoint/realtime/sessions`
+- [Responses Endpoints](api/endpoint/responses.md) — `/api/endpoint/responses`
+- [Workflows Endpoints](api/endpoint/workflows.md) — `/api/endpoint/workflows`
+- [Workflows Deployments Endpoints](api/endpoint/workflows/deployments.md) — `/api/endpoint/workflows/deployments`
+- [Workflows Events Endpoints](api/endpoint/workflows/events.md) — `/api/endpoint/workflows/events`
+- [Workflows Executions Endpoints](api/endpoint/workflows/executions.md) — `/api/endpoint/workflows/executions`
+- [Workflows Metrics Endpoints](api/endpoint/workflows/metrics.md) — `/api/endpoint/workflows/metrics`
+- [Workflows Runs Endpoints](api/endpoint/workflows/runs.md) — `/api/endpoint/workflows/runs`
+- [Workflows Schedules Endpoints](api/endpoint/workflows/schedules.md) — `/api/endpoint/workflows/schedules`
+
+## getting-started/ (13)
+
+- [SDK Clients](getting-started/clients.md) — `/getting-started/clients`
+- [Platform overview](getting-started/platform-overview.md) — `/getting-started/platform-overview`
+- [Configure SSO and domain verification](getting-started/quickstarts/admin/configure-sso.md) — `/getting-started/quickstarts/admin/configure-sso`
+- [Create your organization](getting-started/quickstarts/admin/create-organization.md) — `/getting-started/quickstarts/admin/create-organization`
+- [Manage workspaces and API keys](getting-started/quickstarts/admin/manage-workspaces.md) — `/getting-started/quickstarts/admin/manage-workspaces`
+- [Quickstart: create your first API key](getting-started/quickstarts/studio/activate-and-generate-api-key.md) — `/getting-started/quickstarts/studio/activate-and-generate-api-key`
+- [Build and deploy an agent end to end](getting-started/quickstarts/studio/build-an-agent-end-to-end.md) — `/getting-started/quickstarts/studio/build-an-agent-end-to-end`
+- [Quickstart: compare models in the playground](getting-started/quickstarts/studio/test-model-playground.md) — `/getting-started/quickstarts/studio/test-model-playground`
+- [Install the Vibe CLI and send your first prompt](getting-started/quickstarts/vibe-code/install-cli.md) — `/getting-started/quickstarts/vibe-code/install-cli`
+- [Scaffold a project with Vibe Code](getting-started/quickstarts/vibe-code/scaffold-a-project.md) — `/getting-started/quickstarts/vibe-code/scaffold-a-project`
+- [Analyze a dataset](getting-started/quickstarts/vibe-work/analyze-data.md) — `/getting-started/quickstarts/vibe-work/analyze-data`
+- [Create your first Skill](getting-started/quickstarts/vibe-work/create-first-skill.md) — `/getting-started/quickstarts/vibe-work/create-first-skill`
+- [Run your first Vibe Work task](getting-started/quickstarts/vibe-work/first-task.md) — `/getting-started/quickstarts/vibe-work/first-task`
+
+## inference/ (31)
+
+- [inference](inference.md) — `/inference`
+- [Batch Processing](inference/batch-processing.md) — `/inference/batch-processing`
+- [Predicted Outputs](inference/conversations/advanced/predicted-outputs.md) — `/inference/conversations/advanced/predicted-outputs`
+- [Prompt caching](inference/conversations/advanced/prompt-caching.md) — `/inference/conversations/advanced/prompt-caching`
+- [Chat completions](inference/conversations/chat-completion.md) — `/inference/conversations/chat-completion`
+- [Prompting](inference/conversations/chat-completion/prompting.md) — `/inference/conversations/chat-completion/prompting`
+- [citations](inference/conversations/citations.md) — `/inference/conversations/citations`
+- [Function Calling](inference/conversations/function-calling.md) — `/inference/conversations/function-calling`
+- [Reasoning](inference/conversations/reasoning.md) — `/inference/conversations/reasoning`
+- [Responses API](inference/conversations/responses.md) — `/inference/conversations/responses`
+- [Structured Outputs](inference/conversations/structured-output.md) — `/inference/conversations/structured-output`
+- [Custom Structured Outputs](inference/conversations/structured-output/custom.md) — `/inference/conversations/structured-output/custom`
+- [JSON Mode](inference/conversations/structured-output/json_mode.md) — `/inference/conversations/structured-output/json_mode`
+- [Vision](inference/conversations/vision.md) — `/inference/conversations/vision`
+- [Embeddings](inference/embeddings.md) — `/inference/embeddings`
+- [Code Embeddings](inference/embeddings/code_embeddings.md) — `/inference/embeddings/code_embeddings`
+- [Text Embeddings](inference/embeddings/text_embeddings.md) — `/inference/embeddings/text_embeddings`
+- [Labs](inference/labs.md) — `/inference/labs`
+- [Model lifecycle policy](inference/model-lifecycle.md) — `/inference/model-lifecycle`
+- [Model Selection Guide](inference/model-selection-guide.md) — `/inference/model-selection-guide`
+- [API pricing](inference/pricing.md) — `/inference/pricing`
+- [Priority Tier](inference/priority-tier.md) — `/inference/priority-tier`
+- [Prompting](inference/prompting.md) — `/inference/prompting`
+- [Quickstart: analyze an image](inference/quickstarts/analyze-an-image.md) — `/inference/quickstarts/analyze-an-image`
+- [Quickstart: call your own functions](inference/quickstarts/call-your-own-functions.md) — `/inference/quickstarts/call-your-own-functions`
+- [Quickstart: find the closest text with embeddings](inference/quickstarts/create-embeddings.md) — `/inference/quickstarts/create-embeddings`
+- [Quickstart: get structured output](inference/quickstarts/get-structured-output.md) — `/inference/quickstarts/get-structured-output`
+- [Quickstart: run a batch job](inference/quickstarts/run-a-batch-job.md) — `/inference/quickstarts/run-a-batch-job`
+- [Quickstart: send your first API request](inference/quickstarts/send-your-first-request.md) — `/inference/quickstarts/send-your-first-request`
+- [Regional inference](inference/regional-inference.md) — `/inference/regional-inference`
+- [Sampling](inference/sampling.md) — `/inference/sampling`
+
+## models/ (78)
+
+- [Models Overview](models.md) — `/models`
+- [Codestral](models/codestral-24-05.md) — `/models/codestral-24-05`
+- [Codestral](models/codestral-25-01.md) — `/models/codestral-25-01`
+- [Codestral](models/codestral-25-08.md) — `/models/codestral-25-08`
+- [Codestral Embed](models/codestral-embed-25-05.md) — `/models/codestral-embed-25-05`
+- [Codestral Mamba 7B](models/codestral-mamba-7b-0-1.md) — `/models/codestral-mamba-7b-0-1`
+- [DeepSeek V4.1 Flash 1017](models/deepseek-v4-flash-1017.md) — `/models/deepseek-v4-flash-1017`
+- [Devstral 2](models/devstral-2-25-12.md) — `/models/devstral-2-25-12`
+- [Devstral Medium 1.0](models/devstral-medium-1-0-25-07.md) — `/models/devstral-medium-1-0-25-07`
+- [Devstral Small 1.0](models/devstral-small-1-0-25-05.md) — `/models/devstral-small-1-0-25-05`
+- [Devstral Small 1.1](models/devstral-small-1-1-25-07.md) — `/models/devstral-small-1-1-25-07`
+- [Devstral Small 2](models/devstral-small-2-25-12.md) — `/models/devstral-small-2-25-12`
+- [Leanstral 1.5](models/leanstral-1-5.md) — `/models/leanstral-1-5`
+- [Leanstral](models/leanstral-26-03.md) — `/models/leanstral-26-03`
+- [Magistral Medium 1.0](models/magistral-medium-1-0-25-06.md) — `/models/magistral-medium-1-0-25-06`
+- [Magistral Medium 1.1](models/magistral-medium-1-1-25-07.md) — `/models/magistral-medium-1-1-25-07`
+- [Magistral Medium 1.2](models/magistral-medium-1-2-25-09.md) — `/models/magistral-medium-1-2-25-09`
+- [Magistral Small 1.0](models/magistral-small-1-0-25-06.md) — `/models/magistral-small-1-0-25-06`
+- [Magistral Small 1.1](models/magistral-small-1-1-25-07.md) — `/models/magistral-small-1-1-25-07`
+- [Magistral Small 1.2](models/magistral-small-1-2-25-09.md) — `/models/magistral-small-1-2-25-09`
+- [Mathstral 7B](models/mathstral-7b-0-1.md) — `/models/mathstral-7b-0-1`
+- [Ministral 3 14B](models/ministral-3-14b-25-12.md) — `/models/ministral-3-14b-25-12`
+- [Ministral 3 3B](models/ministral-3-3b-25-12.md) — `/models/ministral-3-3b-25-12`
+- [Ministral 3 8B](models/ministral-3-8b-25-12.md) — `/models/ministral-3-8b-25-12`
+- [Ministral 3B](models/ministral-3b-24-1.md) — `/models/ministral-3b-24-1`
+- [Ministral 8B](models/ministral-8b-24-1.md) — `/models/ministral-8b-24-1`
+- [Mistral 7B](models/mistral-7b-0-1.md) — `/models/mistral-7b-0-1`
+- [Mistral 7B](models/mistral-7b-0-2.md) — `/models/mistral-7b-0-2`
+- [Mistral 7B](models/mistral-7b-0-3.md) — `/models/mistral-7b-0-3`
+- [Mistral Embed](models/mistral-embed-23-12.md) — `/models/mistral-embed-23-12`
+- [Mistral Large 1.0](models/mistral-large-1-0-24-02.md) — `/models/mistral-large-1-0-24-02`
+- [Mistral Large 2.0](models/mistral-large-2-0-24-07.md) — `/models/mistral-large-2-0-24-07`
+- [Mistral Large 2.1](models/mistral-large-2-1-24-11.md) — `/models/mistral-large-2-1-24-11`
+- [Mistral Large 3](models/mistral-large-3-25-12.md) — `/models/mistral-large-3-25-12`
+- [Mistral Large 4](models/mistral-large-4-0.md) — `/models/mistral-large-4-0`
+- [Mistral Medium 1.0](models/mistral-medium-1-0-23-12.md) — `/models/mistral-medium-1-0-23-12`
+- [Mistral Medium 3.1](models/mistral-medium-3-1-25-08.md) — `/models/mistral-medium-3-1-25-08`
+- [Mistral Medium 3](models/mistral-medium-3-25-05.md) — `/models/mistral-medium-3-25-05`
+- [Mistral Medium 3.5](models/mistral-medium-3-5-26-04.md) — `/models/mistral-medium-3-5-26-04`
+- [Mistral Moderation](models/mistral-moderation-24-11.md) — `/models/mistral-moderation-24-11`
+- [Mistral Moderation 2](models/mistral-moderation-26-03.md) — `/models/mistral-moderation-26-03`
+- [Mistral Nemo 12B](models/mistral-nemo-12b-24-07.md) — `/models/mistral-nemo-12b-24-07`
+- [Mistral Next](models/mistral-next.md) — `/models/mistral-next`
+- [Mistral Saba](models/mistral-saba-25-02.md) — `/models/mistral-saba-25-02`
+- [Mistral Small 1.0](models/mistral-small-1-0-24-02.md) — `/models/mistral-small-1-0-24-02`
+- [Mistral Small 2.0](models/mistral-small-2-0-24-09.md) — `/models/mistral-small-2-0-24-09`
+- [Mistral Small 3.0](models/mistral-small-3-0-25-01.md) — `/models/mistral-small-3-0-25-01`
+- [Mistral Small 3.1](models/mistral-small-3-1-25-03.md) — `/models/mistral-small-3-1-25-03`
+- [Mistral Small 3.2](models/mistral-small-3-2-25-06.md) — `/models/mistral-small-3-2-25-06`
+- [Mistral Small 4](models/mistral-small-4-0-26-03.md) — `/models/mistral-small-4-0-26-03`
+- [Mistral Small Creative](models/mistral-small-creative-25-12.md) — `/models/mistral-small-creative-25-12`
+- [Mixtral 8x22B](models/mixtral-8x22b-0-1-0-3.md) — `/models/mixtral-8x22b-0-1-0-3`
+- [Mixtral 8x7B](models/mixtral-8x7b-0-1.md) — `/models/mixtral-8x7b-0-1`
+- [OCR 2](models/ocr-2-25-05.md) — `/models/ocr-2-25-05`
+- [OCR](models/ocr-25-03.md) — `/models/ocr-25-03`
+- [OCR 3](models/ocr-3-25-12.md) — `/models/ocr-3-25-12`
+- [OCR 4.0](models/ocr-4-0.md) — `/models/ocr-4-0`
+- [OCR 4.1](models/ocr-4-1.md) — `/models/ocr-4-1`
+- [Pixtral 12B](models/pixtral-12b-24-09.md) — `/models/pixtral-12b-24-09`
+- [Pixtral Large](models/pixtral-large-24-11.md) — `/models/pixtral-large-24-11`
+- [Shieldstral 1.0](models/shieldstral-1-0.md) — `/models/shieldstral-1-0`
+- [Timestral 1.0 123M](models/timestral-1-0-123m.md) — `/models/timestral-1-0-123m`
+- [Timestral 1.0 209M](models/timestral-1-0-209m.md) — `/models/timestral-1-0-209m`
+- [Timestral 1.0 28M](models/timestral-1-0-28m.md) — `/models/timestral-1-0-28m`
+- [Timestral 1.0 5M](models/timestral-1-0-5m.md) — `/models/timestral-1-0-5m`
+- [Voxtral Mini](models/voxtral-mini-25-07.md) — `/models/voxtral-mini-25-07`
+- [Voxtral Mini Transcribe](models/voxtral-mini-transcribe-25-07.md) — `/models/voxtral-mini-transcribe-25-07`
+- [Voxtral Mini Transcribe 2](models/voxtral-mini-transcribe-26-02.md) — `/models/voxtral-mini-transcribe-26-02`
+- [Voxtral Mini Transcribe 3](models/voxtral-mini-transcribe-3-0.md) — `/models/voxtral-mini-transcribe-3-0`
+- [Voxtral Mini Transcribe Realtime](models/voxtral-mini-transcribe-realtime-26-02.md) — `/models/voxtral-mini-transcribe-realtime-26-02`
+- [Voxtral Mini Transcribe Realtime 3](models/voxtral-mini-transcribe-realtime-3-0.md) — `/models/voxtral-mini-transcribe-realtime-3-0`
+- [Voxtral TTS 3](models/voxtral-mini-tts-3-0.md) — `/models/voxtral-mini-tts-3-0`
+- [Voxtral Small](models/voxtral-small-25-07.md) — `/models/voxtral-small-25-07`
+- [Voxtral Small Transcribe 3](models/voxtral-small-transcribe-3-0.md) — `/models/voxtral-small-transcribe-3-0`
+- [Voxtral TTS](models/voxtral-tts-26-03.md) — `/models/voxtral-tts-26-03`
+- [Z.ai GLM 5.2](models/zai-glm-5-2.md) — `/models/zai-glm-5-2`
+- [Z.ai GLM 5.3](models/zai-glm-5-3.md) — `/models/zai-glm-5-3`
+- [Z.ai GLM 5.3 Flash](models/zai-glm-5-3-flash.md) — `/models/zai-glm-5-3-flash`
+
+## resources/ (23)
+
+- [resources](resources.md) — `/resources`
+- [Welcome to theistral](resources/ambassadors.md) — `/resources/ambassadors`
+- [Changelog](resources/changelogs.md) — `/resources/changelogs`
+- [Fine-tuning API (legacy)](resources/deprecated/customization.md) — `/resources/deprecated/customization`
+- [Fine-tuning](resources/deprecated/finetuning.md) — `/resources/deprecated/finetuning`
+- [Classifier Factory](resources/deprecated/finetuning/classifier_factory.md) — `/resources/deprecated/finetuning/classifier_factory`
+- [Text & Vision Fine-tuning](resources/deprecated/finetuning/text_vision_finetuning.md) — `/resources/deprecated/finetuning/text_vision_finetuning`
+- [Mistral Moderation 2411](resources/deprecated/guardrailing/mistral_moderation_2411.md) — `/resources/deprecated/guardrailing/mistral_moderation_2411`
+- [Safe Prompt](resources/deprecated/guardrailing/safe_prompt.md) — `/resources/deprecated/guardrailing/safe_prompt`
+- [Native reasoning (deprecated)](resources/deprecated/native-reasoning.md) — `/resources/deprecated/native-reasoning`
+- [Error glossary](resources/error-glossary.md) — `/resources/error-glossary`
+- [Glossary](resources/glossary.md) — `/resources/glossary`
+- [Known limitations](resources/known-limitations.md) — `/resources/known-limitations`
+- [Supported languages](resources/languages.md) — `/resources/languages`
+- [MCP](resources/mcp.md) — `/resources/mcp`
+- [Migration guides](resources/migration-guides.md) — `/resources/migration-guides`
+- [Observability integrations](resources/observability-integrations.md) — `/resources/observability-integrations`
+- [Release notes](resources/release-notes.md) — `/resources/release-notes`
+- [SDK Clients](resources/sdks.md) — `/resources/sdks`
+- [Security advisories](resources/security-advisories.md) — `/resources/security-advisories`
+- [Mistral AI Studio API files input filtering and access restriction](resources/security-advisories/MAI-2026-001.md) — `/resources/security-advisories/MAI-2026-001`
+- [TanStack supply chain attack affecting Mistral SDK packages](resources/security-advisories/MAI-2026-002.md) — `/resources/security-advisories/MAI-2026-002`
+- [Mistral Vibe shell permission vulnerabilities](resources/security-advisories/MAI-2026-003.md) — `/resources/security-advisories/MAI-2026-003`
+
+## studio/ (311)
+
+- [Studio](studio.md) — `/studio`
+- [Tools](studio/agents/agent-tools.md) — `/studio/agents/agent-tools`
+- [Code Interpreter](studio/agents/agent-tools/code_interpreter.md) — `/studio/agents/agent-tools/code_interpreter`
+- [Function Calling](studio/agents/agent-tools/function-calling.md) — `/studio/agents/agent-tools/function-calling`
+- [Image Generation](studio/agents/agent-tools/image_generation.md) — `/studio/agents/agent-tools/image_generation`
+- [Websearch](studio/agents/agent-tools/websearch.md) — `/studio/agents/agent-tools/websearch`
+- [Agents & Conversations](studio/agents/agents-api.md) — `/studio/agents/agents-api`
+- [What are AI agents?](studio/agents/deprecated/overview.md) — `/studio/agents/deprecated/overview`
+- [Examples](studio/agents/examples.md) — `/studio/agents/examples`
+- [Stop, re-run and answer a turn by id from another kernel](studio/agents/examples/cookbooks/answer-by-id.md) — `/studio/agents/examples/cookbooks/answer-by-id`
+- [Use one shared API key for a connector (Tavily web search)](studio/agents/examples/cookbooks/deployment-identity-agent.md) — `/studio/agents/examples/cookbooks/deployment-identity-agent`
+- [Triage a repository's open issues with one agent per issue](studio/agents/examples/cookbooks/issue-triage-swarm.md) — `/studio/agents/examples/cookbooks/issue-triage-swarm`
+- [Show live progress from a hook](studio/agents/examples/cookbooks/live-progress.md) — `/studio/agents/examples/cookbooks/live-progress`
+- [Stop an agent that repeats itself](studio/agents/examples/cookbooks/loop-breaker.md) — `/studio/agents/examples/cookbooks/loop-breaker`
+- [Turn off web search once an agent reads private data](studio/agents/examples/cookbooks/private-data-guard.md) — `/studio/agents/examples/cookbooks/private-data-guard`
+- [Several clients on one session: live views and approvals](studio/agents/examples/cookbooks/several-clients.md) — `/studio/agents/examples/cookbooks/several-clients`
+- [Slack bot: one session per thread](studio/agents/examples/cookbooks/slack-bot.md) — `/studio/agents/examples/cookbooks/slack-bot`
+- [Validate structured output with a hook](studio/agents/examples/cookbooks/structured-output-hook.md) — `/studio/agents/examples/cookbooks/structured-output-hook`
+- [One approval policy for every subagent](studio/agents/examples/cookbooks/subagent-approvals.md) — `/studio/agents/examples/cookbooks/subagent-approvals`
+- [Majordome: a personal assistant that messages you first](studio/agents/examples/majordome.md) — `/studio/agents/examples/majordome`
+- [Mini Vibe: a coding agent in your terminal and your browser](studio/agents/examples/mini-vibe.md) — `/studio/agents/examples/mini-vibe`
+- [Mission: an agent and its builders build jq from its manual, scored on jq's own tests](studio/agents/examples/mission.md) — `/studio/agents/examples/mission`
+- [PR reviewer as a GitHub Action: a typed review, and the PR's tests without secrets](studio/agents/examples/pr-reviewer.md) — `/studio/agents/examples/pr-reviewer`
+- [Build a private repository cleanup agent](studio/agents/examples/private-repository-cleanup-agent.md) — `/studio/agents/examples/private-repository-cleanup-agent`
+- [Build a Slack feedback triage bot](studio/agents/examples/slack-feedback-triage-bot.md) — `/studio/agents/examples/slack-feedback-triage-bot`
+- [Review a suspicious payment with an agent and an analyst](studio/agents/examples/suspicious-payment-review.md) — `/studio/agents/examples/suspicious-payment-review`
+- [QA swarm: 60 agents test jq 1.6 and check each other's bugs](studio/agents/examples/swarm.md) — `/studio/agents/examples/swarm`
+- [Build a Telegram weather bot](studio/agents/examples/telegram-weather-bot.md) — `/studio/agents/examples/telegram-weather-bot`
+- [Build a used car finder with the Agents SDK](studio/agents/examples/used-car-finder.md) — `/studio/agents/examples/used-car-finder`
+- [Deploy your agent](studio/agents/getting-started/deploy-it.md) — `/studio/agents/getting-started/deploy-it`
+- [Feature highlights](studio/agents/getting-started/feature-highlights.md) — `/studio/agents/getting-started/feature-highlights`
+- [Feedback](studio/agents/getting-started/feedback.md) — `/studio/agents/getting-started/feedback`
+- [Move from the Agents API](studio/agents/getting-started/from-agents-api.md) — `/studio/agents/getting-started/from-agents-api`
+- [Quickstart](studio/agents/getting-started/quickstart.md) — `/studio/agents/getting-started/quickstart`
+- [Handoffs](studio/agents/handoffs.md) — `/studio/agents/handoffs`
+- [What an agent is](studio/agents/learn/agent/agent.md) — `/studio/agents/learn/agent/agent`
+- [Approvals](studio/agents/learn/agent/approvals.md) — `/studio/agents/learn/agent/approvals`
+- [Configuring the agent](studio/agents/learn/agent/configuring-the-agent.md) — `/studio/agents/learn/agent/configuring-the-agent`
+- [Connectors and MCP](studio/agents/learn/agent/connectors.md) — `/studio/agents/learn/agent/connectors`
+- [Guardrails](studio/agents/learn/agent/guardrails.md) — `/studio/agents/learn/agent/guardrails`
+- [Secrets](studio/agents/learn/agent/secrets.md) — `/studio/agents/learn/agent/secrets`
+- [Skills](studio/agents/learn/agent/skills.md) — `/studio/agents/learn/agent/skills`
+- [Structured output](studio/agents/learn/agent/structured-output.md) — `/studio/agents/learn/agent/structured-output`
+- [Tools](studio/agents/learn/agent/tools.md) — `/studio/agents/learn/agent/tools`
+- [Environment](studio/agents/learn/environment/environment.md) — `/studio/agents/learn/environment/environment`
+- [Local sandboxes](studio/agents/learn/environment/local-sandboxes.md) — `/studio/agents/learn/environment/local-sandboxes`
+- [Mistral sandbox](studio/agents/learn/environment/mistral-sandbox.md) — `/studio/agents/learn/environment/mistral-sandbox`
+- [Network access](studio/agents/learn/environment/network.md) — `/studio/agents/learn/environment/network`
+- [Sandbox hooks](studio/agents/learn/environment/sandbox-hooks.md) — `/studio/agents/learn/environment/sandbox-hooks`
+- [Sandbox setup](studio/agents/learn/environment/sandbox-setup.md) — `/studio/agents/learn/environment/sandbox-setup`
+- [Configure subagents](studio/agents/learn/multiagent/configure-subagents.md) — `/studio/agents/learn/multiagent/configure-subagents`
+- [Approvals across subagents](studio/agents/learn/multiagent/subagent-approvals.md) — `/studio/agents/learn/multiagent/subagent-approvals`
+- [Subagents](studio/agents/learn/multiagent/subagents.md) — `/studio/agents/learn/multiagent/subagents`
+- [One call: agent.run()](studio/agents/learn/runs/agent-run.md) — `/studio/agents/learn/runs/agent-run`
+- [Callbacks](studio/agents/learn/runs/callbacks.md) — `/studio/agents/learn/runs/callbacks`
+- [Build a session app](studio/agents/learn/runs/channel.md) — `/studio/agents/learn/runs/channel`
+- [Step through a session](studio/agents/learn/runs/run-stepper.md) — `/studio/agents/learn/runs/run-stepper`
+- [Events](studio/agents/learn/sessions/events.md) — `/studio/agents/learn/sessions/events`
+- [History entries](studio/agents/learn/sessions/history-entries.md) — `/studio/agents/learn/sessions/history-entries`
+- [Sessions](studio/agents/learn/sessions/sessions.md) — `/studio/agents/learn/sessions/sessions`
+- [Turns and the turn record](studio/agents/learn/sessions/turns.md) — `/studio/agents/learn/sessions/turns`
+- [Agent lifecycle](studio/agents/learn/where-it-runs/agent-lifecycle.md) — `/studio/agents/learn/where-it-runs/agent-lifecycle`
+- [Let Mistral host the agent: agents deploy](studio/agents/learn/where-it-runs/deploy.md) — `/studio/agents/learn/where-it-runs/deploy`
+- [Run an agent in your process](studio/agents/learn/where-it-runs/local-runtime.md) — `/studio/agents/learn/where-it-runs/local-runtime`
+- [Run modes](studio/agents/learn/where-it-runs/run-modes.md) — `/studio/agents/learn/where-it-runs/run-modes`
+- [Deploy on your own infrastructure: agents serve](studio/agents/learn/where-it-runs/serve.md) — `/studio/agents/learn/where-it-runs/serve`
+- [Session lifecycle and listing](studio/agents/learn/where-it-runs/session-lifecycle.md) — `/studio/agents/learn/where-it-runs/session-lifecycle`
+- [Managed Agents](studio/agents/overview.md) — `/studio/agents/overview`
+- [The whole API on one page](studio/agents/reference.md) — `/studio/agents/reference`
+- [Agent](studio/agents/reference/agent.md) — `/studio/agents/reference/agent`
+- [Approvals and sign-ins](studio/agents/reference/approvals.md) — `/studio/agents/reference/approvals`
+- [CLI reference](studio/agents/reference/cli.md) — `/studio/agents/reference/cli`
+- [Connectors and MCP](studio/agents/reference/connectors-and-mcp.md) — `/studio/agents/reference/connectors-and-mcp`
+- [Errors](studio/agents/reference/errors.md) — `/studio/agents/reference/errors`
+- [Events and history entries](studio/agents/reference/events-and-entries.md) — `/studio/agents/reference/events-and-entries`
+- [Experimental](studio/agents/reference/experimental.md) — `/studio/agents/reference/experimental`
+- [Hooks and contexts](studio/agents/reference/hooks-and-contexts.md) — `/studio/agents/reference/hooks-and-contexts`
+- [Listing, Client and local runtime](studio/agents/reference/listing-and-client.md) — `/studio/agents/reference/listing-and-client`
+- [Sandboxes](studio/agents/reference/sandboxes.md) — `/studio/agents/reference/sandboxes`
+- [Session and Turn](studio/agents/reference/session-and-turn.md) — `/studio/agents/reference/session-and-turn`
+- [Testing](studio/agents/reference/testing.md) — `/studio/agents/reference/testing`
+- [Tools and client tools](studio/agents/reference/tools.md) — `/studio/agents/reference/tools`
+- [Turn records](studio/agents/reference/turn-records.md) — `/studio/agents/reference/turn-records`
+- [Available capabilities](studio/apps/capabilities/available-capabilities.md) — `/studio/apps/capabilities/available-capabilities`
+- [Selecting capabilities](studio/apps/capabilities/selecting-capabilities.md) — `/studio/apps/capabilities/selecting-capabilities`
+- [Deploy an app](studio/apps/deploy.md) — `/studio/apps/deploy`
+- [Develop locally](studio/apps/local-development.md) — `/studio/apps/local-development`
+- [Apps overview](studio/apps/overview.md) — `/studio/apps/overview`
+- [Publish to Vibe](studio/apps/publish-to-vibe.md) — `/studio/apps/publish-to-vibe`
+- [Quickstart: build your first app](studio/apps/quickstart.md) — `/studio/apps/quickstart`
+- [Audio in chat completions](studio/audio/audio-in-chat.md) — `/studio/audio/audio-in-chat`
+- [Custom vocabulary](studio/audio/concepts/custom-vocabulary.md) — `/studio/audio/concepts/custom-vocabulary`
+- [Latency](studio/audio/concepts/latency.md) — `/studio/audio/concepts/latency`
+- [Offline and realtime audio](studio/audio/concepts/offline-and-realtime.md) — `/studio/audio/concepts/offline-and-realtime`
+- [Speakers and diarization](studio/audio/concepts/speakers-and-diarization.md) — `/studio/audio/concepts/speakers-and-diarization`
+- [Turns and turn-taking](studio/audio/concepts/turns.md) — `/studio/audio/concepts/turns`
+- [Voices](studio/audio/concepts/voices.md) — `/studio/audio/concepts/voices`
+- [Audio](studio/audio/deprecated/overview.md) — `/studio/audio/deprecated/overview`
+- [Speech Transcription](studio/audio/deprecated/speech_to_text.md) — `/studio/audio/deprecated/speech_to_text`
+- [Offline Transcription](studio/audio/deprecated/speech_to_text/offline_transcription.md) — `/studio/audio/deprecated/speech_to_text/offline_transcription`
+- [Realtime](studio/audio/deprecated/speech_to_text/realtime_transcription.md) — `/studio/audio/deprecated/speech_to_text/realtime_transcription`
+- [Client authentication](studio/audio/deprecated/speech_to_text/realtime_transcription/client_auth.md) — `/studio/audio/deprecated/speech_to_text/realtime_transcription/client_auth`
+- [Text to Speech](studio/audio/deprecated/text_to_speech.md) — `/studio/audio/deprecated/text_to_speech`
+- [Speech Generation](studio/audio/deprecated/text_to_speech/speech.md) — `/studio/audio/deprecated/text_to_speech/speech`
+- [Voices](studio/audio/deprecated/text_to_speech/voices.md) — `/studio/audio/deprecated/text_to_speech/voices`
+- [Migrate from Voxtral 2](studio/audio/migrate-from-voxtral-2.md) — `/studio/audio/migrate-from-voxtral-2`
+- [Voice](studio/audio/overview.md) — `/studio/audio/overview`
+- [Audio formats](studio/audio/specs-and-limits/audio-formats.md) — `/studio/audio/specs-and-limits/audio-formats`
+- [Languages](studio/audio/specs-and-limits/languages.md) — `/studio/audio/specs-and-limits/languages`
+- [Limits](studio/audio/specs-and-limits/limits.md) — `/studio/audio/specs-and-limits/limits`
+- [Context bias: keyphrases and free-form text](studio/audio/speech-to-text/bias-context-and-vocabulary.md) — `/studio/audio/speech-to-text/bias-context-and-vocabulary`
+- [Diarize speakers](studio/audio/speech-to-text/diarize-speakers.md) — `/studio/audio/speech-to-text/diarize-speakers`
+- [Speech to Text](studio/audio/speech-to-text/overview.md) — `/studio/audio/speech-to-text/overview`
+- [Quickstart: transcribe an audio file](studio/audio/speech-to-text/quickstarts/transcribe-a-file.md) — `/studio/audio/speech-to-text/quickstarts/transcribe-a-file`
+- [Quickstart: transcribe speech in realtime](studio/audio/speech-to-text/quickstarts/transcribe-in-realtime.md) — `/studio/audio/speech-to-text/quickstarts/transcribe-in-realtime`
+- [File transcription](studio/audio/speech-to-text/transcribe-files.md) — `/studio/audio/speech-to-text/transcribe-files`
+- [Realtime transcription](studio/audio/speech-to-text/transcribe-in-realtime.md) — `/studio/audio/speech-to-text/transcribe-in-realtime`
+- [Speech to Text troubleshooting](studio/audio/speech-to-text/troubleshooting.md) — `/studio/audio/speech-to-text/troubleshooting`
+- [Turn detection](studio/audio/speech-to-text/turn-detection.md) — `/studio/audio/speech-to-text/turn-detection`
+- [Custom pronunciation](studio/audio/text-to-speech/custom-pronunciation.md) — `/studio/audio/text-to-speech/custom-pronunciation`
+- [Emotion and pace tags](studio/audio/text-to-speech/emotion-tags.md) — `/studio/audio/text-to-speech/emotion-tags`
+- [Speech generation](studio/audio/text-to-speech/generate-speech.md) — `/studio/audio/text-to-speech/generate-speech`
+- [Text to Speech](studio/audio/text-to-speech/overview.md) — `/studio/audio/text-to-speech/overview`
+- [Quickstart: generate speech](studio/audio/text-to-speech/quickstarts/generate-speech.md) — `/studio/audio/text-to-speech/quickstarts/generate-speech`
+- [Speak in realtime](studio/audio/text-to-speech/speak-in-realtime.md) — `/studio/audio/text-to-speech/speak-in-realtime`
+- [Stream speech](studio/audio/text-to-speech/stream-speech.md) — `/studio/audio/text-to-speech/stream-speech`
+- [Style instructions](studio/audio/text-to-speech/style-instructions.md) — `/studio/audio/text-to-speech/style-instructions`
+- [Text to Speech troubleshooting](studio/audio/text-to-speech/troubleshooting.md) — `/studio/audio/text-to-speech/troubleshooting`
+- [Voice cloning](studio/audio/text-to-speech/voice-cloning.md) — `/studio/audio/text-to-speech/voice-cloning`
+- [Voices](studio/audio/text-to-speech/voices.md) — `/studio/audio/text-to-speech/voices`
+- [Create and manage agents](studio/audio/voice-agents/agents.md) — `/studio/audio/voice-agents/agents`
+- [Audio interface](studio/audio/voice-agents/audio-interface.md) — `/studio/audio/voice-agents/audio-interface`
+- [Browser (TypeScript) guide](studio/audio/voice-agents/browser.md) — `/studio/audio/voice-agents/browser`
+- [Agent configuration](studio/audio/voice-agents/configuration.md) — `/studio/audio/voice-agents/configuration`
+- [Custom audio interfaces](studio/audio/voice-agents/custom-audio.md) — `/studio/audio/voice-agents/custom-audio`
+- [Voice agents](studio/audio/voice-agents/overview.md) — `/studio/audio/voice-agents/overview`
+- [Quickstart: build a voice agent](studio/audio/voice-agents/quickstarts/build-a-voice-agent.md) — `/studio/audio/voice-agents/quickstarts/build-a-voice-agent`
+- [Manage agent sessions](studio/audio/voice-agents/sessions.md) — `/studio/audio/voice-agents/sessions`
+- [Telephony (SIP)](studio/audio/voice-agents/telephony.md) — `/studio/audio/voice-agents/telephony`
+- [Tools](studio/audio/voice-agents/tools.md) — `/studio/audio/voice-agents/tools`
+- [Webhooks](studio/audio/voice-agents/webhooks.md) — `/studio/audio/voice-agents/webhooks`
+- [Choose what to build](studio/choose-what-to-build.md) — `/studio/choose-what-to-build`
+- [All components](studio/components.md) — `/studio/components`
+- [Concepts](studio/concepts.md) — `/studio/concepts`
+- [Human-in-the-loop](studio/connectors/confirmation.md) — `/studio/connectors/confirmation`
+- [Use connectors in conversations](studio/connectors/conversations.md) — `/studio/connectors/conversations`
+- [Debug connectors](studio/connectors/debugger.md) — `/studio/connectors/debugger`
+- [HTTP connectors](studio/connectors/http-connectors.md) — `/studio/connectors/http-connectors`
+- [Manage connectors](studio/connectors/management.md) — `/studio/connectors/management`
+- [Connectors](studio/connectors/overview.md) — `/studio/connectors/overview`
+- [Google](studio/connectors/providers/google.md) — `/studio/connectors/providers/google`
+- [Microsoft](studio/connectors/providers/microsoft.md) — `/studio/connectors/providers/microsoft`
+- [Quickstart: add a connector](studio/connectors/quickstart.md) — `/studio/connectors/quickstart`
+- [Direct tool calling](studio/connectors/tool_calling.md) — `/studio/connectors/tool_calling`
+- [Deployments](studio/deployments.md) — `/studio/deployments`
+- [Deploy apps with managed deployments](studio/deployments/managed/apps.md) — `/studio/deployments/managed/apps`
+- [Introduction](studio/deployments/managed/introduction.md) — `/studio/deployments/managed/introduction`
+- [Managed deployments](studio/deployments/managed/workflows.md) — `/studio/deployments/managed/workflows`
+- [Quickstart: deploy a workflow to Mistral](studio/deployments/managed/workflows/getting-started.md) — `/studio/deployments/managed/workflows/getting-started`
+- [How it works](studio/deployments/managed/workflows/how-it-works.md) — `/studio/deployments/managed/workflows/how-it-works`
+- [Quotas](studio/deployments/managed/workflows/quotas.md) — `/studio/deployments/managed/workflows/quotas`
+- [Secrets](studio/deployments/managed/workflows/secrets.md) — `/studio/deployments/managed/workflows/secrets`
+- [Troubleshooting](studio/deployments/managed/workflows/troubleshooting.md) — `/studio/deployments/managed/workflows/troubleshooting`
+- [Hardened deployments](studio/deployments/self-hosted/hardened-workflows.md) — `/studio/deployments/self-hosted/hardened-workflows`
+- [Introduction](studio/deployments/self-hosted/introduction.md) — `/studio/deployments/self-hosted/introduction`
+- [Self-host workflows](studio/deployments/self-hosted/workflows.md) — `/studio/deployments/self-hosted/workflows`
+- [Annotations](studio/document-processing/annotations.md) — `/studio/document-processing/annotations`
+- [Document AI OCR processor](studio/document-processing/basic_ocr.md) — `/studio/document-processing/basic_ocr`
+- [Document AI QnA](studio/document-processing/document_qna.md) — `/studio/document-processing/document_qna`
+- [Document AI](studio/document-processing/overview.md) — `/studio/document-processing/overview`
+- [Governance](studio/governance.md) — `/studio/governance`
+- [Mistral CLI](studio/mistral-cli.md) — `/studio/mistral-cli`
+- [CLI reference](studio/mistral-cli/cli-reference.md) — `/studio/mistral-cli/cli-reference`
+- [Mistral CLI](studio/mistral-cli/overview.md) — `/studio/mistral-cli/overview`
+- [Quickstart: install the Mistral CLI and create a project](studio/mistral-cli/quickstart.md) — `/studio/mistral-cli/quickstart`
+- [Telemetry](studio/mistral-cli/telemetry.md) — `/studio/mistral-cli/telemetry`
+- [Observability](studio/observability.md) — `/studio/observability`
+- [Offline evaluations](studio/observability/evaluations.md) — `/studio/observability/evaluations`
+- [Use context objects](studio/observability/evaluations/advanced-guides/context-objects.md) — `/studio/observability/evaluations/advanced-guides/context-objects`
+- [Iterate locally](studio/observability/evaluations/advanced-guides/local-mode.md) — `/studio/observability/evaluations/advanced-guides/local-mode`
+- [Multiple evaluators](studio/observability/evaluations/advanced-guides/multiple-evaluators.md) — `/studio/observability/evaluations/advanced-guides/multiple-evaluators`
+- [Reduce variance with multiple generations](studio/observability/evaluations/advanced-guides/num-generations.md) — `/studio/observability/evaluations/advanced-guides/num-generations`
+- [Rescore persisted runs](studio/observability/evaluations/advanced-guides/rescoring.md) — `/studio/observability/evaluations/advanced-guides/rescoring`
+- [Retry failed records](studio/observability/evaluations/advanced-guides/retry-failed-records.md) — `/studio/observability/evaluations/advanced-guides/retry-failed-records`
+- [Use run-level evaluators](studio/observability/evaluations/advanced-guides/run-evaluators.md) — `/studio/observability/evaluations/advanced-guides/run-evaluators`
+- [Evaluate Agents SDK agents](studio/observability/evaluations/agents.md) — `/studio/observability/evaluations/agents`
+- [API reference](studio/observability/evaluations/api-reference.md) — `/studio/observability/evaluations/api-reference`
+- [Datasets](studio/observability/evaluations/datasets.md) — `/studio/observability/evaluations/datasets`
+- [Evaluators](studio/observability/evaluations/evaluators.md) — `/studio/observability/evaluations/evaluators`
+- [Set goals](studio/observability/evaluations/goals.md) — `/studio/observability/evaluations/goals`
+- [Limits](studio/observability/evaluations/limits.md) — `/studio/observability/evaluations/limits`
+- [Optimize prompts and parameters](studio/observability/evaluations/optimization.md) — `/studio/observability/evaluations/optimization`
+- [Quickstart: run your first evaluation](studio/observability/evaluations/quickstart.md) — `/studio/observability/evaluations/quickstart`
+- [Configure statistics](studio/observability/evaluations/statistics.md) — `/studio/observability/evaluations/statistics`
+- [Configure system params](studio/observability/evaluations/system-params.md) — `/studio/observability/evaluations/system-params`
+- [Workflow evaluation plugin](studio/observability/evaluations/workflows-plugin.md) — `/studio/observability/evaluations/workflows-plugin`
+- [Evaluate Agents SDK agents in a workflow](studio/observability/evaluations/workflows-plugin/agents.md) — `/studio/observability/evaluations/workflows-plugin/agents`
+- [Workflow evaluation plugin API reference](studio/observability/evaluations/workflows-plugin/api-reference.md) — `/studio/observability/evaluations/workflows-plugin/api-reference`
+- [Building blocks](studio/observability/evaluations/workflows-plugin/building-blocks.md) — `/studio/observability/evaluations/workflows-plugin/building-blocks`
+- [Decorators](studio/observability/evaluations/workflows-plugin/decorators.md) — `/studio/observability/evaluations/workflows-plugin/decorators`
+- [Optimize prompts and parameters in a workflow](studio/observability/evaluations/workflows-plugin/optimization.md) — `/studio/observability/evaluations/workflows-plugin/optimization`
+- [Rescore persisted runs in a workflow](studio/observability/evaluations/workflows-plugin/rescoring.md) — `/studio/observability/evaluations/workflows-plugin/rescoring`
+- [Task modes](studio/observability/evaluations/workflows-plugin/task-modes.md) — `/studio/observability/evaluations/workflows-plugin/task-modes`
+- [Online evaluations](studio/observability/online-evaluations.md) — `/studio/observability/online-evaluations`
+- [API reference](studio/observability/online-evaluations/api.md) — `/studio/observability/online-evaluations/api`
+- [Live evals](studio/observability/online-evaluations/live-evals.md) — `/studio/observability/online-evaluations/live-evals`
+- [Quickstart: score your first span with online evaluations](studio/observability/online-evaluations/quickstart.md) — `/studio/observability/online-evaluations/quickstart`
+- [Reading results](studio/observability/online-evaluations/results.md) — `/studio/observability/online-evaluations/results`
+- [Scorers](studio/observability/online-evaluations/scorers.md) — `/studio/observability/online-evaluations/scorers`
+- [Distributed tracing](studio/observability/traces.md) — `/studio/observability/traces`
+- [Data redaction](studio/observability/traces/data-redaction.md) — `/studio/observability/traces/data-redaction`
+- [Explore traces](studio/observability/traces/explorer.md) — `/studio/observability/traces/explorer`
+- [Quickstart: send your first trace](studio/observability/traces/quickstart.md) — `/studio/observability/traces/quickstart`
+- [Send traces](studio/observability/traces/send-traces.md) — `/studio/observability/traces/send-traces`
+- [Create a prompt in Studio](studio/prompts-and-skills/create-a-prompt.md) — `/studio/prompts-and-skills/create-a-prompt`
+- [Create a skill in Studio](studio/prompts-and-skills/create-a-skill.md) — `/studio/prompts-and-skills/create-a-skill`
+- [Prompts and Skills](studio/prompts-and-skills/overview.md) — `/studio/prompts-and-skills/overview`
+- [Quickstart: create and use a prompt](studio/prompts-and-skills/quickstart.md) — `/studio/prompts-and-skills/quickstart`
+- [Use prompts in chat completions](studio/prompts-and-skills/use-prompts-in-chat-completions.md) — `/studio/prompts-and-skills/use-prompts-in-chat-completions`
+- [Versions and aliases](studio/prompts-and-skills/versions-and-aliases.md) — `/studio/prompts-and-skills/versions-and-aliases`
+- [Moderation & Guardrailing](studio/safety-moderation.md) — `/studio/safety-moderation`
+- [Quickstart: moderate an input](studio/safety-moderation/quickstarts/moderate-an-input.md) — `/studio/safety-moderation/quickstarts/moderate-an-input`
+- [Agentic Search](studio/search/agentic-search.md) — `/studio/search/agentic-search`
+- [Knowledge](studio/search/knowledge.md) — `/studio/search/knowledge`
+- [Libraries](studio/search/libraries.md) — `/studio/search/libraries`
+- [Quickstart: create a library and ask it a question](studio/search/libraries/quickstart.md) — `/studio/search/libraries/quickstart`
+- [Basic operations](studio/search/search-index/basic-operations.md) — `/studio/search/search-index/basic-operations`
+- [Search Index](studio/search/search-index/overview.md) — `/studio/search/search-index/overview`
+- [Quickstart: create and query an index](studio/search/search-index/quickstarts/create-and-query-an-index.md) — `/studio/search/search-index/quickstarts/create-and-query-an-index`
+- [Changelog](studio/search/search-toolkit/changelog.md) — `/studio/search/search-toolkit/changelog`
+- [Document model](studio/search/search-toolkit/concepts/document-model.md) — `/studio/search/search-toolkit/concepts/document-model`
+- [Embedding model](studio/search/search-toolkit/concepts/embedding-model.md) — `/studio/search/search-toolkit/concepts/embedding-model`
+- [Ingestion](studio/search/search-toolkit/ingestion.md) — `/studio/search/search-toolkit/ingestion`
+- [Embedders](studio/search/search-toolkit/ingestion/embedders.md) — `/studio/search/search-toolkit/ingestion/embedders`
+- [Chunk enrichers](studio/search/search-toolkit/ingestion/enrichers.md) — `/studio/search/search-toolkit/ingestion/enrichers`
+- [Document extractors](studio/search/search-toolkit/ingestion/extractors.md) — `/studio/search/search-toolkit/ingestion/extractors`
+- [File loaders](studio/search/search-toolkit/ingestion/loaders.md) — `/studio/search/search-toolkit/ingestion/loaders`
+- [Text splitters](studio/search/search-toolkit/ingestion/splitters.md) — `/studio/search/search-toolkit/ingestion/splitters`
+- [Search Toolkit](studio/search/search-toolkit/overview.md) — `/studio/search/search-toolkit/overview`
+- [Quickstart: build a RAG pipeline](studio/search/search-toolkit/quickstart.md) — `/studio/search/search-toolkit/quickstart`
+- [Retrieval](studio/search/search-toolkit/retrieval.md) — `/studio/search/search-toolkit/retrieval`
+- [Document navigation](studio/search/search-toolkit/retrieval/document-navigation.md) — `/studio/search/search-toolkit/retrieval/document-navigation`
+- [Filters](studio/search/search-toolkit/retrieval/filters.md) — `/studio/search/search-toolkit/retrieval/filters`
+- [Retrievers](studio/search/search-toolkit/retrieval/retrievers.md) — `/studio/search/search-toolkit/retrieval/retrievers`
+- [Search index](studio/search/search-toolkit/search-index.md) — `/studio/search/search-toolkit/search-index`
+- [Custom vector stores](studio/search/search-toolkit/search-index/custom-vector-stores.md) — `/studio/search/search-toolkit/search-index/custom-vector-stores`
+- [Mistral Search Index](studio/search/search-toolkit/search-index/mistral-search-index.md) — `/studio/search/search-toolkit/search-index/mistral-search-index`
+- [Postgres](studio/search/search-toolkit/search-index/postgres.md) — `/studio/search/search-toolkit/search-index/postgres`
+- [Qdrant](studio/search/search-toolkit/search-index/qdrant.md) — `/studio/search/search-toolkit/search-index/qdrant`
+- [Vespa](studio/search/search-toolkit/search-index/vespa.md) — `/studio/search/search-toolkit/search-index/vespa`
+- [Anatomy of a Vespa application](studio/search/search-toolkit/search-index/vespa/anatomy.md) — `/studio/search/search-toolkit/search-index/vespa/anatomy`
+- [CLI reference](studio/search/search-toolkit/search-index/vespa/cli.md) — `/studio/search/search-toolkit/search-index/vespa/cli`
+- [Local development](studio/search/search-toolkit/search-index/vespa/local-development.md) — `/studio/search/search-toolkit/search-index/vespa/local-development`
+- [Migration helpers reference](studio/search/search-toolkit/search-index/vespa/migration-helpers.md) — `/studio/search/search-toolkit/search-index/vespa/migration-helpers`
+- [Manage schema](studio/search/search-toolkit/search-index/vespa/migrations.md) — `/studio/search/search-toolkit/search-index/vespa/migrations`
+- [Deploy and operate](studio/search/search-toolkit/search-index/vespa/operations.md) — `/studio/search/search-toolkit/search-index/vespa/operations`
+- [Manage ranking](studio/search/search-toolkit/search-index/vespa/query-profiles.md) — `/studio/search/search-toolkit/search-index/vespa/query-profiles`
+- [Secrets Manager](studio/secrets.md) — `/studio/secrets`
+- [Triggers and webhooks](studio/triggers-and-webhooks.md) — `/studio/triggers-and-webhooks`
+- [Activities](studio/workflows/building-workflows/activities.md) — `/studio/workflows/building-workflows/activities`
+- [Activity basics](studio/workflows/building-workflows/activities/basics.md) — `/studio/workflows/building-workflows/activities/basics`
+- [Local activities](studio/workflows/building-workflows/activities/local_activities.md) — `/studio/workflows/building-workflows/activities/local_activities`
+- [Sticky worker sessions](studio/workflows/building-workflows/activities/sticky_worker_sessions.md) — `/studio/workflows/building-workflows/activities/sticky_worker_sessions`
+- [Build in Vibe](studio/workflows/building-workflows/build-in-vibe.md) — `/studio/workflows/building-workflows/build-in-vibe`
+- [Compression](studio/workflows/building-workflows/compression.md) — `/studio/workflows/building-workflows/compression`
+- [Connectors in workflows](studio/workflows/building-workflows/connectors.md) — `/studio/workflows/building-workflows/connectors`
+- [Consuming Streaming Events](studio/workflows/building-workflows/consuming_events.md) — `/studio/workflows/building-workflows/consuming_events`
+- [Continue-As-New](studio/workflows/building-workflows/continue_as_new.md) — `/studio/workflows/building-workflows/continue_as_new`
+- [Dependency Injection](studio/workflows/building-workflows/dependency_injection.md) — `/studio/workflows/building-workflows/dependency_injection`
+- [Durable agents](studio/workflows/building-workflows/durable_agents.md) — `/studio/workflows/building-workflows/durable_agents`
+- [Encryption](studio/workflows/building-workflows/encryption.md) — `/studio/workflows/building-workflows/encryption`
+- [Install the SDK](studio/workflows/building-workflows/installation.md) — `/studio/workflows/building-workflows/installation`
+- [Mistral client](studio/workflows/building-workflows/mistral_client.md) — `/studio/workflows/building-workflows/mistral_client`
+- [On-behalf-of workflows](studio/workflows/building-workflows/on_behalf_of.md) — `/studio/workflows/building-workflows/on_behalf_of`
+- [Payload offloading](studio/workflows/building-workflows/payload_offloading.md) — `/studio/workflows/building-workflows/payload_offloading`
+- [Plugins](studio/workflows/building-workflows/plugins.md) — `/studio/workflows/building-workflows/plugins`
+- [Workflow scheduling](studio/workflows/building-workflows/scheduling.md) — `/studio/workflows/building-workflows/scheduling`
+- [Search Keys](studio/workflows/building-workflows/search_keys.md) — `/studio/workflows/building-workflows/search_keys`
+- [Streaming Events](studio/workflows/building-workflows/streaming.md) — `/studio/workflows/building-workflows/streaming`
+- [Child workflows](studio/workflows/building-workflows/sub_workflows.md) — `/studio/workflows/building-workflows/sub_workflows`
+- [Triggers and webhooks](studio/workflows/building-workflows/triggers-and-webhooks.md) — `/studio/workflows/building-workflows/triggers-and-webhooks`
+- [Visualize your workflow](studio/workflows/building-workflows/visualize-your-workflow.md) — `/studio/workflows/building-workflows/visualize-your-workflow`
+- [Waiting for Conditions](studio/workflows/building-workflows/waiting_for_conditions.md) — `/studio/workflows/building-workflows/waiting_for_conditions`
+- [WorkflowsException](studio/workflows/building-workflows/workflow_exception.md) — `/studio/workflows/building-workflows/workflow_exception`
+- [Workflow Tags](studio/workflows/building-workflows/workflow_tags.md) — `/studio/workflows/building-workflows/workflow_tags`
+- [Workflows](studio/workflows/building-workflows/workflows.md) — `/studio/workflows/building-workflows/workflows`
+- [Workflow Determinism](studio/workflows/building-workflows/workflows/determinism.md) — `/studio/workflows/building-workflows/workflows/determinism`
+- [Activities](studio/workflows/concepts/activities.md) — `/studio/workflows/concepts/activities`
+- [Deployments](studio/workflows/concepts/deployments.md) — `/studio/workflows/concepts/deployments`
+- [Events](studio/workflows/concepts/events.md) — `/studio/workflows/concepts/events`
+- [Executions](studio/workflows/concepts/executions.md) — `/studio/workflows/concepts/executions`
+- [Core concepts](studio/workflows/concepts/overview.md) — `/studio/workflows/concepts/overview`
+- [Workers](studio/workflows/concepts/workers.md) — `/studio/workflows/concepts/workers`
+- [Workflows](studio/workflows/concepts/workflows.md) — `/studio/workflows/concepts/workflows`
+- [Conversational Workflows](studio/workflows/interacting-with-workflows/conversational_workflows.md) — `/studio/workflows/interacting-with-workflows/conversational_workflows`
+- [Canvas](studio/workflows/interacting-with-workflows/conversational_workflows/canvas.md) — `/studio/workflows/interacting-with-workflows/conversational_workflows/canvas`
+- [Forms and confirmations](studio/workflows/interacting-with-workflows/conversational_workflows/forms_and_confirmations.md) — `/studio/workflows/interacting-with-workflows/conversational_workflows/forms_and_confirmations`
+- [Progress tracking](studio/workflows/interacting-with-workflows/conversational_workflows/progress_tracking.md) — `/studio/workflows/interacting-with-workflows/conversational_workflows/progress_tracking`
+- [Publish in Vibe](studio/workflows/interacting-with-workflows/conversational_workflows/publish_in_vibe.md) — `/studio/workflows/interacting-with-workflows/conversational_workflows/publish_in_vibe`
+- [Tool UI](studio/workflows/interacting-with-workflows/conversational_workflows/tool_ui.md) — `/studio/workflows/interacting-with-workflows/conversational_workflows/tool_ui`
+- [Queries](studio/workflows/interacting-with-workflows/queries.md) — `/studio/workflows/interacting-with-workflows/queries`
+- [Signals](studio/workflows/interacting-with-workflows/signals.md) — `/studio/workflows/interacting-with-workflows/signals`
+- [Updates](studio/workflows/interacting-with-workflows/updates.md) — `/studio/workflows/interacting-with-workflows/updates`
+- [Concurrency patterns: scale your workflows](studio/workflows/managing-workflows-in-production/concurrency.md) — `/studio/workflows/managing-workflows-in-production/concurrency`
+- [API Error Codes](studio/workflows/managing-workflows-in-production/error_codes.md) — `/studio/workflows/managing-workflows-in-production/error_codes`
+- [Execution Context](studio/workflows/managing-workflows-in-production/execution_context.md) — `/studio/workflows/managing-workflows-in-production/execution_context`
+- [Rate Limiting in Workflows](studio/workflows/managing-workflows-in-production/rate_limiting.md) — `/studio/workflows/managing-workflows-in-production/rate_limiting`
+- [Resetting Workflows](studio/workflows/managing-workflows-in-production/reset_workflow.md) — `/studio/workflows/managing-workflows-in-production/reset_workflow`
+- [Workflow observability](studio/workflows/observability.md) — `/studio/workflows/observability`
+- [What is Mistral Workflows?](studio/workflows/overview.md) — `/studio/workflows/overview`
+- [Quickstart: build your first workflow](studio/workflows/quickstarts/your-first-workflow.md) — `/studio/workflows/quickstarts/your-first-workflow`
+
+## vibe/ (69)
+
+- [Vibe](vibe.md) — `/vibe`
+- [Agents](vibe/chat-legacy/agents.md) — `/vibe/chat-legacy/agents`
+- [Code Interpreter](vibe/chat-legacy/code-interpreter.md) — `/vibe/chat-legacy/code-interpreter`
+- [Deep Research](vibe/chat-legacy/deep-research.md) — `/vibe/chat-legacy/deep-research`
+- [Memories](vibe/chat-legacy/memories.md) — `/vibe/chat-legacy/memories`
+- [Think mode](vibe/chat-legacy/think-mode.md) — `/vibe/chat-legacy/think-mode`
+- [Choose Work or Code](vibe/choose-chat-work-code.md) — `/vibe/choose-chat-work-code`
+- [Choose CLI, VS Code, web, or Desktop sessions](vibe/code/choose-cli-vscode-web-sessions.md) — `/vibe/code/choose-cli-vscode-web-sessions`
+- [Admin config](vibe/code/cli/admin-config.md) — `/vibe/code/cli/admin-config`
+- [Agents](vibe/code/cli/agents.md) — `/vibe/code/cli/agents`
+- [API keys and profiles](vibe/code/cli/api-keys-profiles.md) — `/vibe/code/cli/api-keys-profiles`
+- [Commands and shortcuts](vibe/code/cli/commands-shortcuts.md) — `/vibe/code/cli/commands-shortcuts`
+- [Configuration](vibe/code/cli/configuration.md) — `/vibe/code/cli/configuration`
+- [Configuration reference](vibe/code/cli/configuration-reference.md) — `/vibe/code/cli/configuration-reference`
+- [Connectors](vibe/code/cli/connectors.md) — `/vibe/code/cli/connectors`
+- [Hooks](vibe/code/cli/hooks.md) — `/vibe/code/cli/hooks`
+- [Install and setup](vibe/code/cli/install-setup.md) — `/vibe/code/cli/install-setup`
+- [MCP servers](vibe/code/cli/mcp-servers.md) — `/vibe/code/cli/mcp-servers`
+- [Using offline models](vibe/code/cli/offline-models.md) — `/vibe/code/cli/offline-models`
+- [Plugins](vibe/code/cli/plugins.md) — `/vibe/code/cli/plugins`
+- [Skills](vibe/code/cli/skills.md) — `/vibe/code/cli/skills`
+- [Terminal support](vibe/code/cli/terminal-support.md) — `/vibe/code/cli/terminal-support`
+- [Work with the CLI](vibe/code/cli/work-with-cli.md) — `/vibe/code/cli/work-with-cli`
+- [Your first coding task](vibe/code/desktop/first-coding-task.md) — `/vibe/code/desktop/first-coding-task`
+- [Follow and inspect work](vibe/code/desktop/follow-work.md) — `/vibe/code/desktop/follow-work`
+- [Organize your conversations](vibe/code/desktop/organize-conversations.md) — `/vibe/code/desktop/organize-conversations`
+- [Code on Desktop](vibe/code/desktop/overview.md) — `/vibe/code/desktop/overview`
+- [Work on parallel tasks](vibe/code/desktop/parallel-tasks.md) — `/vibe/code/desktop/parallel-tasks`
+- [Review changes and pull requests](vibe/code/desktop/review-changes.md) — `/vibe/code/desktop/review-changes`
+- [Vibe Code](vibe/code/overview.md) — `/vibe/code/overview`
+- [Safety, approvals, and permissions](vibe/code/safety-approvals-permissions.md) — `/vibe/code/safety-approvals-permissions`
+- [Use Vibe in other IDEs](vibe/code/use-vibe-in-other-ides.md) — `/vibe/code/use-vibe-in-other-ides`
+- [Agents](vibe/code/vs-code-extension/agents.md) — `/vibe/code/vs-code-extension/agents`
+- [Commands and slash commands](vibe/code/vs-code-extension/commands-slash-commands.md) — `/vibe/code/vs-code-extension/commands-slash-commands`
+- [Install and authenticate](vibe/code/vs-code-extension/install-authenticate.md) — `/vibe/code/vs-code-extension/install-authenticate`
+- [Migration from Mistral Code Enterprise](vibe/code/vs-code-extension/migration-mistral-code-enterprise.md) — `/vibe/code/vs-code-extension/migration-mistral-code-enterprise`
+- [Extension settings](vibe/code/vs-code-extension/settings.md) — `/vibe/code/vs-code-extension/settings`
+- [Work with the extension](vibe/code/vs-code-extension/work-with-extension.md) — `/vibe/code/vs-code-extension/work-with-extension`
+- [Get started with Vibe Code Web](vibe/code/web/get-started.md) — `/vibe/code/web/get-started`
+- [GitHub repositories and permissions](vibe/code/web/github-repositories-permissions.md) — `/vibe/code/web/github-repositories-permissions`
+- [Limits and lifecycle](vibe/code/web/limits-and-lifecycle.md) — `/vibe/code/web/limits-and-lifecycle`
+- [Projects](vibe/code/web/projects.md) — `/vibe/code/web/projects`
+- [Sandbox environment](vibe/code/web/sandbox-environment.md) — `/vibe/code/web/sandbox-environment`
+- [Security](vibe/code/web/security.md) — `/vibe/code/web/security`
+- [Sessions](vibe/code/web/sessions.md) — `/vibe/code/web/sessions`
+- [Vibe Code Web for Slack: Quickstart](vibe/code/web/slack-integration.md) — `/vibe/code/web/slack-integration`
+- [Work on Desktop](vibe/work/desktop.md) — `/vibe/work/desktop`
+- [Code Interpreter](vibe/work/web/code-interpreter.md) — `/vibe/work/web/code-interpreter`
+- [Connect tools with Connectors](vibe/work/web/connectors.md) — `/vibe/work/web/connectors`
+- [MCP Connectors](vibe/work/web/connectors/mcp-connectors.md) — `/vibe/work/web/connectors/mcp-connectors`
+- [Set custom instructions](vibe/work/web/custom-instructions.md) — `/vibe/work/web/custom-instructions`
+- [Work with Files and Canvas](vibe/work/web/files-and-canvas.md) — `/vibe/work/web/files-and-canvas`
+- [Get started with Work](vibe/work/web/get-started.md) — `/vibe/work/web/get-started`
+- [Generate images](vibe/work/web/image-generation.md) — `/vibe/work/web/image-generation`
+- [Knowledge](vibe/work/web/knowledge.md) — `/vibe/work/web/knowledge`
+- [Add context with Libraries](vibe/work/web/libraries.md) — `/vibe/work/web/libraries`
+- [Mini apps](vibe/work/web/mini-apps.md) — `/vibe/work/web/mini-apps`
+- [Group tasks with Projects](vibe/work/web/projects.md) — `/vibe/work/web/projects`
+- [Safety and approvals](vibe/work/web/safety-and-approvals.md) — `/vibe/work/web/safety-and-approvals`
+- [Schedule tasks](vibe/work/web/scheduled-tasks.md) — `/vibe/work/web/scheduled-tasks`
+- [Reuse work with Skills](vibe/work/web/skills.md) — `/vibe/work/web/skills`
+- [Edit slides](vibe/work/web/slides/edit-slides.md) — `/vibe/work/web/slides/edit-slides`
+- [Slides](vibe/work/web/slides/overview.md) — `/vibe/work/web/slides/overview`
+- [Present, export, and share](vibe/work/web/slides/present-export-share.md) — `/vibe/work/web/slides/present-export-share`
+- [Spreadsheets](vibe/work/web/spreadsheets.md) — `/vibe/work/web/spreadsheets`
+- [Switch Organization or Workspace](vibe/work/web/switch-organization-workspace.md) — `/vibe/work/web/switch-organization-workspace`
+- [Use Voice mode](vibe/work/web/voice-mode.md) — `/vibe/work/web/voice-mode`
+- [Search the web](vibe/work/web/web-search-open-url.md) — `/vibe/work/web/web-search-open-url`
+- [Run Workflows](vibe/work/web/workflows.md) — `/vibe/work/web/workflows`

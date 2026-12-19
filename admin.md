@@ -1,0 +1,22 @@
+<div className="space-y-14 not-prose">
+  <div className="relative flex flex-col gap-10 md:flex-row items-center justify-center md:justify-between !mt-4 mb-16">
+    <Heading className="max-w-2xl max-md:max-w-xl">
+      <HeadingTitle
+        className="text-balance max-md:text-center"
+        size="h1"
+        as="h1"
+      >
+        Admin
+      </HeadingTitle>
+      <span className="block text-muted-foreground text-lg max-md:text-center">
+        Set up your Organization, configure SSO, manage API keys and users,
+        and track billing across Workspaces.
+      </span>
+    </Heading>
+
+  </div>
+
+  <section id="explore" className="flex flex-col gap-6">
+    <AdminOverview showHeader={false} />
+  </section>
+</div>
