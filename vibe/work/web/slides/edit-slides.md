@@ -1,14 +1,18 @@
 # Edit slides
 
+Source: /vibe/work/web/slides/edit-slides
+
+> Polish a presentation by hand in the Canvas slide editor: manage slides, insert and format elements, and use keyboard shortcuts.
+
 The slide editor lets you polish a presentation by hand in Canvas, without going back to the chat. It covers managing slides, inserting elements, formatting, and keyboard shortcuts.
 
-To change a deck by asking Work, or to comment on elements so that Work handles them, see [Slides](/vibe/work/web/slides/overview#refine).
+To change a deck by asking Work, or to comment on elements so that Work handles them, see [Slides](/vibe/work/web/slides#step-2-refine-the-deck).
 
-:::note
-Slides are available on paid plans only. Editing is available on the web and desktop apps. Your changes save automatically.
-:::
+> **Note:**
+>
+> Slides are available on paid plans only. Editing is available on the web and desktop apps. Your changes save automatically.
 
-## Find your way around the editor
+### Find your way around the editor
 
 When a presentation opens in Canvas, the editor shows:
 
@@ -17,7 +21,7 @@ When a presentation opens in Canvas, the editor shows:
 - **The editor toolbar**: tools to insert text, images, shapes, and tables, select the background, and comment. It also holds undo and redo, the side panel toggle, and `Present`.
 - **The side panel**: formatting controls for the current selection. Use `Show side panel` and `Hide side panel` to toggle it.
 
-## Manage slides
+### Manage slides
 
 Use the `Pages` panel to organize the deck:
 
@@ -30,7 +34,7 @@ Use the `Pages` panel to organize the deck:
 
 When you copy a slide, its charts, diagrams, media, animations, speaker notes, and comments aren't copied. A presentation can have up to 100 slides.
 
-## Insert elements
+### Insert elements
 
 To insert an element, select a tool in the editor toolbar, then click the slide to place the element, or drag to set its size.
 
@@ -44,7 +48,7 @@ To insert an element, select a tool in the editor toolbar, then click the slide 
 
 Work can also add charts, diagrams, and generated content when you ask in the chat.
 
-### Change the slide background
+#### Change the slide background
 
 To change the background of a slide:
 
@@ -54,9 +58,9 @@ To change the background of a slide:
 
 To leave background selection, click an element on the slide.
 
-## Edit elements
+### Edit elements
 
-### Select, move, and resize
+#### Select, move, and resize
 
 - **Select**: click an element. To select several, drag over them. To select every element on the slide, press `Cmd+A` on macOS or `Ctrl+A` on Windows and Linux.
 - **Move**: drag the selection. Alignment guides appear to line it up with other elements.
@@ -65,7 +69,7 @@ To leave background selection, click an element on the slide.
 - **Copy and paste**: copy elements and paste them on the same slide or another one.
 - **Deselect**: press `Escape`.
 
-### Edit and format text
+#### Edit and format text
 
 Click into a text box to type. To format the text, select it and use the formatting toolbar or the side panel:
 
@@ -74,7 +78,7 @@ Click into a text box to type. To format the text, select it and use the formatt
 - `Text color`
 - Alignment: `Align left`, `Center`, `Align right`, or `Justify`
 
-### Style shapes, images, and tables
+#### Style shapes, images, and tables
 
 Select an element to see its options in the side panel:
 
@@ -83,7 +87,7 @@ Select an element to see its options in the side panel:
 - **Tables**: insert or delete rows and columns, change the cell fill, and show or hide borders.
 - **Order**: `Bring to front` or `Send to back` to change which element sits on top.
 
-## Undo, redo, and zoom
+### Undo, redo, and zoom
 
 - **Undo**: click `Undo`, or press `Cmd+Z` on macOS or `Ctrl+Z` on Windows and Linux.
 - **Redo**: click `Redo`, or press `Cmd+Shift+Z` on macOS or `Ctrl+Shift+Z` on Windows and Linux.
@@ -91,7 +95,7 @@ Select an element to see its options in the side panel:
 
 Undo and redo work on your recent edits. To go further back, use Canvas versions: each time Work changes the presentation, Canvas keeps the earlier version. Open an earlier version from the chat, then click `Restore` to make it the current one.
 
-## Keyboard shortcuts
+### Keyboard shortcuts
 
 The following shortcuts work in the slide editor. On Windows and Linux, use `Ctrl` instead of `Cmd`.
 
@@ -106,7 +110,7 @@ The following shortcuts work in the slide editor. On Windows and Linux, use `Ctr
 | Send a comment now | `Cmd+Enter` |
 | Add a comment to the batch | `Enter` |
 
-## Next steps
+### Next steps
 
 - To present, download, or share the deck, see [Present, export, and share](/vibe/work/web/slides/present-export-share).
-- To change the deck by chatting or with comments, see [Slides](/vibe/work/web/slides/overview#refine).
+- To change the deck by chatting or with comments, see [Slides](/vibe/work/web/slides#step-2-refine-the-deck).

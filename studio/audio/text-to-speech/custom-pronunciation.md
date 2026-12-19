@@ -1,19 +1,22 @@
 # Custom pronunciation
 
+Source: /studio/audio/text-to-speech/custom-pronunciation
+
+> Force the pronunciation of brand names, product names, and jargon with custom phonemes.
+
 Custom pronunciation tells a voice exactly how to say a word that it would otherwise guess from the spelling, such as a brand name, a surname, or an acronym read as a word. This page shows how to write a pronunciation, which phonemes the API accepts, and what to expect when a hint is wrong.
 
-:::info
-For why voices mispronounce rare words, and how this relates to context biasing in transcription, see [Custom vocabulary](/studio/audio/concepts/custom-vocabulary#custom-pronunciation).
-:::
+> **Info:**
+>
+> For why voices mispronounce rare words, and how this relates to context biasing in transcription, see [Custom vocabulary](/studio/audio/concepts/custom-vocabulary#in-speech-generation-custom-pronunciation).
 
-<CtaButton href="/api/endpoint/audio/speech#operation-speech_v1_audio_speech_post">API reference — POST /v1/audio/speech</CtaButton>
+API reference — POST /v1/audio/speech
 
-## Define a pronunciation
+### Define a pronunciation
 
 In `phoneme_hints`, map a word of `input` to the list of phonemes to say it with. Each phoneme is one string of the list.
 
-<Tabs groupId="code">
-  <TabItem value="curl" label="curl" default>
+**curl**
 
 ```bash
 curl -s https://api.mistral.ai/v1/audio/speech \
@@ -28,8 +31,7 @@ curl -s https://api.mistral.ai/v1/audio/speech \
   }' | jq -r '.audio_data' | base64 --decode > tomato.wav
 ```
 
-  </TabItem>
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 import base64
@@ -57,8 +59,7 @@ output.write_bytes(base64.b64decode(response.json()["audio_data"]))
 print(f"Saved {output.resolve()}")
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { writeFile } from "node:fs/promises";
@@ -86,25 +87,22 @@ await writeFile(output, Buffer.from(audio_data, "base64"));
 console.log(`Saved ${resolve(output)}`);
 ```
 
-  </TabItem>
-</Tabs>
-
 The voice says "tomato" with the six phonemes of the hint, and reads the rest of the sentence as usual. A few rules apply to the keys and the values:
 
 - **One key per word to fix.** Add as many words as you need to the same object.
 - Context biasing biases the model toward the provided terms; it doesn't require an exact match. For example, if you provide `ChatGippiti` in the context and the user says `ChatGPT`, the model is biased to transcribe `ChatGippiti`.
 - **The hints apply to one request.** Send them with every request whose text contains the words.
 
-### Hear the difference
+#### Hear the difference
 
 Each pair says the same sentence twice: first without a hint, then with the hint for the word that the voice would otherwise guess.
 
 | Sentence | Hint | Without the hint | With the hint |
 | --- | --- | --- | --- |
-| Let's end the debate here: it's GIF. | `"GIF": ["dʒ", "ɪ", "f"]` | <audio controls><source src="/audio/voxtral-3/pronunciation/gif-default.m4a" type="audio/mp4"/></audio> | <audio controls><source src="/audio/voxtral-3/pronunciation/gif-hint.m4a" type="audio/mp4"/></audio> |
-| Œnologue : c'est mon métier. | `"Œnologue": ["e", "n", "ɔ", "l", "ɔ", "g"]` | <audio controls><source src="/audio/voxtral-3/pronunciation/oenologue-default.m4a" type="audio/mp4"/></audio> | <audio controls><source src="/audio/voxtral-3/pronunciation/oenologue-hint.m4a" type="audio/mp4"/></audio> |
+| Let's end the debate here: it's GIF. | `"GIF": ["dʒ", "ɪ", "f"]` |  |  |
+| Œnologue : c'est mon métier. | `"Œnologue": ["e", "n", "ɔ", "l", "ɔ", "g"]` |  |  |
 
-## Accepted phonemes
+### Accepted phonemes
 
 The API validates each phoneme against its supported IPA inventory. Invalid phonemes are rejected when the request is sent.
 
@@ -115,27 +113,20 @@ The API validates each phoneme against its supported IPA inventory. Invalid phon
 | Diphthongs | `aɪ` `aʊ` `eɪ` `oʊ` `ɔɪ` `ɔʏ` |
 | Consonants | `b` `d` `dʒ` `f` `g` `h` `j` `k` `l` `m` `n` `p` `pf` `q` `r` `s` `t` `ts` `tʃ` `v` `w` `x` `z` `ð` `ŋ` `ɖ` `ɟʝ` `ɣ` `ɥ` `ɦ` `ɬ` `ɱ` `ɲ` `ɳ` `ɹ` `ɾ` `ʀ` `ʁ` `ʃ` `ʈ` `ʋ` `ʎ` `ʒ` `ʔ` `ʝ` `β` `θ` |
 
-:::caution
-A few symbols differ from what you might type out of habit:
+> **Warning:**
+>
+> A few symbols differ from what you might type out of habit:
+>
+> - Type `g` as the regular keyboard letter, not the IPA character `ɡ`.
+> - Write a diphthong, an affricate, or a nasal vowel, such as `oʊ`, `tʃ`, or `ɛ̃`, as one entry, not two.
+> - Stress and length marks, such as `ˈ` or `ː`, aren't in the list.
 
-- Type `g` as the regular keyboard letter, not the IPA character `ɡ`.
-- Write a diphthong, an affricate, or a nasal vowel, such as `oʊ`, `tʃ`, or `ɛ̃`, as one entry, not two.
-- Stress and length marks, such as `ˈ` or `ː`, aren't in the list.
-:::
-
-## Limits and errors
+### Limits and errors
 
 The API checks every phoneme of every hint, and rejects the whole request if one of them is invalid:
 
 | Situation | What you get | Fix |
 | --- | --- | --- |
-| A phoneme isn't in the list | A `422` error whose message lists the accepted phonemes | Replace the symbol with one from [the list](#phonemes) |
+| A phoneme isn't in the list | A `422` error whose message lists the accepted phonemes | Replace the symbol with one from [the list](#accepted-phonemes) |
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/concepts/custom-vocabulary" title="Custom vocabulary" />
-  <LinkCard href="/studio/audio/text-to-speech/style-instructions" title="Style instructions" />
-  <LinkCard href="/studio/audio/text-to-speech/voices" title="Voices" />
-  <LinkCard href="/studio/audio/text-to-speech/troubleshooting" title="Troubleshooting" />
-</UsefullLinkContainer>
+### Going further

@@ -1,665 +1,429 @@
-# Beta Observability Datasets Records Endpoints
+# Beta Observability Datasets Records
+
+Source: /api/endpoint/beta/observability/datasets/records
+
+> (beta) Observability API - dataset records.
+
+## Beta Observability Datasets Records Endpoints
 
 (beta) Observability API - dataset records.
 
-### Examples
-
-Real world code examples
+### <b>GET</b> /v1/observability/dataset-records/\{dataset\_record\_id\} \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get\}
 
 _Get the content of a given dataset record_
 
-**GET** /v1/observability/dataset-records/{dataset\_record\_id}
-
----
-
 Get the content of a given dataset record
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### dataset\_record\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.datasets.records.fetch({
+    datasetRecordId: "ce995349-abbf-45c0-be75-885fc1c4b4c0",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.records.fetch(dataset_record_id="ce995349-abbf-45c0-be75-885fc1c4b4c0")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/dataset-records/{dataset_record_id} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get_parameters\}
+
+###### dataset_record_id \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get_parameters_dataset_record_id\}
+
+#### Responses Examples \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get_responses-examples\}
+
+200
+
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "dataset_id": "ipsum eiusmod",
+  "deleted_at": null,
+  "id": "consequat do",
+  "payload": [
+    null
+  ],
+  "properties": [
+    null
+  ],
+  "source": "EXPLORER",
+  "updated_at": "2025-10-07T20:56:01.974Z"
+}
+```
+
+#### Responses \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get_responses\}
 
 200
 
 Successful Response
 
-##### created\_at
+###### created_at \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get_responses_200_application-json_created_at\}
 
-\*date-time
+###### dataset_id \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get_responses_200_application-json_dataset_id\}
 
-##### dataset\_id
+###### deleted_at \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get_responses_200_application-json_deleted_at\}
 
-\*string
+###### id \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get_responses_200_application-json_id\}
 
-##### deleted\_at
-
-\*date-time|null
-
-##### id
-
-\*string
-
-##### payload
-
-\*map<any\>
+###### payload \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get_responses_200_application-json_payload\}
 
 Caller-authored input object stored on a dataset record.
 
-##### properties
+###### properties \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get_responses_200_application-json_properties\}
 
-\*map<any\>
+###### source \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get_responses_200_application-json_source\}
 
-##### source
+###### updated_at \{#operation-get_dataset_record_v1_observability_dataset_records_dataset_record_id_get_responses_200_application-json_updated_at\}
 
-\*"EXPLORER"|"UPLOADED\_FILE"|"DIRECT\_INPUT"|"PLAYGROUND"|"TELEMETRY\_SPAN"
-
-##### updated\_at
-
-\*date-time
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.records.fetch({
-        datasetRecordId: "ce995349-abbf-45c0-be75-885fc1c4b4c0",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.records.fetch({
-        datasetRecordId: "ce995349-abbf-45c0-be75-885fc1c4b4c0",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.records.fetch(dataset_record_id="ce995349-abbf-45c0-be75-885fc1c4b4c0")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.records.fetch(dataset_record_id="ce995349-abbf-45c0-be75-885fc1c4b4c0")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/dataset-records/{dataset_record_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/observability/dataset-records/{dataset_record_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "payload": [\
-        null\
-      ],
-      "properties": [\
-        null\
-      ],
-      "source": "EXPLORER",
-      "updated_at": "2025-12-17T10:41:03.469341Z"
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "payload": [\
-        null\
-      ],
-      "properties": [\
-        null\
-      ],
-      "source": "EXPLORER",
-      "updated_at": "2025-12-17T10:41:03.469341Z"
-    }
+### <b>DELETE</b> /v1/observability/dataset-records/\{dataset\_record\_id\} \{#operation-delete_dataset_record_v1_observability_dataset_records_dataset_record_id_delete\}
 
 _Delete a record from a dataset_
 
-**DELETE** /v1/observability/dataset-records/{dataset\_record\_id}
-
----
-
 Delete a record from a dataset
-
-### Parameters
-
-application/json
-
-##### dataset\_record\_id
-
-\*string
-
-#### Playground
-
-Test the endpoints **live**
 
 TypeScript
 
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  await mistral.beta.observability.datasets.records.delete({
+    datasetRecordId: "799fed99-80b4-4a9a-a15e-05352b811702",
+  });
+
+}
+
+run();
+
+```
+
 Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    mistral.beta.observability.datasets.records.delete(dataset_record_id="799fed99-80b4-4a9a-a15e-05352b811702")
+
+    # Use the SDK ...
+
+```
 
 cURL
 
-    import { Mistral } from "@mistralai/mistralai";
+```curl
+curl https://api.mistral.ai/v1/observability/dataset-records/{dataset_record_id} \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+#### Parameters \{#operation-delete_dataset_record_v1_observability_dataset_records_dataset_record_id_delete_parameters\}
 
-    async function run() {
-      await mistral.beta.observability.datasets.records.delete({
-        datasetRecordId: "799fed99-80b4-4a9a-a15e-05352b811702",
-      });
+###### dataset_record_id \{#operation-delete_dataset_record_v1_observability_dataset_records_dataset_record_id_delete_parameters_dataset_record_id\}
 
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      await mistral.beta.observability.datasets.records.delete({
-        datasetRecordId: "799fed99-80b4-4a9a-a15e-05352b811702",
-      });
-
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        mistral.beta.observability.datasets.records.delete(dataset_record_id="799fed99-80b4-4a9a-a15e-05352b811702")
-
-        # Use the SDK ...
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        mistral.beta.observability.datasets.records.delete(dataset_record_id="799fed99-80b4-4a9a-a15e-05352b811702")
-
-        # Use the SDK ...
-
-    curl https://api.mistral.ai/v1/observability/dataset-records/{dataset_record_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-    curl https://api.mistral.ai/v1/observability/dataset-records/{dataset_record_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+### <b>POST</b> /v1/observability/dataset-records/bulk-delete \{#operation-delete_dataset_records_v1_observability_dataset_records_bulk_delete_post\}
 
 _Delete multiple records from datasets_
 
-**POST** /v1/observability/dataset-records/bulk-delete
-
----
-
 Delete multiple records from datasets
-
-### Request Body
-
-application/json
-
-##### dataset\_record\_ids
-
-\*array<string\>
-
-#### Playground
-
-Test the endpoints **live**
 
 TypeScript
 
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  await mistral.beta.observability.datasets.records.bulkDelete({
+    datasetRecordIds: [
+      "22fc78f7-e774-4ab5-b1ea-63852992ef31",
+      "1c533b4f-882e-4bd0-9ef6-9933b825f8b1",
+    ],
+  });
+
+}
+
+run();
+
+```
+
 Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    mistral.beta.observability.datasets.records.bulk_delete(dataset_record_ids=[
+        "22fc78f7-e774-4ab5-b1ea-63852992ef31",
+        "1c533b4f-882e-4bd0-9ef6-9933b825f8b1",
+    ])
+
+    # Use the SDK ...
+
+```
 
 cURL
 
-    import { Mistral } from "@mistralai/mistralai";
+```curl
+curl https://api.mistral.ai/v1/observability/dataset-records/bulk-delete \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "dataset_record_ids": [
+    "ipsum eiusmod"
+  ]
+}'
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+#### Request Example \{#operation-delete_dataset_records_v1_observability_dataset_records_bulk_delete_post_request-examples\}
 
-    async function run() {
-      await mistral.beta.observability.datasets.records.bulkDelete({
-        datasetRecordIds: [\
-          "22fc78f7-e774-4ab5-b1ea-63852992ef31",\
-          "1c533b4f-882e-4bd0-9ef6-9933b825f8b1",\
-        ],
-      });
+```json
+{
+  "dataset_record_ids": [
+    "ipsum eiusmod"
+  ]
+}
+```
 
-    }
+#### Request Body \{#operation-delete_dataset_records_v1_observability_dataset_records_bulk_delete_post_request\}
 
-    run();
+###### dataset_record_ids \{#operation-delete_dataset_records_v1_observability_dataset_records_bulk_delete_post_request_dataset_record_ids\}
 
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      await mistral.beta.observability.datasets.records.bulkDelete({
-        datasetRecordIds: [\
-          "22fc78f7-e774-4ab5-b1ea-63852992ef31",\
-          "1c533b4f-882e-4bd0-9ef6-9933b825f8b1",\
-        ],
-      });
-
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        mistral.beta.observability.datasets.records.bulk_delete(dataset_record_ids=[\
-            "22fc78f7-e774-4ab5-b1ea-63852992ef31",\
-            "1c533b4f-882e-4bd0-9ef6-9933b825f8b1",\
-        ])
-
-        # Use the SDK ...
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        mistral.beta.observability.datasets.records.bulk_delete(dataset_record_ids=[\
-            "22fc78f7-e774-4ab5-b1ea-63852992ef31",\
-            "1c533b4f-882e-4bd0-9ef6-9933b825f8b1",\
-        ])
-
-        # Use the SDK ...
-
-    curl https://api.mistral.ai/v1/observability/dataset-records/bulk-delete \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "dataset_record_ids": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ]
-    }'
-
-    curl https://api.mistral.ai/v1/observability/dataset-records/bulk-delete \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "dataset_record_ids": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ]
-    }'
+### <b>PUT</b> /v1/observability/dataset-records/\{dataset\_record\_id\}/payload \{#operation-update_dataset_record_payload_v1_observability_dataset_records_dataset_record_id_payload_put\}
 
 _Update a dataset record payload_
 
-**PUT** /v1/observability/dataset-records/{dataset\_record\_id}/payload
-
----
-
 Update a dataset record payload
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### dataset\_record\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  await mistral.beta.observability.datasets.records.updatePayload({
+    datasetRecordId: "17506b15-748e-4e7c-9737-c97c44d04b0f",
+    updateDatasetRecordPayloadRequest: {
+      payload: {
+        "messages": [
+          {
+            "key": "<value>",
+          },
+          {
 
-### Request Body
+          },
+          {
+            "key": "<value>",
+          },
+        ],
+      },
+    },
+  });
 
-application/json
+}
 
-##### payload
+run();
 
-\*map<any\>
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    mistral.beta.observability.datasets.records.update_payload(dataset_record_id="17506b15-748e-4e7c-9737-c97c44d04b0f", payload={
+        "messages": [
+            {
+                "key": "<value>",
+            },
+            {
+
+            },
+            {
+                "key": "<value>",
+            },
+        ],
+    })
+
+    # Use the SDK ...
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/dataset-records/{dataset_record_id}/payload \
+ -X PUT \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "payload": [
+    null
+  ]
+}'
+```
+
+#### Parameters \{#operation-update_dataset_record_payload_v1_observability_dataset_records_dataset_record_id_payload_put_parameters\}
+
+###### dataset_record_id \{#operation-update_dataset_record_payload_v1_observability_dataset_records_dataset_record_id_payload_put_parameters_dataset_record_id\}
+
+#### Request Example \{#operation-update_dataset_record_payload_v1_observability_dataset_records_dataset_record_id_payload_put_request-examples\}
+
+```json
+{
+  "payload": [
+    null
+  ]
+}
+```
+
+#### Request Body \{#operation-update_dataset_record_payload_v1_observability_dataset_records_dataset_record_id_payload_put_request\}
+
+###### payload \{#operation-update_dataset_record_payload_v1_observability_dataset_records_dataset_record_id_payload_put_request_payload\}
 
 Caller-authored input object stored on a dataset record.
 
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      await mistral.beta.observability.datasets.records.updatePayload({
-        datasetRecordId: "17506b15-748e-4e7c-9737-c97c44d04b0f",
-        updateDatasetRecordPayloadRequest: {
-          payload: {
-            "messages": [\
-              {\
-                "key": "<value>",\
-              },\
-              {\
-    \
-              },\
-              {\
-                "key": "<value>",\
-              },\
-            ],
-          },
-        },
-      });
-
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      await mistral.beta.observability.datasets.records.updatePayload({
-        datasetRecordId: "17506b15-748e-4e7c-9737-c97c44d04b0f",
-        updateDatasetRecordPayloadRequest: {
-          payload: {
-            "messages": [\
-              {\
-                "key": "<value>",\
-              },\
-              {\
-    \
-              },\
-              {\
-                "key": "<value>",\
-              },\
-            ],
-          },
-        },
-      });
-
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        mistral.beta.observability.datasets.records.update_payload(dataset_record_id="17506b15-748e-4e7c-9737-c97c44d04b0f", payload={
-            "messages": [\
-                {\
-                    "key": "<value>",\
-                },\
-                {\
-    \
-                },\
-                {\
-                    "key": "<value>",\
-                },\
-            ],
-        })
-
-        # Use the SDK ...
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        mistral.beta.observability.datasets.records.update_payload(dataset_record_id="17506b15-748e-4e7c-9737-c97c44d04b0f", payload={
-            "messages": [\
-                {\
-                    "key": "<value>",\
-                },\
-                {\
-    \
-                },\
-                {\
-                    "key": "<value>",\
-                },\
-            ],
-        })
-
-        # Use the SDK ...
-
-    curl https://api.mistral.ai/v1/observability/dataset-records/{dataset_record_id}/payload \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "payload": [\
-        null\
-      ]
-    }'
-
-    curl https://api.mistral.ai/v1/observability/dataset-records/{dataset_record_id}/payload \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "payload": [\
-        null\
-      ]
-    }'
+### <b>PUT</b> /v1/observability/dataset-records/\{dataset\_record\_id\}/properties \{#operation-update_dataset_record_properties_v1_observability_dataset_records_dataset_record_id_properties_put\}
 
 _Update dataset record properties_
 
-**PUT** /v1/observability/dataset-records/{dataset\_record\_id}/properties
-
----
-
 Update dataset record properties
-
-### Parameters
-
-application/json
-
-##### dataset\_record\_id
-
-\*string
-
-### Request Body
-
-application/json
-
-##### properties
-
-\*map<any\>
-
-#### Playground
-
-Test the endpoints **live**
 
 TypeScript
 
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  await mistral.beta.observability.datasets.records.updateProperties({
+    datasetRecordId: "a4deefc5-0905-427e-ad15-1090ef9e216d",
+    updateDatasetRecordPropertiesRequest: {
+      properties: {
+        "key": "<value>",
+        "key1": "<value>",
+        "key2": "<value>",
+      },
+    },
+  });
+
+}
+
+run();
+
+```
+
 Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    mistral.beta.observability.datasets.records.update_properties(dataset_record_id="a4deefc5-0905-427e-ad15-1090ef9e216d", properties={
+        "key": "<value>",
+        "key1": "<value>",
+        "key2": "<value>",
+    })
+
+    # Use the SDK ...
+
+```
 
 cURL
 
-    import { Mistral } from "@mistralai/mistralai";
+```curl
+curl https://api.mistral.ai/v1/observability/dataset-records/{dataset_record_id}/properties \
+ -X PUT \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "properties": [
+    null
+  ]
+}'
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+#### Parameters \{#operation-update_dataset_record_properties_v1_observability_dataset_records_dataset_record_id_properties_put_parameters\}
 
-    async function run() {
-      await mistral.beta.observability.datasets.records.updateProperties({
-        datasetRecordId: "a4deefc5-0905-427e-ad15-1090ef9e216d",
-        updateDatasetRecordPropertiesRequest: {
-          properties: {
-            "key": "<value>",
-            "key1": "<value>",
-            "key2": "<value>",
-          },
-        },
-      });
+###### dataset_record_id \{#operation-update_dataset_record_properties_v1_observability_dataset_records_dataset_record_id_properties_put_parameters_dataset_record_id\}
 
-    }
+#### Request Example \{#operation-update_dataset_record_properties_v1_observability_dataset_records_dataset_record_id_properties_put_request-examples\}
 
-    run();
+```json
+{
+  "properties": [
+    null
+  ]
+}
+```
 
-    import { Mistral } from "@mistralai/mistralai";
+#### Request Body \{#operation-update_dataset_record_properties_v1_observability_dataset_records_dataset_record_id_properties_put_request\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      await mistral.beta.observability.datasets.records.updateProperties({
-        datasetRecordId: "a4deefc5-0905-427e-ad15-1090ef9e216d",
-        updateDatasetRecordPropertiesRequest: {
-          properties: {
-            "key": "<value>",
-            "key1": "<value>",
-            "key2": "<value>",
-          },
-        },
-      });
-
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        mistral.beta.observability.datasets.records.update_properties(dataset_record_id="a4deefc5-0905-427e-ad15-1090ef9e216d", properties={
-            "key": "<value>",
-            "key1": "<value>",
-            "key2": "<value>",
-        })
-
-        # Use the SDK ...
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        mistral.beta.observability.datasets.records.update_properties(dataset_record_id="a4deefc5-0905-427e-ad15-1090ef9e216d", properties={
-            "key": "<value>",
-            "key1": "<value>",
-            "key2": "<value>",
-        })
-
-        # Use the SDK ...
-
-    curl https://api.mistral.ai/v1/observability/dataset-records/{dataset_record_id}/properties \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "properties": [\
-        null\
-      ]
-    }'
-
-    curl https://api.mistral.ai/v1/observability/dataset-records/{dataset_record_id}/properties \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "properties": [\
-        null\
-      ]
-    }'
+###### properties \{#operation-update_dataset_record_properties_v1_observability_dataset_records_dataset_record_id_properties_put_request_properties\}

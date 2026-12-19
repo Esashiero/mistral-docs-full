@@ -1,36 +1,31 @@
-ExplorerTabs,
-  ExplorerTabItem,
-} from '@/components/common/explorer-tabs';
-
-
 # SDK Clients
 
-SDK Clients allow you to interact with Mistral AI's API in your preferred programming language, they implement clean and simple interfaces to our API endpoints and services.  
+Source: /resources/sdks
+
+> Install and use the official Python and TypeScript SDK clients for the Mistral API, or find third-party SDKs in other languages.
+
+SDK Clients allow you to interact with Mistral AI's API in your preferred programming language, they implement clean and simple interfaces to our API endpoints and services.
 We strongly recommend using the official SDKs to interact with our APIs.
 
-## SDKs
+### SDKs
 
 We provide official SDK clients in both Python and Typescript, you can also find third-party non-official SDKs in other languages.
 
-<ExplorerTabs id="sdks">
-  <ExplorerTabItem value="python-sdk" label="Python SDK">
-    You can install our [Python Client](https://github.com/mistralai/client-python) by running:
+**Python SDK**
 
-<Tabs groupId="code">
-    <TabItem value="python" label="Bash" default>
+You can install our [Python Client](https://github.com/mistralai/client-python) by running:
+
+**Bash**
 
 ```bash
 pip install mistralai
 ```
 
-    </TabItem>
-</Tabs>
-
 Once installed, you can for example run the chat completion as follows:
-<Tabs groupId="code">
-    <TabItem value="python" label="python" default>
-        <Tabs groupId="sdk-version">
-            <TabItem value="v1" label="V1">
+
+**python**
+
+**V1**
 
 ```python
 import os
@@ -52,8 +47,7 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-            <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -75,10 +69,7 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-        </Tabs>
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -105,28 +96,21 @@ chat_response = client.chat.complete(
 }
 ```
 
-    </TabItem>
-</Tabs>
-
 See more examples [here](https://github.com/mistralai/client-python/tree/main/examples).
-  </ExplorerTabItem>
-  <ExplorerTabItem value="typescript-sdk" label="Typescript SDK">
-    You can install our [Typescript Client](https://github.com/mistralai/client-ts) in your project using:
 
-<Tabs groupId="code">
-    <TabItem value="typescript" label="Bash" default>
+**Typescript SDK**
+
+You can install our [Typescript Client](https://github.com/mistralai/client-ts) in your project using:
+
+**Bash**
 
 ```bash
 npm install @mistralai/mistralai
 ```
 
-    </TabItem>
-</Tabs>
-
 Once installed, you can run the chat completion:
 
-<Tabs groupId="code">
-    <TabItem value="typescript" label="typescript" default>
+**typescript**
 
 ```typescript
 import { Mistral } from '@mistralai/mistralai';
@@ -141,8 +125,7 @@ const chatResponse = await client.chat.complete({
 });
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -169,13 +152,11 @@ const chatResponse = await client.chat.complete({
 }
 ```
 
-    </TabItem>
-</Tabs>
-
 See more examples [here](https://github.com/mistralai/client-js/tree/main/examples).
-  </ExplorerTabItem>
-  <ExplorerTabItem value="third-party-sdks" label="Third-party SDKs">
-    Here are some **clients built by the community** for various other languages:
+
+**Third-party SDKs**
+
+Here are some **clients built by the community** for various other languages:
 
 This section lists third-party clients in other languages provided by the community.
 Please note that these clients are not actively maintained or supported by Mistral AI.
@@ -192,5 +173,3 @@ We recommend reaching out to the respective maintainers for any assistance or in
 | PHP            | https://github.com/HelgeSverre/mistral | https://github.com/partITech/php-mistral |
 | Ruby           | https://github.com/gbaptista/mistral-ai | https://github.com/wilsonsilva/mistral |
 | Rust           | https://github.com/ivangabriele/mistralai-client-rs ||
-  </ExplorerTabItem>
-</ExplorerTabs>

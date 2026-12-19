@@ -1,19 +1,25 @@
 # Usage metrics with the Admin API
 
+Source: /admin/admin-api/usage-metrics
+
+> Retrieve billing usage, spending and rate limits, le Chat activity, and Vibe Code analytics with the Admin API.
+
 The Admin API exposes two kinds of consumption data:
 
 - **Billing usage**: cost and consumption for your Organization over a billing period.
 - **Product analytics**: le Chat activity and Vibe Code usage metrics over a time range.
 
-:::info[Enterprise plans only]
-The Admin API is available only on Enterprise plans, and access isn't self-serve. On other plans, you can't create an Admin API key, and a standard API key doesn't work with admin endpoints. To request access, contact your Mistral account team or [our sales team](https://mistral.ai/contact).
-:::
+> **Info:**
+>
+> **Enterprise plans only**
+>
+> The Admin API is available only on Enterprise plans, and access isn't self-serve. On other plans, you can't create an Admin API key, and a standard API key doesn't work with admin endpoints. To request access, contact your Mistral account team or [our sales team](https://mistral.ai/contact).
 
-## Before you start
+### Before you start
 
 You need an Admin API key created in the Admin Panel. Every request uses the base URL `https://api.mistral.ai/v1/admin` and the `x-api-key` header. See [Admin API authentication](/admin/admin-api/authentication).
 
-## Billing usage
+### Billing usage
 
 Retrieve cost and consumption for the Organization. The `month`, `year`, and `workspace_id` parameters are optional. `month` and `year` are whole numbers, so `5` and `05` both work.
 
@@ -22,9 +28,9 @@ curl "https://api.mistral.ai/v1/admin/usage?month=5&year=2026" \
   -H "x-api-key: $ADMIN_API_KEY"
 ```
 
-The response breaks consumption down by category (`chat`, `completion`, `ocr`, `audio`, `connectors`, `libraries_api`, `fine_tuning`, and `vibe_usage`), together with the period (`start_date`, `end_date`) and the `currency`.
+The response breaks consumption down by category (`chat`, `completion`, `ocr`, `audio`, `audio_characters`, `audio_agents`, `connectors`, `libraries_api`, and `vibe_code`), together with the period (`start_date`, `end_date`) and the `currency`. Completion, OCR, connector, transcription, and speech usage made with a Vibe API key is reported under `vibe_code`. The `fine_tuning` and `vibe_usage` fields are kept only for compatibility: `fine_tuning` is always empty and `vibe_usage` is always `0`.
 
-## Spending and rate limits
+### Spending and rate limits
 
 Read the current Organization limits:
 
@@ -52,11 +58,11 @@ curl -X POST https://api.mistral.ai/v1/admin/spend-limit \
 
 See [Usage limits](/admin/billing-usage/usage-limits) for the concept.
 
-## le Chat analytics
+### le Chat analytics
 
 The `/analytics/lechat` endpoints report le Chat messaging activity. All of them take `start_time` and `end_time` as Unix timestamps in seconds.
 
-### By user
+#### By user
 
 ```bash
 curl "https://api.mistral.ai/v1/admin/analytics/lechat/usage/by_user_stats?start_time=1704067200&end_time=1706745600" \
@@ -65,7 +71,7 @@ curl "https://api.mistral.ai/v1/admin/analytics/lechat/usage/by_user_stats?start
 
 Returns, per user: message, file, image, and spreadsheet counts; unique conversations; unique agents; messages sent to agents; and the last message timestamp.
 
-### By agent
+#### By agent
 
 ```bash
 curl "https://api.mistral.ai/v1/admin/analytics/lechat/usage/by_agent_stats?start_time=1704067200&end_time=1706745600" \
@@ -74,7 +80,7 @@ curl "https://api.mistral.ai/v1/admin/analytics/lechat/usage/by_agent_stats?star
 
 Returns the same activity counts grouped by agent, plus the number of unique users per agent.
 
-### Over time
+#### Over time
 
 Add `granularity` (`hour`, `day`, `week`, or `month`) to bucket the results.
 
@@ -85,11 +91,11 @@ curl "https://api.mistral.ai/v1/admin/analytics/lechat/usage/by_time_stats?start
 
 Returns activity counts per time bucket, including unique users and unique agents.
 
-## Vibe Code analytics
+### Vibe Code analytics
 
 The `/analytics/vibe` endpoints report Vibe Code activity. They take `start_time` and `end_time` as Unix timestamps in seconds.
 
-### By workspace
+#### By workspace
 
 Pass `workspace_id` to scope the report to a single workspace, or omit it for all workspaces.
 
@@ -100,7 +106,7 @@ curl "https://api.mistral.ai/v1/admin/analytics/vibe/usage/by_workspace?start_ti
 
 Returns daily series for sessions (CLI, ACP, programmatic), active users, consumed tokens (input, output, and cached, per model), tool calls, and session durations.
 
-### By Organization
+#### By Organization
 
 ```bash
 curl "https://api.mistral.ai/v1/admin/analytics/vibe/usage/by_organization?start_time=1704067200&end_time=1706745600" \
@@ -109,9 +115,4 @@ curl "https://api.mistral.ai/v1/admin/analytics/vibe/usage/by_organization?start
 
 Returns daily series for next-edit suggestions (by outcome), next-edit active users, and modified lines of code.
 
-## Next steps
-
-<UsefullLinkContainer>
-  <LinkCard href="/admin/admin-api/user-provisioning" title="User provisioning" />
-  <LinkCard href="/admin/billing-usage/usage-limits" title="Usage limits" />
-</UsefullLinkContainer>
+### Next steps

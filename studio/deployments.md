@@ -1,5 +1,9 @@
 # Deployments
 
+Source: /studio/deployments
+
+> Run agents, workflows, and apps in production: locally for development, self-hosted on your infrastructure, or managed by Mistral.
+
 A **deployment** is the running instance of what you built: an agent, a workflow, or an app, executing and reachable by its users. Studio offers three ways to run it:
 
 - **Local development**: you run the worker on your own machine, against the platform. For iterating, not for production.
@@ -10,7 +14,7 @@ Deploying a model is a different decision, covered under [Inference > Deployment
 
 To deploy your first workflow to Mistral Cloud, follow [Quickstart: deploy a workflow to Mistral](/studio/deployments/managed/workflows/getting-started).
 
-## What a deployment is
+### What a deployment is
 
 Across agents, workflows, and apps, a deployment answers the same three questions:
 
@@ -20,7 +24,7 @@ Across agents, workflows, and apps, a deployment answers the same three question
 
 Every deployment is named. The name is how the platform routes work to the right running instance, and how you find it in the console, the API, and your traces.
 
-## Local, self-hosted, managed
+### Local, self-hosted, managed
 
 | | Local development | Self-hosted | Managed |
 | --- | --- | --- | --- |
@@ -34,11 +38,11 @@ Local and self-hosted differ in where the code runs, not how it runs: the same w
 
 Start local while you build. Move to self-hosted when you need control over where the code runs. Move to managed when you want nothing to operate. The deployment concepts, the routing, and the observability stay the same.
 
-:::info
-Self-hosting a deployment is not the same as running the whole Studio platform on your own premises. See the [on-premises documentation](https://docs-onprem.mistral.ai).
-:::
+> **Info:**
+>
+> Self-hosting a deployment isn't the same as running the whole Studio platform on your own premises. On-premises deployments are a separate offering — contact your Mistral account team for details.
 
-## What stays the same
+### What stays the same
 
 Whichever way you run, the lifecycle is the same:
 
@@ -50,35 +54,14 @@ Whichever way you run, the lifecycle is the same:
 
 Secrets, environment variables, and permissions behave the same way in all three modes: credentials come from [Secrets Manager](/studio/secrets), and access follows your [workspace roles](/admin/identity-access/roles-permissions).
 
-## Access control
+### Access control
 
-For workflows, you can restrict which users and service accounts can register workers on a deployment. This is called a [hardened deployment](/studio/deployments/self-hosted/hardened-workflows). Hardening is required for [on-behalf-of workflows](/studio/workflows/building-workflows/on_behalf_of), which act with the triggering user's permissions. Managed deployments created in Studio are hardened by default. For agents, `agents deploy` hardens the deployment only when the agent acts on behalf of the session's user, unless you pass `--hardened` or `--no-hardened`: see [Hardened deployments](/studio/agents/learn/where-it-runs/deploy#hardened-deployments).
+For workflows, you can restrict which users and service accounts can register workers on a deployment. This is called a [hardened deployment](/studio/deployments/self-hosted/hardened-workflows). Hardening is required for [on-behalf-of workflows](/studio/workflows/building-workflows/on-behalf-of), which act with the triggering user's permissions. Managed deployments created in Studio are hardened by default. For agents, `agents deploy` hardens the deployment only when the agent acts on behalf of the session's user, unless you pass `--hardened` or `--no-hardened`: see [Hardened deployments](/studio/agents/learn/where-it-runs/deploy#hardened-deployments).
 
-## Starting points
+### Starting points
 
 Pick the path that matches what you want to run:
 
-<UsefullLinkContainer>
-  <LinkCard href="/studio/deployments/managed/introduction" title="Managed deployments" description="Mistral runs your agents, workflows, and apps. Nothing to host." />
-  <LinkCard href="/studio/deployments/self-hosted/introduction" title="Self-hosted deployments" description="Run agents, workflows, and apps on your own infrastructure." />
-  <LinkCard href="/studio/triggers-and-webhooks" title="Triggers and webhooks" description="Start workflows from events." />
-</UsefullLinkContainer>
-
 Or go straight to deploying a specific system:
 
-<UsefullLinkContainer>
-  <LinkCard href="/studio/deployments/managed/workflows" title="Managed deployments for workflows" />
-  <LinkCard href="/studio/agents/getting-started/deploy-it" title="Managed deployments for agents" />
-  <LinkCard href="/studio/deployments/managed/apps" title="Managed deployments for apps" />
-  <LinkCard href="/studio/deployments/self-hosted/workflows" title="Self-host workflows" />
-  <LinkCard href="/studio/agents/learn/where-it-runs/serve" title="Self-host agents" />
-</UsefullLinkContainer>
-
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/secrets" title="Secrets Manager" />
-  <LinkCard href="/studio/observability" title="Observability" />
-  <LinkCard href="/studio/workflows/concepts/deployments" title="Deployments concept (workflows)" />
-  <LinkCard href="/inference/deployment" title="Deploy a model" />
-</UsefullLinkContainer>
+### Going further

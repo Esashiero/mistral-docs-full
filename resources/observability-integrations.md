@@ -1,8 +1,12 @@
 # Observability integrations
 
+Source: /resources/observability-integrations
+
+> Connect Mistral traces, evaluations, and feedback to third-party observability tools.
+
 Observability helps you understand how model calls behave across prompts, tools, retrieval steps, and application workflows. Use this page to choose what to monitor and where to find third-party integrations for Mistral applications.
 
-## What to monitor
+### What to monitor
 
 A large language model (LLM) application can include one model call or many calls across agents, retrieval systems, and tools. Start by collecting enough context to debug user-facing behavior and compare changes over time.
 
@@ -14,7 +18,7 @@ Track these areas first:
 - **Runtime signals:** latency, token usage, cost, errors, retries, and status codes.
 - **Quality signals:** evaluations, human feedback, annotations, and regression datasets.
 
-## Workflow patterns to trace
+### Workflow patterns to trace
 
 Trace each step that can change the final answer. For retrieval-augmented generation (RAG), trace document retrieval, ranking, context assembly, and generation. For agent workflows, trace each model call, tool call, handoff, retry, and final response.
 
@@ -26,20 +30,11 @@ These traces help you answer operational questions:
 - Which step returned an error or unexpected output?
 - Which examples should become evaluation data?
 
-## Integration options
+### Integration options
 
 Mistral works with several observability tools through SDK integrations, OpenTelemetry, and cookbook examples. Choose the tool that fits your stack and operational needs.
 
-<UsefullLinkContainer>
-  <LinkCard href="https://github.com/mistralai/cookbook/tree/main/third_party/langchain" title="LangSmith" description="Trace LangChain applications that call Mistral models." />
-  <LinkCard href="https://langfuse.com/docs/integrations/mistral-sdk" title="Langfuse" description="Trace Mistral SDK calls and inspect prompts, outputs, metadata, and evaluations." />
-  <LinkCard href="https://docs.arize.com/phoenix/tracing/integrations-tracing/mistralai" title="Arize Phoenix" description="Trace chat completions, agents, tool calls, and RAG pipelines with Phoenix." />
-  <LinkCard href="https://weave-docs.wandb.ai/guides/integrations/mistral/" title="Weights and Biases Weave" description="Monitor Mistral calls, inputs, outputs, errors, and evaluation metrics." />
-  <LinkCard href="https://github.com/mistralai/cookbook/tree/main/third_party/MLflow" title="MLflow" description="Use MLflow tracing for Mistral chat and embedding calls." />
-  <LinkCard href="https://github.com/mistralai/cookbook/tree/main/third_party/phospho" title="phospho" description="Analyze user messages and feedback from Mistral-powered applications." />
-</UsefullLinkContainer>
-
-## Cookbook examples
+### Cookbook examples
 
 Use the Mistral cookbook when you want implementation examples instead of product-specific setup pages:
 
@@ -49,6 +44,6 @@ Use the Mistral cookbook when you want implementation examples instead of produc
 - [MLflow tracing example](https://github.com/mistralai/cookbook/blob/main/third_party/MLflow/mistral-mlflow-tracing.ipynb)
 - [phospho examples](https://github.com/mistralai/cookbook/tree/main/third_party/phospho)
 
-## Next steps
+### Next steps
 
 After you choose an observability tool, define the events that matter for your application. We recommend starting with model inputs, model outputs, tool calls, latency, token usage, and errors. Add evaluation datasets and user feedback after the basic traces are reliable.

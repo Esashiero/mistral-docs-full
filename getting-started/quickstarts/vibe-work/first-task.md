@@ -1,24 +1,28 @@
 # Run your first Vibe Work task
 
-Run a small end-to-end task in <AppLink href="https://chat.mistral.ai/work" app="vibe">Work</AppLink> to learn the core loop: describe an outcome, watch the live todos, approve sensitive actions, review the result.
+Source: /getting-started/quickstarts/vibe-work/first-task
+
+> Open Vibe Work, run a small multi-step task end-to-end, and review the result. ~5 minutes.
+
+Run a small end-to-end task in [Vibe › Work](https://chat.mistral.ai/work) to learn the core loop: describe an outcome, watch the live todos, approve sensitive actions, review the result.
 
 By the end you'll have one completed task in your history and a clear sense of when to use Work for the rest of your day.
 
 **Time to complete:** ~5 minutes
 
-## Prerequisites
+### Prerequisites
 
-- A Mistral account. Free mode is enough to try Vibe Work. <AppLink href="https://chat.mistral.ai">Create account</AppLink>.
+- A Mistral account. Free mode is enough to try Vibe Work. [Create account](https://chat.mistral.ai).
 
-## Step 1: Open Vibe and switch to Work
+### Step 1: Open Vibe and switch to Work
 
-1. Open <AppLink href="https://chat.mistral.ai/work" app="vibe">chat.mistral.ai</AppLink>.
+1. Open [Vibe › chat.mistral.ai](https://chat.mistral.ai/work).
 2. If the sidebar is closed, click the drawer icon or press `Cmd+Shift+B` on macOS (`Ctrl+Shift+B` on Windows and Linux).
 3. In the sidebar, select **Work** from the mode selector.
 
 Vibe remembers the last tab you selected. If **Chat** or **Code** opens by default, switch to **Work** before starting the task.
 
-## Step 2: Describe the outcome you want
+### Step 2: Describe the outcome you want
 
 Type a task in plain language. Be specific about the result, the source material, and any constraints. Try this one:
 
@@ -26,7 +30,7 @@ Type a task in plain language. Be specific about the result, the source material
 
 Work breaks the request into steps and starts. It picks the tools it needs (Web Search here) without asking.
 
-## Step 3: Watch Work run
+### Step 3: Watch Work run
 
 Work starts immediately and streams its progress live in the conversation. You see reasoning chunks as it thinks, tool calls as they happen (for example a Web Search), the results coming back, more reasoning, more searches if needed, and finally a summary with the answer.
 
@@ -36,11 +40,11 @@ While the task runs you can:
 - **Stop** the task with the black square button if it goes the wrong direction.
 - **Send a follow-up message** to redirect or refine while the task is in progress.
 
-:::info
-For more complex tasks, Work may display a **todos panel** on the right with each step ticked off live, ask **clarifying questions** before acting, and pause to ask for **approval** before running tools that touch your data, calendar, or external apps. See [Safety and approvals](/vibe/work/web/safety-and-approvals) for the full approval model.
-:::
+> **Info:**
+>
+> For more complex tasks, Work may display a **todos panel** on the right with each step ticked off live, ask **clarifying questions** before acting, and pause to ask for **approval** before running tools that touch your data, calendar, or external apps. See [Safety and approvals](/vibe/work/web/safety-and-approvals) for the full approval model.
 
-## Step 4: Review the result
+### Step 4: Review the result
 
 When Work finishes, it posts the answer in the conversation. Treat it as a draft until you verify it:
 
@@ -50,7 +54,7 @@ When Work finishes, it posts the answer in the conversation. Treat it as a draft
 
 > Rewrite this for a CFO audience, keep it under 150 words.
 
-## Verify
+### Verify
 
 You completed your first Work task if:
 
@@ -58,11 +62,8 @@ You completed your first Work task if:
 - The todos panel shows steps with checkmarks.
 - The final answer cites sources you can click through to.
 
-## What's next
+## Next quickstarts
 
-<UsefullLinkContainer>
+Keep going with the next step.
 
-  <LinkCard href="/getting-started/quickstarts/vibe-work/analyze-data" title="Analyze a dataset" />
-  <LinkCard href="/getting-started/quickstarts/vibe-work/create-first-skill" title="Create your first Skill" />
-  <LinkCard href="/vibe/work/web/get-started" title="Get started with Vibe Work" />
-</UsefullLinkContainer>
+### Going further

@@ -1,0 +1,56 @@
+# Text to Speech
+
+Source: /studio/audio/text-to-speech
+
+> Choose the speech generation mode, model, and features that fit your application.
+
+Text to speech turns text into natural speech, with preset or cloned voices, inline emotion and pace tags, and custom pronunciation. This page helps you choose the mode, the model, and the features that fit your application.
+
+### Choose your mode
+
+Start from the text you have. It decides the mode, and the page to read next:
+
+| What you have | Mode | Start with |
+| --- | --- | --- |
+| The complete text, such as a script, an article, or a message to read out | Offline | [Speech generation](/studio/audio/text-to-speech/generate-speech) |
+| The complete text, and a listener who's waiting to hear it | Offline, with the audio streamed as it's generated | [Stream speech](/studio/audio/text-to-speech/stream-speech) |
+| Text that's still being written, such as the answer of a model | Realtime | [Speak in realtime](/studio/audio/text-to-speech/speak-in-realtime) |
+| A conversation where your application answers by voice | Realtime, run by a voice agent | [Voice agents](/studio/audio/voice-agents) |
+
+> **Info:**
+>
+> For what changes between the two modes, see [Offline and realtime audio](/studio/audio/concepts/offline-and-realtime).
+
+### Model
+
+Voxtral TTS 3 (`voxtral-mini-tts-3-0`) serves both modes. The endpoint picks the mode: `/v1/audio/speech` for offline requests, and a WebSocket session on `/v1/audio/speech/realtime` for realtime. See [Speak in realtime](/studio/audio/text-to-speech/speak-in-realtime).
+
+> **Note:**
+>
+> For the languages and regional dialects that the model supports, see [Languages](/studio/audio/specs-and-limits/languages).
+
+### Features by mode
+
+Offline requests support every speech feature. Each feature links to the page with its settings:
+
+| Feature | Offline | What it does |
+| --- | --- | --- |
+| [Preset voices](/studio/audio/text-to-speech/voices) | Yes | Pick a ready-made voice by its ID. |
+| [Zero-shot cloning](/studio/audio/text-to-speech/voice-cloning) | Yes | Reproduce a voice from a short recording, and save it to reuse by ID. |
+| [Emotion and pace tags](/studio/audio/text-to-speech/emotion-tags) | Yes: 34 emotions, and the `slow` and `fast` paces | Direct the delivery inline, word by word, in the text. |
+| [Style instructions](/studio/audio/text-to-speech/style-instructions) | No (not available at launch) | Describe the delivery of the whole request in plain words. |
+| [Custom pronunciation](/studio/audio/text-to-speech/custom-pronunciation) | Yes | Spell out how a name or a term sounds, with phonemes. |
+| [Expressiveness](/studio/audio/text-to-speech/generate-speech) | A number >= 1.0 that controls how expressive the speech is. The default value is set by the service. | Set how strongly the speech follows the voice, the text, and the tags. |
+| [Streamed response](/studio/audio/text-to-speech/stream-speech) | Yes | Receive the audio in pieces and start playback before the file is complete. |
+| [Contextual TTS](/studio/audio/text-to-speech/generate-speech#contextual-tts) | Yes | Condition the delivery of the response on prior conversation audio. |
+| [Output formats](/studio/audio/specs-and-limits/audio-formats) | `mp3`, `wav`, `pcm`, `flac`, `opus` | Get the audio in the format your player or pipeline expects. |
+
+> **Info:**
+>
+> To pick a voice, or to decide between a preset voice and a cloned one, see [Voices](/studio/audio/concepts/voices). To get names and terms right, see [Custom vocabulary](/studio/audio/concepts/custom-vocabulary).
+
+### Deprecated models
+
+ To move your requests to the new model, see [Migrate from Voxtral 2](/studio/audio/migrate-from-voxtral-2).
+
+### Next steps

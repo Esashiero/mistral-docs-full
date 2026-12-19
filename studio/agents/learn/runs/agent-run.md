@@ -1,10 +1,14 @@
-# One call: agent.run()
+# Run an agent in one call
+
+Source: /studio/agents/learn/runs/agent-run
+
+> Do one task in one call, and read how it ended from the turn's record.
 
 `agent.run()` does a whole task in one call. It starts a session, runs one turn in it, waits until the turn ends or needs you, and returns the turn's **record**: a value that says where the turn is. You write the message, then a `match` on the record.
 
-Use `agent.run()` for one task with no follow-up, and a session for more: see [Choose `agent.run()` or a session](#agent-run-or-session).
+Use `agent.run()` for one task with no follow-up, and a session for more: see [Choose `agent.run()` or a session](#choose-agent-run-or-a-session).
 
-## Run a task
+### Run a task
 
 Ask one question:
 
@@ -22,13 +26,15 @@ async def hello() -> None:
 asyncio.run(hello())
 ```
 
-```output
+Output:
+
+```txt
 Hello, how can I help you today?
 ```
 
 `run()` started a session, ran one turn and returned its record. Every record has the turn's `text`, its `session_id` and `turn_id`, and a `cursor`.
 
-## Read the record with `match`
+### Read the record with `match`
 
 A turn can end in more than one way, and `run()` returns a different record for each. None of them raises, so read the record with `match`. Add this to the file of [Run a task](#run-a-task):
 
@@ -51,13 +57,17 @@ async def review() -> None:
 asyncio.run(review())
 ```
 
-```output
+Output:
+
+```txt
 Highly suspicious: a large 9,800 EUR transfer to a brand-new payee at 3 AM is a classic fraud pattern.
 ```
 
-`run()` returns the same records as `session.run()`: see [Turns and the turn record](/studio/agents/learn/sessions/turns#runresult). From `run()`, `Blocked` means the turn waits for an approval, a [connector sign-in](/studio/agents/learn/agent/connectors#sign-in) or a [client tool call](/studio/agents/learn/agent/tools#client-tools) that no function answered, and `Running` means `timeout=` passed while the turn keeps running.
+`run()` returns the same records as `session.run()`: see [Turns and the turn record](/studio/agents/learn/sessions/turns#the-turn-record). From `run()`, `Blocked` means the turn waits for an approval, a [connector sign-in](/studio/agents/learn/agent/connectors#sign-in) or a [client tool call](/studio/agents/learn/agent/tools#client-tools) that no function answered, and `Running` means `timeout=` passed while the turn keeps running.
 
-## Get a typed result
+If `run()` returns `Running`, reach the turn with `agent.session(state.session_id).turn(state.turn_id)`.
+
+### Get a typed result
 
 Pass a Pydantic model as `output_type=`, and a `Completed` record's `output` is the reply parsed into that model. In the same file:
 
@@ -89,15 +99,17 @@ async def score_alert() -> None:
 asyncio.run(score_alert())
 ```
 
-```output
+Output:
+
+```txt
 95 High amount to new payee at unusual hour.
 ```
 
 When the reply does not validate, `output` is an `agents.InvalidOutput` that holds the raw reply and the validation error, and the turn is still `Completed`: match it first. See [Structured output](/studio/agents/learn/agent/structured-output).
 
-## Answer a client tool
+### Answer a client tool
 
-A [client tool](/studio/agents/learn/agent/tools#client-tools) is a tool answered through a callback, not within the session, such as one that reads the user's device. Declare it on a stub, bind the function that answers it with `.answer`, and pass it to `run()` in `on_client_tool=agents.ClientToolAnswers(...)`. In the same file:
+A [client tool](/studio/agents/learn/agent/tools#client-tools) is answered through a callback, not within the session. Declare it on a stub, bind the function that answers it with `.answer`, and pass it to `run()` in `on_client_tool=agents.ClientToolAnswers(...)`. In the same file:
 
 ```python
 from typing import Literal
@@ -128,13 +140,15 @@ async def where_am_i() -> None:
 asyncio.run(where_am_i())
 ```
 
-```output
+Output:
+
+```txt
 Completed You're in **Lyon, France**.
 ```
 
-The model called `client.get_location`, and `run()` ran `answer_location` in your program and sent its result to the turn. Without `on_client_tool=`, `run()` returns `Blocked` on the call. To answer it by id, or from a session app, see [Callbacks](/studio/agents/learn/runs/callbacks#answer-by-id). API reference: [`agents.client_tool`](/studio/agents/reference/tools#agents.client_tool), [`ClientToolAnswers`](/studio/agents/reference/tools#ClientToolAnswers) and [`OpenClientToolCall`](/studio/agents/reference/turn-records#OpenClientToolCall).
+The model called `client.get_location`, and `run()` ran `answer_location` in your program and sent its result to the turn. Without `on_client_tool=`, `run()` returns `Blocked` on the call. To answer it by id, or from a session app, see [Callbacks](/studio/agents/learn/runs/callbacks#answer-by-id). SDK reference: [`agents.client_tool`](/studio/agents/reference/tools#agents-client_tool), [`ClientToolAnswers`](/studio/agents/reference/tools#clienttoolanswers) and [`OpenClientToolCall`](/studio/agents/reference/turn-records#openclienttoolcall).
 
-## When a turn fails
+### When a turn fails
 
 A failed turn returns **`agents.Failed`**, wherever the agent runs. Its `error` has a `code`, a `message`, `retryable` and `details`. When the model provider refused the request, the message ends with the provider's own reason. In the same file:
 
@@ -149,29 +163,21 @@ async def failed() -> None:
 asyncio.run(failed())
 ```
 
-```output
+Output:
+
+```txt
 completion_rejected False
 The model provider request for model 'mistral-nope-9' failed with HTTP status 400: Invalid model: mistral-nope-9
 ```
 
-When `error.retryable` is `True`, such as for a rate limit (`completion_rate_limited`) or a provider outage (`completion_unavailable`), the same request may succeed if you send it again. A rejected request (`completion_rejected`) or a refused API key (`completion_unauthorized`) is not retryable: fix it first. [`ProtocolError`](/studio/agents/reference/turn-records#ProtocolError) lists every `code`.
+When `error.retryable` is `True`, such as for a rate limit (`completion_rate_limited`) or a provider outage (`completion_unavailable`), the same request may succeed if you send it again. A refused API key (`completion_unauthorized`) is not retryable: fix it first. A rejected request (`completion_rejected`) is retryable only when the provider asks for a retry, as with HTTP 425. When the provider rejects the turn's message for good with HTTP 400, later turns send a short note in its place, so the session stays usable. [`ProtocolError`](/studio/agents/reference/turn-records#protocolerror) lists every `code`.
 
 Errors that are not about the turn, such as an empty message or a wrong argument, raise exceptions before a turn starts: see [Errors](/studio/agents/reference/errors).
 
-## Choose `agent.run()` or a session
+### Choose `agent.run()` or a session
 
-Use `agent.run()` for one task with no follow-up. Start a session when you send more than one message, or when another process watches or answers the turn: see [Step through a session](/studio/agents/learn/runs/run-stepper). [`Agent.run`](/studio/agents/reference/agent#Agent.run) says when the session that `run()` starts closes.
+Use `agent.run()` for one task with no follow-up. Start a session when you send more than one message, or when another process watches or answers the turn: see [Step through a session](/studio/agents/learn/runs/run-stepper). [`Agent.run`](/studio/agents/reference/agent#agent-run) says when the session that `run()` starts closes.
 
-To answer [approvals](/studio/agents/learn/agent/approvals) or [follow the turn](/studio/agents/learn/sessions/events#on-event) as it runs, pass `on_approval=` or `on_event=`. [Callbacks](/studio/agents/learn/runs/callbacks) covers every question a turn can ask your program.
+To answer [approvals](/studio/agents/learn/agent/approvals) or [follow the turn](/studio/agents/learn/sessions/events#follow-a-turn-while-you-wait) as it runs, pass `on_approval=` or `on_event=`. [Callbacks](/studio/agents/learn/runs/callbacks) covers every question a turn can ask your program.
 
-## Common issues
-
-- **`state.output` is `None` with `output_type=`.** The turn ended without a final answer: `state.stop_reason` says why, such as `"iteration_limit"` at `max_iterations`, or `"output_limit"` when the model's last reply stopped at the output token limit. Read `state.text` for the last thing the model said.
-- **`run()` returns `Blocked`.** The turn waits for an approval, a sign-in or a client tool call, and no `on_approval=`, `on_sign_in=` or `on_client_tool=` answered it. Pass a function for it, or answer it by id: see [Callbacks](/studio/agents/learn/runs/callbacks#answer-by-id).
-- **`run()` returns `Running`.** `timeout=` passed, and the turn keeps running: reach it with `agent.session(state.session_id).turn(state.turn_id)`.
-
-## Next
-
-- [Step through a session](/studio/agents/learn/runs/run-stepper): send several messages to one session, and step a turn through its approvals.
-- [Build a session app](/studio/agents/learn/runs/channel): watch a session and send it commands.
-- [Callbacks](/studio/agents/learn/runs/callbacks): answer approvals, client tool calls and sign-ins.
+### Next

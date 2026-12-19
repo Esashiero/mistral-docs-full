@@ -1,8 +1,12 @@
 # Versions and aliases
 
+Source: /studio/prompts-and-skills/versions-and-aliases
+
+> Version prompts and skills, and promote a version between environments with aliases, without a code release.
+
 Prompts and skills change over time: a domain expert rewrites instructions, a skill gets a new template. Versions keep every change, and aliases let your code follow the version you choose, so you can test a change in staging and promote it to production without a code release.
 
-## Versions
+### Versions
 
 Every change to the content of a prompt or a skill creates a new, numbered version: version 1 at creation, then 2, 3, and so on. The content of a version doesn't change after it's created. Each version can carry notes that explain what changed, and you can edit them later.
 
@@ -23,7 +27,7 @@ for v in client.beta.prompts.list_versions(prompt_id=prompt_id).data:
     print(v.version, v.notes, v.aliases)
 ```
 
-## Aliases
+### Aliases
 
 An alias is a name that points to one version, such as `staging` or `production`. Your code fetches the alias, not a version number. To change what your application uses, point the alias at another version: the next fetch returns it.
 
@@ -43,7 +47,7 @@ client.beta.prompts.update_version_metadata(
 )
 ```
 
-## Fetch a version
+### Fetch a version
 
 Without a version or an alias, a fetch returns the latest version. In production, fetch an alias, or a fixed version, so that your application's behavior changes only when you decide.
 
@@ -55,7 +59,7 @@ pinned = client.beta.prompts.get(prompt_id=prompt_id, version=3)
 production = client.beta.prompts.get(prompt_id=prompt_id, alias="production")
 ```
 
-## Skills
+### Skills
 
 Skills work the same way, with `client.beta.skills` and `skill_id`. `skill_id` takes the skill ID or the skill name with the `skill:` prefix. A skill version holds its description, its instructions, and its files.
 
@@ -66,11 +70,4 @@ Skills work the same way, with `client.beta.skills` and `skill_id`. `skill_id` t
 | Fetch by version or alias | `GET /v2/prompts/{prompt_id}?version=` or `?alias=` | `GET /v2/skills/{skill_id}?version=` or `?alias=` |
 | Set aliases and notes | `PATCH /v2/prompts/{prompt_id}/versions/{version}` | `PATCH /v2/skills/{skill_id}/versions/{version}` |
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/prompts-and-skills/quickstart" title="Quickstart: create and use a prompt" />
-  <LinkCard href="/studio/prompts-and-skills/use-prompts-in-chat-completions" title="Use prompts in chat completions" />
-  <LinkCard href="/api/endpoint/beta/prompts" title="API reference: prompts" />
-  <LinkCard href="/api/endpoint/beta/skills" title="API reference: skills" />
-</UsefullLinkContainer>
+### Going further

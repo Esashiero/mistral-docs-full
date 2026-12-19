@@ -1,1249 +1,876 @@
-# Audio Voices Endpoints
+# Audio Voices
+
+Source: /api/endpoint/audio/voices
+
+> API for voice management.
+
+## Audio Voices Endpoints
 
 API for voice management.
 
-### Examples
-
-Real world code examples
+### <b>GET</b> /v1/audio/voices \{#operation-list_voices_v1_audio_voices_get\}
 
 _List all voices_
 
-**GET** /v1/audio/voices
-
----
-
 Offset pagination will not be supported anymore. Use GET /v2/audio/voices instead.
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### limit
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-integer
+async function run() {
+  const result = await mistral.audio.voices.list({});
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.audio.voices.list(limit=10, offset=0, type_="all")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/audio/voices \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-list_voices_v1_audio_voices_get_parameters\}
+
+###### limit \{#operation-list_voices_v1_audio_voices_get_parameters_limit\}
 
 Maximum number of voices to return
 
-##### offset
-
-integer
+###### offset \{#operation-list_voices_v1_audio_voices_get_parameters_offset\}
 
 Offset for pagination
 
-##### type
-
-"all"|"custom"|"preset"
+###### type \{#operation-list_voices_v1_audio_voices_get_parameters_type\}
 
 Filter the voices between customs and presets
+
+#### Responses Examples \{#operation-list_voices_v1_audio_voices_get_responses-examples\}
+
+200
+
+```json
+{
+  "items": [
+    {
+      "created_at": "2025-10-07T20:56:01.974Z",
+      "id": "ipsum eiusmod",
+      "name": "consequat do",
+      "type": "preset",
+      "user_id": null
+    }
+  ],
+  "page": 87,
+  "page_size": 14,
+  "total": 56,
+  "total_pages": 91
+}
+```
+
+#### Responses \{#operation-list_voices_v1_audio_voices_get_responses\}
 
 200
 
 Successful Response
 
-##### items
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/audio/voices#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse)
-<[VoiceResponse](https://docs.mistral.ai/api/endpoint/audio/voices#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse)
-\>
+###### items \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items\}
 
-##### page
+##### VoiceResponse \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse\}
 
-\*integer
+Schema for voice response
 
-##### page\_size
+###### age \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_age\}
 
-\*integer
+###### color \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_color\}
 
-##### total
+###### created_at \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_created_at\}
 
-\*integer
+###### description \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_description\}
 
-##### total\_pages
+###### gender \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_gender\}
 
-\*integer
+###### id \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_id\}
 
-#### Playground
+###### kind \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_kind\}
 
-Test the endpoints **live**
+###### languages \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_languages\}
 
-TypeScript
+###### name \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_name\}
 
-Python
+###### retention_notice \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_retention_notice\}
 
-cURL
+_Default Value:_ `30`
 
-    import { Mistral } from "@mistralai/mistralai";
+###### slug \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_slug\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### tags \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_tags\}
 
-    async function run() {
-      const result = await mistral.audio.voices.list({});
+###### trimmed_seconds \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_trimmed_seconds\}
 
-      console.log(result);
-    }
+###### type \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_type\}
 
-    run();
+###### user_id \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_items_voiceresponse_user_id\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### page \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_page\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### page_size \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_page_size\}
 
-    async function run() {
-      const result = await mistral.audio.voices.list({});
+###### total \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_total\}
 
-      console.log(result);
-    }
+###### total_pages \{#operation-list_voices_v1_audio_voices_get_responses_200_application-json_total_pages\}
 
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.list(limit=10, offset=0, type_="all")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.list(limit=10, offset=0, type_="all")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/audio/voices \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/audio/voices \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "items": [\
-        {\
-          "created_at": "2025-12-17T10:25:07.818693Z",\
-          "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "name": "My resource",\
-          "type": "preset",\
-          "user_id": null\
-        }\
-      ],
-      "page": "1",
-      "page_size": "1000",
-      "total": 56,
-      "total_pages": "1"
-    }
-
-    {
-      "items": [\
-        {\
-          "created_at": "2025-12-17T10:25:07.818693Z",\
-          "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "name": "My resource",\
-          "type": "preset",\
-          "user_id": null\
-        }\
-      ],
-      "page": "1",
-      "page_size": "1000",
-      "total": 56,
-      "total_pages": "1"
-    }
+### <b>POST</b> /v1/audio/voices \{#operation-create_voice_v1_audio_voices_post\}
 
 _Create a new voice_
 
-**POST** /v1/audio/voices
-
----
-
 Create a new voice with a base64-encoded audio sample
 
-### Request Body
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.audio.voices.create({
+    name: "<value>",
+    sampleAudio: "<value>",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.audio.voices.create(name="<value>", retention_notice=30)
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/audio/voices \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "name": "ipsum eiusmod"
+}'
+```
+
+#### Request Example \{#operation-create_voice_v1_audio_voices_post_request-examples\}
+
+```json
+{
+  "name": "ipsum eiusmod"
+}
+```
+
+#### Request Body \{#operation-create_voice_v1_audio_voices_post_request\}
 
 Request model for creating a new voice with base64 audio.
 
-##### age
+###### age \{#operation-create_voice_v1_audio_voices_post_request_age\}
 
-integer|null
+###### color \{#operation-create_voice_v1_audio_voices_post_request_color\}
 
-##### color
+###### description \{#operation-create_voice_v1_audio_voices_post_request_description\}
 
-string|null
+###### gender \{#operation-create_voice_v1_audio_voices_post_request_gender\}
 
-##### description
+###### languages \{#operation-create_voice_v1_audio_voices_post_request_languages\}
 
-string|null
+###### name \{#operation-create_voice_v1_audio_voices_post_request_name\}
 
-##### gender
-
-string|null
-
-##### languages
-
-array<string\>
-
-##### name
-
-\*string
-
-##### retention\_notice
-
-integer
+###### retention_notice \{#operation-create_voice_v1_audio_voices_post_request_retention_notice\}
 
 _Default Value:_ `30`
 
-##### sample\_audio
-
-string|null
+###### sample_audio \{#operation-create_voice_v1_audio_voices_post_request_sample_audio\}
 
 Base64-encoded audio file
 
-##### sample\_filename
-
-string|null
+###### sample_filename \{#operation-create_voice_v1_audio_voices_post_request_sample_filename\}
 
 Original filename for extension detection
 
-##### slug
+###### tags \{#operation-create_voice_v1_audio_voices_post_request_tags\}
 
-string|null
+#### Responses Examples \{#operation-create_voice_v1_audio_voices_post_responses-examples\}
 
-##### tags
+200
 
-array<string\>|null
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "id": "ipsum eiusmod",
+  "name": "consequat do",
+  "type": "preset",
+  "user_id": null
+}
+```
+
+#### Responses \{#operation-create_voice_v1_audio_voices_post_responses\}
 
 200
 
 Successful Response
 
-##### age
+###### age \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_age\}
 
-integer|null
+###### color \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_color\}
 
-##### color
+###### created_at \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_created_at\}
 
-string|null
+###### description \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_description\}
 
-##### created\_at
+###### gender \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_gender\}
 
-\*date-time
+###### id \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_id\}
 
-##### description
+###### kind \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_kind\}
 
-string|null
+###### languages \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_languages\}
 
-##### gender
+###### name \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_name\}
 
-string|null
-
-##### id
-
-\*string
-
-##### kind
-
-"ivc"|"pvc"
-
-##### languages
-
-array<string\>
-
-##### name
-
-\*string
-
-##### retention\_notice
-
-integer
+###### retention_notice \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_retention_notice\}
 
 _Default Value:_ `30`
 
-##### slug
+###### slug \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_slug\}
 
-string|null
+###### tags \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_tags\}
 
-##### tags
+###### trimmed_seconds \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_trimmed_seconds\}
 
-array<string\>|null
+###### type \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_type\}
 
-##### trimmed\_seconds
+###### user_id \{#operation-create_voice_v1_audio_voices_post_responses_200_application-json_user_id\}
 
-number|null
-
-##### type
-
-\*"preset"|"custom"
-
-##### user\_id
-
-\*string|null
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.audio.voices.create({
-        name: "<value>",
-        sampleAudio: "<value>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.audio.voices.create({
-        name: "<value>",
-        sampleAudio: "<value>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.create(name="<value>", retention_notice=30)
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.create(name="<value>", retention_notice=30)
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/audio/voices \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "name": "My voice"
-    }'
-
-    curl https://api.mistral.ai/v1/audio/voices \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "name": "My voice"
-    }'
-
-200
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "type": "preset",
-      "user_id": null
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "type": "preset",
-      "user_id": null
-    }
+### <b>GET</b> /v1/audio/voices/\{voice\_id\} \{#operation-get_voice_v1_audio_voices_voice_id_get\}
 
 _Get voice details_
 
-**GET** /v1/audio/voices/{voice\_id}
-
----
-
 Get voice details (excluding sample)
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### voice\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.audio.voices.get({
+    voiceId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.audio.voices.get(voice_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/audio/voices/{voice_id} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_voice_v1_audio_voices_voice_id_get_parameters\}
+
+###### voice_id \{#operation-get_voice_v1_audio_voices_voice_id_get_parameters_voice_id\}
+
+#### Responses Examples \{#operation-get_voice_v1_audio_voices_voice_id_get_responses-examples\}
+
+200
+
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "id": "ipsum eiusmod",
+  "name": "consequat do",
+  "type": "preset",
+  "user_id": null
+}
+```
+
+#### Responses \{#operation-get_voice_v1_audio_voices_voice_id_get_responses\}
 
 200
 
 Successful Response
 
-##### age
+###### age \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_age\}
 
-integer|null
+###### color \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_color\}
 
-##### color
+###### created_at \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_created_at\}
 
-string|null
+###### description \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_description\}
 
-##### created\_at
+###### gender \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_gender\}
 
-\*date-time
+###### id \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_id\}
 
-##### description
+###### kind \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_kind\}
 
-string|null
+###### languages \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_languages\}
 
-##### gender
+###### name \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_name\}
 
-string|null
-
-##### id
-
-\*string
-
-##### kind
-
-"ivc"|"pvc"
-
-##### languages
-
-array<string\>
-
-##### name
-
-\*string
-
-##### retention\_notice
-
-integer
+###### retention_notice \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_retention_notice\}
 
 _Default Value:_ `30`
 
-##### slug
+###### slug \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_slug\}
 
-string|null
+###### tags \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_tags\}
 
-##### tags
+###### trimmed_seconds \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_trimmed_seconds\}
 
-array<string\>|null
+###### type \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_type\}
 
-##### trimmed\_seconds
+###### user_id \{#operation-get_voice_v1_audio_voices_voice_id_get_responses_200_application-json_user_id\}
 
-number|null
-
-##### type
-
-\*"preset"|"custom"
-
-##### user\_id
-
-\*string|null
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.audio.voices.get({
-        voiceId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.audio.voices.get({
-        voiceId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.get(voice_id="<id>")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.get(voice_id="<id>")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/audio/voices/{voice_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/audio/voices/{voice_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "type": "preset",
-      "user_id": null
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "type": "preset",
-      "user_id": null
-    }
+### <b>DELETE</b> /v1/audio/voices/\{voice\_id\} \{#operation-delete_voice_v1_audio_voices_voice_id_delete\}
 
 _Delete a custom voice_
 
-**DELETE** /v1/audio/voices/{voice\_id}
-
----
-
 Delete a custom voice
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### voice\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.audio.voices.delete({
+    voiceId: "f42bf0d7-8a10-4b98-bbfa-589a232209d2",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.audio.voices.delete(voice_id="f42bf0d7-8a10-4b98-bbfa-589a232209d2")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/audio/voices/{voice_id} \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
+
+#### Parameters \{#operation-delete_voice_v1_audio_voices_voice_id_delete_parameters\}
+
+###### voice_id \{#operation-delete_voice_v1_audio_voices_voice_id_delete_parameters_voice_id\}
+
+#### Responses Examples \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses-examples\}
+
+200
+
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "id": "ipsum eiusmod",
+  "name": "consequat do",
+  "type": "preset",
+  "user_id": null
+}
+```
+
+#### Responses \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses\}
 
 200
 
 Successful Response
 
-##### age
+###### age \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_age\}
 
-integer|null
+###### color \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_color\}
 
-##### color
+###### created_at \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_created_at\}
 
-string|null
+###### description \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_description\}
 
-##### created\_at
+###### gender \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_gender\}
 
-\*date-time
+###### id \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_id\}
 
-##### description
+###### kind \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_kind\}
 
-string|null
+###### languages \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_languages\}
 
-##### gender
+###### name \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_name\}
 
-string|null
-
-##### id
-
-\*string
-
-##### kind
-
-"ivc"|"pvc"
-
-##### languages
-
-array<string\>
-
-##### name
-
-\*string
-
-##### retention\_notice
-
-integer
+###### retention_notice \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_retention_notice\}
 
 _Default Value:_ `30`
 
-##### slug
+###### slug \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_slug\}
 
-string|null
+###### tags \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_tags\}
 
-##### tags
+###### trimmed_seconds \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_trimmed_seconds\}
 
-array<string\>|null
+###### type \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_type\}
 
-##### trimmed\_seconds
+###### user_id \{#operation-delete_voice_v1_audio_voices_voice_id_delete_responses_200_application-json_user_id\}
 
-number|null
-
-##### type
-
-\*"preset"|"custom"
-
-##### user\_id
-
-\*string|null
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.audio.voices.delete({
-        voiceId: "f42bf0d7-8a10-4b98-bbfa-589a232209d2",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.audio.voices.delete({
-        voiceId: "f42bf0d7-8a10-4b98-bbfa-589a232209d2",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.delete(voice_id="f42bf0d7-8a10-4b98-bbfa-589a232209d2")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.delete(voice_id="f42bf0d7-8a10-4b98-bbfa-589a232209d2")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/audio/voices/{voice_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-    curl https://api.mistral.ai/v1/audio/voices/{voice_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-200
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "type": "preset",
-      "user_id": null
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "type": "preset",
-      "user_id": null
-    }
+### <b>PATCH</b> /v1/audio/voices/\{voice\_id\} \{#operation-update_voice_v1_audio_voices_voice_id_patch\}
 
 _Update voice metadata_
 
-**PATCH** /v1/audio/voices/{voice\_id}
-
----
-
 Update voice metadata (name, gender, languages, age, tags, retention notice).
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### voice\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.audio.voices.update({
+    voiceId: "030a6b20-e287-414d-9a77-6b76a4a56c9d",
+    voiceUpdateRequest: {},
+  });
 
-### Request Body
+  console.log(result);
+}
 
-application/json
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.audio.voices.update(voice_id="030a6b20-e287-414d-9a77-6b76a4a56c9d")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/audio/voices/{voice_id} \
+ -X PATCH \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
+
+#### Parameters \{#operation-update_voice_v1_audio_voices_voice_id_patch_parameters\}
+
+###### voice_id \{#operation-update_voice_v1_audio_voices_voice_id_patch_parameters_voice_id\}
+
+#### Request Example \{#operation-update_voice_v1_audio_voices_voice_id_patch_request-examples\}
+
+```json
+{}
+```
+
+#### Request Body \{#operation-update_voice_v1_audio_voices_voice_id_patch_request\}
 
 Request model for partially updating voice metadata.
 
-##### age
+###### age \{#operation-update_voice_v1_audio_voices_voice_id_patch_request_age\}
 
-integer|null
+###### description \{#operation-update_voice_v1_audio_voices_voice_id_patch_request_description\}
 
-##### description
+###### gender \{#operation-update_voice_v1_audio_voices_voice_id_patch_request_gender\}
 
-string|null
+###### languages \{#operation-update_voice_v1_audio_voices_voice_id_patch_request_languages\}
 
-##### gender
+###### name \{#operation-update_voice_v1_audio_voices_voice_id_patch_request_name\}
 
-string|null
+###### retention_notice \{#operation-update_voice_v1_audio_voices_voice_id_patch_request_retention_notice\}
 
-##### languages
+###### tags \{#operation-update_voice_v1_audio_voices_voice_id_patch_request_tags\}
 
-array<string\>|null
+#### Responses Examples \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses-examples\}
 
-##### name
+200
 
-string|null
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "id": "ipsum eiusmod",
+  "name": "consequat do",
+  "type": "preset",
+  "user_id": null
+}
+```
 
-##### retention\_notice
-
-integer|null
-
-##### tags
-
-array<string\>|null
+#### Responses \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses\}
 
 200
 
 Successful Response
 
-##### age
+###### age \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_age\}
 
-integer|null
+###### color \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_color\}
 
-##### color
+###### created_at \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_created_at\}
 
-string|null
+###### description \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_description\}
 
-##### created\_at
+###### gender \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_gender\}
 
-\*date-time
+###### id \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_id\}
 
-##### description
+###### kind \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_kind\}
 
-string|null
+###### languages \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_languages\}
 
-##### gender
+###### name \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_name\}
 
-string|null
-
-##### id
-
-\*string
-
-##### kind
-
-"ivc"|"pvc"
-
-##### languages
-
-array<string\>
-
-##### name
-
-\*string
-
-##### retention\_notice
-
-integer
+###### retention_notice \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_retention_notice\}
 
 _Default Value:_ `30`
 
-##### slug
+###### slug \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_slug\}
 
-string|null
+###### tags \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_tags\}
 
-##### tags
+###### trimmed_seconds \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_trimmed_seconds\}
 
-array<string\>|null
+###### type \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_type\}
 
-##### trimmed\_seconds
+###### user_id \{#operation-update_voice_v1_audio_voices_voice_id_patch_responses_200_application-json_user_id\}
 
-number|null
-
-##### type
-
-\*"preset"|"custom"
-
-##### user\_id
-
-\*string|null
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.audio.voices.update({
-        voiceId: "030a6b20-e287-414d-9a77-6b76a4a56c9d",
-        voiceUpdateRequest: {},
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.audio.voices.update({
-        voiceId: "030a6b20-e287-414d-9a77-6b76a4a56c9d",
-        voiceUpdateRequest: {},
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.update(voice_id="030a6b20-e287-414d-9a77-6b76a4a56c9d")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.update(voice_id="030a6b20-e287-414d-9a77-6b76a4a56c9d")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/audio/voices/{voice_id} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-    curl https://api.mistral.ai/v1/audio/voices/{voice_id} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-200
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "type": "preset",
-      "user_id": null
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "type": "preset",
-      "user_id": null
-    }
+### <b>GET</b> /v1/audio/voices/\{voice\_id\}/sample \{#operation-get_voice_sample_audio_v1_audio_voices_voice_id_sample_get\}
 
 _Get voice sample audio_
 
-**GET** /v1/audio/voices/{voice\_id}/sample
-
----
-
 Get the audio sample for a voice
-
-### Parameters
-
-application/json
-
-##### voice\_id
-
-\*string
-
-200
-
-Response Type
-
-binary
-
-Successful Response
-
-#### Playground
-
-Test the endpoints **live**
 
 TypeScript
 
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.audio.voices.getSampleAudio({
+    voiceId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
 Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.audio.voices.get_sample_audio(voice_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
 
 cURL
 
-    import { Mistral } from "@mistralai/mistralai";
+```curl
+curl https://api.mistral.ai/v1/audio/voices/{voice_id}/sample \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+#### Parameters \{#operation-get_voice_sample_audio_v1_audio_voices_voice_id_sample_get_parameters\}
 
-    async function run() {
-      const result = await mistral.audio.voices.getSampleAudio({
-        voiceId: "<id>",
-      });
+###### voice_id \{#operation-get_voice_sample_audio_v1_audio_voices_voice_id_sample_get_parameters_voice_id\}
 
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.audio.voices.getSampleAudio({
-        voiceId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.get_sample_audio(voice_id="<id>")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.get_sample_audio(voice_id="<id>")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/audio/voices/{voice_id}/sample \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/audio/voices/{voice_id}/sample \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+#### Responses Examples \{#operation-get_voice_sample_audio_v1_audio_voices_voice_id_sample_get_responses-examples\}
 
 200
 
-    "base64-encoded-data"
+```json
+"ipsum eiusmod"
+```
 
-    "base64-encoded-data"
+#### Responses \{#operation-get_voice_sample_audio_v1_audio_voices_voice_id_sample_get_responses\}
+
+200
+
+Successful Response
+
+### <b>GET</b> /v2/audio/voices \{#operation-audio_v2_voices_list\}
 
 _List voices, cursor-paginated_
 
-**GET** /v2/audio/voices
-
----
-
 List voices, cursor-paginated
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### page\_size
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-integer
+async function run() {
+  const result = await mistral.audio.voices.search({});
+
+  for await (const page of result) {
+    console.log(page);
+  }
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.audio.voices.search(page_size=10, type_="all")
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v2/audio/voices \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-audio_v2_voices_list_parameters\}
+
+###### page_size \{#operation-audio_v2_voices_list_parameters_page_size\}
 
 Maximum number of voices to return
 
-##### page\_token
+###### page_token \{#operation-audio_v2_voices_list_parameters_page_token\}
 
-string|null
+Cursor returned as next_page_token by the previous page
 
-Cursor returned as next\_page\_token by the previous page
-
-##### type
-
-"all"|"custom"|"preset"
+###### type \{#operation-audio_v2_voices_list_parameters_type\}
 
 Filter the voices between customs and presets
 
-##### gender
-
-array<"female"|"male"|"neutral"\>|null
+###### gender \{#operation-audio_v2_voices_list_parameters_gender\}
 
 Keep voices matching any of these genders
 
-##### language
-
-array<string\>|null
+###### language \{#operation-audio_v2_voices_list_parameters_language\}
 
 Keep voices supporting any of these languages
 
-##### query
-
-string|null
+###### query \{#operation-audio_v2_voices_list_parameters_query\}
 
 Case-insensitive match on voice name
+
+###### kind \{#operation-audio_v2_voices_list_parameters_kind\}
+
+Keep voices cloned with this technology
+
+#### Responses Examples \{#operation-audio_v2_voices_list_responses-examples\}
+
+200
+
+```json
+{
+  "data": [
+    {
+      "created_at": "2025-10-07T20:56:01.974Z",
+      "id": "ipsum eiusmod",
+      "name": "consequat do",
+      "type": "preset",
+      "user_id": null
+    }
+  ]
+}
+```
+
+#### Responses \{#operation-audio_v2_voices_list_responses\}
 
 200
 
 Successful Response
 
-##### data
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/audio/voices#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse)
-<[VoiceResponse](https://docs.mistral.ai/api/endpoint/audio/voices#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse)
-\>
+###### data \{#operation-audio_v2_voices_list_responses_200_application-json_data\}
 
-##### next\_page\_token
+##### VoiceResponse \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse\}
 
-string|null
+Schema for voice response
+
+###### age \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_age\}
+
+###### color \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_color\}
+
+###### created_at \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_created_at\}
+
+###### description \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_description\}
+
+###### gender \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_gender\}
+
+###### id \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_id\}
+
+###### kind \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_kind\}
+
+###### languages \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_languages\}
+
+###### name \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_name\}
+
+###### retention_notice \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_retention_notice\}
+
+_Default Value:_ `30`
+
+###### slug \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_slug\}
+
+###### tags \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_tags\}
+
+###### trimmed_seconds \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_trimmed_seconds\}
+
+###### type \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_type\}
+
+###### user_id \{#operation-audio_v2_voices_list_responses_200_application-json_data_voiceresponse_user_id\}
+
+###### next_page_token \{#operation-audio_v2_voices_list_responses_200_application-json_next_page_token\}
 
 Cursor for the next page, null on the last page
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.audio.voices.search({});
-
-      for await (const page of result) {
-        console.log(page);
-      }
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.audio.voices.search({});
-
-      for await (const page of result) {
-        console.log(page);
-      }
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.search(page_size=10, type_="all")
-
-        while res is not None:
-            # Handle items
-
-            res = res.next()
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.audio.voices.search(page_size=10, type_="all")
-
-        while res is not None:
-            # Handle items
-
-            res = res.next()
-
-    curl https://api.mistral.ai/v2/audio/voices \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v2/audio/voices \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "data": [\
-        {\
-          "created_at": "2025-12-17T10:25:07.818693Z",\
-          "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "name": "My resource",\
-          "type": "preset",\
-          "user_id": null\
-        }\
-      ]
-    }
-
-    {
-      "data": [\
-        {\
-          "created_at": "2025-12-17T10:25:07.818693Z",\
-          "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "name": "My resource",\
-          "type": "preset",\
-          "user_id": null\
-        }\
-      ]
-    }

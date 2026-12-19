@@ -1,16 +1,22 @@
 # Manage groups and roles with the Admin API
 
+Source: /admin/admin-api/manage-groups-roles
+
+> Create user groups, manage membership and Workspace assignments, and list roles with the Admin API.
+
 Create and manage user groups, assign them to Workspaces, and look up roles. For the concept, see [Groups](/admin/identity-access/groups).
 
-:::info[Enterprise plans only]
-The Admin API is available only on Enterprise plans, and access isn't self-serve. On other plans, you can't create an Admin API key, and a standard API key doesn't work with admin endpoints. To request access, contact your Mistral account team or [our sales team](https://mistral.ai/contact).
-:::
+> **Info:**
+>
+> **Enterprise plans only**
+>
+> The Admin API is available only on Enterprise plans, and access isn't self-serve. On other plans, you can't create an Admin API key, and a standard API key doesn't work with admin endpoints. To request access, contact your Mistral account team or [our sales team](https://mistral.ai/contact).
 
-## Before you start
+### Before you start
 
 All requests use the base URL `https://api.mistral.ai/v1/admin` and an Admin API key in the `x-api-key` header. See [Authentication and Admin API keys](/admin/admin-api/authentication).
 
-## Manage groups
+### Manage groups
 
 List groups (`page`, `page_size`, `search`), or create one. `name` is required; `description` is optional.
 
@@ -40,7 +46,7 @@ curl -X DELETE https://api.mistral.ai/v1/admin/user-groups/<GROUP_UUID> \
   -H "x-api-key: $ADMIN_API_KEY"
 ```
 
-## Manage members
+### Manage members
 
 List members, or add and remove them with a `user_uuids` array.
 
@@ -60,7 +66,7 @@ curl -X DELETE https://api.mistral.ai/v1/admin/user-groups/<GROUP_UUID>/members 
   -d '{"user_uuids": ["<USER_UUID_1>"]}'
 ```
 
-## Assign a group to a workspace
+### Assign a group to a workspace
 
 Assigning a group to a Workspace gives its members access to that Workspace. Their roles determine what they can do there (see [Roles](#roles)).
 
@@ -90,7 +96,7 @@ curl -X DELETE https://api.mistral.ai/v1/admin/user-groups/<GROUP_UUID>/workspac
   -H "x-api-key: $ADMIN_API_KEY"
 ```
 
-### Set a group's Organization role
+#### Set a group's Organization role
 
 ```bash
 curl -X PATCH https://api.mistral.ai/v1/admin/user-groups/<GROUP_UUID>/organization-role \
@@ -98,7 +104,7 @@ curl -X PATCH https://api.mistral.ai/v1/admin/user-groups/<GROUP_UUID>/organizat
   -d '{"organization_role": "member"}'
 ```
 
-## Roles
+### Roles
 
 List every role and its UUID.
 
@@ -129,6 +135,6 @@ The response groups roles into `organization_roles` and `workspace_roles`.
 | `workspace_admin` | Workspace contributor plus Workspace administration, traces, and live evaluations |
 | `observability_viewer` | `dev` plus traces and live evaluations |
 
-:::note
-`GET /v1/admin/roles` is the authoritative list of roles and their UUIDs.
-:::
+> **Note:**
+>
+> `GET /v1/admin/roles` is the authoritative list of roles and their UUIDs.

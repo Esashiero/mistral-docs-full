@@ -1,61 +1,65 @@
 # Voices
 
+Source: /studio/audio/text-to-speech/voices
+
+> Browse the preset voices and manage the voices saved in your workspace through the API.
+
 This page lists the preset voices you can pass to a speech request, and shows how to list, hear, create, and manage voices through the API.
 
-:::info
-For what a voice sets and how preset, cloned, and saved voices differ, see [Voices](/studio/audio/concepts/voices) in Concepts.
-:::
+> **Info:**
+>
+> For what a voice sets and how preset, cloned, and saved voices differ, see [Voices](/studio/audio/concepts/voices) in Concepts.
 
-<CtaButton href="/api/endpoint/audio/voices#operation-list_voices_v1_audio_voices_get">API reference — Voices endpoints</CtaButton>
+API reference — Voices endpoints
 
-## Voice library
+### Voice library
 
 Mistral provides two sets of preset voices. Pass the voice ID to any speech request.
 
-### Voxtral 3 voices
+#### Voxtral 3 voices
 
 The following voices come with Voxtral 3. Play a sample to hear a voice before you choose it.
 
 | Voice | Voice ID | Language | Gender | Sample |
 | --- | --- | --- | --- | --- |
-| Sheila | `voice_478` | English (US) | Female | <audio controls><source src="/audio/voxtral-3/voices/English-American-Sheila.mp3" type="audio/mpeg"/></audio> |
-| Margaret | `voice_447` | English (US) | Female | <audio controls><source src="/audio/voxtral-3/voices/English-American-Margaret.m4a" type="audio/mp4"/></audio> |
-| Rob | `voice_485` | English (US) | Male | <audio controls><source src="/audio/voxtral-3/voices/English-American-Rob.m4a" type="audio/mp4"/></audio> |
-| James | `voice_3150` | English (US) | Male | <audio controls><source src="/audio/voxtral-3/voices/English-American-James.m4a" type="audio/mp4"/></audio> |
-| Mary | `voice_1787` | English (UK) | Female | <audio controls><source src="/audio/voxtral-3/voices/English-British-Mary.m4a" type="audio/mp4"/></audio> |
-| Sky | `voice_1786` | English (UK) | Female | <audio controls><source src="/audio/voxtral-3/voices/English-British-Sky.mp3" type="audio/mpeg"/></audio> |
-| David | `voice_1788` | English (UK) | Male | <audio controls><source src="/audio/voxtral-3/voices/English-British-David.m4a" type="audio/mp4"/></audio> |
-| Harriet | `voice_590` | English (UK) | Female | <audio controls><source src="/audio/voxtral-3/voices/English-British-Harriet.m4a" type="audio/mp4"/></audio> |
-| Fred | `voice_591` | English (UK) | Male | <audio controls><source src="/audio/voxtral-3/voices/English-British-Fred.m4a" type="audio/mp4"/></audio> |
-| Hugo | `voice_3149` | English (UK) | Male | <audio controls><source src="/audio/voxtral-3/voices/English-British-Hugo.m4a" type="audio/mp4"/></audio> |
-| Howard | `voice_3147` | English (UK) | Male | <audio controls><source src="/audio/voxtral-3/voices/English-British-Howard.m4a" type="audio/mp4"/></audio> |
-| Marie | `voice_592` | French | Female | <audio controls><source src="/audio/voxtral-3/voices/French-France-Marie.m4a" type="audio/mp4"/></audio> |
-| Manon | `voice_3137` | French | Female | <audio controls><source src="/audio/voxtral-3/voices/French-France-Manon.m4a" type="audio/mp4"/></audio> |
-| Lea | `voice_589` | French | Female | <audio controls><source src="/audio/voxtral-3/voices/French-France-Lea.m4a" type="audio/mp4"/></audio> |
-| Camille | `voice_3141` | French | Female | <audio controls><source src="/audio/voxtral-3/voices/French-France-Camille.mp3" type="audio/mpeg"/></audio> |
-| Elena | `voice_483` | Spanish | Female | <audio controls><source src="/audio/voxtral-3/voices/Spanish-Spain-Elena.mp3" type="audio/mpeg"/></audio> |
-| Heidi | `voice_481` | German | Female | <audio controls><source src="/audio/voxtral-3/voices/German-German-Heidi.mp3" type="audio/mpeg"/></audio> |
-| Lorenzo | `voice_482` | Italian | Male | <audio controls><source src="/audio/voxtral-3/voices/Italian-default-Lorenzo.mp3" type="audio/mpeg"/></audio> |
-| Gabriela | `voice_480` | Portuguese | Female | <audio controls><source src="/audio/voxtral-3/voices/Portuguese-Brazilian-Gabriela.mp3" type="audio/mpeg"/></audio> |
-| Maryam | `voice_479` | Arabic | Female | <audio controls><source src="/audio/voxtral-3/voices/Arabic-default.m4a" type="audio/mp4"/></audio> |
-| Jordi | `voice_3143` | Catalan | Male | <audio controls><source src="/audio/voxtral-3/voices/Catalan-default-Jordi.mp3" type="audio/mpeg"/></audio> |
-| Ananya | `voice_3139` | Hindi | Female | <audio controls><source src="/audio/voxtral-3/voices/Hindi-default-Ananya.mp3" type="audio/mpeg"/></audio> |
-| Himanshu | `voice_3153` | Hindi | Male | <audio controls><source src="/audio/voxtral-3/voices/Hindi-default-Himanshu.m4a" type="audio/mp4"/></audio> |
-| Olivia | `voice_3146` | Hungarian | Female | <audio controls><source src="/audio/voxtral-3/voices/Hungarian-default.m4a" type="audio/mp4"/></audio> |
-| Haruto | `voice_3133` | Japanese | Male | <audio controls><source src="/audio/voxtral-3/voices/Japanese-default-Haruto.mp3" type="audio/mpeg"/></audio> |
-| Sung | `voice_3136` | Korean | Male | <audio controls><source src="/audio/voxtral-3/voices/Korean-default-Sung.m4a" type="audio/mp4"/></audio> |
-| Jin | `voice_3135` | Korean | Male | <audio controls><source src="/audio/voxtral-3/voices/Korean-default-Jin.mp3" type="audio/mpeg"/></audio> |
-| Lotte | `voice_3145` | Dutch | Female | <audio controls><source src="/audio/voxtral-3/voices/Dutch-default-Lotte.mp3" type="audio/mpeg"/></audio> |
-| Lars | `voice_3134` | Norwegian | Male | <audio controls><source src="/audio/voxtral-3/voices/Norwegian-default-Lars.mp3" type="audio/mpeg"/></audio> |
-| Leon | `voice_3154` | Polish | Male | <audio controls><source src="/audio/voxtral-3/voices/Polish-default.m4a" type="audio/mp4"/></audio> |
-| Irina | `voice_3155` | Romanian | Female | <audio controls><source src="/audio/voxtral-3/voices/Romanian-default-Irina.m4a" type="audio/mp4"/></audio> |
-| Tatiana | `voice_3132` | Russian | Female | <audio controls><source src="/audio/voxtral-3/voices/Russian-default.m4a" type="audio/mp4"/></audio> |
-| Oran | `voice_3138` | Turkish | Male | <audio controls><source src="/audio/voxtral-3/voices/Turkish-default-Oran.mp3" type="audio/mpeg"/></audio> |
-| Taras | `voice_3140` | Ukrainian | Male | <audio controls><source src="/audio/voxtral-3/voices/Ukrainian-default-Taras.mp3" type="audio/mpeg"/></audio> |
-| Huong | `voice_3144` | Vietnamese | Female | <audio controls><source src="/audio/voxtral-3/voices/Vietnamese-default-Huong.mp3" type="audio/mpeg"/></audio> |
-| Mei | `voice_3142` | Chinese | Female | Beijing: <audio controls><source src="/audio/voxtral-3/voices/Chinese-Beijing-Mei.mp3" type="audio/mpeg"/></audio> Sichuan: <audio controls><source src="/audio/voxtral-3/voices/Chinese-Sichuan-Mei.mp3" type="audio/mpeg"/></audio> |
+| Sheila | `voice_478` | English (US) | Female |  |
+| Margaret | `voice_447` | English (US) | Female |  |
+| Rob | `voice_485` | English (US) | Male |  |
+| James | `voice_3150` | English (US) | Male |  |
+| Mary | `voice_1787` | English (UK) | Female |  |
+| Sky | `voice_1786` | English (UK) | Female |  |
+| David | `voice_1788` | English (UK) | Male |  |
+| Harriet | `voice_590` | English (UK) | Female |  |
+| Fred | `voice_591` | English (UK) | Male |  |
+| Hugo | `voice_3149` | English (UK) | Male |  |
+| Howard | `voice_3147` | English (UK) | Male |  |
+| Marie | `voice_592` | French | Female |  |
+| Manon | `voice_3137` | French | Female |  |
+| Lea | `voice_589` | French | Female |  |
+| Camille | `voice_3141` | French | Female |  |
+| Elena | `voice_483` | Spanish | Female |  |
+| Heidi | `voice_481` | German | Female |  |
+| Lorenzo | `voice_482` | Italian | Male |  |
+| Gabriela | `voice_480` | Portuguese | Female |  |
+| Maryam | `voice_479` | Arabic | Female |  |
+| Jordi | `voice_3143` | Catalan | Male |  |
+| Ananya | `voice_3139` | Hindi | Female |  |
+| Himanshu | `voice_3153` | Hindi | Male |  |
+| Olivia | `voice_3146` | Hungarian | Female |  |
+| Haruto | `voice_3133` | Japanese | Male |  |
+| Sung | `voice_3136` | Korean | Male |  |
+| Jin | `voice_3135` | Korean | Male |  |
+| Lotte | `voice_3145` | Dutch | Female |  |
+| Lars | `voice_3134` | Norwegian | Male |  |
+| Leon | `voice_3154` | Polish | Male |  |
+| Irina | `voice_3155` | Romanian | Female |  |
+| Tatiana | `voice_3132` | Russian | Female |  |
+| Oran | `voice_3138` | Turkish | Male |  |
+| Taras | `voice_3140` | Ukrainian | Male |  |
+| Huong | `voice_3144` | Vietnamese | Female |  |
+| Mei | `voice_3142` | Chinese | Female | Beijing:  Sichuan:  |
 
-### Voxtral 2 preset voices
+#### Voxtral 2 preset voices
 
 Voxtral 3 still accepts these presets. Each speaker comes in several variants, one per emotion: choose the variant that matches the delivery you want.
 
@@ -66,19 +70,19 @@ Voxtral 3 still accepts these presets. Each speaker comes in several variants, o
 | Oliver | English, UK (`en_gb`) | `gb_oliver_neutral`, `gb_oliver_cheerful`, `gb_oliver_excited`, `gb_oliver_confident`, `gb_oliver_curious`, `gb_oliver_sad`, `gb_oliver_angry` |
 | Marie | French (`fr_fr`) | `fr_marie_neutral`, `fr_marie_happy`, `fr_marie_excited`, `fr_marie_curious`, `fr_marie_sad`, `fr_marie_angry` |
 
-:::tip
-With the Voxtral 3 voices, you keep one voice and set the emotion inline instead. See [Emotion and pace tags](/studio/audio/text-to-speech/emotion-tags).
-:::
+> **Tip:**
+>
+> With the Voxtral 3 voices, you keep one voice and set the emotion inline instead. See [Emotion and pace tags](/studio/audio/text-to-speech/emotion-tags).
 
-## Use a voice ID
+### Use a voice ID
 
 Pass the voice ID as `voice_id` in a speech request. A preset voice has a slug, such as `gb_jane_neutral` or `voice_478`. A voice saved in your workspace has no slug: use the ID that the API returns when you create it. If the ID doesn't match any voice, the request fails with a `404` error.
 
-:::info
-For a complete request, see the [quickstart](/studio/audio/text-to-speech/quickstarts/generate-speech) or [Speech generation](/studio/audio/text-to-speech/generate-speech).
-:::
+> **Info:**
+>
+> For a complete request, see the [quickstart](/studio/audio/text-to-speech/quickstarts) or [Speech generation](/studio/audio/text-to-speech/generate-speech).
 
-## Manage voices
+### Manage voices
 
 The voices API covers the preset voices and the voices saved in your workspace. The following table shows what each operation applies to.
 
@@ -89,10 +93,9 @@ The voices API covers the preset voices and the voices saved in your workspace. 
 | Create a voice | `voices.create` | A new saved voice, cloned from a recording |
 | Get, rename, delete | `voices.get`, `voices.update`, `voices.delete` | Your saved voices |
 
-<Tabs groupId="api">
-  <TabItem value="list" label="List voices" default>
-    <Tabs groupId="code">
-      <TabItem value="python" label="python" default>
+**List voices**
+
+**python**
 
 ```python
 import os
@@ -123,8 +126,7 @@ for voice in page.result.data:
     print(f"{voice.name}: {voice.slug}")
 ```
 
-      </TabItem>
-      <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -154,12 +156,9 @@ for await (const page of await client.audio.voices.search({ query: "Marie" })) {
 }
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="sample" label="Hear a voice">
-    <Tabs groupId="code">
-      <TabItem value="python" label="python" default>
+**Hear a voice**
+
+**python**
 
 ```python
 import os
@@ -178,8 +177,7 @@ finally:
 print(f"Saved {output.resolve()} ({response.headers['content-type']})")
 ```
 
-      </TabItem>
-      <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { writeFile } from "node:fs/promises";
@@ -197,12 +195,9 @@ await writeFile(output, audio);
 console.log(`Saved ${resolve(output)} (${audio.length} bytes)`);
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="create" label="Create">
-    <Tabs groupId="code">
-      <TabItem value="python" label="python" default>
+**Create**
+
+**python**
 
 ```python
 import base64
@@ -223,8 +218,7 @@ voice = client.audio.voices.create(
 print(f"Created voice {voice.id} ({voice.name})")
 ```
 
-      </TabItem>
-      <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { readFile } from "node:fs/promises";
@@ -243,12 +237,9 @@ const voice = await client.audio.voices.create({
 console.log(`Created voice ${voice.id} (${voice.name})`);
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="update" label="Get, update, delete">
-    <Tabs groupId="code">
-      <TabItem value="python" label="python" default>
+**Get, update, delete**
+
+**python**
 
 ```python
 import os
@@ -268,8 +259,7 @@ client.audio.voices.delete(voice_id=voice_id)
 print(f"Deleted {voice_id}")
 ```
 
-      </TabItem>
-      <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -290,27 +280,16 @@ await client.audio.voices.delete({ voiceId });
 console.log(`Deleted ${voiceId}`);
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-</Tabs>
-
 The examples read the recording from `voice_sample.mp3` in the working directory, and the voice ID to manage from the `VOICE_ID` environment variable. Saved voices carry a `retention_notice` field (default 30 days, min 1, max 365). Set it when creating or updating a voice via the API. Voices created from the AI Studio UI default to 30 days.
 
-:::note
-To list voices, use `voices.search`. The SDK marks `voices.list` as deprecated.
-:::
+> **Note:**
+>
+> To list voices, use `voices.search`. The SDK marks `voices.list` as deprecated.
 
-:::info
-For the recording to provide and how to use a cloned voice, see [Voice cloning](/studio/audio/text-to-speech/voice-cloning).
-:::
+> **Info:**
+>
+> For the recording to provide and how to use a cloned voice, see [Voice cloning](/studio/audio/text-to-speech/voice-cloning).
 
 Saved voices can be shared within your workspace. Sharing is managed in AI Studio: workspace admins control whether a voice is private or shared with the workspace. The `sharing_scope` field in the voice list response indicates the current scope (`private`, `workspace`, or `global`). The sharing API endpoints are internal for now; sharing is done through the AI Studio interface.
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/text-to-speech/voice-cloning" title="Clone your own voice" />
-  <LinkCard href="/studio/audio/text-to-speech/generate-speech" title="Speech generation" />
-  <LinkCard href="/studio/audio/text-to-speech/style-instructions" title="Style instructions" />
-</UsefullLinkContainer>
+### Going further

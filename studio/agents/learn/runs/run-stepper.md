@@ -1,10 +1,14 @@
 # Step through a session
 
+Source: /studio/agents/learn/runs/run-stepper
+
+> Step a turn through its approvals, and send several messages to one session.
+
 A session keeps the agent's work, turn after turn. `session.run()` sends a message, waits for the turn it starts, and returns the turn's record. You write the loop around it: read the record, then decide the next step, such as answering an approval or sending the next message. That loop is a run stepper.
 
-## The example agent
+### The example agent
 
-`alert_reviewer` is a smaller agent than the [payment reviewer](/studio/agents/learn/agent/agent), with two tools: `lookup_payment` only reads, and `open_case` writes, so a person decides. With `permission_mode="ask"`, every tool call asks for an approval. `review_policy`, an `on_approval=` function, allows the reads and leaves the rest open for a person: [Approvals](/studio/agents/learn/agent/approvals) covers `on_approval=` functions.
+`alert_reviewer` is a smaller agent than the [payment reviewer](/studio/agents/learn/agent), with two tools: `lookup_payment` only reads, and `open_case` writes, so a person decides. With `permission_mode="ask"`, every tool call asks for an approval. `review_policy`, an `on_approval=` function, allows the reads and leaves the rest open for a person: [Approvals](/studio/agents/learn/agent/approvals) covers `on_approval=` functions.
 
 ```python
 import asyncio
@@ -41,7 +45,7 @@ def review_policy(
     return agents.KeepCallbackOpen()  # not mine: the turn is Blocked until a person answers
 ```
 
-## Step through approvals
+### Step through approvals
 
 When `review_policy` returns `KeepCallbackOpen()`, `session.run()` returns `Blocked`, with the open approvals in `callbacks`. The stepper answers each one and waits for the turn again, until the turn ends:
 
@@ -68,7 +72,9 @@ async def stepper() -> None:
 asyncio.run(stepper())
 ```
 
-```output
+Output:
+
+```txt
 waiting on: Allow tools.client.open_case?
 ['client.lookup_payment', 'client.open_case']
 Alert 4711 covers a 9,800 EUR payment at 03:12 to a new payee (NL91 4421), which looks
@@ -82,9 +88,9 @@ CASE-4711 for it.
 2. `turn.answer(callback.id, ...)` sends a decision for each one.
 3. `turn.result(after=state)` waits for the turn again, after this record, and returns its next record: `Completed`, or `Blocked` again when the turn asks for another approval.
 
-A tool you wrote shows as `client.<name>`: see [Tool namespaces](/studio/agents/reference/tools#agents.tool).
+A tool you wrote has the ID `client.<name>`; decide on `request.tool.id`, not on the approval's title: see [`agents.tool`](/studio/agents/reference/tools#agents-tool).
 
-### Hand an approval off
+#### Hand an approval off
 
 The stepper can also hand an approval to someone else and wait. Here it puts each open approval in an analyst's inbox, and `turn.result(after=state)` returns once the analyst's answer lets the turn move on:
 
@@ -114,22 +120,24 @@ async def hand_off() -> None:
 asyncio.run(hand_off())
 ```
 
-```output
+Output:
+
+```txt
 analyst: Allow tools.client.open_case?
 Completed Alert 4711 covers a 9,800 EUR payment at 03:12 to a brand new payee (NL91 4421), which is a
 classic fraud pattern, so I opened case CASE-4711 on it.
 ```
 
-When you deployed the agent with Studio (self-hosted or Mistral-managed), the analyst can be another process: it binds the session by its id and answers by the approval's ids, as in [Build a session app](/studio/agents/learn/runs/channel#come-back-later).
+When you deployed the agent with Studio (self-hosted or Mistral-managed), the analyst can be another process: it binds the session by its id and answers by the approval's ids, as in [Build a session app](/studio/agents/learn/runs/channel#reopen-the-view-from-its-cursor).
 
-To do something between starting a turn and waiting for it, or to send from a chat box while a turn runs, use `session.start_turn()` or `session.send_message()`: see [When a turn already runs](/studio/agents/learn/sessions/turns#busy).
+To do something between starting a turn and waiting for it, or to send from a chat box while a turn runs, use `session.start_turn()` or `session.send_message()`: see [When a turn already runs](/studio/agents/learn/sessions/turns#when-a-turn-already-runs).
 
-## Send several messages in one session
+### Send several messages in one session
 
 Start a session, then call `session.run()` once per message:
 
 ```python
-async def conversation() -> None:
+async def several_messages() -> None:
     session = await alert_reviewer.start_session(on_approval=review_policy)
     try:
         state = await session.run("Look up the payment of alert 4711. Do not open a case.")
@@ -141,10 +149,12 @@ async def conversation() -> None:
     finally:
         await session.cancel()  # returning does not end the session
 
-asyncio.run(conversation())
+asyncio.run(several_messages())
 ```
 
-```output
+Output:
+
+```txt
 The payment behind alert 4711 is 9,800 EUR sent at 03:12 to a new payee with account NL91 4421. As
 requested, no case was opened.
 The payment was made at 03:12.
@@ -152,14 +162,8 @@ The payment was made at 03:12.
 
 Each `session.run()` is one turn. Returning from the function leaves the session open: `session.cancel()` ends it.
 
-## Common issues
-
-- **`session.run()` returns `Busy`.** Another turn is running in the session, so no turn started. Follow `busy.turn`, or use `send_message()` to add the message to the running turn.
-- **`turn.result(after=state)` never returns.** A callback in `state.callbacks` is still unanswered, and the turn waits for it. Answer each one before you wait again, or let an `on_approval=` function answer the calls it knows. With `timeout=`, the wait returns at the deadline: see [Wait with a timeout](/studio/agents/learn/sessions/turns#wait-with-a-timeout).
-- **The session stays open after your function returns.** Leaving a call never stops work: `turn.interrupt()` stops a turn, and `session.cancel()` ends the session.
-
-## Next
+### Next
 
 - [Build a session app](/studio/agents/learn/runs/channel): watch the session from a view, and steer or interrupt its turns.
 - [Events](/studio/agents/learn/sessions/events): follow a turn while it runs.
-- [API reference: Session and Turn](/studio/agents/reference/session-and-turn): [`Session.run`](/studio/agents/reference/session-and-turn#Session.run), [`Turn.result`](/studio/agents/reference/session-and-turn#Turn.result) and [`Turn.answer`](/studio/agents/reference/session-and-turn#Turn.answer).
+- [SDK reference: Session and Turn](/studio/agents/reference/session-and-turn): [`Session.run`](/studio/agents/reference/session-and-turn#session-run), [`Turn.result`](/studio/agents/reference/session-and-turn#turn-result) and [`Turn.answer`](/studio/agents/reference/session-and-turn#turn-answer).

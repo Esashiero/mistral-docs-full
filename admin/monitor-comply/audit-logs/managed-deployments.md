@@ -1,15 +1,19 @@
 # Managed deployments audit logs
 
+Source: /admin/monitor-comply/audit-logs/managed-deployments
+
+> Which audit log events a managed deployment records, how to read them, and why a deploy produces several status changes.
+
 Managed deployments audit logs record actions impacting your [managed deployments](/studio/deployments/managed/workflows): who created, updated, stopped, started, restarted, or deleted one, and how its status changed afterwards. Use them to answer "who changed this deployment, and when?" and "why did it stop running?".
 
  This page is for Organization admins who review audit logs. To audit executions, schedules, and workers, see [Workflows audit logs](/admin/monitor-comply/audit-logs/workflows).
 
-## Before you begin
+### Before you begin
 
-- Your Organization is on an Enterprise plan. See [Audit logs](/admin/monitor-comply/audit-logs/overview).
-- You can open the audit logs in the <AppLink href="https://admin.mistral.ai/audit-logs" path={["Admin Panel", "Administration", "Audit Logs"]} />, or you have an [Admin API key](/admin/admin-api/authentication) to use the API.
+- Your Organization is on an Enterprise plan. See [Audit logs](/admin/monitor-comply/audit-logs).
+- You can open the audit logs in the [Admin Panel › Administration › Audit Logs](https://admin.mistral.ai/audit-logs), or you have an [Admin API key](/admin/admin-api/authentication) to use the API.
 
-## Understand what gets recorded
+### Understand what gets recorded
 
 Every event has the target type `DEPLOYMENT`.
 
@@ -29,11 +33,11 @@ Every event except `status.changed` records an **attempt**. The `outcome` event 
 
 Each deployment runs under its own [service account](/admin/identity-access/service-accounts) identified in the `credentials` event. The service account is kept when you stop, start, or restart the deployment, and removed when you delete it. So those three actions record no credential event.
 
-:::info
-Deployments created before the move to service accounts used an API key instead. Stopping or restarting one of them also revokes and reissues its key, and the credential events record it. For these, `principal_type` is `api_key`.
-:::
+> **Info:**
+>
+> Deployments created before the move to service accounts used an API key instead. Stopping or restarting one of them also revokes and reissues its key, and the credential events record it. For these, `principal_type` is `api_key`.
 
-## Read a log entry
+### Read a log entry
 
 This entry describes a user creating a deployment:
 
@@ -72,7 +76,7 @@ The Admin Panel shows the same entry in three parts. The Admin Panel can show a 
 
 An `updated` entry lists the settings that changed in `fields`, as dotted paths such as `spec.revision` and `resources.replicas`. It never contains their values, ensuring secrets stay out of the audit log.
 
-## Understand status changes
+### Understand status changes
 
 We record a  `status.changed` entry when the platform reports that a deployment has moved to another phase. A single deploy produces several of them.
 
@@ -92,9 +96,9 @@ A successful deploy typically records `pending` to `queued`, `queued` to `buildi
 
 These entries have no `outcome`, because a phase change is an observation, not an operation. For the same reason their actor is `OTHER` with empty metadata. To find who caused one, look at the `created`, `updated`, `started`, or `restarted` entry for the same `deployment_id` immediately before it.
 
-## Find what you need
+### Find what you need
 
-In the Admin Panel, use the **Event** filter and the **Target** filter set to `DEPLOYMENT`. See [Search and filter](/admin/monitor-comply/audit-logs/overview#search-and-filter).
+In the Admin Panel, use the **Event** filter and the **Target** filter set to `DEPLOYMENT`. See [Search and filter](/admin/monitor-comply/audit-logs#search-and-filter).
 
 To see only what people did, and hide the phase changes, filter on the six operation events: `created`, `updated`, `stopped`, `started`, `restarted`, and `deleted`. With the Admin API, pass one `event_type` parameter per event:
 
@@ -105,25 +109,10 @@ curl 'https://api.mistral.ai/v1/admin/audit-logs?event_type=workflow.managed_dep
 
 To see only the phase changes, pass `event_type=workflow.managed_deployment.status.changed`. The [Admin API reference](/api/endpoint/beta/admin/audit-logs) lists the other filters, such as `before` and `after`.
 
-## Troubleshooting
-
-| Problem | Cause | Solution |
-|---|---|---|
-| No managed deployment events appear. | Your Organization isn't on an Enterprise plan, or managed deployment audit logs aren't enabled for it yet. | Check your plan, then contact your Mistral account team. |
-| A deploy produces many entries. | Each phase change is recorded as its own `status.changed` entry. | Filter on the six operation events, as shown above. |
-| An entry has `outcome` set to `failure`. | The operation was refused or didn't complete. The `error` event metadata names the cause, for example `ServiceNameTaken` when the Workspace already has a deployment with that name. | Fix the cause and retry. If you can't tell what it is, contact support with the `deployment_id` or `deployment_name` and the `created_at` time. |
-| Stopping or restarting a deployment records no credential event. | The deployment's service account is kept across those actions. | None. Credential events appear on create and delete. |
-| A `status.changed` entry has no user. | The platform reports phase changes, not a person. | Look at the previous operation entry for the same `deployment_id`. |
-
-## What isn't recorded
+### What isn't recorded
 
 - Reads, such as listing or opening a deployment.
 - The values of changed settings. `fields` records which settings changed, not what they changed to.
 - What your worker does once it runs. Workflow executions and schedules have their own events, listed in the [Workflows events](/admin/monitor-comply/audit-logs/reference#workflows-events) reference.
 
-## Next steps
-
-- [Audit logs reference](/admin/monitor-comply/audit-logs/reference): every field, filter, and event type.
-- [Workflows audit logs](/admin/monitor-comply/audit-logs/workflows): the entries for executions, schedules, and workers.
-- [Managed deployments](/studio/deployments/managed/workflows): deploy and operate a workflow worker.
-- [Service accounts](/admin/identity-access/service-accounts): the identity each deployment runs under.
+### Next steps

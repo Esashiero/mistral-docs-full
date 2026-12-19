@@ -1,20 +1,24 @@
 # Data redaction
 
+Source: /studio/observability/traces/data-redaction
+
+> How client-side redaction scrubs secrets and personally identifiable information from spans before they leave your environment.
+
 Spans capture the input and output of each operation, including prompts, responses, and tool call arguments and results. This data can contain secrets or personally identifiable information (PII). To limit what leaves your environment, Mistral applies **client-side redaction**: spans are scrubbed on the machine that produces them, before they are exported to Mistral.
 
-Redaction is **on by default** across Mistral products and SDKs. It is best-effort and based on regular expressions, so it removes the patterns it recognizes while keeping the structure of your spans intact. The one exception is when you run your own OpenTelemetry pipeline, where you opt in explicitly: see the **Custom (OTEL)** tab in [Configure redaction](#configure).
+Redaction is **on by default** across Mistral products and SDKs. It is best-effort and based on regular expressions, so it removes the patterns it recognizes while keeping the structure of your spans intact. The one exception is when you run your own OpenTelemetry pipeline, where you opt in explicitly: see the **Custom (OTEL)** tab in [Configure redaction](#configure-redaction).
 
-:::warning
-Redaction is a safety net, not a guarantee. The default policy targets common secret and PII patterns, but it can miss free-form PII or secrets that do not match a known pattern. Do not rely on it as the only control for highly sensitive data.
-:::
+> **Warning:**
+>
+> Redaction is a safety net, not a guarantee. The default policy targets common secret and PII patterns, but it can miss free-form PII or secrets that do not match a known pattern. Do not rely on it as the only control for highly sensitive data.
 
-## How redaction works
+### How redaction works
 
 Redaction runs at the OpenTelemetry exporter level, so it applies to every span regardless of how the span was created. Each span attribute is inspected and rewritten according to the active policy before the span is sent. The original, unredacted span never leaves the process.
 
 Because it runs on the client, redaction adds no extra round trip and keeps sensitive data off the network entirely.
 
-## Redaction policies
+### Redaction policies
 
 Every surface exposes the same three modes. The SDKs additionally let you supply your own policy.
 
@@ -25,7 +29,7 @@ Every surface exposes the same three modes. The SDKs additionally let you supply
 | `none`             | No redaction. Spans are exported as captured.                                                                                                                                   | Full fidelity. Use only in trusted environments.                                                |
 | Custom (SDKs only) | Supply your own policy or a per-attribute callback that decides how each value is masked.                                                                                       | Full control. You own the logic.                                                                |
 
-## Redaction by source
+### Redaction by source
 
 | Source                   | Default | Configurable                                                         |
 | ------------------------ | ------- | -------------------------------------------------------------------- |
@@ -36,10 +40,9 @@ Every surface exposes the same three modes. The SDKs additionally let you supply
 | Managed Agents           | On      | Fully (including a custom policy on the agent)                       |
 | Custom (OTEL)            | Off     | Fully (including a custom callback policy)                           |
 
-## Configure redaction
+### Configure redaction
 
-<ExplorerTabs id="configure-redaction">
-  <ExplorerTab value="python" label="Mistral SDK (Python)">
+**Mistral SDK (Python)**
 
 Redaction is on by default in dedicated mode. Pass the `redaction` argument to change it:
 
@@ -61,14 +64,13 @@ configure_telemetry(                                               # custom per-
 )
 ```
 
-:::info
-If you point the SDK at your own OpenTelemetry setup instead of letting it manage tracing, the SDK no longer owns the exporter and the `redaction` argument has no effect. Redact in your own pipeline instead (see the **Custom (OTEL)** tab).
-:::
+> **Info:**
+>
+> If you point the SDK at your own OpenTelemetry setup instead of letting it manage tracing, the SDK no longer owns the exporter and the `redaction` argument has no effect. Redact in your own pipeline instead (see the **Custom (OTEL)** tab).
 
 For more detail, see the [redaction section of the SDK README](https://github.com/mistralai/client-python#redaction) and the [observability examples](https://github.com/mistralai/client-python/tree/main/examples/mistral/observability).
 
-  </ExplorerTab>
-  <ExplorerTab value="typescript" label="Mistral SDK (TypeScript)">
+**Mistral SDK (TypeScript)**
 
 Redaction is on by default in dedicated mode. Pass the `redaction` option to change it:
 
@@ -90,14 +92,13 @@ await configureTelemetry(client, "dedicated", {
 });
 ```
 
-:::info
-If you point the SDK at your own OpenTelemetry setup instead of letting it manage tracing, the SDK no longer owns the exporter and the `redaction` option has no effect. Redact in your own pipeline instead (see the **Custom (OTEL)** tab).
-:::
+> **Info:**
+>
+> If you point the SDK at your own OpenTelemetry setup instead of letting it manage tracing, the SDK no longer owns the exporter and the `redaction` option has no effect. Redact in your own pipeline instead (see the **Custom (OTEL)** tab).
 
 For more detail, see the [redaction section of the SDK README](https://github.com/mistralai/client-ts#redaction) and the [observability examples](https://github.com/mistralai/client-ts/tree/main/examples/src/observability).
 
-  </ExplorerTab>
-  <ExplorerTab value="workflows" label="Workflows">
+**Workflows**
 
 Set the `OTEL_REDACTION` environment variable on the Workflows worker:
 
@@ -109,13 +110,11 @@ Redaction applies to every span before OTLP export.
 
 On workers you run yourself, set this variable directly. On Mistral-hosted workers the default policy is applied for you and is not configurable, except in dedicated deployments where the level is set for the whole deployment.
 
-  </ExplorerTab>
-  <ExplorerTab value="vibe-work" label="Vibe Work">
+**Vibe Work**
 
 Vibe Work traces are redacted with the default policy before they leave Mistral's infrastructure. In Mistral's hosted service this is managed for you and is not configurable. In a dedicated deployment, the redaction level is set for the whole deployment.
 
-  </ExplorerTab>
-  <ExplorerTab value="managed-agents" label="Managed Agents">
+**Managed Agents**
 
 Set the `AGENTS_SDK_STUDIO_TRACING_REDACTION` environment variable on the Agents SDK worker. A managed deploy doesn't read your shell, so set it with `ENV` in the Dockerfile:
 
@@ -134,10 +133,8 @@ from mistralai.agents import agents, redaction
 
 TICKET_ID = re.compile(r"\bACME-\d+\b")
 
-
 def drop_tool_results(key, value):
     return None if key == "gen_ai.tool.call.result" else value
-
 
 agent = agents.Agent(
     model="mistral-large-4",
@@ -151,12 +148,11 @@ agent = agents.Agent(
 
 A function receives messages, tool arguments, and tool results as dictionaries and lists. To rewrite the text inside them, wrap it in `redaction.CallbackRedactionPolicy(..., recursive=True)`. Pass `redaction=[]` to turn redaction off.
 
-:::warning
-**Keep policies fast and self-contained.** Policies run in the agent loop as each span is recorded. A slow policy blocks the turn, and one that reads files or calls a service can be refused, which drops the value.
-:::
+> **Warning:**
+>
+> **Keep policies fast and self-contained.** Policies run in the agent loop as each span is recorded. A slow policy blocks the turn, and one that reads files or calls a service can be refused, which drops the value.
 
-  </ExplorerTab>
-  <ExplorerTab value="custom" label="Custom (OTEL)">
+**Custom (OTEL)**
 
 If you own the OpenTelemetry pipeline, redaction is not applied automatically. Wrap your span exporter with `RedactingSpanExporter` from the Mistral SDK to redact spans before they are exported:
 
@@ -175,26 +171,3 @@ processor = BatchSpanProcessor(RedactingSpanExporter(exporter, default_redaction
 ```
 
 The TypeScript SDK exposes the same `RedactingSpanExporter` from `@mistralai/mistralai/extra/observability`.
-
-  </ExplorerTab>
-</ExplorerTabs>
-
-## FAQ
-
-<Faq>
-  <FaqItem question="Is redaction on by default?">
-    Yes, everywhere Mistral controls the export pipeline: the SDKs in dedicated mode, Workflows,
-    Vibe Work and Managed Agents. If you run your own OpenTelemetry pipeline, wrap your exporter
-    with `RedactingSpanExporter` to enable it.
-  </FaqItem>
-  <FaqItem question="Does redaction guarantee no sensitive data is exported?">
-    No. Redaction is best-effort and pattern-based. It removes what it recognizes while preserving
-    observability value, but it can miss free-form PII or secrets that do not match a known pattern.
-    Use `strict` mode or a custom policy for stronger guarantees, and apply additional controls to
-    highly sensitive data.
-  </FaqItem>
-  <FaqItem question="Does redaction affect performance?">
-    It runs at the exporter level, outside the request hot path, so the impact on your application
-    is negligible.
-  </FaqItem>
-</Faq>

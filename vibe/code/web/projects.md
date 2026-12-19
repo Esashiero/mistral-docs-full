@@ -1,8 +1,12 @@
 # Projects
 
+Source: /vibe/code/web/projects
+
+> Create a Vibe Code Web project from GitHub repositories of one owner, start and manage its sessions, and edit or delete the project.
+
 A **project** is the workspace Vibe Code Web organizes everything around: one or more GitHub repositories, the sessions you run against them, and the history of past runs. This page covers how to create, manage, and delete projects.
 
-## Create a project
+### Create a project
 
 Projects live in the Vibe Code Web left sidebar. To create one:
 
@@ -14,11 +18,11 @@ Projects live in the Vibe Code Web left sidebar. To create one:
 
 The project is added to your sidebar and ready to run sessions.
 
-:::note
-To work on repositories from another GitHub owner, create a separate project. See [GitHub repositories and permissions](/vibe/code/web/github-repositories-permissions) for the single-owner constraint.
-:::
+> **Note:**
+>
+> To work on repositories from another GitHub owner, create a separate project. See [GitHub repositories and permissions](/vibe/code/web/github-repositories-permissions) for the single-owner constraint.
 
-## Start a session in a project
+### Start a session in a project
 
 Open a project from the sidebar to see its sessions and start a new one. To start a session:
 
@@ -27,18 +31,18 @@ Open a project from the sidebar to see its sessions and start a new one. To star
 
 All sessions started in the project are listed under it in the sidebar, like a chat history. The sidebar shows all sessions; selecting a project shows the sessions for that project. You can reopen a past session at any time to inspect commands, file changes, branch, and pull request.
 
-## Manage sessions
+### Manage sessions
 
 From a project view, you can:
 
 - **Reopen a past session** to inspect its activity stream, file changes, branch, and pull request. Past sessions are read-only: once the sandbox is deprovisioned, the session cannot be resumed or woken up. To continue, start a new session.
 - **Delete a session** to remove it from Vibe Code Web's session history. Active sessions cannot be deleted: wait for the session to end first.
 
-:::warning
-**Deletion is permanent and cannot be undone.** Deleting a session removes Vibe Code Web session history only. GitHub branches, commits, and pull requests the session produced stay in your repository.
-:::
+> **Warning:**
+>
+> **Deletion is permanent and cannot be undone.** Deleting a session removes Vibe Code Web session history only. GitHub branches, commits, and pull requests the session produced stay in your repository.
 
-## Edit project details
+### Edit project details
 
 Click **View project details** to open the project settings. From there, you can:
 
@@ -46,22 +50,16 @@ Click **View project details** to open the project settings. From there, you can
 - **Detach** a linked repository.
 - **Add another repository** from the same GitHub owner.
 
-:::info
-Changes apply to **new sessions only**. Sessions already running keep their original repository scope.
-:::
+> **Info:**
+>
+> Changes apply to **new sessions only**. Sessions already running keep their original repository scope.
 
-## Delete a project
+### Delete a project
 
 To delete a project, open **View project details** and scroll to the **Danger zone**. Type the **full project name** to confirm, then click delete. A project with active sessions cannot be deleted: wait for sessions to end first.
 
-:::warning
-**Deletion is permanent and cannot be undone.** The Vibe Code Web project and all its session history are removed. GitHub branches, commits, pull requests, and the repositories themselves stay untouched in GitHub.
-:::
+> **Warning:**
+>
+> **Deletion is permanent and cannot be undone.** The Vibe Code Web project and all its session history are removed. GitHub branches, commits, pull requests, and the repositories themselves stay untouched in GitHub.
 
-## Next steps
-
-<UsefullLinkContainer>
-  <LinkCard href="/vibe/code/web/sessions" title="Sessions" description="Lifecycle, agent loop, branch and PR output." />
-  <LinkCard href="/vibe/code/web/github-repositories-permissions" title="GitHub repositories and permissions" description="App tokens, attribution, and the single-owner constraint." />
-  <LinkCard href="/vibe/code/web/limits-and-lifecycle" title="Limits and lifecycle" description="Session lifecycle, end states, and persistence." />
-</UsefullLinkContainer>
+### Next steps

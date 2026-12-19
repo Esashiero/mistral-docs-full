@@ -1,8 +1,12 @@
 # Basic operations
 
-This page covers the main Search Index operations: define fields, create an index, ingest and query documents, update the schema, and delete data. The Python examples use the `cookbook_docs` schema from [Custom fields](#custom-fields). The toolkit is async, so run them inside an `async` function. The REST examples use a separate `support_articles` index. For a complete runnable script, see the [quickstart](/studio/search/search-index/quickstarts/create-and-query-an-index).
+Source: /studio/search/search-index/basic-operations
 
-## Custom fields
+> Create, populate, query, update, and delete a Search Index.
+
+This page covers the main Search Index operations: define fields, create an index, ingest and query documents, update the schema, and delete data. The Python examples use the `cookbook_docs` schema from [Custom fields](#custom-fields). The toolkit is async, so run them inside an `async` function. The REST examples use a separate `support_articles` index. For a complete runnable script, see the [quickstart](/studio/search/search-index/quickstarts).
+
+### Custom fields
 
 Every field a `Document` or `DocumentChunk` subclass adds to the base models becomes a typed column on the index. Document fields describe a whole source document; chunk fields describe one retrievable passage. The backing table is flat, so document fields are copied onto every chunk row, and a single filter can combine document fields (such as `category`) and chunk fields (such as `page`).
 
@@ -60,7 +64,7 @@ Things to know about custom fields:
 - **Schemas evolve additively.** `MistralSearchIndexService.update_index` can add optional fields or turn on `indexed` for an existing field. Removing or retyping a field, moving it between document and chunk scope, un-indexing it, or adding a required one is refused with a `422`. To make one of these changes, recreate the index. An index created before custom fields existed has none of them: recreate it and re-ingest.
 - **`PUT` replaces the schema.** Over REST, send the whole schema on every update, not only the changed fields.
 
-## System fields
+### System fields
 
 The canonical `Document` / `DocumentChunk` fields map onto the index's own fields:
 
@@ -78,13 +82,13 @@ The canonical `Document` / `DocumentChunk` fields map onto the index's own field
 | chunk | `parent_ref` | `DocumentChunk.parent_ref` | Optional. |
 | chunk | `metadata` | `DocumentChunk.metadata` | Defaults to `{}`. |
 
-## Create an index
+### Create an index
 
 `MistralSearchIndexService` manages the index lifecycle, and its `get_search_index` method returns a `MistralSearchIndex` for document and query operations. The same API is available in the `mistralai` SDK under `client.beta.context.search_indexes`.
 
-:::note
-To create an index, you need the workspace `create_search_indexes` permission. Without it, or when the organization reaches its index limit, the request returns `403`. The creator becomes the index owner, with the `see`, `query`, `ingest`, `modify`, and `delete` permissions on it. If you don't have a permission on an existing index, the API returns `404`, not `403`.
-:::
+> **Note:**
+>
+> To create an index, you need the workspace `create_search_indexes` permission. Without it, or when the organization reaches its index limit, the request returns `403`. The creator becomes the index owner, with the `see`, `query`, `ingest`, `modify`, and `delete` permissions on it. If you don't have a permission on an existing index, the API returns `404`, not `403`.
 
 With the toolkit, derive the schema from your document type and wait for provisioning:
 
@@ -143,7 +147,7 @@ The following table lists the lifecycle, document, and search endpoints:
 
 Create, update, and delete are asynchronous and return `202`. Deletion moves the index to `deleting`; the name stays reserved until it completes, and only then can you recreate it. Every document and query call on an index that is not `ready` returns `409`.
 
-## Ingest documents
+### Ingest documents
 
 Ingestion doesn't compute embeddings: every chunk carries its own, and the toolkit raises an error before it sends a chunk without one. A document's `source_id` is its identity. If you ingest the same `source_id` again, the new version replaces the document: its chunks are deleted and the new ones inserted in one transaction. In a toolkit ingestion pipeline, `source_id` defaults to the file path or name, so ingesting the same file again updates it instead of adding a copy.
 
@@ -228,7 +232,7 @@ index = await service.get_search_index("cookbook_docs")
 await index.index_document(article)
 ```
 
-## Query an index
+### Query an index
 
 Query with `POST /v1/context/search-indexes/{index_name}/search`, or from Python with `MistralSearchIndex.retrieve`, which takes the retriever query DSL:
 
@@ -285,11 +289,11 @@ curl -X POST https://api.mistral.ai/v1/context/search-indexes/support_articles/s
 
 Each result is a `SearchResult` whose `chunk` carries the document-scope fields alongside the chunk fields. Embeddings are never returned. A higher `score` is better: `1 - distance` for `cosine`, `-distance` for `l2` and `inner_product`, a keyword relevance score for `KeywordRetriever`, and the fused RRF score for `RRFRetriever`. `distance` is the raw vector distance, or `None` for keyword and RRF results.
 
-## Navigate, read, and grep
+### Navigate, read, and grep
 
 A search index is also a navigable index: `navigate`, `read`, `grep`, and `get_chunk` walk a source document in reading order instead of by relevance. These are the same primitives behind [Agentic Search](/studio/search/agentic-search), and they are exposed on the index endpoints (`POST .../navigate`, `POST .../read`, `POST .../grep`, `GET .../chunks/{chunk_id}`).
 
-## Update the schema
+### Update the schema
 
 Declare the expanded schema and call `update_index`. Schema updates are additive: keep existing fields. Wait for the index to return to `READY` before relying on the added fields.
 
@@ -305,7 +309,7 @@ updated_schema = MistralSearchIndexCollectionSchema.from_document_type(
 await service.update_index(updated_schema)
 ```
 
-## Delete documents
+### Delete documents
 
 To delete a document and its chunks, pass its document ID, not its source ID. You can't undo a deletion, but you can ingest the document again.
 
@@ -315,11 +319,11 @@ await index.delete_document(article.id)
 
 If no document matches the ID, `delete_document` raises `DocumentNotFoundError`. Over REST, `DELETE /v1/context/search-indexes/{index_name}/documents` takes up to 100 `document_ids` and returns the IDs it deleted, plus the IDs it didn't find in `missing`.
 
-## Delete an index
+### Delete an index
 
-:::warning
-Deleting an index removes all its documents and chunks, and you can't undo it. Check the index name before you call `delete_index`.
-:::
+> **Warning:**
+>
+> Deleting an index removes all its documents and chunks, and you can't undo it. Check the index name before you call `delete_index`.
 
 Deletion is asynchronous: the index moves to `DELETING`, then requests for it return `404`.
 

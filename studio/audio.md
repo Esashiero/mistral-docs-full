@@ -1,0 +1,454 @@
+# Voice
+
+Source: /studio/audio
+
+> Transcribe speech, generate expressive voices, and build real-time voice agents with Mistral's Voxtral audio models.
+
+Mistral audio covers three jobs: turning speech into text, turning text into speech, and running both in live conversations. Voxtral 3 models transcribe recorded files and live streams, with speaker labels, timestamps, and custom vocabulary. They generate speech with preset or cloned voices, which you direct with emotion and pace tags. You can also send audio to a chat model to summarize or question a recording, and build voice agents that answer callers in real time.
+
+This section is for developers who integrate audio through the API and SDKs, and for product teams who evaluate what Voxtral can do.
+
+> **Tip:**
+>
+> Not a developer? Dictate prompts and talk with Work in [Voice mode](/vibe/work/web/voice-mode), or analyze a recording by uploading it to a chat, with no code to write.
+
+> **Info:**
+>
+> The audio docs cover Voxtral 3. If your code still calls Voxtral 2 models, [Migrate from Voxtral 2](/studio/audio/migrate-from-voxtral-2) lists what to change.
+
+### Get started
+
+#### 1. Create an API key
+
+Every request needs an API key from AI Studio.
+
+1. Select `Create new key`, give the key a name, and set an expiration date.
+2. Copy the key. It appears only once.
+3. Store the key in the `MISTRAL_API_KEY` environment variable, where the examples read it:
+
+```bash
+export MISTRAL_API_KEY="your-api-key"
+```
+
+> **Info:**
+>
+> For screenshots and every key option, see [Create your first API key](/getting-started/quickstarts/studio/activate-and-generate-api-key). If your organization manages keys centrally, see [API keys](/admin/identity-access/api-keys) in the Admin docs.
+
+#### 2. Install the SDK
+
+The curl examples need no installation. For Python or TypeScript, install the Mistral SDK:
+
+**python**
+
+```bash
+pip install "mistralai[realtime]"
+```
+
+**typescript**
+
+```bash
+npm install @mistralai/mistralai
+```
+
+The `realtime` extra adds the WebSocket client for realtime transcription.
+
+#### 3. Run your first call
+
+**Transcribe a file**
+
+Send a recorded file and get its transcript back. Download the <a href="/audio/obama.mp3" download className="text-primary-soft hover:text-primary">sample recording</a> first, or fetch it from the command line:
+
+```bash
+curl -O https://docs.mistral.ai/audio/obama.mp3
+```
+
+**curl**
+
+```bash
+curl https://api.mistral.ai/v1/audio/transcriptions \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
+  -F model=voxtral-mini-transcribe-3 \
+  -F file=@obama.mp3
+```
+
+**python**
+
+```python
+import os
+
+from mistralai.client import Mistral
+
+client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+
+with open("obama.mp3", "rb") as audio:
+    transcription = client.audio.transcriptions.complete(
+        model="voxtral-mini-transcribe-3",
+        file={"file_name": "obama.mp3", "content": audio},
+    )
+
+print(transcription.text)
+```
+
+**typescript**
+
+```typescript
+import { readFileSync } from 'node:fs'
+
+import { Mistral } from '@mistralai/mistralai'
+
+const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY })
+
+const transcription = await client.audio.transcriptions.complete({
+  model: 'voxtral-mini-transcribe-3',
+  file: { fileName: 'obama.mp3', content: readFileSync('obama.mp3') },
+})
+
+console.log(transcription.text)
+```
+
+> **Tip:**
+>
+> This example runs on [Voxtral Mini Transcribe 3](#meet-the-models). To check the full response and see what to try next, follow [Quickstart: transcribe an audio file](/studio/audio/speech-to-text/quickstarts/transcribe-a-file).
+
+**Transcribe in realtime**
+
+Stream audio as it's recorded and print the transcript while the speaker talks. The examples stream a WAV file at real-time pace to stand in for a live source. Realtime transcription runs over a WebSocket, so there's no curl example. Download the <a href="/audio/chat.wav" download className="text-primary-soft hover:text-primary">sample recording</a> first, or fetch it from the command line:
+
+```bash
+curl -O https://docs.mistral.ai/audio/chat.wav
+```
+
+**python**
+
+```python
+import asyncio
+import os
+import wave
+
+from mistralai.client import Mistral
+from mistralai.client.models import (
+    AudioFormat,
+    RealtimeTranscriptionError,
+    TranscriptionStreamDone,
+    TranscriptionStreamTextDelta,
+)
+
+AUDIO_FILE = "chat.wav"  # 16-bit mono PCM WAV
+
+async def read_chunks(path):
+    with wave.open(path, "rb") as wav:
+        while chunk := wav.readframes(wav.getframerate() // 10):
+            yield chunk
+            await asyncio.sleep(0.1)  # send 100 ms of audio every 100 ms, like a live source
+
+async def main():
+    with wave.open(AUDIO_FILE, "rb") as wav:
+        sample_rate = wav.getframerate()
+
+    client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+    async for event in client.audio.realtime.transcribe_stream(
+        read_chunks(AUDIO_FILE),
+        model="voxtral-mini-transcribe-realtime-3",
+        audio_format=AudioFormat(encoding="pcm_s16le", sample_rate=sample_rate),
+    ):
+        if isinstance(event, TranscriptionStreamTextDelta):
+            print(event.text, end="", flush=True)
+        elif isinstance(event, TranscriptionStreamDone):
+            print(f"\n\nFinal transcript: {event.text}")
+        elif isinstance(event, RealtimeTranscriptionError):
+            print(f"\nError: {event.error.message}")
+
+asyncio.run(main())
+```
+
+**typescript**
+
+```typescript
+import { readFileSync } from 'node:fs'
+import { setTimeout as sleep } from 'node:timers/promises'
+
+import { AudioEncoding, RealtimeTranscription } from '@mistralai/mistralai/extra/realtime'
+
+const wav = readFileSync('chat.wav') // 16-bit mono PCM WAV
+const sampleRate = wav.readUInt32LE(24)
+const pcm = wav.subarray(wav.indexOf('data') + 8)
+
+async function* readChunks() {
+  const chunkSize = (sampleRate / 10) * 2 // 100 ms of 16-bit audio
+  for (let i = 0; i < pcm.length; i += chunkSize) {
+    yield pcm.subarray(i, i + chunkSize)
+    await sleep(100) // send 100 ms of audio every 100 ms, like a live source
+  }
+}
+
+const client = new RealtimeTranscription({ apiKey: process.env.MISTRAL_API_KEY })
+
+for await (const event of client.transcribeStream(readChunks(), 'voxtral-mini-transcribe-realtime-3', {
+  audioFormat: { encoding: AudioEncoding.PcmS16le, sampleRate },
+})) {
+  if (event.type === 'transcription.text.delta') {
+    process.stdout.write(event.text)
+  } else if (event.type === 'transcription.done') {
+    console.log(`\n\nFinal transcript: ${event.text}`)
+  } else if (event.type === 'error') {
+    console.error(`\nError: ${JSON.stringify(event.error.message)}`)
+  }
+}
+```
+
+> **Tip:**
+>
+> This example runs on [Voxtral Mini Transcribe Realtime 3](#meet-the-models). To see every event the session sends and what to try next, follow [Quickstart: transcribe in realtime](/studio/audio/speech-to-text/quickstarts/transcribe-in-realtime).
+
+**Generate speech**
+
+Send text and save the generated speech as a WAV file.
+
+**curl**
+
+```bash
+curl -s https://api.mistral.ai/v1/audio/speech \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "voxtral-mini-tts-3-0",
+    "input": "Hello! This is Voxtral, Mistral'\''s text-to-speech model.",
+    "voice_id": "gb_jane_neutral",
+    "response_format": "wav"
+  }' | jq -r '.audio_data' | base64 --decode > hello.wav
+```
+
+**python**
+
+```python
+import base64
+import os
+from pathlib import Path
+
+from mistralai.client import Mistral
+
+client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+
+response = client.audio.speech.complete(
+    model="voxtral-mini-tts-3-0",
+    input="Hello! This is Voxtral, Mistral's text-to-speech model.",
+    voice_id="gb_jane_neutral",
+    response_format="wav",
+)
+
+output = Path("hello.wav")
+output.write_bytes(base64.b64decode(response.audio_data))
+print(f"Saved {output.resolve()}")
+```
+
+**typescript**
+
+```typescript
+import { writeFileSync } from 'node:fs'
+
+import { Mistral } from '@mistralai/mistralai'
+
+const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY })
+
+const response = await client.audio.speech.complete({
+  model: 'voxtral-mini-tts-3-0',
+  input: "Hello! This is Voxtral, Mistral's text-to-speech model.",
+  voiceId: 'gb_jane_neutral',
+  responseFormat: 'wav',
+})
+
+writeFileSync('hello.wav', Buffer.from(response.audioData, 'base64'))
+console.log('Saved hello.wav')
+```
+
+The curl example uses `jq` to extract the audio from the JSON response. Every example uses the voice. To choose another voice, see [Voices](/studio/audio/text-to-speech/voices).
+
+> **Tip:**
+>
+> This example runs on [Voxtral TTS 3](#meet-the-models). To play the result and try other voices, follow [Quickstart: generate speech](/studio/audio/text-to-speech/quickstarts).
+
+**Build a voice agent**
+
+Talk with an agent through your microphone and speakers: it listens, answers with a model, and speaks back with a voice.
+
+Install the SDK and the native audio tools its default audio interface uses:
+
+**python**
+
+```bash
+brew install portaudio  # Linux: sudo apt install libportaudio2 portaudio19-dev
+pip install "mistralai-voice-agents[default-audio]"
+```
+
+**typescript**
+
+```bash
+brew install sox ffmpeg  # Linux: sudo apt install sox ffmpeg
+npm install @mistralai/voice-agents
+```
+
+**python**
+
+```python
+import asyncio
+import os
+
+from mistralai.voice.agents import MistralVoiceAgent
+from mistralai.voice.agents.audio import DefaultAudioInterface
+from mistralai.voice.agents.models import (
+    AudioLLMConfig,
+    AudioTTSConfig,
+    TranscriptEvent,
+)
+
+async def main() -> None:
+    client = MistralVoiceAgent(api_key=os.environ["MISTRAL_API_KEY"])
+
+    session = await client.connect(
+        llm=AudioLLMConfig(model="mistral-small-latest"),
+        tts=AudioTTSConfig(voice_id="fr_marie_neutral"),
+        instructions="You are a helpful voice assistant.",
+        audio_interface=DefaultAudioInterface(),
+    )
+
+    def on_transcript(event: TranscriptEvent) -> None:
+        print(f"{event.role}: {event.content}")
+
+    session.on("transcript", on_transcript)
+
+    print("Voice agent connected. Press Ctrl+C to stop.")
+    try:
+        await session.wait()
+    finally:
+        await session.close()
+
+asyncio.run(main())
+```
+
+**typescript**
+
+```typescript
+import { MistralVoiceAgent } from '@mistralai/voice-agents'
+import { DefaultAudioInterface } from '@mistralai/voice-agents/audio/node'
+
+import type { TranscriptEvent } from '@mistralai/voice-agents/types'
+
+const client = new MistralVoiceAgent({ apiKey: process.env.MISTRAL_API_KEY! })
+
+const session = await client.connect({
+  llm: { model: 'mistral-small-latest' },
+  tts: { voiceId: 'fr_marie_neutral' },
+  instructions: 'You are a helpful voice assistant.',
+  audioInterface: new DefaultAudioInterface(),
+})
+
+session.on('transcript', (event: TranscriptEvent) => {
+  console.log(`${event.role}: ${event.content}`)
+})
+
+console.log('Voice agent connected. Press Ctrl+C to stop.')
+try {
+  await session.wait()
+} finally {
+  await session.close()
+}
+```
+
+> **Tip:**
+>
+> This example answers with Mistral Small and speaks with the `fr_marie_neutral` voice. A LiveKit warning about a closed data channel can appear when the session opens or closes: it's harmless. To save the agent, add tools, and handle interruptions, follow [Quickstart: build a voice agent](/studio/audio/voice-agents/quickstarts).
+
+**Ask about audio**
+
+Send a recording to a chat model with a question, and get a text answer. Download the <a href="/audio/bcn_weather.mp3" download className="text-primary-soft hover:text-primary">sample recording</a> first, or fetch it from the command line:
+
+```bash
+curl -O https://docs.mistral.ai/audio/bcn_weather.mp3
+```
+
+**curl**
+
+```bash
+AUDIO_B64=$(base64 < bcn_weather.mp3 | tr -d '\n')
+
+curl https://api.mistral.ai/v1/chat/completions \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d @- <<JSON
+{
+  "model": "voxtral-small-transcribe-3",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {"type": "input_audio", "input_audio": "$AUDIO_B64"},
+        {"type": "text", "text": "What temperature is expected today, and how does it compare with yesterday?"}
+      ]
+    }
+  ]
+}
+JSON
+```
+
+**python**
+
+```python
+import base64
+import os
+
+from mistralai.client import Mistral
+
+client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+
+with open("bcn_weather.mp3", "rb") as f:
+    audio_base64 = base64.b64encode(f.read()).decode()
+
+response = client.chat.complete(
+    model="voxtral-small-transcribe-3",
+    messages=[
+        {
+            "role": "user",
+            "content": [
+                {"type": "input_audio", "input_audio": audio_base64},
+                {
+                    "type": "text",
+                    "text": "What temperature is expected today, and how does it compare with yesterday?",
+                },
+            ],
+        }
+    ],
+)
+
+print(response.choices[0].message.content)
+```
+
+> **Tip:**
+>
+> To summarize a call, translate a recording, or extract action items with function calling, see [Audio in chat completions](/studio/audio/audio-in-chat).
+
+### Meet the models
+
+Voxtral 3 has four models: three turn speech into text, and one turns text into speech, offline or in realtime.
+
+#### Speech to text
+
+#### Text to speech
+
+To choose, start from what you need to do:
+
+| Model                                                                       | Use it to                                                                                             | Key numbers                                                       |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Voxtral Mini Transcribe 3 (`voxtral-mini-transcribe-3-0`)                   | Transcribe recorded files, with speaker labels, segment timestamps, and custom vocabulary             | 65,536-token context, shared by the audio and the vocabulary list |
+| Voxtral Mini Transcribe Realtime 3 (`voxtral-mini-transcribe-realtime-3-0`) | Transcribe live audio for captions and voice agents, with turn detection                              | Streaming delay from 80 to 1,200 ms, or 2,400 ms, set per session |
+| Voxtral Small Transcribe 3 (`voxtral-small-transcribe-3-0`)                 | Transcribe recorded files at higher quality                                                           | Transcription only at launch                                      |
+| Voxtral TTS 3 (`voxtral-mini-tts-3-0`)                                      | Generate speech from text with preset or cloned voices, offline or in realtime for live conversations | 5 output formats, WAV at 24 kHz; 34 emotion tags and 2 pace tags  |
+
+To compare modes, options, and features in detail, see [Speech to Text](/studio/audio/speech-to-text) and [Text to Speech](/studio/audio/text-to-speech).
+
+### Understand the concepts
+
+Before you tune options or design a voice product, read how each part of the audio stack works and what each choice trades off.
+
+### What you can build
+
+Pick the scenario closest to your product. Each guide combines several capabilities into one result and links to the article behind every step.

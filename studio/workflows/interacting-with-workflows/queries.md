@@ -1,17 +1,20 @@
 # Queries
 
+Source: /studio/workflows/interacting-with-workflows/queries
+
+> Expose query handlers that let external systems read the current state of a running workflow synchronously, without modifying it.
+
 Queries allow external systems to read the current state of a running workflow synchronously.
 
-## Key characteristics
+### Key characteristics
 
 Queries use synchronous communication and are read-only — they should not modify workflow state. They can be called at any time during execution but must return quickly, making them unsuitable for long-running operations.
 
-## Exposing queries
+### Exposing queries
 
 The workflow below tracks its own progress as it runs. The `get_status` query handler reads that state and returns it immediately to the caller — without interrupting or modifying the running workflow.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import mistralai.workflows as workflows
@@ -38,17 +41,13 @@ class ProcessingWorkflow:
         self.completed = True
 ```
 
-  </TabItem>
-</Tabs>
-
-## Input validation
+### Input validation
 
 Query handlers can accept parameters just like any other handler, and the SDK validates the payload before invoking the handler. Queries validate incoming payloads against their declared parameters. Incoming data is checked against the expected types, and any extra fields not declared in the handler signature are rejected. Validation failures return HTTP 422 (Unprocessable Entity) with a descriptive error message.
 
 For complex input structures, use Pydantic models. This lets you pass structured parameters to a query handler while keeping full type safety:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import pydantic
@@ -64,15 +63,11 @@ def get_status(self, req: StatusRequest) -> dict:
     return result
 ```
 
-  </TabItem>
-</Tabs>
-
-## Sending a query
+### Sending a query
 
 Once your workflow is running, you can query its state at any time from the outside using the SDK or the API.
 
-<Tabs>
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 from mistralai.client import Mistral
@@ -86,8 +81,7 @@ result = client.workflows.executions.query_workflow_execution(
 print(result.model_dump_json(indent=2))
 ```
 
-  </TabItem>
-  <TabItem value="api" label="curl">
+**curl**
 
 ```bash
 curl -X POST https://api.mistral.ai/v1/workflows/executions/{execution_id}/queries \
@@ -96,8 +90,7 @@ curl -X POST https://api.mistral.ai/v1/workflows/executions/{execution_id}/queri
   -d '{"name": "get_status"}'
 ```
 
-  </TabItem>
-  <TabItem value="output" label="Output">
+**Output**
 
 ```json
 {
@@ -106,10 +99,7 @@ curl -X POST https://api.mistral.ai/v1/workflows/executions/{execution_id}/queri
 }
 ```
 
-  </TabItem>
-</Tabs>
-
-## Comparison
+### Comparison
 
 | Feature | Communication Type | Modifies State | Returns Value | Can Execute Activities |
 | ------- | ------------------ | -------------- | ------------- | ---------------------- |

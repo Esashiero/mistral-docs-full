@@ -1,14 +1,18 @@
 # Knowledge
 
+Source: /vibe/work/web/knowledge
+
+> How Knowledge saves context from your conversations so Vibe can recall it later, and how to manage, turn off, or control it.
+
 Knowledge saves **what matters from your conversations** so Vibe can recall it later. Instead of restating your preferences, projects, and context at the start of every chat, you explain once and Knowledge **carries that context forward**.
 
 Less repetition means **more relevant responses and more productive conversations**. Knowledge also surfaces saved information when you search for a specific detail, so you can find a fact or preference without scrolling back through old conversations.
 
-:::info
-Knowledge is the successor to [Memories](/vibe/chat-legacy/memories) and is available only in Vibe Work. If you used Memories in Chat, your memories migrate into Knowledge as a knowledge topic. Chat Memories remain available until the migration completes.
-:::
+> **Info:**
+>
+> Knowledge is the successor to [Memories](/vibe/chat-legacy/memories) and is available only in Vibe Work. If you used Memories in Chat, your memories migrate into Knowledge as a knowledge topic. Chat Memories remain available until the migration completes.
 
-## How it works
+### How it works
 
 Think of Knowledge as a self-organized notepad: it saves what you explicitly ask it to save, and picks up recurring information from your conversations as a second mode. Two mechanisms decide what gets stored.
 
@@ -19,11 +23,11 @@ As you chat, Vibe reviews your knowledge at each turn in a conversation and deci
 
 You can see when this happens. Vibe displays a **read** pill when it consults your knowledge and a **write** pill when it saves a new entry. These pills appear inline in the chat, so you can see when Knowledge is active.
 
-:::info
-Knowledge captures information from your conversations and supports Markdown and text content. You manage everything through the chat interface; there's no separate API for knowledge entries.
-:::
+> **Info:**
+>
+> Knowledge captures information from your conversations and supports Markdown and text content. You manage everything through the chat interface; there's no separate API for knowledge entries.
 
-## Get started
+### Get started
 
 Knowledge is enabled by default. To set it up for the first time, follow these steps:
 
@@ -31,11 +35,11 @@ Knowledge is enabled by default. To set it up for the first time, follow these s
 2. Click `Knowledge`.
 3. Click the `Get Started` button to test it with a first conversation.
 
-:::tip
-After you set it up, Knowledge runs in the background. You don't need to switch it on for each conversation. You can turn it off in your `Privacy` settings or from the `Knowledge` page.
-:::
+> **Tip:**
+>
+> After you set it up, Knowledge runs in the background. You don't need to switch it on for each conversation. You can turn it off in your `Privacy` settings or from the `Knowledge` page.
 
-## Manage your knowledge
+### Manage your knowledge
 
 All your knowledge entries appear in the `Knowledge` section, where you can review and control what's stored. You can also turn on Knowledge and delete all your knowledge from the action button at the top right of the `Knowledge` page, or from `Settings`.
 
@@ -48,15 +52,15 @@ All your knowledge entries appear in the `Knowledge` section, where you can revi
 
 You can also ask Vibe directly in a conversation to remove, correct, or modify any knowledge entry.
 
-## Turn off Knowledge
+### Turn off Knowledge
 
 To turn off Knowledge for your account, click your organization name at the bottom left of the sidebar, then `Privacy`. In the `Personalization` section, deactivate `Knowledge` ("Allow Vibe to automatically save and organize key insights from your chats."). You can also toggle it off from the `Knowledge` page. Your existing knowledge entries stay visible, but they no longer influence responses until you turn the feature back on.
 
-:::caution
-Turning off Knowledge doesn't delete your stored knowledge entries. To remove them, use `Delete all knowledge` before deactivating.
-:::
+> **Warning:**
+>
+> Turning off Knowledge doesn't delete your stored knowledge entries. To remove them, use `Delete all knowledge` before deactivating.
 
-## Privacy and data
+### Privacy and data
 
 Knowledge is designed to give you control over what's stored and how it's used.
 
@@ -71,7 +75,7 @@ Knowledge is designed to give you control over what's stored and how it's used.
 
   When an admin turns it off, Knowledge is unavailable to all members.
 
-## Sensitive data
+### Sensitive data
 
 By default, Knowledge doesn't save sensitive personal information. To let it save some sensitive information about you, such as health details, turn on `Sensitive data in Knowledge`.
 
@@ -93,11 +97,11 @@ When the setting is on, Vibe saves sensitive information about you under the sam
 
 When the setting is off, Vibe doesn't save sensitive information, even if you ask it to. The first time you share sensitive information about yourself in a conversation, Vibe tells you that it wasn't saved and points you to the setting. You can still discuss any topic. The setting only controls what Knowledge stores.
 
-:::info
-Turning off `Sensitive data in Knowledge` doesn't delete knowledge entries already saved. To remove them, ask Vibe in a conversation or delete them from the `Knowledge` page.
-:::
+> **Info:**
+>
+> Turning off `Sensitive data in Knowledge` doesn't delete knowledge entries already saved. To remove them, ask Vibe in a conversation or delete them from the `Knowledge` page.
 
-### Admin controls
+#### Admin controls
 
 Admins can prevent members from turning on `Sensitive data in Knowledge`. When an admin turns it off, the setting stays off for every member that it applies to, and they can't turn it back on. Members can see which admin turned it off.
 
@@ -106,10 +110,6 @@ Admins can prevent members from turning on `Sensitive data in Knowledge`. When a
 
 The organization setting takes precedence over the workspace setting.
 
-## Related features
+### Related features
 
 Knowledge works alongside other sources of context in Work:
-
-- **[Custom instructions](/vibe/work/web/custom-instructions)**: set persistent preferences such as tone, format, and role that apply across every task.
-- **[Projects](/vibe/work/web/projects)**: group conversations and context around a team, customer, or initiative.
-- **[Connectors](/vibe/work/web/connectors)**: let Work read from and act in connected tools such as email, calendar, Slack, and Notion.

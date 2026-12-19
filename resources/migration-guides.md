@@ -1,30 +1,30 @@
 # Migration guides
 
+Source: /resources/migration-guides
+
+> Migrate to Mistral from OpenAI or self-hosted Llama with minimal code changes.
+
 These guides cover the specific code changes needed to switch from another provider to the Mistral API. The Mistral Chat Completions API follows the same request structure as OpenAI, so most migrations involve changing the client import, base URL, and model name. Choose your source platform below to see the exact steps and a working code example.
 
-<ExplorerTabs id="migration-path">
-  <ExplorerTab value="from-openai" label="From OpenAI">
+**From OpenAI**
 
 The Mistral API follows the same Chat Completions structure as the OpenAI API. For most applications, migration requires changing three things: the client import, the initialization call, and the model name.
 
-  </ExplorerTab>
-  <ExplorerTab value="from-llama" label="From self-hosted Llama">
+**From self-hosted Llama**
 
 If you run Llama models on your own hardware, switching to Mistral models involves two areas of attention: the tokenizer and the prompt format.
 
-  </ExplorerTab>
-</ExplorerTabs>
+### Migrate from OpenAI
 
-## Migrate from OpenAI
+> **Info:**
+>
+> **Using OpenAI Responses?**
+>
+> If your application calls `client.responses.create()`, follow the [Responses API guide](/inference/conversations/responses). The API is stateless. See [supported features](/inference/conversations/responses#supported-features) before migrating. The examples below use Chat Completions.
 
-:::info[Using OpenAI Responses?]
-If your application calls `client.responses.create()`, follow the [Responses API guide](/inference/conversations/responses). The API is stateless. See [supported features](/inference/conversations/responses#compatibility) before migrating. The examples below use Chat Completions.
-:::
+#### Update the client
 
-### Update the client
-
-<Tabs groupId="language">
-  <TabItem value="python" label="Python" default>
+**Python**
 
 **Before (OpenAI):**
 
@@ -50,8 +50,7 @@ response = client.chat.complete(
 )
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="TypeScript">
+**TypeScript**
 
 **Before (OpenAI):**
 
@@ -77,10 +76,7 @@ const response = await client.chat.complete({
 });
 ```
 
-  </TabItem>
-</Tabs>
-
-### Key differences
+#### Key differences
 
 | | OpenAI | Mistral |
 | :--- | :--- | :--- |
@@ -89,7 +85,7 @@ const response = await client.chat.complete({
 | Streaming method | `client.chat.completions.create(stream=True)` | `client.chat.stream` |
 | Base URL | `https://api.openai.com/v1` | `https://api.mistral.ai/v1` |
 
-### Model name mapping
+#### Model name mapping
 
 | OpenAI model | Mistral equivalent |
 | :--- | :--- |
@@ -97,7 +93,7 @@ const response = await client.chat.complete({
 | `gpt-4o-mini` | `mistral-small-latest` |
 | `text-embedding-3-small` | `mistral-embed` |
 
-### Use the OpenAI-compatible base URL
+#### Use the OpenAI-compatible base URL
 
 If your application uses an OpenAI-compatible client (LangChain, LlamaIndex, or any other third-party library), point it at the Mistral API by changing only the base URL and model name. No library swap required.
 
@@ -115,9 +111,9 @@ response = client.chat.completions.create(
 )
 ```
 
-## Migrate from self-hosted Llama
+### Migrate from self-hosted Llama
 
-### Tokenizer
+#### Tokenizer
 
 Mistral models use a different tokenizer than Llama. If you compute token counts manually or handle raw tokenization, update your tooling.
 
@@ -141,11 +137,11 @@ print(result.tokens)
 
 Mistral models on Hugging Face are also compatible with the `transformers` library. Use `apply_chat_template` to handle formatting automatically.
 
-### Prompt format
+#### Prompt format
 
-:::warning
-Mistral models don't use the `[INST]` / `[/INST]` prompt format from Llama 2. Passing raw Llama 2-formatted strings to Mistral models produces degraded output. Update your prompt templates before testing.
-:::
+> **Warning:**
+>
+> Mistral models don't use the `[INST]` / `[/INST]` prompt format from Llama 2. Passing raw Llama 2-formatted strings to Mistral models produces degraded output. Update your prompt templates before testing.
 
 Use `apply_chat_template` to format prompts correctly:
 
@@ -157,7 +153,7 @@ messages = [{"role": "user", "content": "Hello"}]
 formatted = tokenizer.apply_chat_template(messages, tokenize=False)
 ```
 
-### Model selection
+#### Model selection
 
 | Self-hosted Llama model | Mistral equivalent |
 | :--- | :--- |
@@ -167,11 +163,11 @@ formatted = tokenizer.apply_chat_template(messages, tokenize=False)
 
 All Mistral open-weight models are available on [Hugging Face](https://huggingface.co/mistralai) under the Mistral license.
 
-## Migrate to Python SDK v2
+### Migrate to Python SDK v2
 
 Version 2.0.0 of the Python SDK introduces a small number of breaking changes. All other APIs (chat, streaming, embeddings, agents, function calling, batch) are unchanged.
 
-### Update the package
+#### Update the package
 
 SDK V1 corresponds to `mistralai<2` and V2 to `mistralai>=2`. Run:
 
@@ -179,7 +175,7 @@ SDK V1 corresponds to `mistralai<2` and V2 to `mistralai>=2`. Run:
 pip install "mistralai>=2"
 ```
 
-### Update the import path
+#### Update the import path
 
 **Before (V1):**
 
@@ -193,7 +189,7 @@ from mistralai import Mistral
 from mistralai.client import Mistral
 ```
 
-### Azure AI (if applicable)
+#### Azure AI (if applicable)
 
 **Before (V1):**
 
@@ -219,7 +215,7 @@ client = MistralAzure(
 )
 ```
 
-### Google Cloud / Vertex AI (if applicable)
+#### Google Cloud / Vertex AI (if applicable)
 
 **Before (V1):**
 
@@ -245,7 +241,7 @@ from mistralai.gcp.client import MistralGCP
 client = MistralGCP()
 ```
 
-### Summary
+#### Summary
 
 | Area | V1 | V2 |
 | :--- | :--- | :--- |
@@ -256,23 +252,3 @@ client = MistralGCP()
 | GCP import | `from mistralai_gcp import MistralGoogleCloud` | `from mistralai.gcp.client import MistralGCP` |
 | GCP auth | `GOOGLE_CLOUD_REGION` + `GOOGLE_CLOUD_PROJECT_ID` env vars | automatic via `google.auth.default()` |
 | All other APIs | — | unchanged |
-
-## Common questions
-
-<Faq type="multiple">
-  <FaqItem question="Will my streaming implementation work without changes?">
-
-The streaming response format is identical, but the method name differs. In the Python SDK, use `client.chat.stream` instead of `client.chat.completions.create(stream=True)`. The event types and delta structure are the same.
-
-  </FaqItem>
-  <FaqItem question="Does Mistral support the OpenAI function calling format?">
-
-Yes. We support the same tool/function calling schema as OpenAI. Your existing tool definitions, tool_choice parameters, and tool result messages should work without changes. Test with `mistral-large-latest`, which has the strongest function calling support.
-
-  </FaqItem>
-  <FaqItem question="What about system prompt behavior?">
-
-Mistral models respect system prompts the same way as OpenAI models. Pass them as the first message with `role: "system"`. The behavior is equivalent; you may find that prompt adjustments improve output quality, but they aren't required for basic migration.
-
-  </FaqItem>
-</Faq>

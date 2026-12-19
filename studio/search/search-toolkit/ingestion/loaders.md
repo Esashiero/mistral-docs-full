@@ -1,8 +1,12 @@
 # File loaders
 
+Source: /studio/search/search-toolkit/ingestion/loaders
+
+> Load files from various sources into File objects for ingestion.
+
 File loaders read files from a source and return `File` objects that document extractors can process.
 
-## Available file loaders
+### Available file loaders
 
 | Loader | Source |
 |--------|--------|
@@ -12,7 +16,7 @@ File loaders read files from a source and return `File` objects that document ex
 | **[Azure Blob Storage Loader](#azure-blob-storage-loader)** | Azure Blob Storage |
 | **[Custom Loaders](#custom-loaders)** | Any source |
 
-## Filesystem file loader
+### Filesystem file loader
 
 `FilesystemFileLoader` loads files from the local filesystem. It accepts a `root` parameter that restricts access. Any path resolving outside the root is rejected, preventing path traversal.
 
@@ -51,11 +55,11 @@ A `FileSizeLimitExceededException` is raised when a file exceeds the limit.
 | `root` | `Path \| str` | `"/"` | Root directory. Paths resolving outside this directory are rejected. |
 | `max_file_size` | `int \| None` | `None` | Maximum file size in bytes. Files exceeding this limit are rejected before loading. `None` means no limit. |
 
-:::tip
-Set `root` to the narrowest directory that holds your documents. The loader rejects any path that resolves outside `root` before it opens the file, which helps protect against path traversal.
-:::
+> **Tip:**
+>
+> Set `root` to the narrowest directory that holds your documents. The loader rejects any path that resolves outside `root` before it opens the file, which helps protect against path traversal.
 
-## AWS S3 file loader
+### AWS S3 file loader
 
 Load files from AWS S3 buckets (or S3-compatible services like MinIO, Ceph). `S3FileLoader` is a convenience wrapper around `FileLoader` backed by `S3BlobStorage`.
 
@@ -99,7 +103,7 @@ Uses the default AWS credentials chain:
 - Environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
 - AWS credentials file: `~/.aws/credentials`
 
-## Azure Blob Storage loader
+### Azure Blob Storage loader
 
 Load files from Azure Blob Storage. `AzureBlobFileLoader` is a convenience wrapper around `FileLoader` backed by `AzureBlobStorage`.
 
@@ -140,7 +144,7 @@ file = await loader.load_file("reports/example.pdf")
 - **Connection string**: Pass it with the `azure_connection_string` parameter (required unless `use_workload_identity=True`)
 - **SAS token**: Time-limited access (configure via account credentials)
 
-## Google Cloud Storage loader
+### Google Cloud Storage loader
 
 Load files from Google Cloud Storage (GCS). `GCSFileLoader` is a convenience wrapper around `FileLoader` backed by `GCSBlobStorage`.
 
@@ -178,7 +182,7 @@ file = await loader.load_file("reports/example.pdf")
 - **Application Default Credentials (ADC)** (recommended): uses credentials from environment, metadata service, or gcloud CLI
 - **Service account file**: Pass via `service_account_file` parameter or set `GOOGLE_APPLICATION_CREDENTIALS` environment variable
 
-## Batch loading
+### Batch loading
 
 Load multiple files with concurrency control:
 
@@ -218,11 +222,11 @@ files = await load_files_batch(
 )
 ```
 
-:::info
-**Advanced**: each cloud loader wraps a generic `FileLoader` over an `ObjectStorage` backend. For full control (custom storage settings, a backend not covered by a wrapper), construct it directly: `FileLoader(lambda: S3BlobStorage(...))`.
-:::
+> **Info:**
+>
+> **Advanced**: each cloud loader wraps a generic `FileLoader` over an `ObjectStorage` backend. For full control (custom storage settings, a backend not covered by a wrapper), construct it directly: `FileLoader(lambda: S3BlobStorage(...))`.
 
-## Custom loaders
+### Custom loaders
 
 For a source not covered by the built-in loaders, subclass `FileLoader` and override `load_file`. Define your own `__init__`, because the base constructor expects a storage factory. To reuse the size limit and storage plumbing instead, implement `ObjectStorage` and wrap it: `FileLoader(lambda: MyStorage())`.
 
@@ -251,3 +255,4 @@ class CustomFileLoader(FileLoader):
     async def _fetch_from_custom_source(self, path: str) -> bytes:
         # Your implementation here
         ...
+```

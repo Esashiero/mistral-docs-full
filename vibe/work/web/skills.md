@@ -1,12 +1,16 @@
 # Reuse work with Skills
 
+Source: /vibe/work/web/skills
+
+> Package reusable instructions and resources as Skills, use built-in ones like deep research, and create your own from a task.
+
 Skills are **reusable instructions and resources** that give Work specialized capabilities for specific tasks. Use them when a task has a known method, checklist, template, output format, or domain-specific procedure: package an approach once and Work applies it whenever the task matches, with the same tone, format, and procedure every time.
 
-:::info
-Skills follow the open [Agent Skills](https://agentskills.io/home) standard, originally developed by Anthropic and now adopted across multiple agentic clients. Each Skill is a folder containing a `SKILL.md` file (instructions + metadata) and any extra files Work should use alongside it (references, templates, examples, data).
-:::
+> **Info:**
+>
+> Skills follow the open [Agent Skills](https://agentskills.io/home) standard, originally developed by Anthropic and now adopted across multiple agentic clients. Each Skill is a folder containing a `SKILL.md` file (instructions + metadata) and any extra files Work should use alongside it (references, templates, examples, data).
 
-## How Skills work
+### How Skills work
 
 Work loads Skills through **progressive disclosure** in three stages:
 
@@ -16,11 +20,11 @@ Work loads Skills through **progressive disclosure** in three stages:
 
 This means you can have many Skills enabled without overloading context: only the relevant ones expand into full instructions.
 
-:::tip
-The Skill's **description** is what determines when it activates. Write descriptions that describe **when** to use the Skill, not just what it does (for example, *"Use when reviewing customer contracts for renewal risks"* rather than *"Helps with contracts"*).
-:::
+> **Tip:**
+>
+> The Skill's **description** is what determines when it activates. Write descriptions that describe **when** to use the Skill, not just what it does (for example, *"Use when reviewing customer contracts for renewal risks"* rather than *"Helps with contracts"*).
 
-## Built-in Skills
+### Built-in Skills
 
 Vibe Work ships with a set of **built-in Skills** covering common productivity tasks. They appear in your Skills list alongside personal and workspace ones, activate automatically when a task matches, and can be invoked explicitly with `/{skill-name}`. Disable any you don't need from `Context` > `Skills`.
 
@@ -39,7 +43,7 @@ Vibe Work ships with a set of **built-in Skills** covering common productivity t
 | `structured-extraction` | Extract structured data (tables, JSON) from emails, PDFs, or free-text. |
 | `vibe-work-onboarding` | Walk through Vibe Work capabilities for first-time users. |
 
-### Example: `/deep-research`
+#### Example: `/deep-research`
 
 To see a built-in Skill in action, trigger `deep-research` explicitly:
 
@@ -47,7 +51,7 @@ To see a built-in Skill in action, trigger `deep-research` explicitly:
 
 Work plans the search, runs multiple web queries, synthesizes the sources, and returns a structured brief with citations, opened in [Canvas](/vibe/work/web/files-and-canvas).
 
-## Personal and workspace Skills
+### Personal and workspace Skills
 
 Open the sidebar and go to `Context` > `Skills` to see your Skills, organized in two more sections:
 
@@ -58,11 +62,11 @@ Toggle each Skill on or off individually to control which ones load into Work's 
 
 If you create or edit a Skill in Studio, use the `Share` button on the Skill details page to keep it private or share it with the entire workspace. To make a Studio Skill available in Vibe Work, click `Publish to Vibe` on the Skill details page.
 
-:::note
-Workspace admins can **force-enable** specific Skills for the whole workspace (for example, a finance team's domain Skills). Force-enabled Skills are always active and can't be disabled by individual users.
-:::
+> **Note:**
+>
+> Workspace admins can **force-enable** specific Skills for the whole workspace (for example, a finance team's domain Skills). Force-enabled Skills are always active and can't be disabled by individual users.
 
-## Using Skills in a task
+### Using Skills in a task
 
 Once a Skill is enabled, Work uses it automatically when the task matches its description. You can also invoke a Skill explicitly:
 
@@ -71,11 +75,11 @@ Once a Skill is enabled, Work uses it automatically when the task matches its de
 
 When a Skill is active in a task, Work surfaces it in the chat so you know which one is being applied.
 
-## Creating a Skill
+### Creating a Skill
 
 There are two ways to create a Skill: build it manually in the editor, or have Work create one for you from a chat.
 
-### Create from the editor
+#### Create from the editor
 
 1. Open `Context` > `Skills` in the sidebar.
 2. Click `New Skill`.
@@ -86,7 +90,7 @@ There are two ways to create a Skill: build it manually in the editor, or have W
 4. (Optional) Add **files or folders** alongside the Skill (reference documents, templates, brand guidelines, sample outputs, datasets). Work loads them as needed when the Skill activates.
 5. Click `Create Skill`.
 
-### Create a Skill from a task (recommended)
+#### Create a Skill from a task (recommended)
 
 The fastest way to build a Skill is to let Work draft it for you from a real task:
 
@@ -95,11 +99,11 @@ The fastest way to build a Skill is to let Work draft it for you from a real tas
 3. Work generates a `SKILL.md` draft, lists the contents, and proposes it for review.
 4. Edit if needed, then save.
 
-:::tip
-Skills built from real usage capture the actual patterns that worked, including details you wouldn't think to write down from scratch. Iterate in a task, save when satisfied, then refine over time.
-:::
+> **Tip:**
+>
+> Skills built from real usage capture the actual patterns that worked, including details you wouldn't think to write down from scratch. Iterate in a task, save when satisfied, then refine over time.
 
-## Editing and managing Skills
+### Editing and managing Skills
 
 From the `Context` > `Skills` page, you can:
 
@@ -110,9 +114,9 @@ From the `Context` > `Skills` page, you can:
 
 When you edit a Skill, your changes take effect in new chats from that point on. Active chats keep the previous version until you start a new one.
 
-## Best practices
+### Best practices
 
-- **Build Skills from real tasks.** See [Create a Skill from a task](/vibe/work/web/skills#create-from-chat) above. It's the highest-leverage way to start.
+- **Build Skills from real tasks.** See [Create a Skill from a task](/vibe/work/web/skills#create-a-skill-from-a-task-recommended) above. It's the highest-leverage way to start.
 - **Write descriptions as triggers.** The description tells Work **when** to activate the Skill. *"Use when..."* phrasing beats *"This Skill helps with..."* every time.
 - **Keep Skills focused.** One Skill per job. If a Skill grows into many unrelated procedures, split it.
 - **Avoid near-duplicates.** Two Skills with overlapping descriptions confuse Work and inflate context. Edit the existing Skill rather than saving a slight variant.

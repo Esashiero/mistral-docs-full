@@ -1,30 +1,32 @@
 # Vibe Code Web for Slack: Quickstart
 
-:::info
-**AI-generated content:** This app uses AI to generate responses and code. Outputs may be inaccurate, incomplete, or misleading. Do not rely on them as factual, legal, medical, financial, or professional advice. Always verify important information independently. See the [Mistral AI terms](https://mistral.ai/terms).
-:::
+Source: /vibe/code/web/slack-integration
+
+> Start Vibe Code Web sessions from a Slack thread: configure the app, write good prompts, and get a GitHub pull request back.
+
+> **Info:**
+>
+> **AI-generated content:** This app uses AI to generate responses and code. Outputs may be inaccurate, incomplete, or misleading. Do not rely on them as factual, legal, medical, financial, or professional advice. Always verify important information independently. See the [Mistral AI terms](https://mistral.ai/terms).
 
 Vibe Code Web for Slack lets your team start remote AI coding sessions directly from a Slack thread. The agent reads the thread context, works in an isolated cloud sandbox, and opens a GitHub pull request — without leaving Slack.
 
-<CtaButton href="https://admin.mistral.ai/organization/connectors">
-  Connect Slack to your Mistral Organization
-</CtaButton>
+Connect Slack to your Mistral Organization
 
 Use this guide after the Vibe Code Web Slack app has been installed and connected to your Vibe account and GitHub repositories.
 
-## Configuration
+### Configuration
 
-:::warning
-You need to be an admin of your Mistral Organization to configure the Slack integration.
-:::
+> **Warning:**
+>
+> You need to be an admin of your Mistral Organization to configure the Slack integration.
 
 1. Open [**Admin Settings**](https://admin.mistral.ai/organization/connectors)
 2. **Make sure you are in the right Mistral organization.** Your Mistral organization can only be connected to a single Slack Workspace.
 3. In **App Connections** section, click **Connect to Slack**.
 4. Complete the OAuth flow to finalise the connection. If you are not an owner of your Slack workspace, you may need to request app installation from a workspace owner.
-5. **Mistral Vibe** is now installed in your Slack workspace. You can now [connect to Slack MCP](#slack-mcp-usage) or [start your first session](#start-first-session).
+5. **Mistral Vibe** is now installed in your Slack workspace. You can now [connect to Slack MCP](#use-slack-mcp) or [start your first session](#start-your-first-session).
 
-## Use Slack MCP
+### Use Slack MCP
 
 Once Slack App is installed to your Slack workspace, please follow these instructions:
 
@@ -34,11 +36,11 @@ Once Slack App is installed to your Slack workspace, please follow these instruc
 4. Click on [**New Chat**](https://chat.mistral.ai/chat?integrations=019cfb41-5e8a-7350-b162-b2b80604fe5a)
 5. Enjoy playing with Slack!
 
-## What you can do from Slack
+### What you can do from Slack
 
-:::warning
-This feature is in progressive rollout. It will be available soon, stay tuned...
-:::
+> **Warning:**
+>
+> This feature is in progressive rollout. It will be available soon, stay tuned...
 
 Vibe Code Web lets you start a remote coding session from the context already in a Slack thread. The agent uses the thread context, works in an isolated cloud sandbox, and creates a linked Vibe Code Web session. The coding agent can create a pull request for review.
 
@@ -51,7 +53,7 @@ Use Slack when the coding task starts from:
 - a code review discussion summarized in Slack
 - a small implementation decision already agreed in-thread
 
-## Start your first session
+### Start your first session
 
 1. **Find a Slack thread with enough context for the coding task.** Good context includes:
    - the repository or project name
@@ -59,9 +61,9 @@ Use Slack when the coding task starts from:
    - links to logs, PRs, issues, or screenshots
    - constraints, such as _"keep the API unchanged"_ or _"only touch docs"_
 2. **Mention the Vibe Code app in the thread.**
-   ```text
-   @Vibe investigate the issue described in this thread and open a PR if there is a clear fix.
-   ```
+```txt
+@Vibe investigate the issue described in this thread and open a PR if there is a clear fix.
+```
 3. **If Vibe needs more information, answer in the thread.** Common clarification questions:
    - Which repository should I use?
    - Which branch should I target?
@@ -70,7 +72,7 @@ Use Slack when the coding task starts from:
 4. **Open the Vibe Code Web session link posted by the app.** Use the web session to inspect progress, command output, steer the agent, and review the resulting GitHub branch or pull request.
 5. **Review the final code in GitHub.** GitHub remains the source of truth for code review, required checks, comments, approvals, and merge decisions.
 
-## Good first prompts
+### Good first prompts
 
 Use prompts that are scoped, actionable, and likely to end in a branch or pull request.
 
@@ -84,11 +86,11 @@ Use prompts that are scoped, actionable, and likely to end in a branch or pull r
 | **Update docs**                    | `@Vibe update the docs based on the behavior described above. Open a PR with the doc-only change.`                                                   |
 | **Small refactor**                 | `@Vibe refactor the helper discussed above. Keep behavior unchanged and run the relevant tests before opening a PR.`                                 |
 
-## Prompt template
+### Prompt template
 
 For best results, include the repo, the desired outcome, and the review boundary.
 
-```text
+```txt
 @Vibe [task]
 
 Repo/project: [repo name]
@@ -100,7 +102,7 @@ Output: open a PR / investigate only / summarize first
 
 Example:
 
-```text
+```txt
 @Vibe fix the settings persistence bug described above.
 
 Repo/project: web-app
@@ -110,7 +112,7 @@ Validation: run the settings tests if available.
 Output: open a PR if the fix is clear; otherwise summarize what you found.
 ```
 
-## What happens next
+### What happens next
 
 After you mention Vibe Code:
 
@@ -121,7 +123,7 @@ After you mention Vibe Code:
 5. The agent works remotely in a managed sandbox.
 6. The result is a GitHub branch or pull request, when a code change is appropriate.
 
-## When to use Slack vs Web vs CLI
+### When to use Slack vs Web vs CLI
 
 | Start from        | Use when                                                                                                      |
 | ----------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -129,7 +131,7 @@ After you mention Vibe Code:
 | **Vibe Code Web** | You know the repository and want to start a remote task directly.                                             |
 | **Vibe CLI**      | You are already working locally, or the task depends on local files, services, secrets, or environment setup. |
 
-## Best practices
+### Best practices
 
 - Start with small, scoped tasks.
 - Name the repository or project when possible.
@@ -139,7 +141,7 @@ After you mention Vibe Code:
 - Do not paste secrets into Slack or into the agent prompt.
 - Review the resulting branch or pull request in GitHub before merging.
 
-## Good Slack tasks
+### Good Slack tasks
 
 Good Slack-started tasks usually:
 
@@ -149,7 +151,7 @@ Good Slack-started tasks usually:
 - can be validated with tests, build output, or code inspection
 - end in a GitHub branch, pull request, or investigation summary
 
-## Less ideal Slack tasks
+### Less ideal Slack tasks
 
 Avoid Slack-triggered sessions for:
 
@@ -159,7 +161,7 @@ Avoid Slack-triggered sessions for:
 - cross-owner GitHub work unless the project and repo mapping is clear
 - changes that should be manually designed before implementation
 
-## Data & privacy
+### Data & privacy
 
 - Vibe Code Web for Slack uses AI to generate code, summaries, and pull requests. Outputs may be inaccurate — always review before merging.
 - Slack thread content shared with the app is processed to fulfill your request and is not used to train Mistral models.

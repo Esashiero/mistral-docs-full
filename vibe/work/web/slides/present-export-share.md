@@ -1,14 +1,18 @@
 # Present, export, and share
 
-:::note
-Slides are available on paid plans only.
-:::
+Source: /vibe/work/web/slides/present-export-share
+
+> Present a deck full screen, download it as PowerPoint or PDF, open it in Google Slides, or share a view-only link.
+
+> **Note:**
+>
+> Slides are available on paid plans only.
 
 When your presentation is ready, you can present it full screen from Canvas, download it as a PowerPoint or PDF file, open it in Google Slides, or share a view-only link. The size limits for presentations are listed at the end.
 
-To create or edit a presentation, see [Slides](/vibe/work/web/slides/overview) and [Edit slides](/vibe/work/web/slides/edit-slides).
+To create or edit a presentation, see [Slides](/vibe/work/web/slides) and [Edit slides](/vibe/work/web/slides/edit-slides).
 
-## Present the deck
+### Present the deck
 
 To present, click `Present` (the play icon) in the editor toolbar. The deck opens full screen in presentation mode, starting from the first slide.
 
@@ -24,7 +28,7 @@ Use the following keys to move through the deck:
 
 To work on the deck on a larger screen without presenting it, use `Fullscreen` in the Canvas toolbar instead.
 
-## Download as PowerPoint or PDF
+### Download as PowerPoint or PDF
 
 To download the presentation:
 
@@ -33,7 +37,9 @@ To download the presentation:
    - `PowerPoint`: a `.pptx` file that opens in PowerPoint, Keynote, Google Slides, or any compatible application. It keeps native text, shapes, tables, and charts that you can edit.
    - `PDF`: a fixed copy of the slides to read or print.
 
-## Open in Google Slides
+Slides downloads don't carry Content Credentials. Your browser builds the PDF, so it doesn't pass through Vibe's signing. PowerPoint files don't carry them either, because the C2PA library that Vibe uses doesn't support this format yet. See [Content Credentials in Vibe](/vibe/work/web/content-credentials).
+
+### Open in Google Slides
 
 To continue working in Google Slides:
 
@@ -43,7 +49,7 @@ To continue working in Google Slides:
 
 Work saves a copy of the presentation to your Google Drive, which you then open in Google Slides. Changes you make in Google Slides don't sync back to the Canvas version.
 
-## Share a link
+### Share a link
 
 To share the presentation as a view-only link:
 
@@ -53,17 +59,17 @@ To share the presentation as a view-only link:
 
 Any organization member with the link can view the presentation. Your chat messages aren't shared.
 
-If your organization allows public sharing, the option reads `Link accessible to anyone` instead, and you can also share the link by email or on social networks. Admins control this with the `Allow public sharing of chats content` setting in <AppLink href="https://admin.mistral.ai/vibe/preferences" path={["Admin Panel", "Vibe", "Preferences"]} />.
+If your organization allows public sharing, the option reads `Link accessible to anyone` instead, and you can also share the link by email or on social networks. Admins control this with the `Allow public sharing of chats content` setting in [Admin Panel › Vibe › Preferences](https://admin.mistral.ai/vibe/preferences).
 
 If you edit the deck after sharing it, the link still shows the earlier version. To share your latest changes, open the `Share` dialog and click `Update link`.
 
 To stop sharing, open the `Share` dialog and turn off the link toggle.
 
-## Use presentations on mobile
+### Use presentations on mobile
 
 On mobile, you can't open the slide editor. Download the PowerPoint file to view or share it.
 
-## Limits
+### Limits
 
 | Limit | Value |
 |-------|-------|

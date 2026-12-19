@@ -1,5 +1,9 @@
 # Structured output
 
+Source: /studio/agents/learn/agent/structured-output
+
+> Get the agent's answer back as a Pydantic model instead of text.
+
 The SDK can return the agent's final answer as an instance of your own Pydantic model. You pass the
 model as `output_type=`, and the `output` of the `agents.Completed` record holds the parsed
 answer, typed as your model. A reply that does not match comes back as an `agents.InvalidOutput`
@@ -8,9 +12,8 @@ value, not as an exception.
 Use it when your code acts on the answer: pull the fields of an invoice into a database row, sort a
 support ticket into a category with a priority, or get an approve or refuse decision with its reason.
 
-Set `output_type=` on the Agent, or on an in-process `agent.run` as below, and the model is
-asked for that format. On `session.run`, `turn.result` and an `agent.run` of a deployed agent, it only
-parses the reply. Set it on the Agent when every answer has the same shape.
+Pass `output_type=` to `agent.run`, as here, or to `session.run` for one turn, or set it on the Agent
+when every answer has the same shape:
 
 ```python
 import asyncio
@@ -37,27 +40,32 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-```output
+Output:
+
+```txt
 name='Paris' country='France'
 ```
 
-With `output_type=City`, a `Completed` record's `output` is `City | None | agents.InvalidOutput`:
+`output` is a `City` when the answer validates, an
+[`agents.InvalidOutput`](/studio/agents/reference/turn-records#invalidoutput) when it does not, and `None`
+when the turn ended without an answer: see
+[`Completed.output`](/studio/agents/reference/turn-records#Completed.output).
 
-- a `City` when the answer validates;
-- an `agents.InvalidOutput` when it does not: `raw` is the text and `error` says why;
-- `None` when the turn ended without a final answer, with `stop_reason` `"iteration_limit"`,
-  `"skipped"`, `"rejected"` or `"output_limit"`.
+`output_type=` takes a Pydantic model class. To get a list or a single value back, wrap it in a
+model, such as `class Tags(BaseModel): tags: list[str]`.
 
-When no output type applies, on the call or on the Agent, `output` is the reply text, or `""`
-when the turn has none, whatever its `stop_reason`.
+### Where structured output applies
 
-`text` carries the raw reply in every case. The other records, such as `Blocked` or `Failed`, have
-no `output` and come back as they are.
+| Where you pass it | Which turns it covers | Does the model get the schema? | Is `output` parsed? |
+| --- | --- | --- | --- |
+| `agents.Agent(..., output_type=M)` | every turn of every session, deployed too | yes; a custom completion provider needs its structured-output flag, else it raises `UnsupportedAgentFeatureError` | yes, on handles of this Agent |
+| `agent.run(..., output_type=M)`, in-process or deployed | that run's turn only, overriding the Agent's | yes, except on a custom completion provider without its structured-output flag | yes |
+| `session.run(..., output_type=M)` | that one turn, overriding the Agent's | yes, except on a custom completion provider without its structured-output flag | yes |
+| `turn.result(output_type=M)` | that call's record only | no: the turn keeps the format it started with | yes |
 
-## On the Agent
+### On the Agent
 
-Set `output_type=` on the Agent to constrain the final answer of every turn, in every session
-the agent opens. This is the way to give a deployed agent an output type:
+Set `output_type=` on the Agent to give a deployed agent an output type:
 
 ```python
 import asyncio
@@ -81,33 +89,33 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-```output
+Output:
+
+```txt
 City(name='Paris', country='France')
 {"name": "Paris", "country": "France"}
 ```
 
-`agent.run(..., output_type=SomeModel)` in-process overrides the Agent's output type for that run.
+`agent.run(..., output_type=SomeModel)` overrides the Agent's output type for that run, deployed
+too.
 
 Without `output_type=` on the call, the static type of `output` is `Any`. Pass the model to
 `run()` as well when you want your type checker to see `City`.
 
-`agents serve`, `agents deploy` and `agent.to_workflow()` use the Agent's output type. A
-[subagent](/studio/agents/learn/multiagent/subagents) never inherits it.
-
-## On session handles
+### On session handles
 
 A handle from `agent.start_session()` or `agent.session(session_id)` keeps the Agent's
 `output_type`, and so do its turns: `session.run()` and `turn.result()` parse with it when you pass
 none, and `turn.get()` parses with it.
 
 `session.run()` and `turn.result()` also take `output_type=` (see
-[`Session.run`](/studio/agents/reference/session-and-turn#Session.run)), and it replaces the Agent's for that
+[`Session.run`](/studio/agents/reference/session-and-turn#session-run)), and it replaces the Agent's for that
 call. Use it when one turn of a session needs a structured answer and the others do not.
 
-The model does not see this `output_type`: the session was set up when it started. Ask for JSON in
-the prompt instead. When the turn ends, the SDK tries to parse the reply as your model. If it
-validates, `output` holds an instance of it. If not, `output` is an `agents.InvalidOutput`, and
-`text` keeps the reply:
+On `session.run()`, the model of that turn answers in the format, as on `agent.run`.
+`turn.result()` reads a turn that has already started, so it only parses the reply: the model got
+the format the turn started with. If the reply validates, `output` holds an instance of your model.
+If not, `output` is an `agents.InvalidOutput`, and `text` keeps the reply:
 
 ```python
 import asyncio
@@ -124,9 +132,7 @@ agent = agents.Agent(model="mistral-medium-latest")
 
 async def main() -> None:
     session = await agent.start_session()
-    state = await session.run(
-        "Where is Big Ben? Answer only with a JSON object with name and country.", output_type=City
-    )
+    state = await session.run("Where is Big Ben?", output_type=City)
     if isinstance(state, agents.Completed) and isinstance(state.output, City):
         print(f"{state.output.name} is in {state.output.country}.")
     elif isinstance(state, agents.Completed):
@@ -138,45 +144,54 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-A model that is not constrained can still wrap its JSON in a code fence, and the parse then fails,
-so keep the fallback. When every turn needs the same shape, set `output_type` on the Agent: the
-model is then asked for it.
+Keep the fallback: an answer in the format can still fail your model's own validators. When every
+turn needs the same shape, set `output_type` on the Agent instead.
 
-## Tools and the final answer
+### Tools and the final answer
 
 An output type does not stop the agent from using its tools. The model can call tools first, then
 give its final answer in your output type, built from what the tools returned. For example, an agent
 with a `get_weather` tool and `output_type=Forecast` calls the tool, then answers with a `Forecast`.
 
-This applies to an output type set on the Agent or on an in-process `agent.run`: the SDK sends it
-with every model call of the turn, along with the tools.
+This applies to an output type set on the Agent, `agent.run` or `session.run`: the SDK sends it
+with every model call of the turn, along with the tools. It also ends the model's system prompt
+with an instruction to answer with raw JSON that matches the output type, without a code fence or text
+around it.
 
-## Where structured output applies
+With a list output, such as `RootModel[list[str]]`, a small model like `mistral-small-latest` can keep calling tools to
+build the list instead of answering in the format: `output` is `None` with `stop_reason="iteration_limit"`, or the run
+never returns when `max_iterations` isn't set. Wrap the list in a model, such as
+`class Fruits(BaseModel): fruits: list[str]`, or use a larger model, such as `mistral-medium-latest`.
 
-| Where you pass it | Which turns it covers | Does the model get the schema? | Is `output` parsed? |
-| --- | --- | --- | --- |
-| `agents.Agent(..., output_type=M)` | every turn of every session, deployed too | yes | yes, on handles of this Agent |
-| `agent.run(..., output_type=M)`, in-process | that one run, overriding the Agent's | yes | yes |
-| `agent.run(..., output_type=M)`, deployed | that run's record only | no: the deployed Agent's output type applies | yes |
-| `session.run` or `turn.result` with `output_type=M` | that call's record only | no: the Agent's output type applies | yes |
+### When the model cannot answer in the format
 
-## Common issues
+`output_type=` never falls back to free text. When the model cannot answer in the format, the turn
+fails at once with `agents.Failed`: its `error.code` is `"completion_output_type_unsupported"`, it
+is not retryable, and `error.details["output_type"]` names your model. This happens in two cases:
 
-| You see | Cause | Fix |
-| --- | --- | --- |
-| `Completed(output=InvalidOutput(raw='Hello there friend!', error='1 validation error for City\n  Invalid JSON: ...'))` | The model was not constrained, so it answered in free text. | Set `output_type=` on the Agent, or on an in-process `agent.run`. |
-| `output` is `None` | The turn ended without a final answer: `stop_reason` is `"iteration_limit"`, `"skipped"`, `"rejected"` or `"output_limit"`. | Raise `max_iterations`, check the hook that skipped the turn or rejected the reply, or, on `"output_limit"`, ask for a shorter answer or raise the model's output limit. |
-| `output` holds a string, not your model | No output type applies to the record: a subagent's handle, or an Agent from `load_from`. | Pass `output_type=` to `session.run` or `turn.result`. |
+- The model takes no structured outputs, for example an older Claude model, when Anthropic's
+  model list says it has none. The turn fails before any model call, and the
+  message names the model. `details["reason"]` is `"model_takes_no_structured_outputs"`.
+- The model provider refuses your model's schema. Anthropic refuses a recursive model, such as a
+  `Tree` whose field is `children: list["Tree"]`. The turn fails after that one model call, without
+  a retry, and the message ends with the provider's reason. `details["reason"]` is
+  `"provider_refused_schema"`.
 
-To make the agent correct an answer that does not validate, add
+For a recursive model on Anthropic, or a model without structured outputs, leave out
+`output_type=` and add
+[`agents.pattern.hook.StructuredOutputHook[Tree]()`](/studio/agents/examples/cookbooks/structured-output-hook)
+to the agent's `hooks=[...]`. The hook checks the final answer against your model and asks the
+model to correct it. With its default `schema_in_prompt=True`, it gives the model your model's
+schema; with `schema_in_prompt=False`, describe the shape in the agent's instructions. Parse `text`
+with `Tree.model_validate_json` yourself, or pass `output_type=Tree` to `turn.result()`, which only
+parses the reply.
+
+If the agent's final answer doesn't validate against your model, add
 [`agents.pattern.hook.StructuredOutputHook[YourModel]()`](/studio/agents/examples/cookbooks/structured-output-hook)
 to the agent's `hooks=[...]`: it checks the final JSON and asks the model to try again.
 
-## Next
+### Next
 
-[Environment](/studio/agents/learn/environment/environment): give the agent a computer to run commands on.
+[Secrets](/studio/agents/learn/agent/secrets): give your tools an API key without putting it in your code.
 
 See also:
-
-- [Agent run](/studio/agents/learn/runs/agent-run): the records that `agent.run` returns.
-- [Turns](/studio/agents/learn/sessions/turns): read a turn with `turn.result`.

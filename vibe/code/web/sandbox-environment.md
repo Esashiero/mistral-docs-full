@@ -1,8 +1,12 @@
 # Sandbox environment
 
+Source: /vibe/code/web/sandbox-environment
+
+> Understand what the isolated cloud sandbox of a Vibe Code Web session includes, its network access, credentials, and what persists after it ends.
+
 Each Vibe Code Web session runs in an **isolated cloud sandbox** provisioned for that run. This page describes what the sandbox includes by default and what persists once the sandbox is gone.
 
-## Isolation
+### Isolation
 
 Every session gets its own sandbox:
 
@@ -10,11 +14,11 @@ Every session gets its own sandbox:
 - No data shared with other sessions or other users.
 - Deleted when the session ends.
 
-:::info
-The sandbox **cannot reach your local machine**. The agent works from the repository, the default image, and outbound network calls.
-:::
+> **Info:**
+>
+> The sandbox **cannot reach your local machine**. The agent works from the repository, the default image, and outbound network calls.
 
-## Default image
+### Default image
 
 The sandbox runs a default Linux image with a baseline of common developer tooling:
 
@@ -25,11 +29,11 @@ The sandbox runs a default Linux image with a baseline of common developer tooli
 
 The image is **maintained by Mistral** and updated periodically. Exact tool versions can change as the default image is updated.
 
-:::note
-If your project depends on tools, runtimes, or system packages not present in the default image, the agent installs them at session time. **Custom sandbox configuration is a follow-up capability**.
-:::
+> **Note:**
+>
+> If your project depends on tools, runtimes, or system packages not present in the default image, the agent installs them at session time. **Custom sandbox configuration is a follow-up capability**.
 
-## Network posture
+### Network posture
 
 The sandbox has **outbound internet access managed by Mistral** so the agent can install dependencies, fetch documentation, and use third-party APIs the project needs. Inbound access from the public internet to the sandbox is not exposed.
 
@@ -39,11 +43,11 @@ What this means in practice:
 - The agent cannot expose the sandbox as a server reachable from the public internet.
 - Outbound calls are subject to rate limits, which can evolve over time.
 
-:::note
-User-configurable internet allowlists and sandbox network controls are not available yet. See [Follow-up capabilities](/vibe/code/web/limits-and-lifecycle#follow-ups).
-:::
+> **Note:**
+>
+> User-configurable internet allowlists and sandbox network controls are not available yet. See [Follow-up capabilities](/vibe/code/web/limits-and-lifecycle#follow-up-capabilities).
 
-## Credentials and access
+### Credentials and access
 
 The sandbox has access to:
 
@@ -57,11 +61,11 @@ It does **not** have access to:
 - Other users' sessions or sandboxes.
 - Mistral internal services beyond what the agent needs to operate.
 
-:::tip
-Treat the sandbox like a CI job. Use test or least-privileged credentials only. Do not expose production secrets to the sandbox.
-:::
+> **Tip:**
+>
+> Treat the sandbox like a CI job. Use test or least-privileged credentials only. Do not expose production secrets to the sandbox.
 
-## Filesystem and persistence
+### Filesystem and persistence
 
 | Path | Behavior |
 |---|---|
@@ -71,15 +75,10 @@ Treat the sandbox like a CI job. Use test or least-privileged credentials only. 
 
 The repository branch or pull request is the durable output. Sandbox files and build artifacts are deleted when the sandbox is deprovisioned unless committed to GitHub.
 
-## Resource limits
+### Resource limits
 
 Sandbox compute and storage are sized for typical coding tasks. Specific quotas (CPU, memory, disk) can vary by plan and rollout. Long-running compute, large model training, or heavy build pipelines are out of scope.
 
 For execution time and inactivity limits, see [Limits and lifecycle](/vibe/code/web/limits-and-lifecycle).
 
-## Next steps
-
-<UsefullLinkContainer>
-  <LinkCard href="/vibe/code/web/security" title="Security" description="Prompt-injection risk and data handling." />
-  <LinkCard href="/vibe/code/web/limits-and-lifecycle" title="Limits and lifecycle" description="Session lifecycle, end states, and persistence." />
-</UsefullLinkContainer>
+### Next steps

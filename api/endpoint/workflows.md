@@ -1,1774 +1,2863 @@
-# Workflows Endpoints
+# Workflows
+
+Source: /api/endpoint/workflows
+
+> Workflows API.
+
+## Workflows Endpoints
 
 Workflows API.
 
-### Examples
-
-Real world code examples
+### <b>GET</b> /v1/workflows \{#operation-get_workflows_v1_workflows_get\}
 
 _Get Workflows_
 
-**GET** /v1/workflows
-
----
-
 Get Workflows
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### status
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-"RUNNING"|"COMPLETED"|"FAILED"|"CANCELED"|"TERMINATED"|"CONTINUED\_AS\_NEW"|"TIMED\_OUT"|"RETRYING\_AFTER\_ERROR"|array<"RUNNING"|"COMPLETED"|"FAILED"|"CANCELED"|"TERMINATED"|"CONTINUED\_AS\_NEW"|"TIMED\_OUT"|"RETRYING\_AFTER\_ERROR"\>|null
+async function run() {
+  const result = await mistral.workflows.getWorkflows({});
+
+  for await (const page of result) {
+    console.log(page);
+  }
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.workflows.get_workflows(include_shared=True, order="asc", limit=50, active_only=False)
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/workflows \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_workflows_v1_workflows_get_parameters\}
+
+###### status \{#operation-get_workflows_v1_workflows_get_parameters_status\}
 
 Filter by workflow status
 
-##### include\_shared
-
-boolean
+###### include_shared \{#operation-get_workflows_v1_workflows_get_parameters_include_shared\}
 
 Whether to include shared workflows
 
-##### available\_in\_chat\_assistant
-
-boolean|null
+###### available_in_chat_assistant \{#operation-get_workflows_v1_workflows_get_parameters_available_in_chat_assistant\}
 
 Whether to only return workflows available in chat assistant
 
-##### deployment\_name
-
-array<string\>|null
+###### deployment_name \{#operation-get_workflows_v1_workflows_get_parameters_deployment_name\}
 
 Filter by deployment name(s)
 
-##### deployment\_status
-
-"active"|"inactive"
+###### deployment_status \{#operation-get_workflows_v1_workflows_get_parameters_deployment_status\}
 
 Filter by deployment activity. active=only active, inactive=only inactive, None=no filter
 
-##### archived
-
-boolean|null
+###### archived \{#operation-get_workflows_v1_workflows_get_parameters_archived\}
 
 Filter by archived state. False=exclude archived, True=only archived, None=include all
 
-##### tags
-
-array<string\>|null
+###### tags \{#operation-get_workflows_v1_workflows_get_parameters_tags\}
 
 Filter to workflows tagged with all listed tags (AND).
 
-##### order
+###### exclude_tags \{#operation-get_workflows_v1_workflows_get_parameters_exclude_tags\}
 
-"asc"|"desc"
+Exclude workflows tagged with any of the listed tags.
+
+###### order \{#operation-get_workflows_v1_workflows_get_parameters_order\}
 
 Sort direction
 
-##### cursor
-
-string|null
+###### cursor \{#operation-get_workflows_v1_workflows_get_parameters_cursor\}
 
 The cursor for pagination
 
-##### limit
-
-integer
+###### limit \{#operation-get_workflows_v1_workflows_get_parameters_limit\}
 
 The maximum number of workflows to return
 
-##### active\_only
+###### active_only \{#operation-get_workflows_v1_workflows_get_parameters_active_only\}
 
-boolean
+Deprecated: use deployment_status instead
 
-Deprecated: use deployment\_status instead
-
-##### search
-
-string|null
+###### search \{#operation-get_workflows_v1_workflows_get_parameters_search\}
 
 Fuzzy search query for workflow name, display name, description, or ID
 
+#### Responses Examples \{#operation-get_workflows_v1_workflows_get_responses-examples\}
+
+200
+
+```json
+{
+  "next_cursor": null,
+  "workflows": [
+    {
+      "archived": false,
+      "display_name": "ipsum eiusmod",
+      "id": "consequat do",
+      "name": "reprehenderit ut dolore"
+    }
+  ]
+}
+```
+
+#### Responses \{#operation-get_workflows_v1_workflows_get_responses\}
+
 200
 
 Successful Response
 
-##### next\_cursor
+###### next_cursor \{#operation-get_workflows_v1_workflows_get_responses_200_application-json_next_cursor\}
 
-\*string|null
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### workflows
-
-\*[array](https://docs.mistral.ai/api/endpoint/workflows#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows_workflowbasicdefinition)
-<[WorkflowBasicDefinition](https://docs.mistral.ai/api/endpoint/workflows#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows_workflowbasicdefinition)
-\>
+###### workflows \{#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows\}
 
 A list of workflows
 
-#### Playground
+##### WorkflowBasicDefinition \{#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows_workflowbasicdefinition\}
 
-Test the endpoints **live**
+###### archived \{#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows_workflowbasicdefinition_archived\}
 
-TypeScript
+Whether the workflow is archived
 
-Python
+###### description \{#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows_workflowbasicdefinition_description\}
 
-cURL
+A description of the workflow
 
-    import { Mistral } from "@mistralai/mistralai";
+###### display_name \{#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows_workflowbasicdefinition_display_name\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+The display name of the workflow
 
-    async function run() {
-      const result = await mistral.workflows.getWorkflows({});
+###### id \{#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows_workflowbasicdefinition_id\}
 
-      for await (const page of result) {
-        console.log(page);
-      }
-    }
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    run();
+###### metadata \{#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows_workflowbasicdefinition_metadata\}
 
-    import { Mistral } from "@mistralai/mistralai";
+##### WorkflowMetadata \{#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows_workflowbasicdefinition_metadata_workflowmetadata\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### shared_namespace \{#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows_workflowbasicdefinition_metadata_workflowmetadata_shared_namespace\}
 
-    async function run() {
-      const result = await mistral.workflows.getWorkflows({});
+Namespace for shared workflows, None if user-owned
 
-      for await (const page of result) {
-        console.log(page);
-      }
-    }
+###### name \{#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows_workflowbasicdefinition_name\}
 
-    run();
+The name of the workflow
 
-V2
+###### tags \{#operation-get_workflows_v1_workflows_get_responses_200_application-json_workflows_workflowbasicdefinition_tags\}
 
-    from mistralai.client import Mistral
-    import os
+Workflow tags
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.workflows.get_workflows(include_shared=True, order="asc", limit=50, active_only=False)
-
-        while res is not None:
-            # Handle items
-
-            res = res.next()
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.workflows.get_workflows(include_shared=True, order="asc", limit=50, active_only=False)
-
-        while res is not None:
-            # Handle items
-
-            res = res.next()
-
-    curl https://api.mistral.ai/v1/workflows \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/workflows \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "next_cursor": null,
-      "workflows": [\
-        {\
-          "archived": "false",\
-          "display_name": "My workflow",\
-          "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "name": "My resource"\
-        }\
-      ]
-    }
-
-    {
-      "next_cursor": null,
-      "workflows": [\
-        {\
-          "archived": "false",\
-          "display_name": "My workflow",\
-          "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "name": "My resource"\
-        }\
-      ]
-    }
+### <b>GET</b> /v1/workflows/registrations \{#operation-get_workflow_registrations_v1_workflows_registrations_get\}
 
 _Get Workflow Registrations_
 
-**GET** /v1/workflows/registrations
-
----
-
 Get Workflow Registrations
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### workflow\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-string|null
+async function run() {
+  const result = await mistral.workflows.getWorkflowRegistrations({});
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.workflows.get_workflow_registrations(active_only=False, include_shared=True, with_workflow=False, limit=50)
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/workflows/registrations \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters\}
+
+###### workflow_id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters_workflow_id\}
 
 The workflow ID to filter by
 
-##### active\_only
+###### task_queue \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters_task_queue\}
 
-boolean
+The task queue to filter by
+
+###### active_only \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters_active_only\}
 
 Whether to only return active workflows versions
 
-##### include\_shared
-
-boolean
+###### include_shared \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters_include_shared\}
 
 Whether to include shared workflow versions
 
-##### workflow\_name
-
-string|null
+###### workflow_name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters_workflow_name\}
 
 Exact workflow name to filter by
 
-##### workflow\_search
-
-string|null
+###### workflow_search \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters_workflow_search\}
 
 The workflow name to filter by
 
-##### archived
-
-boolean|null
+###### archived \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters_archived\}
 
 Filter by archived state. False=exclude archived, True=only archived, None=include all
 
-##### with\_workflow
-
-boolean
+###### with_workflow \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters_with_workflow\}
 
 Whether to include the workflow definition
 
-##### available\_in\_chat\_assistant
-
-boolean|null
+###### available_in_chat_assistant \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters_available_in_chat_assistant\}
 
 Whether to only return workflows available in chat assistant
 
-##### limit
+###### exclude_tags \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters_exclude_tags\}
 
-integer
+Exclude registrations of workflows tagged with any of the listed tags.
+
+###### limit \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters_limit\}
 
 The maximum number of workflows versions to return
 
-##### cursor
-
-string|null
+###### cursor \{#operation-get_workflow_registrations_v1_workflows_registrations_get_parameters_cursor\}
 
 The cursor for pagination
 
+#### Responses Examples \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses-examples\}
+
+200
+
+```json
+{
+  "next_cursor": null,
+  "workflow_registrations": [
+    {
+      "definition": {
+        "input_schema": [
+          null
+        ]
+      },
+      "id": "ipsum eiusmod",
+      "workflow_id": "consequat do"
+    }
+  ],
+  "workflow_versions": [
+    {
+      "definition": {
+        "input_schema": [
+          null
+        ]
+      },
+      "id": "reprehenderit ut dolore",
+      "workflow_id": "occaecat dolor sit"
+    }
+  ]
+}
+```
+
+#### Responses \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses\}
+
 200
 
 Successful Response
 
-##### next\_cursor
+###### next_cursor \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_next_cursor\}
 
-\*string|null
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### workflow\_registrations
-
-\*[array](https://docs.mistral.ai/api/endpoint/workflows#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration)
-<[WorkflowRegistration](https://docs.mistral.ai/api/endpoint/workflows#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration)
-\>
-
-A list of workflow registrations
-
-##### workflow\_versions
-
-\*[array](https://docs.mistral.ai/api/endpoint/workflows#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration)
-<[WorkflowRegistration](https://docs.mistral.ai/api/endpoint/workflows#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration)
-\>
+###### workflow_registrations \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations\}
 
 A list of workflow registrations
 
-#### Playground
+##### WorkflowRegistration \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration\}
 
-Test the endpoints **live**
+###### compatible_with_chat_assistant \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_compatible_with_chat_assistant\}
 
-TypeScript
+Whether the workflow is compatible with chat assistant
 
-Python
+_Default Value:_ `false`
 
-cURL
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### definition \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+##### WorkflowCodeDefinition \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition\}
 
-    async function run() {
-      const result = await mistral.workflows.getWorkflowRegistrations({});
+###### enforce_determinism \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_enforce_determinism\}
 
-      console.log(result);
-    }
+Whether the workflow enforces deterministic execution
 
-    run();
+_Default Value:_ `false`
 
-    import { Mistral } from "@mistralai/mistralai";
+###### execution_timeout \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_execution_timeout\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+Maximum total execution time including retries and continue-as-new
 
-    async function run() {
-      const result = await mistral.workflows.getWorkflowRegistrations({});
+###### input_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_input_schema\}
 
-      console.log(result);
-    }
+Input schema of the workflow's run method
 
-    run();
+###### on_behalf_of \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_on_behalf_of\}
 
-V2
+Whether the workflow must run associated to a user's identity
 
-    from mistralai.client import Mistral
-    import os
+_Default Value:_ `false`
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### output_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_output_schema\}
 
-        res = mistral.workflows.get_workflow_registrations(active_only=False, include_shared=True, with_workflow=False, limit=50)
+Output schema of the workflow's run method
 
-        # Handle response
-        print(res)
+###### plugin_metadata \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_plugin_metadata\}
 
-    from mistralai.client import Mistral
-    import os
+Plugin-specific metadata (e.g. connector declarations)
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-        res = mistral.workflows.get_workflow_registrations(active_only=False, include_shared=True, with_workflow=False, limit=50)
+###### queries \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_queries\}
 
-        # Handle response
-        print(res)
+Query handlers defined by the workflow
 
-    curl https://api.mistral.ai/v1/workflows/registrations \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+##### QueryDefinition \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_queries_querydefinition\}
 
-    curl https://api.mistral.ai/v1/workflows/registrations \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### description \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_queries_querydefinition_description\}
 
-200
+Description of the query
 
-    {
-      "next_cursor": null,
-      "workflow_registrations": [\
-        {\
-          "definition": {\
-            "input_schema": [\
-              null\
-            ]\
-          },\
-          "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "workflow_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ],
-      "workflow_versions": [\
-        {\
-          "definition": {\
-            "input_schema": [\
-              null\
-            ]\
-          },\
-          "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "workflow_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ]
-    }
+###### input_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_queries_querydefinition_input_schema\}
 
-    {
-      "next_cursor": null,
-      "workflow_registrations": [\
-        {\
-          "definition": {\
-            "input_schema": [\
-              null\
-            ]\
-          },\
-          "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "workflow_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ],
-      "workflow_versions": [\
-        {\
-          "definition": {\
-            "input_schema": [\
-              null\
-            ]\
-          },\
-          "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "workflow_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ]
-    }
+Input JSON schema of the query's model
+
+###### name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_queries_querydefinition_name\}
+
+Name of the query
+
+###### output_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_queries_querydefinition_output_schema\}
+
+Output JSON schema of the query's model
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### signals \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_signals\}
+
+Signal handlers defined by the workflow
+
+##### SignalDefinition \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_signals_signaldefinition\}
+
+###### description \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_signals_signaldefinition_description\}
+
+Description of the signal
+
+###### input_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_signals_signaldefinition_input_schema\}
+
+Input JSON schema of the signal's model
+
+###### name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_signals_signaldefinition_name\}
+
+Name of the signal
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### updates \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_updates\}
+
+Update handlers defined by the workflow
+
+##### UpdateDefinition \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_updates_updatedefinition\}
+
+###### description \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_updates_updatedefinition_description\}
+
+Description of the update
+
+###### input_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_updates_updatedefinition_input_schema\}
+
+Input JSON schema of the update's model
+
+###### name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_updates_updatedefinition_name\}
+
+Name of the update
+
+###### output_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_definition_workflowcodedefinition_updates_updatedefinition_output_schema\}
+
+Output JSON schema of the update's model
+
+###### deployment_id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_deployment_id\}
+
+Deprecated. Use deployment_name instead. Will be removed in a future release.
+
+###### deployment_name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_deployment_name\}
+
+Name of the deployment this registration belongs to
+
+###### id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_id\}
+
+Unique identifier of the workflow registration
+
+###### task_queue \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_task_queue\}
+
+Deprecated. Use deployment_name instead. Will be removed in a future release.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### workflow \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow\}
+
+Workflow of the workflow registration
+
+##### Workflow \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow\}
+
+Workflow of the workflow registration
+
+###### archived \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow_archived\}
+
+Whether the workflow is archived
+
+_Default Value:_ `false`
+
+###### available_in_chat_assistant \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow_available_in_chat_assistant\}
+
+Whether the workflow is available in chat assistant
+
+_Default Value:_ `false`
+
+###### customer_id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow_customer_id\}
+
+Customer ID of the workflow
+
+###### description \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow_description\}
+
+Description of the workflow
+
+###### display_name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow_display_name\}
+
+Display name of the workflow
+
+###### id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow_id\}
+
+Unique identifier of the workflow
+
+###### is_technical \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow_is_technical\}
+
+Whether the workflow is technical (e.g. SDK-managed)
+
+_Default Value:_ `false`
+
+###### name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow_name\}
+
+Name of the workflow
+
+###### shared_namespace \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow_shared_namespace\}
+
+Reserved namespace for shared workflows (e.g., 'shared:my-shared-workflow')
+
+###### tags \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow_tags\}
+
+Tags for filtering and discovery
+
+###### type \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow_type\}
+
+###### workspace_id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_workflow_workspace_id\}
+
+Workspace ID of the workflow
+
+###### workflow_id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_registrations_workflowregistration_workflow_id\}
+
+Workflow ID of the workflow
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### workflow_versions \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions\}
+
+A list of workflow registrations
+
+##### WorkflowRegistration \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration\}
+
+###### compatible_with_chat_assistant \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_compatible_with_chat_assistant\}
+
+Whether the workflow is compatible with chat assistant
+
+_Default Value:_ `false`
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### definition \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition\}
+
+##### WorkflowCodeDefinition \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition\}
+
+###### enforce_determinism \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_enforce_determinism\}
+
+Whether the workflow enforces deterministic execution
+
+_Default Value:_ `false`
+
+###### execution_timeout \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_execution_timeout\}
+
+Maximum total execution time including retries and continue-as-new
+
+###### input_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_input_schema\}
+
+Input schema of the workflow's run method
+
+###### on_behalf_of \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_on_behalf_of\}
+
+Whether the workflow must run associated to a user's identity
+
+_Default Value:_ `false`
+
+###### output_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_output_schema\}
+
+Output schema of the workflow's run method
+
+###### plugin_metadata \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_plugin_metadata\}
+
+Plugin-specific metadata (e.g. connector declarations)
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### queries \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_queries\}
+
+Query handlers defined by the workflow
+
+##### QueryDefinition \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_queries_querydefinition\}
+
+###### description \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_queries_querydefinition_description\}
+
+Description of the query
+
+###### input_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_queries_querydefinition_input_schema\}
+
+Input JSON schema of the query's model
+
+###### name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_queries_querydefinition_name\}
+
+Name of the query
+
+###### output_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_queries_querydefinition_output_schema\}
+
+Output JSON schema of the query's model
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### signals \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_signals\}
+
+Signal handlers defined by the workflow
+
+##### SignalDefinition \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_signals_signaldefinition\}
+
+###### description \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_signals_signaldefinition_description\}
+
+Description of the signal
+
+###### input_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_signals_signaldefinition_input_schema\}
+
+Input JSON schema of the signal's model
+
+###### name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_signals_signaldefinition_name\}
+
+Name of the signal
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### updates \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_updates\}
+
+Update handlers defined by the workflow
+
+##### UpdateDefinition \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_updates_updatedefinition\}
+
+###### description \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_updates_updatedefinition_description\}
+
+Description of the update
+
+###### input_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_updates_updatedefinition_input_schema\}
+
+Input JSON schema of the update's model
+
+###### name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_updates_updatedefinition_name\}
+
+Name of the update
+
+###### output_schema \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_definition_workflowcodedefinition_updates_updatedefinition_output_schema\}
+
+Output JSON schema of the update's model
+
+###### deployment_id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_deployment_id\}
+
+Deprecated. Use deployment_name instead. Will be removed in a future release.
+
+###### deployment_name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_deployment_name\}
+
+Name of the deployment this registration belongs to
+
+###### id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_id\}
+
+Unique identifier of the workflow registration
+
+###### task_queue \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_task_queue\}
+
+Deprecated. Use deployment_name instead. Will be removed in a future release.
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### workflow \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow\}
+
+Workflow of the workflow registration
+
+##### Workflow \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow\}
+
+Workflow of the workflow registration
+
+###### archived \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow_archived\}
+
+Whether the workflow is archived
+
+_Default Value:_ `false`
+
+###### available_in_chat_assistant \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow_available_in_chat_assistant\}
+
+Whether the workflow is available in chat assistant
+
+_Default Value:_ `false`
+
+###### customer_id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow_customer_id\}
+
+Customer ID of the workflow
+
+###### description \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow_description\}
+
+Description of the workflow
+
+###### display_name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow_display_name\}
+
+Display name of the workflow
+
+###### id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow_id\}
+
+Unique identifier of the workflow
+
+###### is_technical \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow_is_technical\}
+
+Whether the workflow is technical (e.g. SDK-managed)
+
+_Default Value:_ `false`
+
+###### name \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow_name\}
+
+Name of the workflow
+
+###### shared_namespace \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow_shared_namespace\}
+
+Reserved namespace for shared workflows (e.g., 'shared:my-shared-workflow')
+
+###### tags \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow_tags\}
+
+Tags for filtering and discovery
+
+###### type \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow_type\}
+
+###### workspace_id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_workflow_workspace_id\}
+
+Workspace ID of the workflow
+
+###### workflow_id \{#operation-get_workflow_registrations_v1_workflows_registrations_get_responses_200_application-json_workflow_versions_workflowregistration_workflow_id\}
+
+Workflow ID of the workflow
+
+### <b>POST</b> /v1/workflows/\{workflow\_identifier\}/execute \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post\}
 
 _Execute Workflow_
 
-**POST** /v1/workflows/{workflow\_identifier}/execute
-
----
-
 Execute Workflow
-
-### Parameters
-
-application/json
-
-##### workflow\_identifier
-
-\*string
-
-### Request Body
-
-application/json
-
-##### custom\_tracing\_attributes
-
-map<string\>|null
-
-##### deployment\_name
-
-string|null
-
-Name of the deployment to route this execution to
-
-##### execution\_id
-
-string|null
-
-Allows you to specify a custom execution ID. If not provided, a random ID will be generated.
-
-##### extensions
-
-map<any\>|null
-
-Plugin-specific data to propagate into WorkflowContext.extensions at execution time.
-
-##### force\_new\_trace
-
-boolean
-
-_Default Value:_ `false`
-
-If true, ignore the caller's trace context and start a new, independent trace for this execution instead of joining the caller's trace.
-
-##### input
-
-any|null
-
-The input to the workflow. This should be a dictionary or a BaseModel that matches the workflow's input schema.
-
-##### timeout\_seconds
-
-number|null
-
-Maximum time to wait for completion when wait\_for\_result is true.
-
-##### traceparent
-
-string|null
-
-W3C trace context to join this execution to the caller's trace. Ignored when force\_new\_trace is set.
-
-##### wait\_for\_result
-
-boolean
-
-_Default Value:_ `false`
-
-If true, wait for the workflow to complete and return the result directly.
-
-200
-
-Response Type
-
-[WorkflowExecutionResponse](https://docs.mistral.ai/api/endpoint/workflows#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_workflowexecutionresponse)
-|[WorkflowExecutionSyncResponse](https://docs.mistral.ai/api/endpoint/workflows#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_workflowexecutionsyncresponse)
-
-Successful Response
-
-#### WorkflowExecutionResponse
-
-{object}
-
-#### WorkflowExecutionSyncResponse
-
-{object}
-
-#### Playground
-
-Test the endpoints **live**
 
 TypeScript
 
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.workflows.executeWorkflow({
+    workflowIdentifier: "<value>",
+    workflowExecutionRequest: {},
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
 Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.workflows.execute_workflow(workflow_identifier="<value>", wait_for_result=False, force_new_trace=False)
+
+    # Handle response
+    print(res)
+
+```
 
 cURL
 
-    import { Mistral } from "@mistralai/mistralai";
+```curl
+curl https://api.mistral.ai/v1/workflows/{workflow_identifier}/execute \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+#### Parameters \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_parameters\}
 
-    async function run() {
-      const result = await mistral.workflows.executeWorkflow({
-        workflowIdentifier: "<value>",
-        workflowExecutionRequest: {},
-      });
+###### workflow_identifier \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_parameters_workflow_identifier\}
 
-      console.log(result);
-    }
+#### Request Example \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request-examples\}
 
-    run();
+```json
+{}
+```
 
-    import { Mistral } from "@mistralai/mistralai";
+#### Request Body \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### call_context \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request_call_context\}
 
-    async function run() {
-      const result = await mistral.workflows.executeWorkflow({
-        workflowIdentifier: "<value>",
-        workflowExecutionRequest: {},
-      });
+Cleartext technical values (ids, flags) for the code this call runs, read with `get_call_context()`. Not covered by payload encryption: never put customer content here.
 
-      console.log(result);
-    }
+###### custom_tracing_attributes \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request_custom_tracing_attributes\}
 
-    run();
+###### deployment_name \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request_deployment_name\}
 
-V2
+Name of the deployment to route this execution to
 
-    from mistralai.client import Mistral
-    import os
+###### execution_id \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request_execution_id\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+Allows you to specify a custom execution ID. If not provided, a random ID will be generated.
 
-        res = mistral.workflows.execute_workflow(workflow_identifier="<value>", wait_for_result=False, force_new_trace=False)
+###### extensions \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request_extensions\}
 
-        # Handle response
-        print(res)
+Plugin-specific data to propagate into WorkflowContext.extensions at execution time.
 
-    from mistralai.client import Mistral
-    import os
+###### force_new_trace \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request_force_new_trace\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+If true, ignore the caller's trace context and start a new, independent trace for this execution instead of joining the caller's trace.
 
-        res = mistral.workflows.execute_workflow(workflow_identifier="<value>", wait_for_result=False, force_new_trace=False)
+_Default Value:_ `false`
 
-        # Handle response
-        print(res)
+###### input \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request_input\}
 
-    curl https://api.mistral.ai/v1/workflows/{workflow_identifier}/execute \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+The input to the workflow. This should be a dictionary or a BaseModel that matches the workflow's input schema.
 
-    curl https://api.mistral.ai/v1/workflows/{workflow_identifier}/execute \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+###### task_queue \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request_task_queue\}
+
+Deprecated. Use deployment_name instead.
+
+###### timeout_seconds \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request_timeout_seconds\}
+
+Maximum time to wait for completion when wait_for_result is true.
+
+###### traceparent \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request_traceparent\}
+
+W3C trace context to join this execution to the caller's trace. Ignored when force_new_trace is set.
+
+###### wait_for_result \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_request_wait_for_result\}
+
+If true, wait for the workflow to complete and return the result directly.
+
+_Default Value:_ `false`
+
+#### Responses Examples \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses-examples\}
 
 200
 
-    {
-      "end_time": null,
-      "execution_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "result": null,
-      "root_execution_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "start_time": "2025-12-17T10:25:07.818693Z",
-      "status": "RUNNING",
-      "workflow_name": "support-workflow"
-    }
+```json
+{
+  "end_time": null,
+  "execution_id": "ipsum eiusmod",
+  "result": null,
+  "root_execution_id": "consequat do",
+  "start_time": "2025-10-07T20:56:01.974Z",
+  "status": "RUNNING",
+  "workflow_name": "reprehenderit ut dolore"
+}
+```
 
-    {
-      "end_time": null,
-      "execution_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "result": null,
-      "root_execution_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "start_time": "2025-12-17T10:25:07.818693Z",
-      "status": "RUNNING",
-      "workflow_name": "support-workflow"
-    }
+#### Responses \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses\}
+
+200
+
+<FrontMatterDisplayType
+/>
+
+Successful Response
+
+##### WorkflowExecutionResponse \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse\}
+
+###### deployment_name \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_deployment_name\}
+
+The name of the deployment that ran this execution
+
+###### end_time \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_end_time\}
+
+The end time of the workflow execution, if available
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### error \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_error\}
+
+Why the execution stopped, when the API can tell. Today only WF_1116: Billing's spend check terminated its latest run before any worker ran it.
+
+##### ExecutionError \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_error_executionerror\}
+
+Why the execution stopped, when the API can tell. Today only WF_1116: Billing's spend check terminated its latest run before any worker ran it.
+
+###### code \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_error_executionerror_code\}
+
+The error code, such as WF_1116
+
+###### detail \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_error_executionerror_detail\}
+
+What stopped the execution, and what to do about it
+
+###### execution_id \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_execution_id\}
+
+The ID of the workflow execution
+
+###### parent_execution_id \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_parent_execution_id\}
+
+The parent execution ID of the workflow execution
+
+###### result \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_result\}
+
+The result of the workflow execution, if available
+
+###### root_execution_id \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_root_execution_id\}
+
+The root execution ID of the workflow execution
+
+###### run_id \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_run_id\}
+
+The unique run identifier (database UUID)
+
+###### search_keys \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_search_keys\}
+
+The execution's search keys (metadata), if requested via include_search_keys.
+
+###### start_time \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_start_time\}
+
+The start time of the workflow execution
+
+###### status \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_status\}
+
+The status of the workflow execution
+
+###### total_duration_ms \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_total_duration_ms\}
+
+The total duration of the trace in milliseconds
+
+###### user_id \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_user_id\}
+
+The ID of the user who triggered the execution
+
+###### workflow_id \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_workflow_id\}
+
+The ID of the workflow
+
+###### workflow_name \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionresponse_workflow_name\}
+
+The name of the workflow
+
+##### WorkflowExecutionSyncResponse \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionsyncresponse\}
+
+Response model for synchronous workflow execution
+
+###### execution_id \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionsyncresponse_execution_id\}
+
+ID of the workflow execution
+
+###### result \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionsyncresponse_result\}
+
+The result of the workflow execution
+
+###### workflow_name \{#operation-execute_workflow_v1_workflows_workflow_identifier_execute_post_responses_200_application-json_workflowexecutionsyncresponse_workflow_name\}
+
+Name of the workflow that was executed
+
+### <b>POST</b> /v1/workflows/registrations/\{workflow\_registration\_id\}/execute \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post\}
 
 _Execute Workflow Registration_
 
-**POST** /v1/workflows/registrations/{workflow\_registration\_id}/execute
-
----
-
 Execute Workflow Registration
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### workflow\_registration\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.workflows.executeWorkflowRegistration({
+    workflowRegistrationId: "de11d76a-e0fb-44dd-abd9-2e75fc275b94",
+    workflowExecutionRequest: {},
+  });
 
-### Request Body
+  console.log(result);
+}
 
-application/json
+run();
 
-##### custom\_tracing\_attributes
+```
 
-map<string\>|null
+Python
 
-##### deployment\_name
+```python
+from mistralai.client import Mistral
+import os
 
-string|null
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.workflows.execute_workflow_registration(workflow_registration_id="de11d76a-e0fb-44dd-abd9-2e75fc275b94", wait_for_result=False, force_new_trace=False)
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/workflows/registrations/{workflow_registration_id}/execute \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
+
+#### Parameters \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_parameters\}
+
+###### workflow_registration_id \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_parameters_workflow_registration_id\}
+
+#### Request Example \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request-examples\}
+
+```json
+{}
+```
+
+#### Request Body \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request\}
+
+###### call_context \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request_call_context\}
+
+Cleartext technical values (ids, flags) for the code this call runs, read with `get_call_context()`. Not covered by payload encryption: never put customer content here.
+
+###### custom_tracing_attributes \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request_custom_tracing_attributes\}
+
+###### deployment_name \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request_deployment_name\}
 
 Name of the deployment to route this execution to
 
-##### execution\_id
-
-string|null
+###### execution_id \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request_execution_id\}
 
 Allows you to specify a custom execution ID. If not provided, a random ID will be generated.
 
-##### extensions
-
-map<any\>|null
+###### extensions \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request_extensions\}
 
 Plugin-specific data to propagate into WorkflowContext.extensions at execution time.
 
-##### force\_new\_trace
-
-boolean
-
-_Default Value:_ `false`
+###### force_new_trace \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request_force_new_trace\}
 
 If true, ignore the caller's trace context and start a new, independent trace for this execution instead of joining the caller's trace.
 
-##### input
+_Default Value:_ `false`
 
-any|null
+###### input \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request_input\}
 
 The input to the workflow. This should be a dictionary or a BaseModel that matches the workflow's input schema.
 
-##### timeout\_seconds
+###### task_queue \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request_task_queue\}
 
-number|null
+Deprecated. Use deployment_name instead.
 
-Maximum time to wait for completion when wait\_for\_result is true.
+###### timeout_seconds \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request_timeout_seconds\}
 
-##### traceparent
+Maximum time to wait for completion when wait_for_result is true.
 
-string|null
+###### traceparent \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request_traceparent\}
 
-W3C trace context to join this execution to the caller's trace. Ignored when force\_new\_trace is set.
+W3C trace context to join this execution to the caller's trace. Ignored when force_new_trace is set.
 
-##### wait\_for\_result
-
-boolean
-
-_Default Value:_ `false`
+###### wait_for_result \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_request_wait_for_result\}
 
 If true, wait for the workflow to complete and return the result directly.
 
+_Default Value:_ `false`
+
+#### Responses Examples \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses-examples\}
+
 200
 
-Response Type
+```json
+{
+  "end_time": null,
+  "execution_id": "ipsum eiusmod",
+  "result": null,
+  "root_execution_id": "consequat do",
+  "start_time": "2025-10-07T20:56:01.974Z",
+  "status": "RUNNING",
+  "workflow_name": "reprehenderit ut dolore"
+}
+```
 
-[WorkflowExecutionResponse](https://docs.mistral.ai/api/endpoint/workflows#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_workflowexecutionresponse)
-|[WorkflowExecutionSyncResponse](https://docs.mistral.ai/api/endpoint/workflows#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_workflowexecutionsyncresponse)
+#### Responses \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses\}
+
+200
+
+<FrontMatterDisplayType
+/>
 
 Successful Response
 
-#### WorkflowExecutionResponse
+##### WorkflowExecutionResponse \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse\}
 
-{object}
+###### deployment_name \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_deployment_name\}
 
-#### WorkflowExecutionSyncResponse
+The name of the deployment that ran this execution
 
-{object}
+###### end_time \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_end_time\}
 
-#### Playground
+The end time of the workflow execution, if available
 
-Test the endpoints **live**
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-TypeScript
+###### error \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_error\}
 
-Python
+Why the execution stopped, when the API can tell. Today only WF_1116: Billing's spend check terminated its latest run before any worker ran it.
 
-cURL
+##### ExecutionError \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_error_executionerror\}
 
-    import { Mistral } from "@mistralai/mistralai";
+Why the execution stopped, when the API can tell. Today only WF_1116: Billing's spend check terminated its latest run before any worker ran it.
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### code \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_error_executionerror_code\}
 
-    async function run() {
-      const result = await mistral.workflows.executeWorkflowRegistration({
-        workflowRegistrationId: "de11d76a-e0fb-44dd-abd9-2e75fc275b94",
-        workflowExecutionRequest: {},
-      });
+The error code, such as WF_1116
 
-      console.log(result);
-    }
+###### detail \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_error_executionerror_detail\}
 
-    run();
+What stopped the execution, and what to do about it
 
-    import { Mistral } from "@mistralai/mistralai";
+###### execution_id \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_execution_id\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+The ID of the workflow execution
 
-    async function run() {
-      const result = await mistral.workflows.executeWorkflowRegistration({
-        workflowRegistrationId: "de11d76a-e0fb-44dd-abd9-2e75fc275b94",
-        workflowExecutionRequest: {},
-      });
+###### parent_execution_id \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_parent_execution_id\}
 
-      console.log(result);
-    }
+The parent execution ID of the workflow execution
 
-    run();
+###### result \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_result\}
 
-V2
+The result of the workflow execution, if available
 
-    from mistralai.client import Mistral
-    import os
+###### root_execution_id \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_root_execution_id\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+The root execution ID of the workflow execution
 
-        res = mistral.workflows.execute_workflow_registration(workflow_registration_id="de11d76a-e0fb-44dd-abd9-2e75fc275b94", wait_for_result=False, force_new_trace=False)
+###### run_id \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_run_id\}
 
-        # Handle response
-        print(res)
+The unique run identifier (database UUID)
 
-    from mistralai.client import Mistral
-    import os
+###### search_keys \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_search_keys\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+The execution's search keys (metadata), if requested via include_search_keys.
 
-        res = mistral.workflows.execute_workflow_registration(workflow_registration_id="de11d76a-e0fb-44dd-abd9-2e75fc275b94", wait_for_result=False, force_new_trace=False)
+###### start_time \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_start_time\}
 
-        # Handle response
-        print(res)
+The start time of the workflow execution
 
-    curl https://api.mistral.ai/v1/workflows/registrations/{workflow_registration_id}/execute \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+###### status \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_status\}
 
-    curl https://api.mistral.ai/v1/workflows/registrations/{workflow_registration_id}/execute \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+The status of the workflow execution
 
-200
+###### total_duration_ms \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_total_duration_ms\}
 
-    {
-      "end_time": null,
-      "execution_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "result": null,
-      "root_execution_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "start_time": "2025-12-17T10:25:07.818693Z",
-      "status": "RUNNING",
-      "workflow_name": "support-workflow"
-    }
+The total duration of the trace in milliseconds
 
-    {
-      "end_time": null,
-      "execution_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "result": null,
-      "root_execution_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "start_time": "2025-12-17T10:25:07.818693Z",
-      "status": "RUNNING",
-      "workflow_name": "support-workflow"
-    }
+###### user_id \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_user_id\}
+
+The ID of the user who triggered the execution
+
+###### workflow_id \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_workflow_id\}
+
+The ID of the workflow
+
+###### workflow_name \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionresponse_workflow_name\}
+
+The name of the workflow
+
+##### WorkflowExecutionSyncResponse \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionsyncresponse\}
+
+Response model for synchronous workflow execution
+
+###### execution_id \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionsyncresponse_execution_id\}
+
+ID of the workflow execution
+
+###### result \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionsyncresponse_result\}
+
+The result of the workflow execution
+
+###### workflow_name \{#operation-execute_workflow_registration_v1_workflows_registrations_workflow_registration_id_execute_post_responses_200_application-json_workflowexecutionsyncresponse_workflow_name\}
+
+Name of the workflow that was executed
+
+### <b>GET</b> /v1/workflows/\{workflow\_identifier\} \{#operation-get_workflow_v1_workflows_workflow_identifier_get\}
 
 _Get Workflow_
 
-**GET** /v1/workflows/{workflow\_identifier}
-
----
-
 Get Workflow
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### workflow\_identifier
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.workflows.getWorkflow({
+    workflowIdentifier: "<value>",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.workflows.get_workflow(workflow_identifier="<value>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/workflows/{workflow_identifier} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_workflow_v1_workflows_workflow_identifier_get_parameters\}
+
+###### workflow_identifier \{#operation-get_workflow_v1_workflows_workflow_identifier_get_parameters_workflow_identifier\}
+
+#### Responses Examples \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses-examples\}
+
+200
+
+```json
+{
+  "workflow": {
+    "active": false,
+    "customer_id": "ipsum eiusmod",
+    "display_name": "consequat do",
+    "id": "reprehenderit ut dolore",
+    "name": "occaecat dolor sit",
+    "type": "code",
+    "workspace_id": "nostrud"
+  }
+}
+```
+
+#### Responses \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses\}
 
 200
 
 Successful Response
 
-##### workflow
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[WorkflowWithWorkerStatus](https://docs.mistral.ai/api/endpoint/workflows#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus)
+###### workflow \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow\}
 
-#### Playground
+##### WorkflowWithWorkerStatus \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus\}
 
-Test the endpoints **live**
+###### active \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_active\}
 
-TypeScript
+Whether the workflow is active
 
-Python
+###### archived \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_archived\}
 
-cURL
+Whether the workflow is archived
 
-    import { Mistral } from "@mistralai/mistralai";
+_Default Value:_ `false`
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### available_in_chat_assistant \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_available_in_chat_assistant\}
 
-    async function run() {
-      const result = await mistral.workflows.getWorkflow({
-        workflowIdentifier: "<value>",
-      });
+Whether the workflow is available in chat assistant
 
-      console.log(result);
-    }
+_Default Value:_ `false`
 
-    run();
+###### customer_id \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_customer_id\}
 
-    import { Mistral } from "@mistralai/mistralai";
+Customer ID of the workflow
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### description \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_description\}
 
-    async function run() {
-      const result = await mistral.workflows.getWorkflow({
-        workflowIdentifier: "<value>",
-      });
+Description of the workflow
 
-      console.log(result);
-    }
+###### display_name \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_display_name\}
 
-    run();
+Display name of the workflow
 
-V2
+###### id \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_id\}
 
-    from mistralai.client import Mistral
-    import os
+Unique identifier of the workflow
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### is_technical \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_is_technical\}
 
-        res = mistral.workflows.get_workflow(workflow_identifier="<value>")
+Whether the workflow is technical (e.g. SDK-managed)
 
-        # Handle response
-        print(res)
+_Default Value:_ `false`
 
-    from mistralai.client import Mistral
-    import os
+###### name \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_name\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+Name of the workflow
 
-        res = mistral.workflows.get_workflow(workflow_identifier="<value>")
+###### shared_namespace \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_shared_namespace\}
 
-        # Handle response
-        print(res)
+Reserved namespace for shared workflows (e.g., 'shared:my-shared-workflow')
 
-    curl https://api.mistral.ai/v1/workflows/{workflow_identifier} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### tags \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_tags\}
 
-    curl https://api.mistral.ai/v1/workflows/{workflow_identifier} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+Tags for filtering and discovery
 
-200
+###### type \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_type\}
 
-    {
-      "workflow": {
-        "active": "true",
-        "customer_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-        "display_name": "My workflow",
-        "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-        "name": "My resource",
-        "type": "code",
-        "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-      }
-    }
+###### workspace_id \{#operation-get_workflow_v1_workflows_workflow_identifier_get_responses_200_application-json_workflow_workflowwithworkerstatus_workspace_id\}
 
-    {
-      "workflow": {
-        "active": "true",
-        "customer_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-        "display_name": "My workflow",
-        "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-        "name": "My resource",
-        "type": "code",
-        "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-      }
-    }
+Workspace ID of the workflow
+
+### <b>PUT</b> /v1/workflows/\{workflow\_identifier\} \{#operation-update_workflow_v1_workflows_workflow_identifier_put\}
 
 _Update Workflow_
 
-**PUT** /v1/workflows/{workflow\_identifier}
-
----
-
 Update Workflow
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### workflow\_identifier
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.workflows.updateWorkflow({
+    workflowIdentifier: "<value>",
+    workflowUpdateRequest: {},
+  });
 
-### Request Body
+  console.log(result);
+}
 
-application/json
+run();
 
-##### available\_in\_chat\_assistant
+```
 
-boolean|null
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.workflows.update_workflow(workflow_identifier="<value>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/workflows/{workflow_identifier} \
+ -X PUT \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
+
+#### Parameters \{#operation-update_workflow_v1_workflows_workflow_identifier_put_parameters\}
+
+###### workflow_identifier \{#operation-update_workflow_v1_workflows_workflow_identifier_put_parameters_workflow_identifier\}
+
+#### Request Example \{#operation-update_workflow_v1_workflows_workflow_identifier_put_request-examples\}
+
+```json
+{}
+```
+
+#### Request Body \{#operation-update_workflow_v1_workflows_workflow_identifier_put_request\}
+
+###### available_in_chat_assistant \{#operation-update_workflow_v1_workflows_workflow_identifier_put_request_available_in_chat_assistant\}
 
 Whether to make the workflow available in the chat assistant
 
-##### description
-
-string|null
+###### description \{#operation-update_workflow_v1_workflows_workflow_identifier_put_request_description\}
 
 New description value
 
-##### display\_name
-
-string|null
+###### display_name \{#operation-update_workflow_v1_workflows_workflow_identifier_put_request_display_name\}
 
 New display name value
 
-##### tags
-
-array<string\>|null
+###### tags \{#operation-update_workflow_v1_workflows_workflow_identifier_put_request_tags\}
 
 New tags. Replaces the existing tag list.
 
+#### Responses Examples \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses-examples\}
+
+200
+
+```json
+{
+  "workflow": null
+}
+```
+
+#### Responses \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses\}
+
 200
 
 Successful Response
 
-##### workflow
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[Workflow](https://docs.mistral.ai/api/endpoint/workflows#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow)
-|null
+###### workflow \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow\}
 
 Workflow of the workflow registration
 
-#### Playground
+##### Workflow \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow\}
 
-Test the endpoints **live**
+Workflow of the workflow registration
 
-TypeScript
+###### archived \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow_archived\}
 
-Python
+Whether the workflow is archived
 
-cURL
+_Default Value:_ `false`
 
-    import { Mistral } from "@mistralai/mistralai";
+###### available_in_chat_assistant \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow_available_in_chat_assistant\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+Whether the workflow is available in chat assistant
 
-    async function run() {
-      const result = await mistral.workflows.updateWorkflow({
-        workflowIdentifier: "<value>",
-        workflowUpdateRequest: {},
-      });
+_Default Value:_ `false`
 
-      console.log(result);
-    }
+###### customer_id \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow_customer_id\}
 
-    run();
+Customer ID of the workflow
 
-    import { Mistral } from "@mistralai/mistralai";
+###### description \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow_description\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+Description of the workflow
 
-    async function run() {
-      const result = await mistral.workflows.updateWorkflow({
-        workflowIdentifier: "<value>",
-        workflowUpdateRequest: {},
-      });
+###### display_name \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow_display_name\}
 
-      console.log(result);
-    }
+Display name of the workflow
 
-    run();
+###### id \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow_id\}
 
-V2
+Unique identifier of the workflow
 
-    from mistralai.client import Mistral
-    import os
+###### is_technical \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow_is_technical\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+Whether the workflow is technical (e.g. SDK-managed)
 
-        res = mistral.workflows.update_workflow(workflow_identifier="<value>")
+_Default Value:_ `false`
 
-        # Handle response
-        print(res)
+###### name \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow_name\}
 
-    from mistralai.client import Mistral
-    import os
+Name of the workflow
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### shared_namespace \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow_shared_namespace\}
 
-        res = mistral.workflows.update_workflow(workflow_identifier="<value>")
+Reserved namespace for shared workflows (e.g., 'shared:my-shared-workflow')
 
-        # Handle response
-        print(res)
+###### tags \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow_tags\}
 
-    curl https://api.mistral.ai/v1/workflows/{workflow_identifier} \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+Tags for filtering and discovery
 
-    curl https://api.mistral.ai/v1/workflows/{workflow_identifier} \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+###### type \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow_type\}
 
-200
+###### workspace_id \{#operation-update_workflow_v1_workflows_workflow_identifier_put_responses_200_application-json_workflow_workflow_workspace_id\}
 
-    {
-      "workflow": null
-    }
+Workspace ID of the workflow
 
-    {
-      "workflow": null
-    }
+### <b>GET</b> /v1/workflows/registrations/\{workflow\_registration\_id\} \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get\}
 
 _Get Workflow Registration_
 
-**GET** /v1/workflows/registrations/{workflow\_registration\_id}
-
----
-
 Get Workflow Registration
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### workflow\_registration\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.workflows.getWorkflowRegistration({
+    workflowRegistrationId: "c4d86c40-960f-4e9a-9d6f-ad8342d7aa83",
+  });
 
-##### with\_workflow
+  console.log(result);
+}
 
-boolean
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.workflows.get_workflow_registration(workflow_registration_id="c4d86c40-960f-4e9a-9d6f-ad8342d7aa83", with_workflow=False, include_shared=True)
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/workflows/registrations/{workflow_registration_id} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_parameters\}
+
+###### workflow_registration_id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_parameters_workflow_registration_id\}
+
+###### with_workflow \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_parameters_with_workflow\}
 
 Whether to include the workflow definition
 
-##### include\_shared
-
-boolean
+###### include_shared \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_parameters_include_shared\}
 
 Whether to include shared workflow versions
 
+#### Responses Examples \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses-examples\}
+
+200
+
+```json
+{
+  "workflow_registration": {
+    "active": false,
+    "definition": {
+      "input_schema": [
+        null
+      ]
+    },
+    "id": "ipsum eiusmod",
+    "workflow_id": "consequat do"
+  },
+  "workflow_version": {
+    "active": false,
+    "definition": {
+      "input_schema": [
+        null
+      ]
+    },
+    "id": "reprehenderit ut dolore",
+    "workflow_id": "occaecat dolor sit"
+  }
+}
+```
+
+#### Responses \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses\}
+
 200
 
 Successful Response
 
-##### workflow\_registration
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[WorkflowRegistrationWithWorkerStatus](https://docs.mistral.ai/api/endpoint/workflows#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus)
+###### workflow_registration \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration\}
 
-##### workflow\_version
+##### WorkflowRegistrationWithWorkerStatus \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus\}
 
-\*[WorkflowRegistrationWithWorkerStatus](https://docs.mistral.ai/api/endpoint/workflows#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus)
+###### active \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_active\}
 
-#### Playground
+Whether the workflow registration is active
 
-Test the endpoints **live**
+###### compatible_with_chat_assistant \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_compatible_with_chat_assistant\}
 
-TypeScript
+Whether the workflow is compatible with chat assistant
 
-Python
+_Default Value:_ `false`
 
-cURL
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### definition \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+##### WorkflowCodeDefinition \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition\}
 
-    async function run() {
-      const result = await mistral.workflows.getWorkflowRegistration({
-        workflowRegistrationId: "c4d86c40-960f-4e9a-9d6f-ad8342d7aa83",
-      });
+###### enforce_determinism \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_enforce_determinism\}
 
-      console.log(result);
-    }
+Whether the workflow enforces deterministic execution
 
-    run();
+_Default Value:_ `false`
 
-    import { Mistral } from "@mistralai/mistralai";
+###### execution_timeout \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_execution_timeout\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+Maximum total execution time including retries and continue-as-new
 
-    async function run() {
-      const result = await mistral.workflows.getWorkflowRegistration({
-        workflowRegistrationId: "c4d86c40-960f-4e9a-9d6f-ad8342d7aa83",
-      });
+###### input_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_input_schema\}
 
-      console.log(result);
-    }
+Input schema of the workflow's run method
 
-    run();
+###### on_behalf_of \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_on_behalf_of\}
 
-V2
+Whether the workflow must run associated to a user's identity
 
-    from mistralai.client import Mistral
-    import os
+_Default Value:_ `false`
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### output_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_output_schema\}
 
-        res = mistral.workflows.get_workflow_registration(workflow_registration_id="c4d86c40-960f-4e9a-9d6f-ad8342d7aa83", with_workflow=False, include_shared=True)
+Output schema of the workflow's run method
 
-        # Handle response
-        print(res)
+###### plugin_metadata \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_plugin_metadata\}
 
-    from mistralai.client import Mistral
-    import os
+Plugin-specific metadata (e.g. connector declarations)
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-        res = mistral.workflows.get_workflow_registration(workflow_registration_id="c4d86c40-960f-4e9a-9d6f-ad8342d7aa83", with_workflow=False, include_shared=True)
+###### queries \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_queries\}
 
-        # Handle response
-        print(res)
+Query handlers defined by the workflow
 
-    curl https://api.mistral.ai/v1/workflows/registrations/{workflow_registration_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+##### QueryDefinition \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_queries_querydefinition\}
 
-    curl https://api.mistral.ai/v1/workflows/registrations/{workflow_registration_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### description \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_queries_querydefinition_description\}
 
-200
+Description of the query
 
-    {
-      "workflow_registration": {
-        "active": "true",
-        "definition": {
-          "input_schema": [\
-            null\
-          ]
-        },
-        "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-        "workflow_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-      },
-      "workflow_version": {
-        "active": "true",
-        "definition": {
-          "input_schema": [\
-            null\
-          ]
-        },
-        "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-        "workflow_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-      }
-    }
+###### input_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_queries_querydefinition_input_schema\}
 
-    {
-      "workflow_registration": {
-        "active": "true",
-        "definition": {
-          "input_schema": [\
-            null\
-          ]
-        },
-        "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-        "workflow_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-      },
-      "workflow_version": {
-        "active": "true",
-        "definition": {
-          "input_schema": [\
-            null\
-          ]
-        },
-        "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-        "workflow_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-      }
-    }
+Input JSON schema of the query's model
+
+###### name \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_queries_querydefinition_name\}
+
+Name of the query
+
+###### output_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_queries_querydefinition_output_schema\}
+
+Output JSON schema of the query's model
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### signals \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_signals\}
+
+Signal handlers defined by the workflow
+
+##### SignalDefinition \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_signals_signaldefinition\}
+
+###### description \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_signals_signaldefinition_description\}
+
+Description of the signal
+
+###### input_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_signals_signaldefinition_input_schema\}
+
+Input JSON schema of the signal's model
+
+###### name \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_signals_signaldefinition_name\}
+
+Name of the signal
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### updates \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_updates\}
+
+Update handlers defined by the workflow
+
+##### UpdateDefinition \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_updates_updatedefinition\}
+
+###### description \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_updates_updatedefinition_description\}
+
+Description of the update
+
+###### input_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_updates_updatedefinition_input_schema\}
+
+Input JSON schema of the update's model
+
+###### name \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_updates_updatedefinition_name\}
+
+Name of the update
+
+###### output_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_updates_updatedefinition_output_schema\}
+
+Output JSON schema of the update's model
+
+###### deployment_id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_deployment_id\}
+
+Deprecated. Use deployment_name instead. Will be removed in a future release.
+
+###### deployment_name \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_deployment_name\}
+
+Name of the deployment this registration belongs to
+
+###### id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_id\}
+
+Unique identifier of the workflow registration
+
+###### task_queue \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_task_queue\}
+
+Deprecated. Use deployment_name instead. Will be removed in a future release.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### workflow \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow\}
+
+Workflow of the workflow registration
+
+##### Workflow \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow\}
+
+Workflow of the workflow registration
+
+###### archived \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow_archived\}
+
+Whether the workflow is archived
+
+_Default Value:_ `false`
+
+###### available_in_chat_assistant \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow_available_in_chat_assistant\}
+
+Whether the workflow is available in chat assistant
+
+_Default Value:_ `false`
+
+###### customer_id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow_customer_id\}
+
+Customer ID of the workflow
+
+###### description \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow_description\}
+
+Description of the workflow
+
+###### display_name \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow_display_name\}
+
+Display name of the workflow
+
+###### id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow_id\}
+
+Unique identifier of the workflow
+
+###### is_technical \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow_is_technical\}
+
+Whether the workflow is technical (e.g. SDK-managed)
+
+_Default Value:_ `false`
+
+###### name \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow_name\}
+
+Name of the workflow
+
+###### shared_namespace \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow_shared_namespace\}
+
+Reserved namespace for shared workflows (e.g., 'shared:my-shared-workflow')
+
+###### tags \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow_tags\}
+
+Tags for filtering and discovery
+
+###### type \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow_type\}
+
+###### workspace_id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_workflow_workspace_id\}
+
+Workspace ID of the workflow
+
+###### workflow_id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_registration_workflowregistrationwithworkerstatus_workflow_id\}
+
+Workflow ID of the workflow
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### workflow_version \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version\}
+
+##### WorkflowRegistrationWithWorkerStatus \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus\}
+
+###### active \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_active\}
+
+Whether the workflow registration is active
+
+###### compatible_with_chat_assistant \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_compatible_with_chat_assistant\}
+
+Whether the workflow is compatible with chat assistant
+
+_Default Value:_ `false`
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### definition \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition\}
+
+##### WorkflowCodeDefinition \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition\}
+
+###### enforce_determinism \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_enforce_determinism\}
+
+Whether the workflow enforces deterministic execution
+
+_Default Value:_ `false`
+
+###### execution_timeout \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_execution_timeout\}
+
+Maximum total execution time including retries and continue-as-new
+
+###### input_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_input_schema\}
+
+Input schema of the workflow's run method
+
+###### on_behalf_of \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_on_behalf_of\}
+
+Whether the workflow must run associated to a user's identity
+
+_Default Value:_ `false`
+
+###### output_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_output_schema\}
+
+Output schema of the workflow's run method
+
+###### plugin_metadata \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_plugin_metadata\}
+
+Plugin-specific metadata (e.g. connector declarations)
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### queries \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_queries\}
+
+Query handlers defined by the workflow
+
+##### QueryDefinition \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_queries_querydefinition\}
+
+###### description \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_queries_querydefinition_description\}
+
+Description of the query
+
+###### input_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_queries_querydefinition_input_schema\}
+
+Input JSON schema of the query's model
+
+###### name \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_queries_querydefinition_name\}
+
+Name of the query
+
+###### output_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_queries_querydefinition_output_schema\}
+
+Output JSON schema of the query's model
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### signals \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_signals\}
+
+Signal handlers defined by the workflow
+
+##### SignalDefinition \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_signals_signaldefinition\}
+
+###### description \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_signals_signaldefinition_description\}
+
+Description of the signal
+
+###### input_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_signals_signaldefinition_input_schema\}
+
+Input JSON schema of the signal's model
+
+###### name \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_signals_signaldefinition_name\}
+
+Name of the signal
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### updates \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_updates\}
+
+Update handlers defined by the workflow
+
+##### UpdateDefinition \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_updates_updatedefinition\}
+
+###### description \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_updates_updatedefinition_description\}
+
+Description of the update
+
+###### input_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_updates_updatedefinition_input_schema\}
+
+Input JSON schema of the update's model
+
+###### name \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_updates_updatedefinition_name\}
+
+Name of the update
+
+###### output_schema \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_definition_workflowcodedefinition_updates_updatedefinition_output_schema\}
+
+Output JSON schema of the update's model
+
+###### deployment_id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_deployment_id\}
+
+Deprecated. Use deployment_name instead. Will be removed in a future release.
+
+###### deployment_name \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_deployment_name\}
+
+Name of the deployment this registration belongs to
+
+###### id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_id\}
+
+Unique identifier of the workflow registration
+
+###### task_queue \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_task_queue\}
+
+Deprecated. Use deployment_name instead. Will be removed in a future release.
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### workflow \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow\}
+
+Workflow of the workflow registration
+
+##### Workflow \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow\}
+
+Workflow of the workflow registration
+
+###### archived \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow_archived\}
+
+Whether the workflow is archived
+
+_Default Value:_ `false`
+
+###### available_in_chat_assistant \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow_available_in_chat_assistant\}
+
+Whether the workflow is available in chat assistant
+
+_Default Value:_ `false`
+
+###### customer_id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow_customer_id\}
+
+Customer ID of the workflow
+
+###### description \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow_description\}
+
+Description of the workflow
+
+###### display_name \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow_display_name\}
+
+Display name of the workflow
+
+###### id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow_id\}
+
+Unique identifier of the workflow
+
+###### is_technical \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow_is_technical\}
+
+Whether the workflow is technical (e.g. SDK-managed)
+
+_Default Value:_ `false`
+
+###### name \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow_name\}
+
+Name of the workflow
+
+###### shared_namespace \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow_shared_namespace\}
+
+Reserved namespace for shared workflows (e.g., 'shared:my-shared-workflow')
+
+###### tags \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow_tags\}
+
+Tags for filtering and discovery
+
+###### type \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow_type\}
+
+###### workspace_id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_workflow_workspace_id\}
+
+Workspace ID of the workflow
+
+###### workflow_id \{#operation-get_workflow_registration_v1_workflows_registrations_workflow_registration_id_get_responses_200_application-json_workflow_version_workflowregistrationwithworkerstatus_workflow_id\}
+
+Workflow ID of the workflow
+
+### <b>PUT</b> /v1/workflows/archive \{#operation-bulk_archive_workflows_v1_workflows_archive_put\}
 
 _Bulk Archive Workflows_
 
-**PUT** /v1/workflows/archive
-
----
-
 Bulk Archive Workflows
 
-### Request Body
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### workflow\_ids
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*array<string\>
+async function run() {
+  const result = await mistral.workflows.bulkArchiveWorkflows({
+    workflowIds: [],
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.workflows.bulk_archive_workflows(workflow_ids=[])
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/workflows/archive \
+ -X PUT \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "workflow_ids": [
+    "ipsum eiusmod"
+  ]
+}'
+```
+
+#### Request Example \{#operation-bulk_archive_workflows_v1_workflows_archive_put_request-examples\}
+
+```json
+{
+  "workflow_ids": [
+    "ipsum eiusmod"
+  ]
+}
+```
+
+#### Request Body \{#operation-bulk_archive_workflows_v1_workflows_archive_put_request\}
+
+###### workflow_ids \{#operation-bulk_archive_workflows_v1_workflows_archive_put_request_workflow_ids\}
 
 List of workflow IDs to archive
 
+#### Responses Examples \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses-examples\}
+
+200
+
+```json
+{
+  "archived": [
+    null
+  ]
+}
+```
+
+#### Responses \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses\}
+
 200
 
 Successful Response
 
-##### archived
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*array<[Workflow](https://docs.mistral.ai/api/endpoint/workflows#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow)
-|null\>
+###### archived \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived\}
 
 Workflows that were successfully archived or were already archived
 
-##### errored
+##### Workflow \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow\}
 
-[array](https://docs.mistral.ai/api/endpoint/workflows#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror)
-<[WorkflowBulkError](https://docs.mistral.ai/api/endpoint/workflows#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror)
-\>
+Workflow of the workflow registration
+
+###### available_in_chat_assistant \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow_available_in_chat_assistant\}
+
+Whether the workflow is available in chat assistant
+
+_Default Value:_ `false`
+
+###### customer_id \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow_customer_id\}
+
+Customer ID of the workflow
+
+###### description \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow_description\}
+
+Description of the workflow
+
+###### display_name \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow_display_name\}
+
+Display name of the workflow
+
+###### id \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow_id\}
+
+Unique identifier of the workflow
+
+###### is_technical \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow_is_technical\}
+
+Whether the workflow is technical (e.g. SDK-managed)
+
+_Default Value:_ `false`
+
+###### name \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow_name\}
+
+Name of the workflow
+
+###### shared_namespace \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow_shared_namespace\}
+
+Reserved namespace for shared workflows (e.g., 'shared:my-shared-workflow')
+
+###### tags \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow_tags\}
+
+Tags for filtering and discovery
+
+###### type \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow_type\}
+
+###### workspace_id \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_archived_workflow_workspace_id\}
+
+Workspace ID of the workflow
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### errored \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored\}
 
 Workflows that could not be archived and the corresponding error messages
 
-#### Playground
+##### WorkflowBulkError \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror\}
 
-Test the endpoints **live**
+###### message \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_message\}
 
-TypeScript
+Error message describing why the operation failed
 
-Python
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-cURL
+###### workflow \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow\}
 
-    import { Mistral } from "@mistralai/mistralai";
+Workflow of the workflow registration
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+##### Workflow \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow\}
 
-    async function run() {
-      const result = await mistral.workflows.bulkArchiveWorkflows({
-        workflowIds: [],
-      });
+Workflow of the workflow registration
 
-      console.log(result);
-    }
+###### archived \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_archived\}
 
-    run();
+Whether the workflow is archived
 
-    import { Mistral } from "@mistralai/mistralai";
+_Default Value:_ `false`
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### available_in_chat_assistant \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_available_in_chat_assistant\}
 
-    async function run() {
-      const result = await mistral.workflows.bulkArchiveWorkflows({
-        workflowIds: [],
-      });
+Whether the workflow is available in chat assistant
 
-      console.log(result);
-    }
+_Default Value:_ `false`
 
-    run();
+###### customer_id \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_customer_id\}
 
-V2
+Customer ID of the workflow
 
-    from mistralai.client import Mistral
-    import os
+###### description \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_description\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+Description of the workflow
 
-        res = mistral.workflows.bulk_archive_workflows(workflow_ids=[])
+###### display_name \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_display_name\}
 
-        # Handle response
-        print(res)
+Display name of the workflow
 
-    from mistralai.client import Mistral
-    import os
+###### id \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_id\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+Unique identifier of the workflow
 
-        res = mistral.workflows.bulk_archive_workflows(workflow_ids=[])
+###### is_technical \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_is_technical\}
 
-        # Handle response
-        print(res)
+Whether the workflow is technical (e.g. SDK-managed)
 
-    curl https://api.mistral.ai/v1/workflows/archive \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "workflow_ids": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ]
-    }'
+_Default Value:_ `false`
 
-    curl https://api.mistral.ai/v1/workflows/archive \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "workflow_ids": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ]
-    }'
+###### name \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_name\}
 
-200
+Name of the workflow
 
-    {
-      "archived": [\
-        null\
-      ]
-    }
+###### shared_namespace \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_shared_namespace\}
 
-    {
-      "archived": [\
-        null\
-      ]
-    }
+Reserved namespace for shared workflows (e.g., 'shared:my-shared-workflow')
+
+###### tags \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_tags\}
+
+Tags for filtering and discovery
+
+###### type \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_type\}
+
+###### workspace_id \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_workspace_id\}
+
+Workspace ID of the workflow
+
+###### workflow_id \{#operation-bulk_archive_workflows_v1_workflows_archive_put_responses_200_application-json_errored_workflowbulkerror_workflow_id\}
+
+The requested workflow ID
+
+### <b>PUT</b> /v1/workflows/unarchive \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put\}
 
 _Bulk Unarchive Workflows_
 
-**PUT** /v1/workflows/unarchive
-
----
-
 Bulk Unarchive Workflows
 
-### Request Body
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### workflow\_ids
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*array<string\>
+async function run() {
+  const result = await mistral.workflows.bulkUnarchiveWorkflows({
+    workflowIds: [],
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.workflows.bulk_unarchive_workflows(workflow_ids=[])
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/workflows/unarchive \
+ -X PUT \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "workflow_ids": [
+    "ipsum eiusmod"
+  ]
+}'
+```
+
+#### Request Example \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_request-examples\}
+
+```json
+{
+  "workflow_ids": [
+    "ipsum eiusmod"
+  ]
+}
+```
+
+#### Request Body \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_request\}
+
+###### workflow_ids \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_request_workflow_ids\}
 
 List of workflow IDs to unarchive
 
+#### Responses Examples \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses-examples\}
+
+200
+
+```json
+{
+  "unarchived": [
+    null
+  ]
+}
+```
+
+#### Responses \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses\}
+
 200
 
 Successful Response
 
-##### errored
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-[array](https://docs.mistral.ai/api/endpoint/workflows#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror)
-<[WorkflowBulkError](https://docs.mistral.ai/api/endpoint/workflows#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror)
-\>
+###### errored \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored\}
 
 Workflows that could not be archived and the corresponding error messages
 
-##### unarchived
+##### WorkflowBulkError \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror\}
 
-\*array<[Workflow](https://docs.mistral.ai/api/endpoint/workflows#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow)
-|null\>
+###### message \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_message\}
+
+Error message describing why the operation failed
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### workflow \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow\}
+
+Workflow of the workflow registration
+
+##### Workflow \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow\}
+
+Workflow of the workflow registration
+
+###### archived \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_archived\}
+
+Whether the workflow is archived
+
+_Default Value:_ `false`
+
+###### available_in_chat_assistant \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_available_in_chat_assistant\}
+
+Whether the workflow is available in chat assistant
+
+_Default Value:_ `false`
+
+###### customer_id \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_customer_id\}
+
+Customer ID of the workflow
+
+###### description \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_description\}
+
+Description of the workflow
+
+###### display_name \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_display_name\}
+
+Display name of the workflow
+
+###### id \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_id\}
+
+Unique identifier of the workflow
+
+###### is_technical \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_is_technical\}
+
+Whether the workflow is technical (e.g. SDK-managed)
+
+_Default Value:_ `false`
+
+###### name \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_name\}
+
+Name of the workflow
+
+###### shared_namespace \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_shared_namespace\}
+
+Reserved namespace for shared workflows (e.g., 'shared:my-shared-workflow')
+
+###### tags \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_tags\}
+
+Tags for filtering and discovery
+
+###### type \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_type\}
+
+###### workspace_id \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_workflow_workspace_id\}
+
+Workspace ID of the workflow
+
+###### workflow_id \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_errored_workflowbulkerror_workflow_id\}
+
+The requested workflow ID
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### unarchived \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived\}
 
 Workflows that were successfully archived or were already archived
 
-#### Playground
+##### Workflow \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow\}
 
-Test the endpoints **live**
+Workflow of the workflow registration
 
-TypeScript
+###### archived \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow_archived\}
 
-Python
+Whether the workflow is archived
+
+_Default Value:_ `false`
+
+###### available_in_chat_assistant \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow_available_in_chat_assistant\}
+
+Whether the workflow is available in chat assistant
+
+_Default Value:_ `false`
+
+###### customer_id \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow_customer_id\}
+
+Customer ID of the workflow
+
+###### description \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow_description\}
+
+Description of the workflow
+
+###### display_name \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow_display_name\}
+
+Display name of the workflow
+
+###### id \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow_id\}
+
+Unique identifier of the workflow
+
+###### is_technical \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow_is_technical\}
+
+Whether the workflow is technical (e.g. SDK-managed)
+
+_Default Value:_ `false`
+
+###### name \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow_name\}
+
+Name of the workflow
+
+###### shared_namespace \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow_shared_namespace\}
+
+Reserved namespace for shared workflows (e.g., 'shared:my-shared-workflow')
+
+###### tags \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow_tags\}
+
+Tags for filtering and discovery
+
+###### type \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow_type\}
+
+###### workspace_id \{#operation-bulk_unarchive_workflows_v1_workflows_unarchive_put_responses_200_application-json_unarchived_workflow_workspace_id\}
+
+Workspace ID of the workflow
+
+### <b>POST</b> /v1/workflows/\{workflow\_identifier\}/tags \{#operation-add_workflow_tags_v1_workflows_workflow_identifier_tags_post\}
+
+_Add Workflow Tags_
+
+Add Workflow Tags
 
 cURL
 
-    import { Mistral } from "@mistralai/mistralai";
+```curl
+curl https://api.mistral.ai/v1/workflows/{workflow_identifier}/tags \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "tags": [
+    "ipsum eiusmod"
+  ]
+}'
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+#### Parameters \{#operation-add_workflow_tags_v1_workflows_workflow_identifier_tags_post_parameters\}
 
-    async function run() {
-      const result = await mistral.workflows.bulkUnarchiveWorkflows({
-        workflowIds: [],
-      });
+###### workflow_identifier \{#operation-add_workflow_tags_v1_workflows_workflow_identifier_tags_post_parameters_workflow_identifier\}
 
-      console.log(result);
-    }
+#### Request Example \{#operation-add_workflow_tags_v1_workflows_workflow_identifier_tags_post_request-examples\}
 
-    run();
+```json
+{
+  "tags": [
+    "ipsum eiusmod"
+  ]
+}
+```
 
-    import { Mistral } from "@mistralai/mistralai";
+#### Request Body \{#operation-add_workflow_tags_v1_workflows_workflow_identifier_tags_post_request\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### tags \{#operation-add_workflow_tags_v1_workflows_workflow_identifier_tags_post_request_tags\}
 
-    async function run() {
-      const result = await mistral.workflows.bulkUnarchiveWorkflows({
-        workflowIds: [],
-      });
+Tags to add to the workflow. Existing tags are kept.
 
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.workflows.bulk_unarchive_workflows(workflow_ids=[])
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.workflows.bulk_unarchive_workflows(workflow_ids=[])
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/workflows/unarchive \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "workflow_ids": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ]
-    }'
-
-    curl https://api.mistral.ai/v1/workflows/unarchive \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "workflow_ids": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ]
-    }'
-
-200
-
-    {
-      "unarchived": [\
-        null\
-      ]
-    }
-
-    {
-      "unarchived": [\
-        null\
-      ]
-    }
+### <b>PUT</b> /v1/workflows/\{workflow\_identifier\}/archive \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put\}
 
 _Archive Workflow_
 
-**PUT** /v1/workflows/{workflow\_identifier}/archive
-
----
-
 Archive Workflow
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### workflow\_identifier
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.workflows.archiveWorkflow({
+    workflowIdentifier: "<value>",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.workflows.archive_workflow(workflow_identifier="<value>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/workflows/{workflow_identifier}/archive \
+ -X PUT \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
+
+#### Parameters \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_parameters\}
+
+###### workflow_identifier \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_parameters_workflow_identifier\}
+
+#### Responses Examples \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses-examples\}
+
+200
+
+```json
+{
+  "workflow": null
+}
+```
+
+#### Responses \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses\}
 
 200
 
 Successful Response
 
-##### workflow
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[Workflow](https://docs.mistral.ai/api/endpoint/workflows#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow)
-|null
+###### workflow \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow\}
 
 Workflow of the workflow registration
 
-#### Playground
+##### Workflow \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow\}
 
-Test the endpoints **live**
+Workflow of the workflow registration
 
-TypeScript
+###### archived \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow_archived\}
 
-Python
+Whether the workflow is archived
 
-cURL
+_Default Value:_ `false`
 
-    import { Mistral } from "@mistralai/mistralai";
+###### available_in_chat_assistant \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow_available_in_chat_assistant\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+Whether the workflow is available in chat assistant
 
-    async function run() {
-      const result = await mistral.workflows.archiveWorkflow({
-        workflowIdentifier: "<value>",
-      });
+_Default Value:_ `false`
 
-      console.log(result);
-    }
+###### customer_id \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow_customer_id\}
 
-    run();
+Customer ID of the workflow
 
-    import { Mistral } from "@mistralai/mistralai";
+###### description \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow_description\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+Description of the workflow
 
-    async function run() {
-      const result = await mistral.workflows.archiveWorkflow({
-        workflowIdentifier: "<value>",
-      });
+###### display_name \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow_display_name\}
 
-      console.log(result);
-    }
+Display name of the workflow
 
-    run();
+###### id \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow_id\}
 
-V2
+Unique identifier of the workflow
 
-    from mistralai.client import Mistral
-    import os
+###### is_technical \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow_is_technical\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+Whether the workflow is technical (e.g. SDK-managed)
 
-        res = mistral.workflows.archive_workflow(workflow_identifier="<value>")
+_Default Value:_ `false`
 
-        # Handle response
-        print(res)
+###### name \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow_name\}
 
-    from mistralai.client import Mistral
-    import os
+Name of the workflow
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### shared_namespace \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow_shared_namespace\}
 
-        res = mistral.workflows.archive_workflow(workflow_identifier="<value>")
+Reserved namespace for shared workflows (e.g., 'shared:my-shared-workflow')
 
-        # Handle response
-        print(res)
+###### tags \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow_tags\}
 
-    curl https://api.mistral.ai/v1/workflows/{workflow_identifier}/archive \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+Tags for filtering and discovery
 
-    curl https://api.mistral.ai/v1/workflows/{workflow_identifier}/archive \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+###### type \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow_type\}
 
-200
+###### workspace_id \{#operation-archive_workflow_v1_workflows_workflow_identifier_archive_put_responses_200_application-json_workflow_workflow_workspace_id\}
 
-    {
-      "workflow": null
-    }
+Workspace ID of the workflow
 
-    {
-      "workflow": null
-    }
+### <b>PUT</b> /v1/workflows/\{workflow\_identifier\}/unarchive \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put\}
 
 _Unarchive Workflow_
 
-**PUT** /v1/workflows/{workflow\_identifier}/unarchive
-
----
-
 Unarchive Workflow
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### workflow\_identifier
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.workflows.unarchiveWorkflow({
+    workflowIdentifier: "<value>",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.workflows.unarchive_workflow(workflow_identifier="<value>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/workflows/{workflow_identifier}/unarchive \
+ -X PUT \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
+
+#### Parameters \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_parameters\}
+
+###### workflow_identifier \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_parameters_workflow_identifier\}
+
+#### Responses Examples \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses-examples\}
+
+200
+
+```json
+{
+  "workflow": null
+}
+```
+
+#### Responses \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses\}
 
 200
 
 Successful Response
 
-##### workflow
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[Workflow](https://docs.mistral.ai/api/endpoint/workflows#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow)
-|null
+###### workflow \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow\}
 
 Workflow of the workflow registration
 
-#### Playground
+##### Workflow \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow\}
 
-Test the endpoints **live**
+Workflow of the workflow registration
 
-TypeScript
+###### archived \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow_archived\}
 
-Python
+Whether the workflow is archived
 
-cURL
+_Default Value:_ `false`
 
-    import { Mistral } from "@mistralai/mistralai";
+###### available_in_chat_assistant \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow_available_in_chat_assistant\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+Whether the workflow is available in chat assistant
 
-    async function run() {
-      const result = await mistral.workflows.unarchiveWorkflow({
-        workflowIdentifier: "<value>",
-      });
+_Default Value:_ `false`
 
-      console.log(result);
-    }
+###### customer_id \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow_customer_id\}
 
-    run();
+Customer ID of the workflow
 
-    import { Mistral } from "@mistralai/mistralai";
+###### description \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow_description\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+Description of the workflow
 
-    async function run() {
-      const result = await mistral.workflows.unarchiveWorkflow({
-        workflowIdentifier: "<value>",
-      });
+###### display_name \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow_display_name\}
 
-      console.log(result);
-    }
+Display name of the workflow
 
-    run();
+###### id \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow_id\}
 
-V2
+Unique identifier of the workflow
 
-    from mistralai.client import Mistral
-    import os
+###### is_technical \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow_is_technical\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+Whether the workflow is technical (e.g. SDK-managed)
 
-        res = mistral.workflows.unarchive_workflow(workflow_identifier="<value>")
+_Default Value:_ `false`
 
-        # Handle response
-        print(res)
+###### name \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow_name\}
 
-    from mistralai.client import Mistral
-    import os
+Name of the workflow
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### shared_namespace \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow_shared_namespace\}
 
-        res = mistral.workflows.unarchive_workflow(workflow_identifier="<value>")
+Reserved namespace for shared workflows (e.g., 'shared:my-shared-workflow')
 
-        # Handle response
-        print(res)
+###### tags \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow_tags\}
 
-    curl https://api.mistral.ai/v1/workflows/{workflow_identifier}/unarchive \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+Tags for filtering and discovery
 
-    curl https://api.mistral.ai/v1/workflows/{workflow_identifier}/unarchive \
-     -X PUT \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+###### type \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow_type\}
 
-200
+###### workspace_id \{#operation-unarchive_workflow_v1_workflows_workflow_identifier_unarchive_put_responses_200_application-json_workflow_workflow_workspace_id\}
 
-    {
-      "workflow": null
-    }
-
-    {
-      "workflow": null
-    }
+Workspace ID of the workflow

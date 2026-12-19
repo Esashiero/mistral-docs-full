@@ -1,12 +1,16 @@
 # CLI reference
 
+Source: /studio/search/search-toolkit/search-index/vespa/cli
+
+> Reference for the mistral-vespa CLI commands and flags to generate migrations, deploy, and run a local Vespa instance.
+
 The `mistral-vespa` CLI manages the Vespa application lifecycle, from generating migrations to deployment and testing.
 
-:::tip
-Run `uv run mistral-vespa --help` for the full list of available commands and flags.
-:::
+> **Tip:**
+>
+> Run `uv run mistral-vespa --help` for the full list of available commands and flags.
 
-## generate-migration
+### generate-migration
 
 Create a timestamped migration stub.
 
@@ -19,7 +23,7 @@ uv run mistral-vespa generate-migration <name> [--app-dir <path>]
 | `name` | required | Migration name, used for filename and class stub |
 | `--app-dir` | `./vespa_app` | Root directory of the Vespa application |
 
-## migrate
+### migrate
 
 Build the application from migrations and deploy it. Supports both single-node (localhost) and Kubernetes deployments.
 
@@ -32,7 +36,7 @@ uv run mistral-vespa migrate [--app-dir <path>] [flags]
 | `--app-dir` | `./vespa_app` | Root directory of the Vespa application |
 | `--dry-run` | `false` | Preview changes without applying them |
 | `--config-server` | auto | Config server URL (host:port). Defaults to `http://localhost:19071` for local, or in-cluster service URL for K8s |
-| `--query-port` | `8080` | Host-side query port polled after a Kubernetes or v1 topology deploy. Single-node deploys don't poll it. |
+| `--query-port` | Not applicable | Host-side query port to poll after a single-node deploy: `migrate` returns once Vespa answers queries there, for up to 5 minutes. Without it, `migrate` returns as soon as the config server accepts the application. Topology-file and Kubernetes deploys don't poll it. |
 | `--topology-file` | Not applicable | YAML topology file (from `generate-topology`) for customer-managed multi-node clusters. Can't be combined with the `--k8s-*` flags. |
 
 **Kubernetes flags** (deprecated): use `generate-topology` to produce a topology file, then pass it with `--topology-file`.
@@ -62,7 +66,7 @@ uv run mistral-vespa migrate \
   --config-server http://localhost:19071
 ```
 
-## generate
+### generate
 
 Write the application package files to disk from migrations (for inspection or CI validation). Not used for deployment.
 
@@ -77,7 +81,7 @@ uv run mistral-vespa generate --path <output-dir> [--app-dir <path>]
 
 **Output structure:**
 
-```text
+```txt
 <output-dir>/
 ├── schemas/
 │   └── <document_type>.sd
@@ -87,7 +91,7 @@ uv run mistral-vespa generate --path <output-dir> [--app-dir <path>]
         └── types/root.xml
 ```
 
-## bruno
+### bruno
 
 Generate Bruno API test files from migrations.
 
@@ -101,7 +105,7 @@ uv run mistral-vespa bruno --query-url <url> --document-url <url> [--app-dir <pa
 | `--document-url` | required | Vespa document/feed endpoint URL |
 | `--app-dir` | `./vespa_app` | Root directory of the Vespa application |
 
-## local up
+### local up
 
 Start a local Vespa container via Docker.
 
@@ -115,7 +119,7 @@ uv run mistral-vespa local up [--query-port <port>] [--config-port <port>] [--na
 | `--config-port` | `19071` | Host port mapped to Vespa config server |
 | `--name` | `vespa` | Docker container name |
 
-## local down
+### local down
 
 Stop the local Vespa container and remove volumes.
 
@@ -123,7 +127,7 @@ Stop the local Vespa container and remove volumes.
 uv run mistral-vespa local down [--name <name>]
 ```
 
-## local status
+### local status
 
 Check if the local Vespa container is running.
 

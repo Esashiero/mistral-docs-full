@@ -1,5 +1,9 @@
 # Quotas
 
+Source: /studio/deployments/managed/workflows/quotas
+
+> Concurrent managed deployment caps per plan, and instance sizing.
+
 Each organization has a cap on the number of managed deployments running at the same time:
 
 | Plan | Concurrent managed deployments |

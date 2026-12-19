@@ -1,16 +1,20 @@
 # Deep Research
 
-:::warning
-Deep Research is a legacy Chat feature. The Chat tab is being removed progressively — Enterprise organizations may still have access during the six-month migration window.
+Source: /vibe/chat-legacy/deep-research
 
-If you no longer have access, use the equivalent: the [Deep Research Skill](/vibe/work/web/skills) in Work, where it works with [Connectors](/vibe/work/web/connectors) and [Canvas](/vibe/work/web/files-and-canvas).
-:::
+> Run multi-step web research in the legacy Chat tab, review the search plan, and get a structured report with citations.
+
+> **Warning:**
+>
+> Deep Research is a legacy Chat feature. The Chat tab is being removed progressively — Enterprise organizations may still have access during the six-month migration window.
+>
+> If you no longer have access, use the equivalent: the [Deep Research Skill](/vibe/work/web/skills) in Work, where it works with [Connectors](/vibe/work/web/connectors) and [Canvas](/vibe/work/web/files-and-canvas).
 
 Deep Research automates **multi-step web research** in Vibe. It breaks down your question, searches multiple sources, evaluates findings, and generates a structured report with citations, **reducing hours of manual work to minutes**.
 
 You can use it for competitive landscape analysis, regulatory reviews, industry trend reports, or any question that benefits from pulling together information across multiple sources.
 
-## How it works
+### How it works
 
 Deep Research follows a three-stage process:
 
@@ -22,17 +26,17 @@ Your question can be open-ended (*"What are the latest trends in enterprise AI a
 
 If your query is too broad, Vibe will ask you to **add more context** before starting.
 
-## Starting a research task
+### Starting a research task
 
 1. Select the **Chat** tab in the sidebar.
 2. Select the `Research` option (`Fast` is the default) below the message box.
 3. Type your question and send it.
 
-:::note
-When you enable Research mode, Libraries, Connectors, and Agents are temporarily disabled. They become available again once you switch back to standard chat.
-:::
+> **Note:**
+>
+> When you enable Research mode, Libraries, Connectors, and Agents are temporarily disabled. They become available again once you switch back to standard chat.
 
-## Reviewing and editing the search plan
+### Reviewing and editing the search plan
 
 Before searching, Vibe proposes a step-by-step research plan. You have full control over this plan:
 
@@ -42,13 +46,13 @@ Before searching, Vibe proposes a step-by-step research plan. You have full cont
 
 Editing the plan lets you steer the research toward the sources and angles that matter most for your use case.
 
-## Tracking progress
+### Tracking progress
 
 Research runs **as a background task**. A progress widget shows live updates, search summaries, and reasoning **as Vibe works through each step**.
 
 You don't need to wait. You can open other conversations and come back when the research is done. To stop a research task early, click `Cancel` in the progress widget and confirm.
 
-## Working with results
+### Working with results
 
 When research finishes, the report appears in your conversation. It includes:
 
@@ -61,13 +65,10 @@ You can export and share your report:
 - Click `Save as PDF` to download a formatted version for sharing, printing, or archiving.
 - Share reports with colleagues using the standard conversation sharing feature.
 
-## Tips for better results
+### Tips for better results
 
 - **Be specific in your query.** *"Market trends for residential solar in Western Europe, 2023-2025"* produces a more focused report than *"Tell me about solar energy."*
 - **Edit the search plan.** Adding or removing steps helps you get exactly the depth and scope you need.
 - **Use detailed briefs for complex topics.** Include the region, time frame, industry, or angle you care about. The more context you provide, the more relevant the report.
 
-## Related features
-
-- **[Web search and Open URL](/vibe/work/web/web-search-open-url)**: quick, single-step lookups for current information.
-- **[Files and Canvas](/vibe/work/web/files-and-canvas)**: refine and iterate on research outputs in an editor.
+### Related features

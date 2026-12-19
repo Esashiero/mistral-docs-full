@@ -1,5 +1,9 @@
 # Plugins
 
+Source: /studio/workflows/building-workflows/plugins
+
+> Use the official Mistral AI and Evaluation plugins in your workflows, and package your own reusable workflows and activities.
+
 Mistral Workflows plugins are standard Python packages that expose reusable workflows, activities, and dependencies under the `mistralai.workflows.plugins` namespace. Install them with `pip` and import into your code like any other package.
 
 ```python
@@ -7,9 +11,9 @@ from mistralai.workflows.plugins.mistralai import mistralai_chat_complete
 from mistralai.workflows.plugins.mistralai import Agent, Runner
 ```
 
-## Official Plugins
+### Official Plugins
 
-### Mistral AI Plugin
+#### Mistral AI Plugin
 
 **Package:** `mistralai-workflows-plugins-mistralai`
 
@@ -44,12 +48,11 @@ Provides native Mistral AI integration for LLM operations, agent execution, sess
 | `MCPConfig` | Union type alias for `MCPStdioConfig \| MCPSSEConfig` |
 | `collect_mcp_tools` | Activity: collect tool definitions from one or more MCP servers |
 | `execute_mcp_tool` | Activity: execute a named tool on its MCP server |
-| [`get_mistral_client`](/studio/workflows/building-workflows/mistral_client) | Dependency: returns a configured `mistralai.Mistral` client with workflow-aware auth, telemetry, and observability metadata |
+| [`get_mistral_client`](/studio/workflows/building-workflows/mistral-client) | Dependency: returns a configured `mistralai.Mistral` client with workflow-aware auth, telemetry, and observability metadata |
 
 **Example — chat completion:**
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import mistralai.workflows as workflows
@@ -61,10 +64,8 @@ from mistralai.workflows.plugins.mistralai import (
 )
 from pydantic import BaseModel
 
-
 class Input(BaseModel):
     text: str
-
 
 @workflow.define(name="summarize")
 class SummarizeWorkflow:
@@ -78,13 +79,9 @@ class SummarizeWorkflow:
         return result.choices[0].message.content
 ```
 
-  </TabItem>
-</Tabs>
+For full documentation on `Agent`, `Runner`, sessions, MCP, and multi-agent handoffs, see the [Durable Agents guide](/studio/workflows/building-workflows/durable-agents).
 
-For full documentation on `Agent`, `Runner`, sessions, MCP, and multi-agent handoffs, see the [Durable Agents guide](durable_agents).
-
-
-### Evaluation Plugin
+#### Evaluation Plugin
 
 **Package:** `mistralai-workflows-plugins-evaluations`
 
@@ -101,12 +98,11 @@ Runs [offline evaluations](/studio/observability/evaluations) inside a workflow.
 
 For the full guide, see [Workflow evaluation plugin](/studio/observability/evaluations/workflows-plugin).
 
-## Installation
+### Installation
 
 Install the plugins you need alongside the main SDK:
 
-<Tabs>
-  <TabItem value="python" label="pip">
+**pip**
 
 ```bash
 pip install mistralai-workflows
@@ -114,16 +110,15 @@ pip install mistralai-workflows-plugins-mistralai
 pip install mistralai-workflows-plugins-evaluations
 ```
 
-  </TabItem>
-</Tabs>
+`mistralai-workflows-plugins-mistralai` follows the SDK's major version: plugin v4 requires `mistralai-workflows` v4, and the SDK's `mistralai` extra installs the matching plugin. Upgrade both together. `mistralai-workflows-plugins-evaluations` 0.8.0 and later require `mistralai-workflows` v4; stay on 0.7.x with SDK v3.
 
-## Creating Your Own Reusable Libraries
+### Creating Your Own Reusable Libraries
 
 You can create custom packages to share reusable workflows, activities, and dependencies within your organization.
 
-:::note
-The `mistralai.workflows.plugins` namespace is reserved for Mistral-supported plugins. For your own reusable code, use your own top-level package name.
-:::
+> **Note:**
+>
+> The `mistralai.workflows.plugins` namespace is reserved for Mistral-supported plugins. For your own reusable code, use your own top-level package name.
 
 **Directory structure:**
 
@@ -139,6 +134,8 @@ acme-workflows/
 
 **`pyproject.toml`:**
 
+**SDK v4**
+
 ```toml
 [build-system]
 requires = ["hatchling"]
@@ -148,7 +145,22 @@ build-backend = "hatchling.build"
 name = "acme-workflows"
 version = "0.1.0"
 dependencies = [
-    "mistralai-workflows>=2.0.0",
+    "mistralai-workflows>=4,<5",
+]
+```
+
+**SDK v3**
+
+```toml
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "acme-workflows"
+version = "0.1.0"
+dependencies = [
+    "mistralai-workflows>=3,<4",
 ]
 ```
 

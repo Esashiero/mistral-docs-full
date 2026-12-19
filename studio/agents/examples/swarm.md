@@ -1,5 +1,9 @@
 # QA swarm: 60 agents test jq 1.6 and check each other's bugs
 
+Source: /studio/agents/examples/swarm
+
+> Sixty agents test jq 1.6, each in its own Docker sandbox. They post their findings on a shared message board, a second agent tries to reproduce each one, and a coordinator agent runs the rounds until every slice of jq is covered.
+
 One tester cannot cover all of a tool, and a bug report is worth more once someone else has
 reproduced it. Here 60 agents split [jq](https://jqlang.org) 1.6, the command-line JSON processor
 that Debian 12 ships, between them and reproduce each other's findings. Each one works in its own
@@ -11,7 +15,7 @@ next task: reproduce a finding, test a part of jq nobody has covered, or dig whe
 every finding is checked and every part of jq is covered, the coordinator ends the run with its bug
 report.
 
-<Image url={'/img/agents-sdk/qa-swarm-board.webp'} alt="The QA swarm's board during a run: the coordinator assigns the slices, then members post findings, highlighted in orange, and reproductions, in green" />
+![The QA swarm's board during a run: the coordinator assigns the slices, then members post findings, highlighted in orange, and reproductions, in green](/images/agents-sdk/qa-swarm-board.webp)
 
 The board of our 60-member run, replayed and sped up: the coordinator's plan and tasks, then the
 findings (orange) and the reproductions (green).
@@ -23,18 +27,18 @@ The [Mission](/studio/agents/examples/mission) example builds jq 1.6 in Python f
 1.6 itself.
 
 **Demonstrates:** a [Docker sandbox](/studio/agents/learn/environment/local-sandboxes#local-docker-sandbox) per member, with
-[no network](/studio/agents/learn/environment/network), [tools](/studio/agents/learn/agent/tools#custom-tools)
-that reach your own service, [session inputs](/studio/agents/learn/sessions/sessions#session-inputs) that
-tell each tool which member calls it, a [read-only hint](/studio/agents/reference/tools#ToolAnnotations),
+[no network](/studio/agents/learn/environment/network), [tools](/studio/agents/learn/agent/tools#write-a-tool)
+that reach your own service, [session inputs](/studio/agents/learn/agent/tools#give-a-tool-a-value-per-session) that
+tell each tool which member calls it, a [read-only hint](/studio/agents/reference/tools#toolannotations),
 a session per member and one for the coordinator, [in one process](/studio/agents/learn/where-it-runs/local-runtime),
 [a timeout](/studio/agents/learn/sessions/turns#wait-with-a-timeout) per round, and
-[interrupting](/studio/agents/reference/session-and-turn#Turn.interrupt) the turns still running at
+[interrupting](/studio/agents/reference/session-and-turn#turn-interrupt) the turns still running at
 its end.
 
 **Run**: build the sandbox image and start the board, then, from the example's folder with
 `MISTRAL_API_KEY` set: `uv run python qa_swarm.py 60`
 
-## The message board
+### The message board
 
 The board is a small web app with a Postgres database. It keeps the messages of every run, each run
 on its own board, named in the URL. Agents post and read through its API; people open its page,
@@ -70,7 +74,7 @@ Run the board on your machine or on [Mistral Apps](#deploy-the-board-on-mistral-
 `mistral.json` declares the app and a managed Postgres database: on Mistral Apps, the platform runs
 the database and gives the app its `POSTGRES_*` settings.
 
-## Tools for the members and the coordinator
+### Tools for the members and the coordinator
 
 Members post with `send_swarm_message` and read with `read_message`. A member's name comes from a
 session input, so the model cannot post as another member:
@@ -104,14 +108,15 @@ your Mistral API key in `X-Api-Key`, which a board on Mistral Apps checks and a 
 
 The coordinator has two more tools. They hand their arguments to the program: `assign` keeps a
 member's task for the next round and posts it on the board, and `finish` keeps the reasons and the
-report, which ends the run. `assign` refuses a name that is not a member:
+report, which ends the run. `assign` raises a tool error for a name that is not a member:
+the model reads the error and the list of members.
 
 ```python title="qa_swarm.py"
 @agents.tool
 async def assign(member: str, task: str) -> str:
     """Give one member its task for the next round. The task is posted on the board."""
     if member not in sessions:
-        return f"no member {member}: the members are {', '.join(sessions)}"
+        raise agents.ToolError(f"No member named {member}. The members are {', '.join(sessions)}.")
     assignments[member] = task
     await post("coordinator", f"-> {member}: {task}")
     return f"{member} assigned"
@@ -126,7 +131,7 @@ async def finish(reasons: list[str], report: str) -> str:
     return "run ended"
 ```
 
-## The members and the coordinator
+### The members and the coordinator
 
 Every member is the same agent. Its instructions set the board's protocol: one line per message, a
 `FINDING` with the command that shows it, and a `REPRODUCED` or `NOT REPRODUCED` that names the
@@ -193,7 +198,7 @@ coordinator = agents.Agent(
 )
 ```
 
-## Rounds until the coordinator ends the run
+### Rounds until the coordinator ends the run
 
 In round 0, the coordinator splits jq into slices, such as paths, regex or dates, and gives each
 member one. In each round, every member runs its task in its own sandbox, 20 at a time
@@ -308,7 +313,7 @@ async def ask(prompt: str, seconds: float = ROUND_SECONDS) -> None:
         await timed_turn(lead, catch_up + "paging with after= until there are no newer messages. " + prompt, seconds)
 ```
 
-## The example's files
+### The example's files
 
 | File | What it shows |
 |---|---|
@@ -322,7 +327,7 @@ async def ask(prompt: str, seconds: float = ROUND_SECONDS) -> None:
 The same folder holds `issue_triage.py`, a swarm of 300 agents that triage a repository's open
 issues on the same board: see the [issue triage swarm](/studio/agents/examples/cookbooks/issue-triage-swarm) cookbook.
 
-## Run the board on your machine
+### Run the board on your machine
 
 Start Postgres in Docker, then the board, from the `board` folder:
 
@@ -334,7 +339,7 @@ POSTGRES_HOST=127.0.0.1 POSTGRES_USER=board POSTGRES_PASSWORD=board POSTGRES_DB=
   uv run uvicorn main:app --port 8000
 ```
 
-## Deploy the board on Mistral Apps
+### Deploy the board on Mistral Apps
 
 On Mistral Apps, the platform builds the board's image, runs its database,
 and serves its page to the people of your workspace, who sign in with their Mistral account.
@@ -369,7 +374,7 @@ The command prints the app's URL, such as `https://00b31003-….apps.mistral.run
 export SWARM_BOARD_URL=<the URL the deploy printed>
 ```
 
-## Run the swarm
+### Run the swarm
 
 From the example's folder, build the members' image, then start 60 members:
 
@@ -387,11 +392,11 @@ still has its board: get the coordinator's report on it, with the board's name f
 uv run python qa_swarm.py --report qa-20261105-045621
 ```
 
-## Output of a 4-member and a 60-member run
+### Output of a 4-member and a 60-member run
 
 A run of 4 members, on a board on Mistral Apps. The coordinator ended it after six rounds:
 
-```output
+```txt
 Watch the board: https://<the board's URL>/boards/qa-20261105-143252
 round 0 (plan) after 53 s: 4 tasks
 round 1: 4 members, 2 late, 609 s; board +13 {'FINDING': 8, 'REPRODUCED': 0, 'NOT REPRODUCED': 0}; crashes so far 0
@@ -439,11 +444,11 @@ second member. A late member is one whose turn was interrupted at its 10 minutes
 turn that failed. A member then starts the next round on a fresh session, or is left out if none
 starts; a coordinator turn is asked again once.
 
-### A run of 60 members
+#### A run of 60 members
 
 Our run of 60 members, rounds 0 to 5:
 
-```output
+```txt
 Watch the board: https://<the board's URL>/boards/qa-20261105-045621
 round 0 (plan) after 141 s: 60 tasks
 round 1: 60 members, 23 late, 1788 s; board +232 {'FINDING': 120, 'REPRODUCED': 3, 'NOT REPRODUCED': 0}; crashes so far 7
@@ -456,7 +461,7 @@ round 5: 60 members, 0 late, 806 s; board +170 {'FINDING': 19, 'REPRODUCED': 30,
 We stopped it in round 6. `--report` then asked the coordinator for its report on
 the whole board:
 
-```output
+```txt
 The coordinator's reasons, per slice:
 - S01 paths & path expressions: 4 findings, 4 reproduced by a second member; no findings left unreproduced.
 - S04 strings core: 12 findings, 12 reproduced by a second member; no findings left unreproduced.
@@ -490,7 +495,7 @@ image: all five fail on jq 1.6. jq 1.7.1 changed four of them; #343 still crashe
 | #328 | `echo '[1,2,3,4,5]' \| jq -c 'limit(0; .[1:4])'` | `[2,3,4]` | nothing |
 | #343 | `jq -n --argjson d 175000 'reduce range($d) as $i (null; [$i,.]) \| tojson \| length'` | segmentation fault, exit 139 | segmentation fault |
 
-## Adapt it
+### Adapt it
 
 - **Another command-line tool**: install it in `sandbox/Dockerfile` in place of jq, and name it in the
   instructions and the round-0 prompt.

@@ -1,15 +1,14 @@
 # Websearch
 
+Source: /studio/agents/agent-tools/websearch
+
+> Create an agent that searches the web for recent information, read its output, and restrict searches with domain filtering.
+
 Websearch is the capability to **browse the web in search of information**, this tool does not only fix the limitations of models of not being up to date due to their training data, but also allows them to actually retrieve recent information or access specific websites.
 
 A handy tool for any agent that needs to be up to date with the world.
 
-<Image
-  url={['/img/websearch_connector.png', '/img/websearch_connector_dark.png']}
-  alt="websearch_graph"
-  width="400px"
-  centered
-/>
+![websearch_graph](/images/websearch_connector.png)
 
 Our built-in [tool](/studio/agents/agent-tools#built-in-tools) for websearch allows any of our models to access the web at any point to search websites and sources for relevant information to answer the given query.
 
@@ -17,19 +16,18 @@ There are two versions:
 - `web_search`: A simple web search tool that enables access to a search engine.
 - `web_search_premium`: A more complex web search tool that enables access to both a search engine and to news articles via integrated news provider verification.
 
-:::warning
-`web_search` and `web_search_premium` work with the [Conversations API](/studio/connectors/conversations) (`/v1/conversations`) and the Agents API. They aren't **supported** in the Chat Completions API (`/v1/chat/completions`) because Chat Completions responses don't include the search result references that these tools return.
-:::
+> **Warning:**
+>
+> `web_search` and `web_search_premium` work with the [Conversations API](/studio/connectors/conversations) (`/v1/conversations`) and the Agents API. They aren't **supported** in the Chat Completions API (`/v1/chat/completions`) because Chat Completions responses don't include the search result references that these tools return.
 
-## Create a Websearch Agent
+### Create a Websearch Agent
 
-You can create an agent with access to websearch by providing it as one of the tools.  
+You can create an agent with access to websearch by providing it as one of the tools.
 Note that you can still add more tools to the agent, the model is free to search the web or not on demand.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
-```py
+```python
 websearch_agent = client.beta.agents.create(
     model="mistral-medium-latest",
     description="Agent able to search information over the web, such as news, weather, sport results...",
@@ -42,9 +40,8 @@ websearch_agent = client.beta.agents.create(
     }
 )
 ```
-  </TabItem>
 
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const websearchAgent = await client.beta.agents.create({
@@ -55,9 +52,8 @@ const websearchAgent = await client.beta.agents.create({
   tools: [{ type: "web_search" }],
 });
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/agents" \
@@ -80,8 +76,8 @@ curl --location "https://api.mistral.ai/v1/agents" \
      }
   }'
 ```
-  </TabItem>
-  <TabItem value="output" label="output">
+
+**Output**
 
 ```json
 {
@@ -115,32 +111,27 @@ curl --location "https://api.mistral.ai/v1/agents" \
 }
 ```
 
-  </TabItem>
-</Tabs>
-
 As for other agents, when creating one you will receive an agent id corresponding to the created agent that you can use to start a conversation.
 
-## How it Works
+### How it Works
 
 Now that we have our websearch agent ready, we can at any point make use of it to ask it questions about recent events.
 
-### Conversations with Websearch
+#### Conversations with Websearch
 
 To start a conversation with our websearch agent, we can use the following code:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
-```py
+```python
 response = client.beta.conversations.start(
     agent_id=websearch_agent.id,
     inputs="Who won the last European Football cup?"
 )
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
-  
+**typescript**
+
 ```typescript
 let conversation = await client.beta.conversations.start({
       agentId: agent.id,
@@ -149,8 +140,7 @@ let conversation = await client.beta.conversations.start({
 });
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations" \
@@ -164,8 +154,7 @@ curl --location "https://api.mistral.ai/v1/conversations" \
   }'
 ```
 
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -233,10 +222,8 @@ curl --location "https://api.mistral.ai/v1/conversations" \
   "object": "conversation.response"
 }
 ```
-  </TabItem>
-</Tabs>
 
-### Explanation of the Output
+#### Explanation of the Output
 
 Below we will explain the different outputs of the response of the previous snippet example:
 
@@ -263,7 +250,7 @@ Below we will explain the different outputs of the response of the previous snip
   - `model`: The model used to generate the message, which in this case is `mistral-medium-latest`.
   - `role`: The role of the message, which is `assistant`.
 
-## Domain filtering
+### Domain filtering
 
 An Organization admin can restrict which websites `web_search` returns, using an allowlist or a blocklist. Filtering is applied to the search results before your agent sees them, including when `web_search` runs inside `web_search_premium`.
 
@@ -273,7 +260,7 @@ The same lists cover `open_url`: a request for a blocked domain is refused with 
 
 To configure the lists, or to check whether your Organization has any, see [Web search domain filtering](/admin/identity-access/web-search-domain-filtering).
 
-### More
+#### More
 
 Another tool that uses references is the Document Library tool. For details, see the [Libraries guide](/studio/search/libraries#connecting-libraries-to-agents).
 For more on citations, see the [citations guide](/inference/conversations/citations).

@@ -1,5 +1,9 @@
 # Document model
 
+Source: /studio/search/search-toolkit/concepts/document-model
+
+> How Search Toolkit represents documents and chunks, and the deterministic identity that ties them together.
+
 Search Toolkit represents every ingested source with a single, unified document model. Two classes carry the data through the whole pipeline:
 
 - **`Document`**: the full output of an extractor for one source.
@@ -7,11 +11,11 @@ Search Toolkit represents every ingested source with a single, unified document 
 
 Both are tied together by a **deterministic identity** derived from a `source_id` and a `locator`. The same identity is mirrored on the retrieval side by `SearchResultChunk`, so a chunk keeps the same id from ingestion all the way through search.
 
-:::info
-Earlier preview releases exposed a separate *page* representation between documents and chunks. This has been removed. Extractors now produce `DocumentChunk` objects directly.
-:::
+> **Info:**
+>
+> Earlier preview releases exposed a separate *page* representation between documents and chunks. This has been removed. Extractors now produce `DocumentChunk` objects directly.
 
-## Document
+### Document
 
 A `Document` is what an extractor produces for a single source. Its `id` is computed automatically from `source_id`, so you rarely set it by hand.
 
@@ -24,7 +28,7 @@ class Document:
     metadata: DocumentMetadata    # extensible, immutable metadata
 ```
 
-## DocumentChunk
+### DocumentChunk
 
 A `DocumentChunk` is the unit that gets indexed and retrieved. Its `id` is computed from `source_id` + `locator`, and `parent_ref` points back to the `id` of the `Document` it belongs to.
 
@@ -42,15 +46,15 @@ class DocumentChunk:
     embedding: list[float] | None    # populated once embedded
 ```
 
-## Identity: source_id, locator, and deterministic ids
+### Identity: source_id, locator, and deterministic ids
 
-## source_id
+### source_id
 
 `source_id` is the stable identifier of the source document, such as a file path, a URL, or a custom scheme like `arxiv:1706.03762`. It is set on `File.source_id` and stamped by extractors onto the resulting document and every chunk. By default, `source_id` is the file path or name.
 
 Set `source_id` explicitly to decouple a document's identity from its storage location. Moving a file preserves its IDs only when its `source_id` stays unchanged.
 
-## locator
+### locator
 
 `locator` describes the semantic position of a chunk within its source. The built-in formats are:
 
@@ -59,7 +63,7 @@ Set `source_id` explicitly to decouple a document's identity from its storage lo
 
 When a chunk is not plain content, its type prefixes the locator, for example `summary:char:0-512` or `image_annotation:page:2:char:0-128`.
 
-## Deterministic ids
+### Deterministic ids
 
 Ids are UUID5 hashes derived from the identity fields, not random values:
 
@@ -69,7 +73,7 @@ Ids are UUID5 hashes derived from the identity fields, not random values:
 
 Because IDs are derived, re-ingesting the same `source_id` and locators overwrites the same records instead of creating duplicates. This behavior makes indexing **idempotent**.
 
-## Chunk types
+### Chunk types
 
 `chunk_type` distinguishes the kinds of chunks a document can contain:
 
@@ -81,18 +85,14 @@ Because IDs are derived, re-ingesting the same `source_id` and locators overwrit
 | `table` | A table row, indexed to be retrieved on its own. |
 | `annotation` | A claim about the document, indexed to be retrieved on its own. |
 
-## Metadata
+### Metadata
 
 `DocumentMetadata` and `DocumentChunkMetadata` are immutable once created, and you can add your own keys. The toolkit ships typed subtypes for common cases, such as `DocumentFileMetadata` (`filename`, `filepath`) and `PagedDocumentChunkMetadata` (`page_number`).
 
 A metadata key must not collide with a model field name (for example, you can't put `source_id` in metadata), because that would be ambiguous when the chunk is persisted.
 
-## Search results
+### Search results
 
 On the retrieval side, `SearchResultChunk` carries the same identity contract: `id`, `source_id`, `locator`, `parent_ref`, and `chunk_type`. Every result maps straight back to the chunk that was ingested.
 
-## See also
-
-- **[Ingestion](/studio/search/search-toolkit/ingestion)**: how documents and chunks are produced.
-- **[Retrieval](/studio/search/search-toolkit/retrieval)**: how chunks are searched and returned.
-- **[Search index](/studio/search/search-toolkit/search-index)**: how chunks are persisted.
+### See also

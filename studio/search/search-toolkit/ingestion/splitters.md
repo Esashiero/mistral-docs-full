@@ -1,22 +1,28 @@
 # Text splitters
 
+Source: /studio/search/search-toolkit/ingestion/splitters
+
+> Divide documents into retrievable DocumentChunk objects for indexing.
+
 Text splitters divide documents into retrievable `DocumentChunk` objects. The choice of splitter affects retrieval quality.
 
-## Available text splitters
+### Available text splitters
 
 | Splitter | Best for |
 |----------|----------|
 | **[Character Text Splitter](#character-text-splitter)** | Simple text, quick prototyping |
 | **[Token Text Splitter](#token-text-splitter)** | Token-aware chunking, LLM context management |
-| **[Markdown Text Splitter](#markdowntextsplitter)** | Markdown documents, structured content with headers |
-| **[Separator Text Splitter](#separatortextsplitter)** | Custom splitting logic, hierarchical text |
+| **[Markdown Text Splitter](#markdown-text-splitter)** | Markdown documents, structured content with headers |
+| **[Separator Text Splitter](#separator-text-splitter)** | Custom splitting logic, hierarchical text |
+| **[Paragraph Token Text Splitter](#paragraph-token-text-splitter)** | Token-budgeted chunks that keep paragraphs whole |
+| **[Markdown Token Text Splitter](#markdown-token-text-splitter)** | Markdown documents, with a token budget and no extra dependency |
 | **[Custom Splitters](#creating-custom-splitters)** | Any splitting strategy |
 
-:::info
-Each sub-chunk inherits the type and metadata of the chunk it comes from, such as `page_number` and any custom keys. Only its `locator`, `start_offset`, and `end_offset` change. Non-content chunks, such as summaries and image annotations, pass through unsplit.
-:::
+> **Info:**
+>
+> Each sub-chunk inherits the type and metadata of the chunk it comes from, such as `page_number` and any custom keys. Only its `locator`, `start_offset`, and `end_offset` change. Non-content chunks, such as summaries and image annotations, pass through unsplit.
 
-## Chunk size guidance
+### Chunk size guidance
 
 Chunk size affects retrieval quality and LLM context usage. Choose it based on your use case:
 
@@ -35,7 +41,7 @@ Chunk size affects retrieval quality and LLM context usage. Choose it based on y
 - Improves context when chunks are used individually
 - Increases index size and query latency proportionally
 
-## Character text splitter
+### Character text splitter
 
 `CharacterTextSplitter` splits text by character count, with no overlap. Use it for simple text and quick prototyping.
 
@@ -56,7 +62,7 @@ chunks = (await splitter.process(document)).chunks
 |-----------|------|---------|-------------|
 | `chunk_size` | `int` | `1000` | Maximum number of characters per chunk |
 
-## Token text splitter
+### Token text splitter
 
 `TokenTextSplitter` counts tokens with a Mistral tokenizer, for precise control over chunk size in tokens.
 
@@ -89,7 +95,7 @@ chunks = (await splitter.process(document)).chunks
 - Consistent chunks across different text densities
 - When working with specific token limits
 
-## Markdown text splitter
+### Markdown text splitter
 
 `MarkdownTextSplitter` splits markdown documents at header boundaries. It splits on headers first, then runs a `SeparatorTextSplitter` on each section. Its configuration extends `SeparatorTextSplitterConfig` with configurable header levels.
 
@@ -132,7 +138,7 @@ chunks = (await splitter.process(document)).chunks
 
 All parameters from `SeparatorTextSplitterConfig` are also available (`chunk_size`, `chunk_max_size`, `chunk_overlap`, `chunk_separators`, `keep_separator`, `strip_whitespace`).
 
-## Separator text splitter
+### Separator text splitter
 
 `SeparatorTextSplitter` splits text recursively on a list of separators. Use it for custom document structures where you need control over split points.
 
@@ -183,7 +189,65 @@ chunks = (await splitter.process(document)).chunks
 - Merges small chunks when possible
 - Returns start/end offsets
 
-## Creating custom splitters
+### Paragraph token text splitter
+
+`ParagraphTokenTextSplitter` packs whole paragraphs into chunks up to a token budget, counted with the Mistral tokenizer that `MistralEmbedder` uses. A paragraph larger than the hard cap is split into token windows. Each chunk is an exact slice of the source text, so character offsets stay accurate.
+
+#### Example
+
+```python
+from mistralai.search.toolkit.ingestion.text_splitters import (
+    ParagraphTokenTextSplitter,
+    ParagraphTokenTextSplitterConfig,
+)
+
+splitter = ParagraphTokenTextSplitter(
+    config=ParagraphTokenTextSplitterConfig(chunk_size=512),
+)
+chunks = (await splitter.process(document)).chunks
+```
+
+#### Parameters (`ParagraphTokenTextSplitterConfig`)
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `chunk_size` | `int` | `1024` | Target tokens per chunk: paragraphs are added until the next one would exceed it |
+| `chunk_max_size` | `int \| None` | `None` | Hard token cap: a single paragraph above it is split into token windows. `None` uses `chunk_size`. |
+| `chunk_overlap` | `int` | `0` | Token overlap between the windows of a split paragraph. Packed paragraphs don't overlap. |
+| `separator` | `str` | `"\n\n"` | Paragraph boundary |
+
+`chunk_size` is a target, not a hard limit: the separators between packed paragraphs aren't counted, so a chunk can exceed it by a few tokens. Leave some headroom under your embedding model's input limit.
+
+### Markdown token text splitter
+
+`MarkdownTokenTextSplitter` splits markdown at its headers, merges adjacent small sections up to `chunk_size` tokens, then splits each group with `ParagraphTokenTextSplitter`. The first chunk of each section keeps its header, which gives retrieval more context. Unlike `MarkdownTextSplitter`, it needs no extra and budgets in tokens rather than characters.
+
+Only `#`-style headers are recognized: setext headers (text underlined with `===` or `---`) are not, and headers inside fenced code blocks are ignored.
+
+#### Example
+
+```python
+from mistralai.search.toolkit.ingestion.text_splitters import (
+    MarkdownTokenTextSplitter,
+    MarkdownTokenTextSplitterConfig,
+)
+
+splitter = MarkdownTokenTextSplitter(
+    config=MarkdownTokenTextSplitterConfig(chunk_size=512),
+)
+chunks = (await splitter.process(document)).chunks
+```
+
+#### Parameters (`MarkdownTokenTextSplitterConfig`)
+
+`MarkdownTokenTextSplitterConfig` extends `ParagraphTokenTextSplitterConfig`, adding:
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `headers_to_split_on` | `list[tuple[str, str]]` | `[("#", "Header 1"), ("##", "Header 2"), ("###", "Header 3")]` | Markdown headers to split on. Each tuple is `(header_prefix, label)`. |
+| `strip_headers` | `bool` | `False` | Remove header lines from chunk content |
+
+### Creating custom splitters
 
 Implement the `TextSplitter` protocol:
 

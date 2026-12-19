@@ -1,10 +1,14 @@
 # Search index
 
+Source: /studio/search/search-toolkit/search-index
+
+> Persist processed chunks and enable efficient search across your document collection.
+
 Storage backends persist processed chunks and search across your document collection. Vector stores store chunk embeddings and find similar vectors for semantic search.
 
-## Available backends
+### Available backends
 
-### Officially supported
+#### Officially supported
 
 | Backend | Purpose |
 |---------|---------|
@@ -14,7 +18,7 @@ Storage backends persist processed chunks and search across your document collec
 
 All built-in backends implement the `VectorStoreIndex` protocol, so they use the same ingestion and retrieval pipeline interfaces. Their provisioning, schema management, and query-scoping behavior differ. For details, see each backend's page.
 
-### Community
+#### Community
 
 | Backend | Purpose |
 |---------|---------|
@@ -22,7 +26,7 @@ All built-in backends implement the `VectorStoreIndex` protocol, so they use the
 
 Community backends aren't part of the `mistralai-search-toolkit` package. For installation and support, see each plugin's repository.
 
-### Custom backends
+#### Custom backends
 
 | Backend | Purpose |
 |---------|---------|

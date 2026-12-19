@@ -1,6 +1,10 @@
 # Approvals across subagents
 
-API reference: [Approvals](/studio/agents/reference/approvals)
+Source: /studio/agents/learn/multiagent/subagent-approvals
+
+> One approval handler answers the parent's and every subagent's approvals, and a Blocked result lists the open approvals of the whole tree.
+
+SDK reference: [Approvals](/studio/agents/reference/approvals)
 
 One `on_approval` handler answers the approvals of the whole tree, the parent's and every
 subagent's. With `permission_mode="ask"`, a subagent's tool call waits for an approval as the
@@ -60,7 +64,9 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-```output
+Output:
+
+```txt
 The Atlas costs 1,200 EUR and the Nova costs 850 EUR.
 ```
 
@@ -68,9 +74,13 @@ The handler allowed the two `agents.spawn` calls of the parent and the `lookup_p
 researcher.
 
 - A Python tool's stable ID is `client.<name>`. Decide on `request.tool.id`, never on
-  `request.tool.name`. See [Approvals](/studio/agents/learn/agent/approvals#permission-policy) for why.
+  `request.tool.name`. See [Approvals](/studio/agents/learn/agent/approvals#which-calls-ask-the-permission-policy) for why.
 - `ctx.session.id` and `ctx.session.turn_id` name the session that asked. For a subagent's
   approval, they are the subagent's own session and turn.
+- `agents.spawn` is the tool that starts a subagent. A `default="deny"` policy with no rule for it
+  denies every start, and the SDK warns: `UserWarning: This agent declares subagents, but its permission policy denies 'agents.spawn', so the model cannot start them.`
+  Add `agents.PermissionRule(tools=("agents.spawn",), decision="allow")`, or the same rule with `decision="ask"`, before
+  the first rule that matches `agents.spawn`.
 - A handler that returns `agents.KeepCallbackOpen()` leaves the approval open.
 
 The [approvals reference](/studio/agents/reference/approvals) lists what a handler receives and
@@ -98,7 +108,9 @@ async def main() -> None:
     await session.cancel()
 ```
 
-```output
+Output:
+
+```txt
 True agents.spawn
 True agents.spawn
 False client.lookup_price
@@ -106,23 +118,13 @@ False client.lookup_price
 The Atlas costs 1,200 EUR and the Nova costs 850 EUR.
 ```
 
-:::warning[An allow-all handler approves older subagents' calls too]
-The handler answers every approval in the tree, including the approvals of subagents that an
-earlier turn left running. Suppose turn 1 left a deployer subagent that waits on a `deploy` call,
-and turn 2 asks "is CI green?". An allow-all handler on turn 2 also approves the deploy. Write the
-handler for every tool in the tree, not only for the tools that the current task uses.
-:::
+> **Warning:**
+>
+> **An allow-all handler approves older subagents' calls too**
+>
+> The handler answers every approval in the tree, including the approvals of subagents that an
+> earlier turn left running. Suppose turn 1 left a deployer subagent that waits on a `deploy` call,
+> and turn 2 asks "is CI green?". An allow-all handler on turn 2 also approves the deploy. Write the
+> handler for every tool in the tree, not only for the tools that the current task uses.
 
-## Common issues
-
-| You see | Cause | Fix |
-| --- | --- | --- |
-| `session.run` returns `Blocked` with a callback whose `session_id` is not the root's | A subagent waits on an approval and no handler answered it. | Answer it with `turn.answer(callback.id, ...)` on the root's turn, or pass `on_approval=` to `start_session`. |
-| `UserWarning: This agent declares subagents, but its permission policy denies 'agents.spawn', ...` | A `default="deny"` policy has no rule for `agents.spawn`, the tool that starts a subagent. Every start is denied. | Add `agents.PermissionRule(tools=("agents.spawn",), decision="allow")`, or `"ask"`, before the first rule that matches it. |
-
-## Next
-
-- [Approvals](/studio/agents/learn/agent/approvals): which calls ask, and how a person answers them.
-- [Step through approvals](/studio/agents/learn/runs/run-stepper#step-through-approvals): answer open approvals in a loop, then wait for the turn again.
-- [One approval policy for every subagent](/studio/agents/examples/cookbooks/subagent-approvals): one handler for a lead, a tester and a docs writer, in a full program.
-- [Approvals reference](/studio/agents/reference/approvals): what a handler receives and returns.
+### Next

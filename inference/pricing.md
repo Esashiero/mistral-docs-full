@@ -1,74 +1,75 @@
-# API pricing
+# Pricing
+
+Source: /inference/pricing
+
+> Pricing for Mistral models, organized by family.
 
 ## Generalist models
 
 Text and multimodal models for broad reasoning, coding, tool use, and agentic tasks.
 
-| Model | API name | Price |
-| --- | --- | --- |
-| [Z.ai GLM 5.3 Flash](/models/zai-glm-5-3-flash) | `zai-glm-5-3-flash` | Input $0.15 /M Tokens<br>Cached input $0.03 /M Tokens<br>Output $0.5 /M Tokens |
-| [DeepSeek V4.1 Flash 1017](/models/deepseek-v4-flash-1017) | `deepseek-v4-1-flash-1017` | Input $0.3 /M Tokens<br>Cached input $0.007 /M Tokens<br>Output $1.2 /M Tokens |
-| [Z.ai GLM 5.3](/models/zai-glm-5-3) | `zai-glm-5-3` | Input $1.4 /M Tokens<br>Cached input $0.14 /M Tokens<br>Output $4.4 /M Tokens |
-| [Mistral Small 4](/models/mistral-small-4-0-26-03) | `mistral-small-2603` | Input $0.15 /M Tokens<br>Output $0.6 /M Tokens |
-| [Mistral Large 4](/models/mistral-large-4-0) | `mistral-large-4` | Input $0.7 /M Tokens<br>Cached input $0.07 /M Tokens<br>Output $2.1 /M Tokens |
-| [Ministral 3 14B](/models/ministral-3-14b-25-12) | `ministral-14b-2512` | Input $0.2 /M Tokens<br>Output $0.2 /M Tokens |
-| [Ministral 3 8B](/models/ministral-3-8b-25-12) | `ministral-8b-2512` | Input $0.15 /M Tokens<br>Output $0.15 /M Tokens |
-| [Ministral 3 3B](/models/ministral-3-3b-25-12) | `ministral-3b-2512` | Input $0.1 /M Tokens<br>Output $0.1 /M Tokens |
+| Model | Input | Cached input | Output |
+| --- | --- | --- | --- |
+| [GLM 5.3 Flash](/llms/models/zai-glm-5-3-flash/llms.txt) | $0.15 (0.1275€) /M Tokens | $0.03 (0.0255€) /M Tokens | $0.5 (0.425€) /M Tokens |
+| [DeepSeek V4.1 Flash 1017](/llms/models/deepseek-v4-flash-1017/llms.txt) | $0.3 (0.255€) /M Tokens | $0.007 (0.006€) /M Tokens | $1.2 (1.02€) /M Tokens |
+| [GLM 5.3](/llms/models/zai-glm-5-3/llms.txt) | $1.4 (1.19€) /M Tokens | $0.14 (0.119€) /M Tokens | $4.4 (3.74€) /M Tokens |
+| [Mistral Small 4](/llms/models/mistral-small-4-0-26-03/llms.txt) | $0.15 (0.1275€) /M Tokens | - | $0.6 (0.51€) /M Tokens |
+| [Mistral Large 4](/llms/models/mistral-large-4-0/llms.txt) | $0.7 (0.595€) /M Tokens | $0.07 (0.0595€) /M Tokens | $2.1 (1.785€) /M Tokens |
+| [Ministral 3 (14B)](/llms/models/ministral-3-14b-25-12/llms.txt) | $0.2 (0.17€) /M Tokens | - | $0.2 (0.17€) /M Tokens |
+| [Ministral 3 (8B)](/llms/models/ministral-3-8b-25-12/llms.txt) | $0.15 (0.1275€) /M Tokens | - | $0.15 (0.1275€) /M Tokens |
+| [Ministral 3 (3B)](/llms/models/ministral-3-3b-25-12/llms.txt) | $0.1 (0.085€) /M Tokens | - | $0.1 (0.085€) /M Tokens |
+| [Mistral 5 Nano](/llms/models/mistral-5-nano/llms.txt) | $0.105 (0.0892€) /M Tokens | $0.0125 (0.0106€) /M Tokens | $0.3 (0.255€) /M Tokens |
+| [Mistral 5 Flash](/llms/models/mistral-5-flash/llms.txt) | $0.21 (0.1785€) /M Tokens | $0.025 (0.0213€) /M Tokens | $0.6 (0.51€) /M Tokens |
+| [GLM-5.4](/llms/models/zai-glm-5-4/llms.txt) | $1.4 (1.19€) /M Tokens | $0.18 (0.153€) /M Tokens | $4.4 (3.74€) /M Tokens |
+| [Mistral 7B](/llms/models/mistral-7b/llms.txt) | $0.25 (0.2€) | - | $0.25 (0.2€) |
+| [Magistral Small](/llms/models/magistral-small/llms.txt) | $0.5 (0.44€) | - | $1.5 (1.31€) |
+| [Magistral Medium](/llms/models/magistral-medium/llms.txt) | $2 (1.75€) | - | $5 (4.38€) |
 
-## OCR models
+## OCR Models
 
 Models for document understanding, text extraction, and structured OCR outputs.
 
-| Model | API name | Price |
-| --- | --- | --- |
-| [OCR 4.1](/models/ocr-4-1) | `mistral-ocr-4-1` | Input $4 /1000 Pages<br>Input $5 /1000 Annotated Pages |
-| [OCR 3](/models/ocr-3-25-12) | `mistral-ocr-2512` | Input $2 /1000 Pages<br>Input $3 /1000 Annotated Pages |
+| Model | Input | Cached input | Output |
+| --- | --- | --- | --- |
+| [OCR 4.1](/llms/models/ocr-4-1/llms.txt) | $4 (3.4€) /1000 Pages | - | - |
+| [OCR 3](/llms/models/ocr-3-25-12/llms.txt) | $2 (1.7€) /1000 Pages | - | - |
 
 ## Audio models
 
 Models for speech transcription, realtime transcription, and speech generation.
 
-| Model | API name | Price |
-| --- | --- | --- |
-| [Voxtral Mini Transcribe 3](/models/voxtral-mini-transcribe-3-0) | `voxtral-mini-transcribe-3-0` | Input $0.0035 /Min |
-| [Voxtral Mini Transcribe Realtime 3](/models/voxtral-mini-transcribe-realtime-3-0) | `voxtral-mini-transcribe-realtime-3-0` | Input $0.008 /Min |
-| [Voxtral Small Transcribe 3](/models/voxtral-small-transcribe-3-0) | `voxtral-small-transcribe-3-0` | Input $0.004 /Min |
-| [Voxtral TTS 3](/models/voxtral-mini-tts-3-0) | `voxtral-mini-tts-3-0` | Input $13 /M Chars |
-| [Voxtral Small](/models/voxtral-small-25-07) | `voxtral-small-2507` | Input $0.004 /Min<br>Input $0.1 /M Tokens<br>Output $0.4 /M Tokens |
-
-## Code models
-
-Specialized models for code generation, completion, and software engineering agents.
-
-| Model | API name | Price |
-| --- | --- | --- |
-| [Codestral](/models/codestral-25-08) | `codestral-2508` | Input $0.3 /M Tokens<br>Output $0.9 /M Tokens |
+| Model | Input | Cached input | Output |
+| --- | --- | --- | --- |
+| [Voxtral Mini Transcribe 3](/llms/models/voxtral-mini-transcribe-3-0/llms.txt) | $0.0035 (0.003€) /Min | - | - |
+| [Voxtral Mini Transcribe Realtime 3](/llms/models/voxtral-mini-transcribe-realtime-3-0/llms.txt) | $0.008 (0.0068€) /Min | - | - |
+| [Voxtral Small Transcribe 3](/llms/models/voxtral-small-transcribe-3-0/llms.txt) | $0.004 (0.0034€) /Min | - | - |
+| [Voxtral Mini TTS 3](/llms/models/voxtral-mini-tts-3-0/llms.txt) | $13 (11.05€) /M Chars | - | - |
+| [Voxtral Small](/llms/models/voxtral-small-25-07/llms.txt) | $0.004 (0.0034€) /Min | - | $0.3 (0.34€) /M Tokens |
 
 ## Embedding models
 
 Models that turn text or code into vectors for retrieval and similarity search.
 
-| Model | API name | Price |
-| --- | --- | --- |
-| [Codestral Embed](/models/codestral-embed-25-05) | `codestral-embed-2505` | Input $0.15 /M Tokens |
-| [Mistral Embed](/models/mistral-embed-23-12) | `mistral-embed-2312` | Input $0.1 /M Tokens |
+| Model | Input | Cached input | Output |
+| --- | --- | --- | --- |
+| [Codestral Embed](/llms/models/codestral-embed-25-05/llms.txt) | $0.15 (0.1275€) /M Tokens | - | - |
+| [Mistral Embed](/llms/models/mistral-embed-23-12/llms.txt) | $0.1 (0.085€) /M Tokens | - | - |
 
 ## Moderation and safety models
 
 Models for safety filtering, moderation, and policy checks.
 
-| Model | API name | Price |
-| --- | --- | --- |
-| [Mistral Moderation 2](/models/mistral-moderation-26-03) | `mistral-moderation-2603` | Free<br>$0 /M Tokens |
-| [Shieldstral 1.0](/models/shieldstral-1-0) |  |  |
+| Model | Input | Cached input | Output |
+| --- | --- | --- | --- |
+| [Mistral Moderation 2](/llms/models/mistral-moderation-26-03/llms.txt) | Free | Free | Free |
 
 ## Time series models
 
 Models for zero-shot time series forecasting with covariate support and probabilistic outputs.
 
-| Model | API name | Price |
-| --- | --- | --- |
-| [Timestral 1.0 209M](/models/timestral-1-0-209m) |  |  |
-| [Timestral 1.0 123M](/models/timestral-1-0-123m) |  |  |
-| [Timestral 1.0 28M](/models/timestral-1-0-28m) |  |  |
-| [Timestral 1.0 5M](/models/timestral-1-0-5m) |  |  |
+| Model | Input | Cached input | Output |
+| --- | --- | --- | --- |
+| [Timestral 1.0 209M](/llms/models/timestral-1-0-209m/llms.txt) | Self-hosted | - | - |
+| [Timestral 1.0 123M](/llms/models/timestral-1-0-123m/llms.txt) | Self-hosted | - | - |
+| [Timestral 1.0 28M](/llms/models/timestral-1-0-28m/llms.txt) | Self-hosted | - | - |
+| [Timestral 1.0 5M](/llms/models/timestral-1-0-5m/llms.txt) | Self-hosted | - | - |

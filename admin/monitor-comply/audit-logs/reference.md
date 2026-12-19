@@ -1,10 +1,14 @@
 # Audit logs reference
 
+Source: /admin/monitor-comply/audit-logs/reference
+
+> Audit log response fields, filters, actor types, target types, and event types.
+
 This reference lists the fields, filters, actor types, target types, and events that can appear in audit logs.
 
 Audit log entries are generated from the Admin API schema and dashboard audit log constants. Metadata fields vary by event and resource type.
 
-## Response fields
+### Response fields
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -19,7 +23,7 @@ Audit log entries are generated from the Admin API schema and dashboard audit lo
 | `organization_uuid` | `UUID string` or `null` | No | Organization ID for the audit log entry. |
 | `workspace_uuid` | `UUID string` or `null` | No | Workspace ID for the audit log entry. |
 
-## Metadata fields
+### Metadata fields
 
 `actor_metadata`, `event_metadata`, and `target_metadata` are objects. They contain extra data about the actor, action, and affected resource.
 
@@ -38,7 +42,7 @@ The raw API schema accepts string values. The dashboard can enrich known IDs int
 | `icon` | Enriched Workspace metadata | Workspace icon value. |
 | `is_default` | Enriched Workspace metadata | Whether the Workspace is the default Workspace. |
 
-## Filters
+### Filters
 
 Use these query parameters with the [Admin API audit logs endpoint](/api/endpoint/beta/admin/audit-logs).
 
@@ -53,7 +57,7 @@ Use these query parameters with the [Admin API audit logs endpoint](/api/endpoin
 | `before` | `date-time string` or `null` | `None` | Return audit log entries before this time. |
 | `limit` | `integer` | `20` | Maximum number of results to return. |
 
-## Actor types
+### Actor types
 
 | Actor type | Meaning |
 |---|---|
@@ -61,7 +65,7 @@ Use these query parameters with the [Admin API audit logs endpoint](/api/endpoin
 | `API_KEY` | An API key performed the action. |
 | `OTHER` | A system process, external system, or Mistral staff operation performed the action. |
 
-## Target types
+### Target types
 
 | Target type | Meaning |
 |---|---|
@@ -102,9 +106,9 @@ Use these query parameters with the [Admin API audit logs endpoint](/api/endpoin
 | `FEATURE_PERMISSION` | A feature permission override. |
 | `SECRET_STORE_ENTRY` | A secret store entry. |
 | `CRAWLER_CONFIG` | A crawler configuration. |
-| `SHARED_RESOURCE` | A shared resource resource. |
+| `SHARED_RESOURCE` | A shared resource. |
 | `RATE_LIMIT_RULE` | A rate limit rule resource. |
-| `APP` | A app resource. |
+| `APP` | An app resource. |
 | `DEPLOYMENT` | A deployment resource. |
 | `DOMAIN` | A domain resource. |
 | `PERSISTENT_VOLUME` | A persistent volume resource. |
@@ -113,11 +117,11 @@ Use these query parameters with the [Admin API audit logs endpoint](/api/endpoin
 | `WORKFLOW` | A workflow, or one of its executions. |
 | `SCHEDULE` | A workflow schedule. |
 
-## Event types
+### Event types
 
 Each `event_type` names the action recorded in the audit log. Deprecated events can still appear for older logs.
 
-### User management events
+#### User management events
 
 | Event type | Meaning |
 |---|---|
@@ -166,7 +170,7 @@ Each `event_type` names the action recorded in the audit log. Deprecated events 
 | `user_group.workspace.deprovision` | Records when user group Workspace deprovision occurs. |
 | `user_group.workspace.update` | Records when user group Workspace update occurs. |
 
-### Billing events
+#### Billing events
 
 | Event type | Meaning |
 |---|---|
@@ -190,7 +194,7 @@ Each `event_type` names the action recorded in the audit log. Deprecated events 
 | `billing.seat.grant` | Records when a billing seat is granted. |
 | `billing.seat.revoke` | Records when a billing seat is revoked. |
 
-### le Chat events
+#### le Chat events
 
 | Event type | Meaning |
 |---|---|
@@ -209,7 +213,7 @@ Each `event_type` names the action recorded in the audit log. Deprecated events 
 | `le_chat.data.training_disabled` | Records when le Chat data training is disabled. |
 | `le_chat.actions.external_link` | Records when a user opens an external link from le Chat actions. |
 
-### Studio events
+#### Studio events
 
 | Event type | Meaning |
 |---|---|
@@ -246,7 +250,7 @@ Each `event_type` names the action recorded in the audit log. Deprecated events 
 | `la_plateforme.training.enabled` | Records when La Plateforme training is enabled. |
 | `la_plateforme.training.disabled` | Records when La Plateforme training is disabled. |
 
-### Jobs and files events
+#### Jobs and files events
 
 | Event type | Meaning |
 |---|---|
@@ -260,7 +264,7 @@ Each `event_type` names the action recorded in the audit log. Deprecated events 
 | `dataset.create` | Records when a dataset is created. |
 | `dataset.delete` | Records when a dataset is deleted. |
 
-### Library and integration events
+#### Library and integration events
 
 | Event type | Meaning |
 |---|---|
@@ -303,7 +307,7 @@ Each `event_type` names the action recorded in the audit log. Deprecated events 
 | `crawler.run.create` | Records when a crawler run is created. |
 | `crawler.run.cancel` | Records when a crawler run is canceled. |
 
-### Workflows events
+#### Workflows events
 
 | Event type | Meaning |
 |---|---|
@@ -336,7 +340,7 @@ Each `event_type` names the action recorded in the audit log. Deprecated events 
 | `workflow.managed_deployment.credential.revoked` | Records an attempt to revoke a credential of the workers of a managed workflow deployment. The `outcome` event metadata is `success` or `failure`. |
 | `workflow.managed_deployment.status.changed` | Records when a managed workflow deployment changes phase, for example from `pending` to `running`. The `previous_phase` and `phase` event metadata hold both phases. |
 
-### Other events
+#### Other events
 
 | Event type | Meaning |
 |---|---|

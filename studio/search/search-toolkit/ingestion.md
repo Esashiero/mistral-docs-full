@@ -1,5 +1,9 @@
 # Ingestion
 
+Source: /studio/search/search-toolkit/ingestion
+
+> Turn raw documents into indexed chunks with loaders, extractors, and splitters, route files by type, and checkpoint the pipeline.
+
 Ingestion transforms raw documents into searchable chunks indexed in a vector store. You can swap pipeline components based on your needs.
 
 A `FileLoader` reads raw bytes from a source (local filesystem, cloud storage, or any custom source) and returns a `File` object.
@@ -12,7 +16,7 @@ Optional `DocumentProcessor` stages (such as a `ChunkEnricher` or `SummaryEnrich
 
 An `Embedder` converts each chunk into a vector, and the store persists both the vector and the raw text for search.
 
-## Pipeline
+### Pipeline
 
 `Pipeline` is the main entry point. It handles file loading, extraction, chunking, embedding, and indexing. It supports batch processing with concurrency, progress tracking, and checkpointing.
 
@@ -45,11 +49,11 @@ pipeline = Pipeline(
 num_chunks = await pipeline.run(documents=["doc1.txt", "doc2.txt"])
 ```
 
-:::info
-`index_name`, passed to `get_search_index`, selects the [Mistral Search Index](/studio/search/search-toolkit/search-index/mistral-search-index) that your chunks are indexed into. Create the index first, and use the same name when you retrieve documents later. Other backends work the same way: pass their store to `stores`.
-:::
+> **Info:**
+>
+> `index_name`, passed to `get_search_index`, selects the [Mistral Search Index](/studio/search/search-toolkit/search-index/mistral-search-index) that your chunks are indexed into. Create the index first, and use the same name when you retrieve documents later. Other backends work the same way: pass their store to `stores`.
 
-### Checkpointing
+#### Checkpointing
 
 For large document collections, enable checkpointing to recover from failures. The progress callback needs `tqdm`, which isn't a core dependency: install it with `uv add tqdm`.
 
@@ -77,11 +81,15 @@ num_chunks = await pipeline.run(
 
 On restart, documents with an existing checkpoint skip extraction (for example, OCR). Splitting, enrichment, embedding, and indexing run again.
 
-## Route files by type
+### Ingest with workflows
+
+For production, we recommend ingesting with [Mistral Workflows](/studio/workflows) as the default: the `mistralai-workflows-plugins-search` package runs the same pipeline as a durable workflow with per-stage retries and per-document failure reporting. Use the in-process `Pipeline` for local experiments and small corpora. See [Ingest with workflows](/studio/search/search-toolkit/ingestion/workflows).
+
+### Route files by type
 
 `RoutedPipeline` routes files to protocol-specific pipelines based on file extension and MIME type. Use it to ingest mixed-format document collections: it selects the extractor and processing pipeline for each file type.
 
-### Protocols
+#### Protocols
 
 `RoutedPipeline` ships with 9 built-in protocols. Each protocol maps a set of file types to the appropriate extractor pipeline:
 
@@ -97,7 +105,7 @@ On restart, documents with an existing checkpoint skip extraction (for example, 
 | `image` | PNG, JPEG, GIF, WebP |
 | `audio` | MP3, WAV, M4A, FLAC, OGG |
 
-### Use the default protocols
+#### Use the default protocols
 
 Map each protocol you need to a `Pipeline`:
 
@@ -114,7 +122,7 @@ router = RoutedPipeline({
 document = await router.run_file(file=file)
 ```
 
-### Parameters
+#### Parameters
 
 | Parameter | Description |
 |-----------|-------------|
@@ -122,7 +130,7 @@ document = await router.run_file(file=file)
 | `mime_registry` | Optional custom MIME registry for file-type detection |
 | `protocol_overrides` | Optional dictionary that maps a MIME type (for example, `"text/html"`) to the protocol to use instead of the default |
 
-### Override the default protocol
+#### Override the default protocol
 
 To send a file type to a different protocol, key the override by MIME type:
 
@@ -142,13 +150,6 @@ router = RoutedPipeline(
 document = await router.run_file(file=file)
 ```
 
-## Components
+### Components
 
 Each ingestion component has its own page with configuration options and examples:
-
-- **[File loaders](/studio/search/search-toolkit/ingestion/loaders)**: load files from filesystem, cloud storage, or custom sources
-- **[Document extractors](/studio/search/search-toolkit/ingestion/extractors)**: extract content from PDFs, HTML, spreadsheets, and more
-- **[Text splitters](/studio/search/search-toolkit/ingestion/splitters)**: divide documents into chunks with the size and overlap you choose
-- **[Chunk enrichers](/studio/search/search-toolkit/ingestion/enrichers)**: add custom metadata for filtering and ranking
-- **[Embedders](/studio/search/search-toolkit/ingestion/embedders)**: convert text to vectors for semantic search
-- **[Search index](/studio/search/search-toolkit/search-index)**: store and search over indexed chunks

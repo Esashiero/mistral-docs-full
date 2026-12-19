@@ -1,8 +1,12 @@
 # Deploy and operate
 
+Source: /studio/search/search-toolkit/search-index/vespa/operations
+
+> Configure the Vespa client connection and TLS, check health and readiness, and set up a Vespa application for production.
+
 This page covers the client configuration, readiness checks, and production setup of a Vespa application.
 
-## VespaClientConfig
+### VespaClientConfig
 
 Configure the connection to Vespa with `VespaClientConfig`:
 
@@ -43,7 +47,7 @@ config = VespaClientConfig(
 vector_store = app.get_search_index(config, collection_name="my_collection")
 ```
 
-## Health checks and readiness
+### Health checks and readiness
 
 Before ingesting or querying, ensure Vespa is ready:
 
@@ -89,7 +93,7 @@ curl http://localhost:8080/ApplicationStatus
 curl "http://localhost:8080/search/?yql=select%20*%20from%20my_collection%20where%20true%20limit%201"
 ```
 
-## Production deployment
+### Production deployment
 
 For production environments, follow these guidelines:
 
@@ -124,7 +128,7 @@ vector_store = app.get_search_index(config, collection_name="my_collection")
 - Set alerts on health check failures
 - Monitor disk usage and index size growth
 
-## See also
+### See also
 
 - **[Local development](local-development)**: local setup guide
 - **[Manage schema](migrations)**: create and evolve schemas

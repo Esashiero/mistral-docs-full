@@ -1,30 +1,33 @@
 # Build a private repository cleanup agent
 
+Source: /studio/agents/examples/private-repository-cleanup-agent
+
+> Give a coding agent access to one private GitHub repository and let it open a cleanup pull request.
+
 Build a coding agent that improves code in a private GitHub repository and opens a pull request. You
 define the agent in one project and call it from a separate client project.
 
-The agent works in a fresh managed sandbox. Sandbox Proxy lets the sandbox use your GitHub
-connector without copying the GitHub credential into the sandbox. The agent uses the
-`mistral-large-4` model.
+The agent works in a fresh [Mistral sandbox](/studio/agents/learn/environment/mistral-sandbox). Sandbox Proxy, the Mistral service behind the sandbox's
+[header binding](/studio/agents/learn/environment/network#header-binding), lets the sandbox use your GitHub
+connector without copying the GitHub credential into the sandbox.
 
-An optional final section shows how to place a custom scheduled workflow on top of the deployed
-agent. You do not need the scheduler to build, test, or deploy the agent.
+To run the cleanup every day, add [a scheduled workflow](#optional-add-a-scheduled-workflow).
 
-**Demonstrates:** [sandboxes](/studio/agents/learn/environment/environment) and Sandbox Proxy,
-[a timeout on each step](/studio/agents/learn/sessions/turns#wait-with-a-timeout), [idempotency keys](/studio/agents/learn/sessions/turns),
-[ending a session](/studio/agents/learn/runs/channel#put-it-together), [serving](/studio/agents/learn/where-it-runs/serve) and
+**Demonstrates:** [sandboxes](/studio/agents/learn/environment) and a [header binding](/studio/agents/learn/environment/network#header-binding),
+[a timeout on each step](/studio/agents/learn/sessions/turns#wait-with-a-timeout), [idempotency keys](/studio/agents/learn/sessions#start-a-session),
+[ending a session](/studio/agents/learn/where-it-runs/session-lifecycle#end-a-session), [serving](/studio/agents/learn/where-it-runs/serve) and
 [deploying](/studio/agents/learn/where-it-runs/deploy) an agent.
 
 **Run** (after the setup below), from the example's `client/` folder:
 `uv run --frozen --env-file .env python run_agent.py` ([setup](/studio/agents/examples#run-an-example)).
 
-## How it works
+### How it works
 
 The client creates a session against the agent and sends the cleanup task. The agent clones the
 repository, creates a branch, makes coherent code cleanups, runs focused checks, and opens a pull
 request.
 
-```text
+```txt
 client/ → agent/ → MistralSandbox → Sandbox Proxy → private GitHub repository
                                                         ↓
                                                   pull request
@@ -37,11 +40,11 @@ The example keeps each responsibility in a separate folder:
 | `agent/` | The `Agent()` definition, instructions, Dockerfile, and agent dependencies |
 | `client/` | The cleanup job that opens a session, sends the cleanup task, and consumes the result; optionally run on a schedule by Mistral Workflows |
 
-## 1. Open the example
+### 1. Open the example
 
 The example's folder has this structure:
 
-```text
+```txt
 private_repository_cleanup_agent/
 ├── README.md
 ├── agent/
@@ -58,12 +61,12 @@ private_repository_cleanup_agent/
     └── pyproject.toml
 ```
 
-## 2. Prepare your credentials
+### 2. Prepare your credentials
 
-You need Python 3.12, [`uv`](https://docs.astral.sh/uv/), and a `MISTRAL_API_KEY`. The key
-authenticates the local agent and client, and it also creates the managed sandbox. To serve or
+You need Python 3.12, `uv`, the [Mistral CLI](/studio/mistral-cli#install), and a `MISTRAL_API_KEY`. The key
+authenticates the local agent and client, and it also creates the Mistral sandbox. To serve or
 deploy the agent, the key's user needs a workspace role with Workflows access, such as Developer:
-see [Deploy](/studio/agents/learn/where-it-runs/deploy). For the sandbox, your Mistral identity
+see [the roles that have it](/studio/agents/learn/where-it-runs/deploy). For the sandbox, your Mistral identity
 also needs the `cloud_user` workspace role (Mistral Cloud User in the console). See
 [Requirements](/studio/agents/learn/environment/mistral-sandbox#requirements) to get it.
 
@@ -80,11 +83,11 @@ cp .env.example .env
 
 Add your API key to `agent/.env`:
 
-```dotenv
+```bash
 MISTRAL_API_KEY=...
 ```
 
-## 3. Configure the repository
+### 3. Configure the repository
 
 Open `agent/main.py` and replace `your-org/your-private-repo` with your private repository:
 
@@ -106,7 +109,7 @@ GitHub identity connected in Mistral Studio still needs permission to create bra
 Make the same repository replacement in `client/cleanup_task.py`. The client includes the repository
 in the task prompt and validates the pull request URL returned by the agent.
 
-## 4. Define the agent
+### 4. Define the agent
 
 The agent definition stays in `agent/main.py`:
 
@@ -121,7 +124,7 @@ agent = agents.Agent(
 )
 ```
 
-The `agent/pyproject.toml` pins the SDK with the `koyeb` extra, which the managed sandbox needs.
+The `agent/pyproject.toml` pins the SDK with the `cloud` extra, which the Mistral sandbox needs.
 
 The instructions tell the agent to read the repository guidance before editing. They also require
 the agent to make code changes, run focused checks, create a timestamped branch, and open a pull
@@ -132,21 +135,21 @@ Install the agent project and inspect its configuration:
 
 ```bash
 uv sync
-uv run --frozen --env-file .env agents info
+mistral agents info
 ```
 
-## 5. Serve the agent locally
+### 5. Serve the agent locally
 
 From `agent/`, start the agent and leave it running:
 
 ```bash
-uv run --frozen --env-file .env agents serve
+mistral agents serve
 ```
 
-The agent project contains no client or scheduling code. Its Dockerfile, which `agents deploy`
+The agent project contains no client or scheduling code. Its Dockerfile, which `mistral agents deploy`
 builds, also starts only the agent.
 
-## 6. Start and consume a session
+### 6. Start and consume a session
 
 Open another terminal, go to the example's `client/` folder, and configure the client project:
 
@@ -157,7 +160,7 @@ uv sync
 
 Set `MISTRAL_API_KEY` and keep `AGENT_NAME` equal to the name in `agent/main.py`:
 
-```dotenv
+```bash
 MISTRAL_API_KEY=...
 AGENT_NAME=private-repository-cleanup-agent
 ```
@@ -223,21 +226,25 @@ uv run --frozen --env-file .env python run_agent.py
 
 The command finishes by printing a pull request URL:
 
-```output
+```txt
 https://github.com/your-org/your-private-repo/pull/123
 ```
 
 Each run creates a new `agent-cleanup/<UTC timestamp>-<short-name>` branch. An earlier cleanup pull
 request can remain open without blocking the next run.
 
-## 7. Deploy the agent
+If the agent can clone the repository but can't push, the connected GitHub account has read access but not write access,
+or an organization policy blocks the branch or pull request. Give the account a repository role that can create branches
+and pull requests, or use a repository where it can.
+
+### 7. Deploy the agent
 
 Commit and push `agent/` first: the platform builds the pushed commit. Then deploy from the `agent/`
 directory:
 
 ```bash
 cd ../agent
-uv run --frozen --env-file .env agents deploy . \
+mistral agents deploy . \
   --name private-repository-cleanup-agent \
   --hardened
 ```
@@ -245,18 +252,18 @@ uv run --frozen --env-file .env agents deploy . \
 The deployed agent creates the sandbox with its own service account. The deploy gives that service
 account the `cloud_user` role, so you must have the role yourself.
 
-Keep `--hardened`. Sandbox Proxy uses the identity of the user who starts the agent session. That
-user must have the GitHub connector configured in Mistral Studio.
+Keep `--hardened`: Sandbox Proxy acts as the user who starts the session, and only a hardened
+deployment may act for that user. That user must have the GitHub connector configured in Mistral
+Studio.
 
 The client does not change when the agent is deployed. Set `AGENT_NAME` in `client/.env` to the
 deployed name and run `client/run_agent.py` again.
 
-## Optional: add a scheduled workflow
+### Optional: add a scheduled workflow
 
 You can run the same cleanup job on a schedule from a separate Workflows deployment.
 
-<details>
-<summary>Run the cleanup on a schedule</summary>
+**Run the cleanup on a schedule**
 
 `client/scheduled_review.py` and `client/worker.py` are a Workflows worker that runs the same
 cleanup job. They are not loaded by the agent and they are not included in the agent deployment.
@@ -313,48 +320,11 @@ To use the optional scheduler:
    `private-repository-cleanup-schedule` with the input `{}` and a cron expression, such as
    `0 0 * * *` (every day at midnight in the time zone selected in Mistral Studio).
 
-The agent and scheduler remain separate managed deployments.
+The agent and scheduler remain separate Mistral-managed deployments.
 
-</details>
+### Next
 
-## Troubleshooting
-
-### `MistralSandbox requires koyeb-sdk`
-
-Run `uv sync` from `agent/`, and keep the `koyeb` extra on `mistralai-agents` in its
-`pyproject.toml`: the managed sandbox needs it.
-
-### `Mistral Cloud refused to create the sandbox (HTTP 401)` or `(HTTP 403)`
-
-Your Mistral identity does not have the `cloud_user` workspace role (Mistral Cloud User in the
-console). Get it as described in
-[Requirements](/studio/agents/learn/environment/mistral-sandbox#requirements), then start the session again. For a deployed
-agent, deploy it again after you get the role.
-
-### The sandbox deployment failed
-
-The sandbox did not start. The session's error says why. If you set a private `image`, see
-[Image and setup](/studio/agents/learn/environment/sandbox-setup#image-and-setup) for the registry secret it needs.
-
-### `SandboxProxyInitialSetupError`
-
-Check that the GitHub connector is enabled for the Mistral identity associated with the session.
-Confirm that the connected GitHub account can access the repository in `repos`.
-
-### The agent can clone but cannot push
-
-The connected GitHub account has read access but not write access, or an organization policy blocks
-the branch or pull request. Give the account the required repository role or use a repository where
-it may create branches and pull requests.
-
-### The client cannot find the agent
-
-Confirm that `AGENT_NAME` in `client/.env` matches the name in `agent/main.py` when serving locally,
-or the name passed to `agents deploy` when using a managed deployment.
-
-## Resources and next steps
-
-- [Sandbox](/studio/agents/learn/environment/environment) explains managed sandboxes and Sandbox Proxy.
-- [What the agent can use](/studio/agents/learn/agent/configuring-the-agent#every-argument) shows how tools and sandboxes are attached to an agent.
-- [Run modes](/studio/agents/learn/where-it-runs/run-modes) compares running the agent in your process with
+- [Header binding](/studio/agents/learn/environment/network#header-binding) shows how the sandbox gets GitHub access without the token.
+- [Configuring the agent](/studio/agents/learn/agent/configuring-the-agent#every-argument) shows how tools and sandboxes are attached to an agent.
+- [Run modes](/studio/agents/learn/where-it-runs) compares running the agent in your process with
   deploying it with Studio (self-hosted or Mistral-managed).

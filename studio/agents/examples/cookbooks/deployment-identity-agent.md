@@ -1,5 +1,9 @@
 # Use one shared API key for a connector (Tavily web search)
 
+Source: /studio/agents/examples/cookbooks/deployment-identity-agent
+
+> A web-research agent whose Tavily connector uses one key stored for the workspace, so the agent acts for nobody and needs no hardening.
+
 Most connectors call a third party as the user who started the session: Gmail or Linear, where each
 user signs in with their own account. Web search has no per-user account. The workspace stores one
 Tavily key, and every session uses it. This agent's connector runs as the deployment.
@@ -9,9 +13,9 @@ Tavily key, and every session uses it. This agent's connector runs as the deploy
 an agent.
 
 **Run** (after the setup below), from the example's folder:
-`MISTRAL_API_KEY=... uv run agents serve`
+`MISTRAL_API_KEY=... mistral agents serve`
 
-## The agent
+### The agent
 
 ```python title="main.py"
 from mistralai import agents
@@ -35,7 +39,7 @@ agent = agents.Agent(
 Connectors default to `run_as="auto"`, which calls the third party as the session user.
 `run_as="deployment"` uses a credential the workspace holds instead.
 
-## When the deployment identity is the right one
+### When the deployment identity is the right one
 
 | The connector authenticates with | Identity to use |
 |---|---|
@@ -53,7 +57,7 @@ curl -H "Authorization: Bearer $MISTRAL_API_KEY" \
 
 Tavily returns `"method_type": "bearer"`.
 
-## Set up the workspace key
+### Set up the workspace key
 
 The agent ships no Tavily key. Store yours once, as a Tavily connection shared with the workspace and
 named `tavily-shared`, either in Mistral Studio or with the API.
@@ -73,17 +77,17 @@ curl -X POST -H "Authorization: Bearer $MISTRAL_API_KEY" \
 `credentials_name="tavily-shared"` selects this connection by name, so the agent uses your key even
 when the workspace has another Tavily connection set as its default.
 
-## Run it
+### Run it
 
 From the example's folder, check what the CLI loads:
 
 ```bash
-MISTRAL_API_KEY=... uv run agents info
+MISTRAL_API_KEY=... mistral agents info
 ```
 
 It lists the agent and its one connector:
 
-```output
+```txt
 deployment-identity-agent  mistral-large-4
 
   description      Answers questions from the web using the workspace's shared Tavily key.
@@ -103,15 +107,15 @@ deployment-identity-agent  mistral-large-4
   permissions      auto · no policy
 ```
 
-Ask it one question in your terminal. `agents chat` runs the agent in your process:
+Ask it one question in your terminal. `mistral agents chat` runs the agent in your process:
 
 ```bash
-MISTRAL_API_KEY=... uv run agents chat -m "Who won the 2026 Tour de France? Cite your source."
+MISTRAL_API_KEY=... mistral agents chat -m "Who won the 2026 Tour de France? Cite your source."
 ```
 
 The agent searches the web through the workspace's Tavily key, then answers with its sources:
 
-```output
+```txt
 → connector_tavily.tavily_search {"query": "2026 Tour de France winner general classification July 2026", "max_results": 10, "search_depth": "advanced", "topic": "general", "time_range": "year", "include_published_date": true}
 ← connector_tavily.tavily_search done
 **Tadej Pogačar** of Slovenia, riding for UAE Team Emirates-XRG, won the 2026 Tour de France — his fifth Tour victory, joining Jacques Anquetil, Eddy Merckx, Bernard Hinault, and Miguel Induráin in that club. The 113th edition ran 21 stages from Barcelona (July 4) to Paris (July 26, 2026), and Pogačar won the general classification in a total time of 73:56:26, ahead of Remco Evenepoel (+6:26) and Isaac del Toro (+9:42).
@@ -122,30 +126,28 @@ Sources:
 - Wikipedia – "Tour de France" (most recent winner listed as Tadej Pogačar): https://en.wikipedia.org/wiki/Tour_de_France
 ```
 
-Then serve it:
+Then deploy it with Studio, either self-hosted ([`mistral agents serve`](/studio/agents/learn/where-it-runs/serve)):
 
 ```bash
-MISTRAL_API_KEY=... uv run agents serve
+MISTRAL_API_KEY=... mistral agents serve
 ```
 
-or push the folder to a GitHub repository that the GitHub connector can read, and deploy it to
-Mistral ([Deploy](/studio/agents/learn/where-it-runs/deploy)):
+or Mistral-managed ([`mistral agents deploy`](/studio/agents/learn/where-it-runs/deploy)), after you push the
+folder to a GitHub repository that the GitHub connector can read:
 
 ```bash
-MISTRAL_API_KEY=... uv run agents deploy
+MISTRAL_API_KEY=... mistral agents deploy
 ```
 
-## No hardening needed to deploy it
+### No hardening needed to deploy it
 
-A hardened deployment accepts only the processes that serve it, through `agents serve` or `agents deploy`, registered with your key.
+A hardened deployment accepts only a worker whose credential is authorized for it: one started by
+`mistral agents serve` or `mistral agents deploy` with your key.
 
 An agent whose connectors run as the session user acts on that user's behalf, so its deployment has
-to be hardened: nobody else can then act for your users. `agents deploy` hardens such a deployment on its own.
-Don't pass `--no-hardened` for it: its worker cannot register, and the deployment does not start.
+to be hardened: nobody else can then act for your users. `mistral agents deploy` hardens such a deployment on its own.
+Don't pass `--no-hardened` for it: the agent cannot register, and the deployment does not start.
 
-This agent acts for nobody, so `agents deploy` leaves its deployment unhardened, with no flag.
+This agent acts for nobody, so `mistral agents deploy` leaves its deployment unhardened, with no flag.
 
-## Next steps
-
-- [Connectors](/studio/agents/learn/agent/connectors): connectors, MCP servers and credentials.
-- [Deploy](/studio/agents/learn/where-it-runs/deploy): `agents deploy` and its options.
+### Next

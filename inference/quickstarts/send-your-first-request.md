@@ -1,28 +1,30 @@
 # Quickstart: send your first API request
 
+Source: /inference/quickstarts/send-your-first-request
+
+> Install the Mistral SDK and get your first answer from a Mistral model in Python, TypeScript, or curl, in about 5 minutes.
+
 In this quickstart, you send a chat completion request to a Mistral model and print its answer, in Python, TypeScript, or curl. It takes about 5 minutes. For everything a chat completion request accepts, see [Chat completions](/inference/conversations/chat-completion).
 
-## Before you begin
+### Before you begin
 
 - A Mistral API key, exported as `MISTRAL_API_KEY`. To create one, see [Create your first API key](/getting-started/quickstarts/studio/activate-and-generate-api-key).
 - For Python: Python 3.10 or later and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 - For TypeScript: [Node.js](https://nodejs.org/) and npm.
 - For curl: nothing else.
 
-## Set up your environment
+### Set up your environment
 
 Create a project and install the Mistral SDK:
 
-<Tabs groupId="language">
-  <TabItem value="python" label="Python" default>
+**Python**
 
 ```bash
 uv init first-request --python 3.12 && cd first-request
 uv add mistralai
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="TypeScript">
+**TypeScript**
 
 The SDK is published as an ES module, so the project needs `"type": "module"`. `tsx` runs the TypeScript file directly.
 
@@ -33,20 +35,15 @@ npm install @mistralai/mistralai
 npm install --save-dev tsx
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 No setup: curl sends the request directly.
 
-  </TabItem>
-</Tabs>
-
-## 1. Write the request
+### 1. Write the request
 
 The request names a model and sends one user message:
 
-<Tabs groupId="language">
-  <TabItem value="python" label="Python" default>
+**Python**
 
 Create `quickstart.py`:
 
@@ -67,8 +64,7 @@ response = client.chat.complete(
 print(response.choices[0].message.content)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="TypeScript">
+**TypeScript**
 
 Create `quickstart.ts`:
 
@@ -87,32 +83,25 @@ const response = await client.chat.complete({
 console.log(response.choices[0].message.content);
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 The request is the `-d` body of the command in the next step.
 
-  </TabItem>
-</Tabs>
+### 2. Send it
 
-## 2. Send it
-
-<Tabs groupId="language">
-  <TabItem value="python" label="Python" default>
+**Python**
 
 ```bash
 uv run quickstart.py
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="TypeScript">
+**TypeScript**
 
 ```bash
 npx tsx quickstart.ts
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/chat/completions \
@@ -126,14 +115,11 @@ curl https://api.mistral.ai/v1/chat/completions \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-## You should see
+### You should see
 
 A one-sentence answer, printed in your terminal. The wording varies between runs:
 
-```text
+```txt
 An API key is a unique identifier used to authenticate and authorize access to an API.
 ```
 
@@ -146,11 +132,4 @@ If the request fails, check the error:
 | `401` with `{"detail":"Invalid API Key"}` | `MISTRAL_API_KEY` is missing, incomplete, or revoked. | Run `echo $MISTRAL_API_KEY` in the same terminal, then export the full key again. |
 | `429 Too Many Requests` | You hit a rate limit. | Wait, then retry with exponential backoff. |
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/inference/quickstarts/call-your-own-functions" title="Quickstart: call your own functions" />
-  <LinkCard href="/inference/quickstarts/get-structured-output" title="Quickstart: get structured output" />
-  <LinkCard href="/inference/quickstarts/analyze-an-image" title="Quickstart: analyze an image" />
-  <LinkCard href="/inference/conversations/chat-completion" title="Chat completions" />
-</UsefullLinkContainer>
+### Going further

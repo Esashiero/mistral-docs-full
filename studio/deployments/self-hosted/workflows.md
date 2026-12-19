@@ -1,10 +1,14 @@
 # Self-host workflows
 
+Source: /studio/deployments/self-hosted/workflows
+
+> Run workflow workers on your own infrastructure, grouped into named deployments.
+
 A **deployment** is a named group of workers that owns a set of workflow definitions and receives all executions for those definitions. To self-host workflows, you run the workers yourself (on your machine for local development, or on your own infrastructure for production) and group them under a deployment name. It enables worker isolation in shared workspaces and automatic execution routing, while the platform keeps durability, scaling, and observability.
 
 If you would rather not run workers at all, see [managed deployments for workflows](/studio/deployments/managed/workflows): Mistral Cloud builds and runs the worker for you, and the deployment concepts are the same.
 
-## Setting DEPLOYMENT_NAME
+### Setting DEPLOYMENT_NAME
 
 `DEPLOYMENT_NAME` is **required** at worker startup. The worker fails immediately at boot if it is not set.
 
@@ -16,7 +20,7 @@ Valid characters: letters, digits, hyphens, underscores, and dots (max 128 chara
 
 `WORKER_NAME` identifies the individual worker process and is visible in the console and API. It defaults to `socket.gethostname()`.
 
-## Worker isolation
+### Worker isolation
 
 In a shared workspace, multiple developers can run workers simultaneously without interfering. Each deployment only receives executions for the workflow definitions it registered.
 
@@ -30,7 +34,7 @@ DEPLOYMENT_NAME=bob MISTRAL_API_KEY=shared-key uv run python worker.py
 
 Alice's runs land on Alice's workers. Bob's runs land on Bob's workers.
 
-## Execution routing
+### Execution routing
 
 When only one active deployment owns a workflow, executions route automatically — no extra configuration needed:
 
@@ -60,7 +64,7 @@ execution = client.workflows.execute_workflow(
 )
 ```
 
-## Conflict detection
+### Conflict detection
 
 When a worker registers a workflow name already owned by a different active deployment, the platform warns immediately. Registration is not blocked — the warning is returned in the registration response and appears in worker logs:
 
@@ -76,28 +80,27 @@ The conflict resolves automatically when one of the deployments becomes inactive
 
 Multiple workers in the **same** deployment registering the same definitions is horizontal scaling — no warning is produced.
 
-:::tip
-To restrict which users and service accounts can register workflows in a deployment, see [Hardened deployments](/studio/deployments/self-hosted/hardened-workflows).
-:::
+> **Tip:**
+>
+> To restrict which users and service accounts can register workflows in a deployment, see [Hardened deployments](/studio/deployments/self-hosted/hardened-workflows).
 
-## Deployment lifecycle
+### Deployment lifecycle
 
 A deployment is **active** while at least one of its workers has heartbeated within the liveness window. Workers heartbeat every ~10 seconds automatically. When all workers stop, the deployment becomes **inactive** after the liveness window lapses (50 seconds in production, configurable).
 
 Inactive deployments do not receive executions and are not counted as conflicting when checking for ambiguity.
 
-## Horizontal scaling
+### Horizontal scaling
 
 Run multiple workers under the same `DEPLOYMENT_NAME` to increase throughput. Executions are distributed across all active workers in the deployment.
 
 For production, deploy workers as a Kubernetes `Deployment` or `StatefulSet` with replicas pointing at the same `DEPLOYMENT_NAME`. The platform load-balances tasks automatically.
 
-## Listing deployments
+### Listing deployments
 
 List all active deployments in your workspace:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 from mistralai.client import Mistral
@@ -109,16 +112,14 @@ for deployment in response.deployments:
     print(deployment.name, deployment.is_active)
 ```
 
-  </TabItem>
-  <TabItem value="api" label="curl">
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/workflows/deployments \
   -H "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-  </TabItem>
-  <TabItem value="output" label="Output">
+**Output**
 
 ```json
 {
@@ -144,15 +145,11 @@ curl https://api.mistral.ai/v1/workflows/deployments \
 }
 ```
 
-  </TabItem>
-</Tabs>
-
 Pass `workflow_name` to filter by workflow, or `active_only=false` to include inactive deployments.
 
 Inspect a specific deployment and its individual workers:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 deployment = client.workflows.deployments.get_deployment(name="invoice-service")
@@ -161,16 +158,14 @@ for worker in deployment.workers:
     print(worker.name, worker.last_heartbeat)
 ```
 
-  </TabItem>
-  <TabItem value="api" label="curl">
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/workflows/deployments/invoice-service \
   -H "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-  </TabItem>
-  <TabItem value="output" label="Output">
+**Output**
 
 ```json
 {
@@ -204,12 +199,4 @@ curl https://api.mistral.ai/v1/workflows/deployments/invoice-service \
 }
 ```
 
-  </TabItem>
-</Tabs>
-
-## Going further
-
-- [Introduction to self-hosted deployments](/studio/deployments/self-hosted/introduction)
-- [Managed deployments for workflows](/studio/deployments/managed/workflows)
-- [Hardened deployments](/studio/deployments/self-hosted/hardened-workflows)
-- [Secrets Manager](/studio/secrets)
+### Going further

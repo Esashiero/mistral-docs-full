@@ -1,46 +1,33 @@
 # Handoffs
 
-:::warning
-The Agents API v1 is about to be deprecated. Build new agents with the [Agents SDK](/studio/agents/overview).
-:::
+Source: /studio/agents/handoffs
+
+> Build agentic workflows in which agents hand tasks or whole conversations over to other agents mid-action.
+
+> **Warning:**
+>
+> The Agents API v1 is about to be deprecated. Build new agents with the [Agents SDK](/studio/agents).
 
 When creating and using Agents, often with access to specific tools, there are moments where it is desired to call other Agents mid-action. To elaborate and engineer workflows for diverse tasks that you may want automated, this ability to give Agents tasks or hand over a conversation to other agents is called **Handoffs**.
 
-<div style={{ textAlign: 'center' }}>
-  <img
-    src="/img/handoffs.png"
-    alt="handoffs_graph"
-    width="800"
-    style={{ borderRadius: '15px' }}
-    className='mx-auto' 
-  />
-</div>
+![handoffs_graph](/images/handoffs.png)
 
-## Create an Agentic Workflow
+### Create an Agentic Workflow
 
 When creating a workflow powered by Handoffs, we first need to create all the Agents that our workflow will use.
 There is no limit to how many chained Handoffs a workflow can have. You are free to create multiple Agents using diverse tools, models and handoffs, and orchestrate your own workflow using these Agents.
 
-### Create Multiple Agents
+#### Create Multiple Agents
 
-<div style={{ textAlign: 'center' }}>
-  <img
-    src="/img/multiple_agents_handoffs.png"
-    alt="handoffs_graph"
-    width="600"
-    style={{ borderRadius: '15px' }}
-    className='mx-auto' 
-  />
-</div>
+![handoffs_graph](/images/multiple_agents_handoffs.png)
 
 First things first, let's create diverse Agents with multiple tasks and capabilities.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-        <TabItem value="v1" label="V1">
+**python**
 
-```py
+**V1**
+
+```python
 from mistralai import CompletionArgs, ResponseFormat, JSONSchema
 from pydantic import BaseModel
 
@@ -109,11 +96,10 @@ calculator_agent = client.beta.agents.create(
 )
 ```
 
-        </TabItem>
-        <TabItem value="v2" label="V2" default>
+**V2**
 
-```py
-from mistralai.client import CompletionArgs, ResponseFormat, JSONSchema
+```python
+from mistralai.client.models import CompletionArgs, ResponseFormat, JSONSchema
 from pydantic import BaseModel
 
 class CalcResult(BaseModel):
@@ -181,11 +167,7 @@ calculator_agent = client.beta.agents.create(
 )
 ```
 
-        </TabItem>
-    </Tabs>
-  </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 // First, let's make the following import
@@ -257,9 +239,7 @@ const calculatorAgent = await client.beta.agents.create({
 });
 ```
 
-  </TabItem>
-
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/agents" \
@@ -305,16 +285,16 @@ curl --location "https://api.mistral.ai/v1/agents" \
                     "type": "object",
                     "properties": {
                         "date": {
-                            "type": "string",
-                        },
+                            "type": "string"
+                        }
                     },
                     "required": [
-                        "date",
+                        "date"
                     ]
-                },
-            },
-        },
-    ],
+                }
+            }
+        }
+    ]
   }'
 ```
 
@@ -370,25 +350,15 @@ curl --location "https://api.mistral.ai/v1/agents" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
+#### Define Handoffs Responsibilities
 
-### Define Handoffs Responsabilities
-
-<div style={{ textAlign: 'center' }}>
-  <img
-    src="/img/responsibilities_handoffs.png"
-    alt="handoffs_graph"
-    width="800"
-    style={{ borderRadius: '15px' }}
-  />
-</div>
+![handoffs_graph](/images/responsibilities_handoffs.png)
 
 Once all our Agents created, we update our previous defined Agents with a list of `handoffs` available.
-<Tabs groupId="code">
-<TabItem value="python" label="python" default>
 
-```py
+**python**
+
+```python
 # Allow the finance_agent to handoff the conversation to the ecb_interest_rate_agent or web_search_agent
 finance_agent = client.beta.agents.update(
     agent_id=finance_agent.id,
@@ -408,15 +378,13 @@ web_search_agent = client.beta.agents.update(
 )
 ```
 
-  </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 // Allow the financeAgent to handoff the conversation to the ecbInterestRateAgent or webSearchAgent
 financeAgent = await client.beta.agents.update({
   agentId: financeAgent.id,
-  agentUpdateRequest: {
+  updateAgentRequest: {
     handoffs: [ecbInterestRateAgent.id, webSearchAgent.id],
   },
 });
@@ -424,7 +392,7 @@ financeAgent = await client.beta.agents.update({
 // Allow the ecbInterestRateAgent to handoff the conversation to the grapAgent or calculatorAgent
 ecbInterestRateAgent = await client.beta.agents.update({
   agentId: ecbInterestRateAgent.id,
-  agentUpdateRequest: {
+  updateAgentRequest: {
     handoffs: [graphAgent.id, calculatorAgent.id],
   },
 });
@@ -432,18 +400,16 @@ ecbInterestRateAgent = await client.beta.agents.update({
 // Allow the webSearchAgent to handoff the conversation to the graphAgent or calculatorAgent
 webSearchAgent = await client.beta.agents.update({
   agentId: webSearchAgent.id,
-  agentUpdateRequest: {
+  updateAgentRequest: {
     handoffs: [graphAgent.id, calculatorAgent.id],
   },
 });
 ```
 
-  </TabItem>
-
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
-curl --location "https://api.mistral.ai/v1/agents/<finance_agent_id>" \
+curl --location --request PATCH "https://api.mistral.ai/v1/agents/<finance_agent_id>" \
      --header 'Content-Type: application/json' \
      --header 'Accept: application/json' \
      --header "Authorization: Bearer $MISTRAL_API_KEY" \
@@ -453,7 +419,7 @@ curl --location "https://api.mistral.ai/v1/agents/<finance_agent_id>" \
 ```
 
 ```bash
-curl --location "https://api.mistral.ai/v1/agents/<ecb_interest_rate_agent_id>" \
+curl --location --request PATCH "https://api.mistral.ai/v1/agents/<ecb_interest_rate_agent_id>" \
      --header 'Content-Type: application/json' \
      --header 'Accept: application/json' \
      --header "Authorization: Bearer $MISTRAL_API_KEY" \
@@ -463,7 +429,7 @@ curl --location "https://api.mistral.ai/v1/agents/<ecb_interest_rate_agent_id>" 
 ```
 
 ```bash
-curl --location "https://api.mistral.ai/v1/agents/<web_search_agent_id>" \
+curl --location --request PATCH "https://api.mistral.ai/v1/agents/<web_search_agent_id>" \
      --header 'Content-Type: application/json' \
      --header 'Accept: application/json' \
      --header "Authorization: Bearer $MISTRAL_API_KEY" \
@@ -472,10 +438,7 @@ curl --location "https://api.mistral.ai/v1/agents/<web_search_agent_id>" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-## How it Works
+### How it Works
 
 Our workflow and behavior are defined, now we can run it.
 
@@ -488,37 +451,26 @@ We also provide the parameter `handoff_execution`, which currently has two modes
 - `server`: Runs the handoff as expected internally on our cloud servers; this is the default setting.
 - `client`: When a handoff is triggered, a response is provided directly to the user, enabling them to handle the handoff with control.
 
-Let’s trigger two different behaviors as examples:
+Let's trigger two different behaviors as examples:
 
-<ExplorerTabs id="how-it-works" groupId="code">
-  <ExplorerTab value="local-mcp" label="Example A" default>
-    **"Fetch the current US bank interest rate and calculate the compounded effect if investing for the next 10y"**
+**Example A**
+
+**"Fetch the current US bank interest rate and calculate the compounded effect if investing for the next 10y"**
 
 The first example asks for the US central bank interest rate, so we expect to involve the `websearch-agent` and then to calculate the compounded interest over 10 years. This should use the `calculator-agent` to do this.
 
-<div style={{ textAlign: 'center' }}>
-  <img
-    src="/img/examplea_handoffs.png"
-    alt="handoffs_graph_examplea"
-    width="800"
-    style={{ borderRadius: '15px' }}
-    className='mx-auto' 
-  />
-</div>
+![handoffs_graph_examplea](/images/examplea_handoffs.png)
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
-```py
+```python
 response = client.beta.conversations.start(
     agent_id=finance_agent.id,
     inputs="Fetch the current US bank interest rate and calculate the compounded effect if investing for the next 10y"
 )
 ```
 
-  </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 let response = await client.beta.conversations.start({
@@ -528,9 +480,7 @@ let response = await client.beta.conversations.start({
 });
 ```
 
-  </TabItem>
-
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations" \
@@ -544,14 +494,11 @@ curl --location "https://api.mistral.ai/v1/conversations" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-### Output Events
+#### Output Events
 
 Below, you can see the output events of the conversation in order of appearance for the example above.
 
-```shell
+```bash
 Conversation started: conv_067f7fce0aba70728000b32dcb0ac7e5
 
 ## Event type: agent.handoff
@@ -574,28 +521,20 @@ agent_id='ag_067f7fce017f71a580001bf69f2cc11e' agent_name='calculator-agent' obj
 
 content=' {"result": "The future value of the investment after 10 years is $1,540.10.", "reasoning": "To calculate the compounded effect of investing at the current US bank interest rate of 4.50% for the next 10 years, we use the formula for compound interest: A = P(1 + r/n)^(nt), where A is the amount of money accumulated after n years, including interest. P is the principal amount (the initial amount of money). r is the annual interest rate (decimal). n is the number of times that interest is compounded per year. t is the time the money is invested for, in years. Assuming an initial investment (P) of $1,000, an annual interest rate (r) of 4.50% (or 0.045 as a decimal), compounded annually (n = 1), over 10 years (t = 10): A = 1000(1 + 0.045/1)^(1*10) = 1000(1 + 0.045)^10 = 1000(1.045)^10 ≈ 1540.10. Therefore, the future value of the investment after 10 years is approximately $1,540.10."}' object='conversation.entry' type='message.output' created_at=datetime.datetime(2025, 4, 10, 17, 16, 30, 145207, tzinfo=TzInfo(UTC)) id='msg_067f7fcee2527cf08000744d983639dc' agent_id='ag_067f7fce017f71a580001bf69f2cc11e' model='mistral-medium-latest' role='assistant'
 ```
-  </ExplorerTab>
-  <ExplorerTab value="remote-mcp" label="Example B">
-    **"Given the interest rate of the European Central Bank as of jan 2025, plot a graph of the compounded interest rate over the next 10 years"**
 
-The second example asks for the European central bank interest rate and to plot a graph of the compounded interest. Now we require a local function call since the `ecb-interest-rate-agent` will surelly be required.
+**Example B**
 
-<div style={{ textAlign: 'center' }}>
-  <img
-    src="/img/exampleb_handoffs.png"
-    alt="handoffs_graph_exampleb"
-    width="800"
-    style={{ borderRadius: '15px' }}
-    className='mx-auto' 
-  />
-</div>
+**"Given the interest rate of the European Central Bank as of jan 2025, plot a graph of the compounded interest rate over the next 10 years"**
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-        <TabItem value="v1" label="V1">
+The second example asks for the European central bank interest rate and to plot a graph of the compounded interest. Now we require a local function call since the `ecb-interest-rate-agent` will surely be required.
 
-```py
+![handoffs_graph_exampleb](/images/exampleb_handoffs.png)
+
+**python**
+
+**V1**
+
+```python
 from mistralai import FunctionResultEntry
 
 response = client.beta.conversations.start(
@@ -629,11 +568,10 @@ for i, chunk in enumerate(response.outputs[-1].content):
           file.write(file_bytes)
 ```
 
-        </TabItem>
-        <TabItem value="v2" label="V2" default>
+**V2**
 
-```py
-from mistralai.client import FunctionResultEntry
+```python
+from mistralai.client.models import FunctionResultEntry
 
 response = client.beta.conversations.start(
     agent_id=finance_agent.id,
@@ -666,11 +604,7 @@ for i, chunk in enumerate(response.outputs[-1].content):
           file.write(file_bytes)
 ```
 
-        </TabItem>
-    </Tabs>
-  </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 // First, let's add the following imports:
@@ -707,9 +641,7 @@ if (
 }
 ```
 
-  </TabItem>
-
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations" \
@@ -724,7 +656,7 @@ curl --location "https://api.mistral.ai/v1/conversations" \
 ```
 
 ```bash
-curl --location "https://api.mistral.ai/v1/conversations" \
+curl --location "https://api.mistral.ai/v1/conversations/<conversation_id>" \
      --header 'Content-Type: application/json' \
      --header 'Accept: application/json' \
      --header "Authorization: Bearer $MISTRAL_API_KEY" \
@@ -736,19 +668,15 @@ curl --location "https://api.mistral.ai/v1/conversations" \
             "result": "2.5%"
         }
      ],
-     "stream": false,
-     "agent_id": "<agent_id>"
+     "stream": false
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-### Output Events
+#### Output Events
 
 Below, you can see the output events of the conversation in order of appearance for the example above.
 
-```shell
+```bash
 Conversation started: conv_067f7e71523d7be3800005c4ac560a7b
 
 ## Event type: agent.handoff
@@ -779,5 +707,3 @@ name='code_interpreter' object='conversation.entry' type='tool.execution' create
 
 content=[ToolFileChunk(tool='code_interpreter', file_id='40420c94-5f99-477f-8891-943f0defbe3b', type='tool_file', file_name='plot_0.png', file_type='png'), TextChunk(text='![Image](__emitted_0.png)\n\nThe graph shows the compounded interest over 10 years with an annual interest rate of 2.5%. The principal amount is set to $1000, and the interest is compounded once per year. The y-axis represents the amount of money, and the x-axis represents the number of years.', type='text')] object='conversation.entry' type='message.output' created_at=datetime.datetime(2025, 4, 10, 15, 43, 39, 898738, tzinfo=TzInfo(UTC)) id='msg_067f7e72be6173f48000e85e9976305a' agent_id='ag_067f7e7147e077a280005b4ae524d317' model='mistral-medium-latest' role='assistant'
 ```
-  </ExplorerTab>
-</ExplorerTabs>

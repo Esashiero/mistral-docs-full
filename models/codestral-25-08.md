@@ -1,16 +1,34 @@
 # Codestral
 
-Our cutting-edge language model for code completion released end of July 2025, Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM) and code generation.
+Source: /models/codestral-25-08
 
-- API names: `codestral-2508`, `codestral-latest`
-- Status: GA
-- Type: Premier, Specialist
-- Release date: 2025-07-30
-- Version: 25.08
-- Context length: 128k
-- Input: text
-- Output: text
-- Features: structured-outputs, function-calling, predicted-outputs, document-qna, prefix, batching, chat-completions, fim
-- Speed rating: 3/5
-- Performance rating: 4/5
-- Pricing: Input $0.3 /M Tokens; Output $0.9 /M Tokens
+> Low-latency coding model optimized for high-frequency completion, fill-in-the-middle, and code generation tasks.
+
+> **Important:** This model is deprecated (2026-11-30).
+
+## Overview
+
+- **Version:** `v25.08`
+- **Status:** Deprecated
+- **License:** Premier
+- **API model IDs:** `codestral-2508`, `codestral-latest`
+- **Aliases:** `codestral-25-08`, `codestral-2508`, `codestral-latest`
+- **Released:** 2025-07-30
+- **Deprecated:** 2026-11-30
+- **Retired:** 2026-12-31
+- **Context window:** 128K tokens
+- **Input modalities:** Text
+- **Output modalities:** Text
+- **Ratings:** Speed: 3/4, Performance: 4/4
+- **Links:** [Playground](https://console.mistral.ai/build/playground) · [Blog](https://mistral.ai/news/codestral-25-08)
+
+## Features
+
+- Structured Outputs
+- Function Calling
+- Predicted Outputs
+- Document QnA
+- Prefix
+- Batching
+- Chat Completions
+- FIM

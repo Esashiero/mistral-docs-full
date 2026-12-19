@@ -1,12 +1,17 @@
 # Mistral Next
 
-A prototype model, designed to be brief and concise.
+Source: /models/mistral-next
 
-- Status: Retired
-- Type: Premier, Generalist
-- Release date: 2024-02-26
-- Input: text
-- Output: text
-- Speed rating: 0/5
-- Performance rating: 0/5
-- Replacement: [Mistral Large 3](/models/mistral-large-3-25-12)
+> A prototype model, designed to be brief and concise.
+
+> **Important:** This model is retired. Use [Mistral Large 3](/llms/models/mistral-large-3-25-12/llms.txt) for new integrations.
+
+## Overview
+
+- **Status:** Retired
+- **License:** Premier
+- **Released:** 2024-02-26
+- **Replacement:** [Mistral Large 3](/llms/models/mistral-large-3-25-12/llms.txt)
+- **Input modalities:** Text
+- **Output modalities:** Text
+- **Links:** [Blog](https://mistral.ai/news/le-chat-mistral)

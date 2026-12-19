@@ -1,15 +1,18 @@
 # Workflows
 
+Source: /studio/workflows/concepts/workflows
+
+> Understand workflows as the orchestration layer that coordinates activities, survives failures, and must stay deterministic.
+
 A workflow is the **composition layer** of your application: it defines **what to do and when**, while [activities](/studio/workflows/concepts/activities) define **how**. A workflow coordinates activities, waits for external events, manages timers, and decides how to proceed based on results.
 
 Workflows can run for any time frame, from seconds to months. They survive process restarts, infrastructure failures, and transient errors without losing their place. This is possible because the platform records every significant [event](/studio/workflows/concepts/events) in the workflow's lifecycle and uses that record to reconstruct state whenever needed.
 
-## Defining a workflow
+### Defining a workflow
 
 To define a workflow, use the `@workflows.workflow.define` decorator on a class and the `@workflows.workflow.entrypoint` decorator on the method that starts the workflow:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import mistralai.workflows as workflows
@@ -27,10 +30,7 @@ class ReportWorkflow:
         return {"result": result, "details": params.include_details}
 ```
 
-  </TabItem>
-</Tabs>
-
-## Workflow input
+### Workflow input
 
 The `run` method accepts any JSON-serializable types: Pydantic models, plain dicts, or primitives. The platform validates inputs and generates Console UI schemas in all cases.
 
@@ -42,8 +42,7 @@ When the entrypoint takes a single Pydantic `BaseModel`, its fields become the t
 
 For workflows that accept different input shapes, use a union of models:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 from pydantic import BaseModel, ConfigDict
@@ -65,12 +64,9 @@ class FlexibleWorkflow:
         return f"count: {params.count}"
 ```
 
-  </TabItem>
-</Tabs>
-
 The SDK validates the input against each member in order and passes the first match. Use `extra="forbid"` on each model for precise discrimination and clear error messages.
 
-## Determinism
+### Determinism
 
 There is one fundamental constraint on workflow code: **it must be deterministic**. Given the same starting conditions, a workflow must always produce the same sequence of operations.
 
@@ -78,8 +74,7 @@ The reason is replay. When a worker restarts or recovers a workflow, it re-execu
 
 This is why you use SDK-provided replacements for non-deterministic operations:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 from mistralai.workflows import workflow
@@ -88,9 +83,6 @@ current_time = workflow.now()    # not datetime.now()
 request_id   = workflow.uuid4()  # not uuid.uuid4()
 rand_value   = workflow.random() # not random.random()
 ```
-
-  </TabItem>
-</Tabs>
 
 Any operation that touches the outside world (an API call, a database query, a file read) belongs in an activity, not in the workflow itself.
 
@@ -101,12 +93,11 @@ The SDK enforces determinism by default: a sandbox intercepts calls to known non
 
 Keeping enforcement on is strongly recommended. With it disabled, a non-deterministic call does not fail at the call site. Instead it silently corrupts the workflow's history and surfaces as a divergence error on the next replay (worker restart, crash recovery), often hours or days later.
 
-## Execution timeout
+### Execution timeout
 
-Every workflow has an `execution_timeout`, the hard cap on its total lifetime including all retries and [continue-as-new](/studio/workflows/building-workflows/continue_as_new) iterations. The default is 1 hour. Workflows that need to run longer must opt in:
+Every workflow has an `execution_timeout`, the hard cap on its total lifetime including all retries and [continue-as-new](/studio/workflows/building-workflows/continue-as-new) iterations. The default is 1 hour. Workflows that need to run longer must opt in:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 from datetime import timedelta
@@ -118,15 +109,12 @@ class LongRunningWorkflow:
         ...
 ```
 
-  </TabItem>
-</Tabs>
-
-## Limitations
+### Limitations
 
 **2-second timeout between activities.** Workflow code must complete within 2 seconds between activity calls. Move heavy computation to activities.
 
 **No I/O in workflows.** All network calls, database queries, and file operations belong in activities.
 
-**2MB input/output limit.** Each workflow invocation is limited to 2MB in and 2MB out. For larger payloads, use [payload offloading](/studio/workflows/building-workflows/payload_offloading) to push inputs and outputs to your own blob storage.
+**2MB input/output limit.** Each workflow invocation is limited to 2MB in and 2MB out. For larger payloads, use [payload offloading](/studio/workflows/building-workflows/payload-offloading) to push inputs and outputs to your own blob storage.
 
 **Execution history limit.** Each execution is capped at 51,200 events or 50MB. See [Events](/studio/workflows/concepts/events) for details.

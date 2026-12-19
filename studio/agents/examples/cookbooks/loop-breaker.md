@@ -1,33 +1,37 @@
 # Stop an agent that repeats itself
 
+Source: /studio/agents/examples/cookbooks/loop-breaker
+
+> A hook that stops an agent from calling the same tool over and over, by counting its calls in each turn.
+
 Some agents get stuck calling the same tool again and again. Ask a parcel tracking agent to "keep
 checking until the parcel is delivered", and it calls the carrier over and over, even though the answer
-will not change before it replies.
+does not change before it replies.
 
-This cookbook adds a hook that counts how many times each tool is called in a turn:
+A hook counts how many times each tool is called in a turn:
 
 - The first two calls to a tool run normally.
 - From the third call, the hook blocks the call and tells the model to stop and answer.
 - If the model is refused three times, the hook ends the turn.
 
-An agent's [`max_iterations`](/studio/agents/learn/agent/configuring-the-agent) also caps a turn, but it
+An agent's [`max_iterations`](/studio/agents/reference/agent#Agent.max_iterations) also caps a turn, but it
 counts every step and ends the turn with `stop_reason="iteration_limit"`. This hook caps one tool at a
 time and tells the model why, so the model can still answer with what it has.
 
 The hook keeps its counts in fields. The SDK saves fields between calls, so the counts are not lost.
 
-**Demonstrates:** [stateful hooks](/studio/agents/reference/hooks-and-contexts#Hook),
-[`pre_tool_call`](/studio/agents/reference/hooks-and-contexts#Hook.pre_tool_call) and
-[`agents.skip`](/studio/agents/reference/hooks-and-contexts#agents.skip), and ending a turn from
-[`pre_llm_call`](/studio/agents/reference/hooks-and-contexts#Hook.pre_llm_call).
+**Demonstrates:** [stateful hooks](/studio/agents/reference/hooks-and-contexts#hook),
+[`pre_tool_call`](/studio/agents/reference/hooks-and-contexts#hook-pre_tool_call) and
+[`agents.skip`](/studio/agents/reference/hooks-and-contexts#agents-skip), and ending a turn from
+[`pre_llm_call`](/studio/agents/reference/hooks-and-contexts#hook-pre_llm_call).
 
 **Run**: put the code blocks of steps 1 to 4 in one file, `loop_breaker.py`. With the SDK
-[installed](/studio/agents/getting-started/quickstart#install) and `MISTRAL_API_KEY` set, run
+[installed](/studio/agents/getting-started/quickstart#manual-installation) and `MISTRAL_API_KEY` set, run
 `python loop_breaker.py`.
 
-## How it works
+### How it works
 
-```text
+```txt
 turn 1: track_parcel → runs                      calls = 1
         track_parcel → runs                      calls = 2
         track_parcel → blocked, with a message   refusals = 1
@@ -37,10 +41,11 @@ turn 1: track_parcel → runs                      calls = 1
 turn 2: track_parcel → runs: each turn starts a new count
 ```
 
-## 1. Fake the carrier
+### 1. Fake the carrier
 
 ```python title="loop_breaker.py"
 import asyncio
+from typing import override
 
 from pydantic import Field
 
@@ -60,7 +65,7 @@ def track_parcel(tracking_number: str) -> dict[str, str]:
     return {"tracking_number": tracking_number, "status": "in transit", "last_scan": "Lyon hub, 06:12"}
 ```
 
-## 2. Write the loop breaker
+### 2. Write the loop breaker
 
 ```python title="loop_breaker.py"
 class StopRepeatedCalls(agents.Hook):
@@ -71,10 +76,12 @@ class StopRepeatedCalls(agents.Hook):
     calls: dict[str, int] = Field(default_factory=dict)  # this turn: tool id -> times called
     refusals: int = 0  # this turn: calls refused
 
+    @override
     async def pre_agent_turn(self, ctx, request):
         self.calls = {}
         self.refusals = 0
 
+    @override
     async def pre_tool_call(self, ctx, call):
         self.calls[call.tool_id] = self.calls.get(call.tool_id, 0) + 1
         if self.calls[call.tool_id] <= self.max_calls:
@@ -86,6 +93,7 @@ class StopRepeatedCalls(agents.Hook):
             "change before the turn ends. Do not call it again: answer with what you know."
         )
 
+    @override
     async def pre_llm_call(self, ctx, invocation):
         if self.refusals < self.max_refusals:
             return None
@@ -104,7 +112,7 @@ The counts are fields, not private attributes: each call of the hook runs on a c
 too, and the SDK carries only fields from one call to the next, per session. When the agent is
 deployed, the next call can also run in another process.
 
-## 3. Define the agent
+### 3. Define the agent
 
 ```python title="loop_breaker.py"
 tracker = agents.Agent(
@@ -118,7 +126,7 @@ tracker = agents.Agent(
 )
 ```
 
-## 4. Run two turns
+### 4. Run two turns
 
 ```python title="loop_breaker.py"
 def show(state: agents.TurnState[object]) -> None:
@@ -145,7 +153,7 @@ if __name__ == "__main__":
 `python loop_breaker.py` prints each call that reaches the carrier, the hook's refusal and the
 agent's answer to each turn:
 
-```text
+```txt
 --- turn 1
 carrier: tracked FR-7731
 carrier: tracked FR-7731
@@ -164,8 +172,8 @@ Here the model stopped after one message. A model that keeps calling is refused 
 `pre_llm_call` ends the turn before the model reads the third message, and `show` prints
 `agent (skipped): I stopped checking: the status did not change. Ask me again later.`
 
-## Next steps
+### Next
 
-- [`agents.Hook`](/studio/agents/reference/hooks-and-contexts#Hook) in the API reference: fields,
-  private attributes and the limits on saved values.
+- [`agents.Hook`](/studio/agents/reference/hooks-and-contexts#hook) in the SDK reference: fields and
+  private attributes.
 - [Live progress](/studio/agents/examples/cookbooks/live-progress): a hook that pushes each step to your app.

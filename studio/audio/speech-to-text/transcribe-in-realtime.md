@@ -1,46 +1,43 @@
 # Realtime transcription
 
+Source: /studio/audio/speech-to-text/transcribe-in-realtime
+
+> Transcribe live audio over a WebSocket session: the session lifecycle, its settings, the events to read, and how to trade speed for accuracy.
+
 Realtime transcription turns live audio into text while the person is still speaking. Use it in agentic applications: transcribe a user's microphone or phone stream, then pass the transcript to a model that generates the assistant's response.
 
 This page explains how a session runs from start to finish, how to configure it, how to read its events, and how to trade speed for accuracy.
 
-:::info
-If the audio is already recorded, use [File transcription](/studio/audio/speech-to-text/transcribe-files) instead. To choose between the two, see [Offline and realtime audio](/studio/audio/concepts/offline-and-realtime). For a first live transcript in a few minutes, follow the [realtime quickstart](/studio/audio/speech-to-text/quickstarts/transcribe-in-realtime).
-:::
+> **Info:**
+>
+> If the audio is already recorded, use [File transcription](/studio/audio/speech-to-text/transcribe-files) instead. To choose between the two, see [Offline and realtime audio](/studio/audio/concepts/offline-and-realtime). For a first live transcript in a few minutes, follow the [realtime quickstart](/studio/audio/speech-to-text/quickstarts/transcribe-in-realtime).
 
-## Understand the lifecycle
+### Understand the lifecycle
 
 A session is one WebSocket connection that goes through four stages, always in the same order. Your application sends the audio, and the API sends the text back while the audio still flows.
 
-<DiagramFrame label="Session lifecycle">
+**Session lifecycle**
 
 Read from top to bottom: each arrow is one message, from your application on the left or from the API on the right.
 
-<LinkedDiagram
-  src="/img/audio_realtime_session_lifecycle.svg"
-  alt="Realtime session lifecycle: connect, then session.created; session.update, then session.updated; input_audio.append and transcription.text.delta, repeated while audio flows; then input_audio.end and transcription.done with the full transcript."
-  viewBox={[1100, 640]}
-  links={[]}
-/>
-
-</DiagramFrame>
+![Realtime session lifecycle: connect, then session.created; session.update, then session.updated; input_audio.append and transcription.text.delta, repeated while audio flows; then input_audio.end and transcription.done with the full transcript.](/images/audio_realtime_session_lifecycle.svg)
 
 At each stage, your application does the following:
 
 | Stage | You send | You receive | What your application does |
 | --- | --- | --- | --- |
-| [Open](#connect) | A connection with the model and your API key | `session.created`, with the default settings | Wait for it before you send anything else. |
-| [Configure](#configure) | `session.update`, with your settings | `session.updated`, with the settings the session applies | Check the values. They're fixed from the first audio chunk. |
+| [Open](#connect-to-a-session) | A connection with the model and your API key | `session.created`, with the default settings | Wait for it before you send anything else. |
+| [Configure](#configure-the-session) | `session.update`, with your settings | `session.updated`, with the settings the session applies | Check the values. They're fixed from the first audio chunk. |
 | Stream | `input_audio.append`, one chunk of audio at a time | `transcription.text.delta`, with each piece of new text | Add each piece of text to the end of the transcript you show. |
-| [Finish](#finish) | `input_audio.end`, when the audio stops | `transcription.done`, with the full transcript | Save the full transcript, then close the connection. |
+| [Finish](#finish-the-session) | `input_audio.end`, when the audio stops | `transcription.done`, with the full transcript | Save the full transcript, then close the connection. |
 
-If the API rejects a message, it sends an `error` event at that stage instead. See [Common issues](#common-issues).
+If the API rejects a message, it sends an `error` event at that stage instead.
 
-## Connect to a session
+### Connect to a session
 
 A session is a WebSocket connection to the realtime endpoint, with the model in the query string:
 
-```text
+```txt
 wss://api.mistral.ai/v1/audio/transcriptions/realtime?model=voxtral-mini-transcribe-realtime-3
 ```
 
@@ -48,8 +45,7 @@ The connection authenticates with your Mistral API key, sent as `Authorization: 
 
 With the Python or TypeScript SDK, `connect()` opens the connection and returns once the session is created:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
@@ -67,8 +63,7 @@ async def main():
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { RealtimeTranscription } from "@mistralai/mistralai/extra/realtime";
@@ -80,10 +75,7 @@ console.log(JSON.stringify(connection.session, null, 2));
 await connection.close();
 ```
 
-  </TabItem>
-</Tabs>
-
-## Configure the session
+### Configure the session
 
 Send your settings in a `session.update` message, before the first audio chunk. The session answers with `session.updated`, which echoes every setting it applies:
 
@@ -101,12 +93,11 @@ Send your settings in a `session.update` message, before the first audio chunk. 
 
 The following script sends these settings, streams a WAV file in chunks of 100 ms, and prints the transcript as it arrives.
 
-:::note
-The Voice Agents SDK sends `language`, `context_bias`, and `turn_detection` through the `stt` config. For raw WebSocket sessions without the SDK, send `session.update` with `websockets` in Python and `ws` in TypeScript.
-:::
+> **Note:**
+>
+> The Voice Agents SDK sends `language`, `context_bias`, and `turn_detection` through the `stt` config. For raw WebSocket sessions without the SDK, send `session.update` with `websockets` in Python and `ws` in TypeScript.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
@@ -163,8 +154,7 @@ async def main():
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { readFileSync } from "node:fs";
@@ -230,14 +220,11 @@ ws.on("message", (message) => {
 });
 ```
 
-  </TabItem>
-</Tabs>
+> **Warning:**
+>
+> The settings are fixed once audio has started. A `session.update` sent after the first `input_audio.append` returns the error `Session fields cannot be changed after audio has started.` To change a setting, open a new session.
 
-:::caution
-The settings are fixed once audio has started. A `session.update` sent after the first `input_audio.append` returns the error `Session fields cannot be changed after audio has started.` To change a setting, open a new session.
-:::
-
-### Session fields
+#### Session fields
 
 `session.update` takes the following fields. Send only the ones you want to change: the others keep the default that `session.created` reports.
 
@@ -246,16 +233,16 @@ The settings are fixed once audio has started. A `session.update` sent after the
 | `audio_format` | Object: `encoding`, `sample_rate` | `pcm_s16le` at `16000` Hz | Describe the audio you send: 16-bit signed little-endian PCM, mono, at the sample rate of your source. The format is inferred automatically from the PCM payload if you don't set it. |
 | `target_streaming_delay_ms` | Integer | 480 ms (recommended starting point) | Trade speed for accuracy: a multiple of 80 from 80 to 1200, or 2400. See [Control latency](#control-latency). |
 | `language` | String, a two-letter ISO 639-1 code such as `"en"` | Not set | Pin the language of the audio. Leave it out and the model detects the language. See [Languages](/studio/audio/specs-and-limits/languages). |
-| `context_bias` | Array of strings | `[]` | Help the model spell names and terms. See [Context bias](/studio/audio/speech-to-text/bias-context-and-vocabulary#realtime). |
+| `context_bias` | Array of strings | `[]` | Help the model spell names and terms. See [Context bias](/studio/audio/speech-to-text/bias-context-and-vocabulary#use-it-in-realtime-sessions). |
 | `diarize` | Boolean | `false` | Label each piece of text with its speaker. See [Diarize speakers](/studio/audio/speech-to-text/diarize-speakers#realtime). |
-| `speaker_references` | Object: a name for each base64 audio clip | Not set | Name known speakers, up to 8 clips of 3 to 15 seconds. Requires `diarize`. See [Diarize speakers](/studio/audio/speech-to-text/diarize-speakers#speaker-references). |
+| `speaker_references` | Object: a name for each base64 audio clip | Not set | Name known speakers, up to 8 clips of 3 to 15 seconds. Requires `diarize`. See [Diarize speakers](/studio/audio/speech-to-text/diarize-speakers#name-speakers-with-reference-clips). |
 | `turn_detection` | Object | Not set | Know when the user starts and finishes speaking. See [Turn detection](/studio/audio/speech-to-text/turn-detection). |
 
-:::caution
-`diarize` and `turn_detection` can't be used in the same session: the session returns the error `Diarization is not compatible with turn detection.`
-:::
+> **Warning:**
+>
+> `diarize` and `turn_detection` can't be used in the same session: the session returns the error `Diarization is not compatible with turn detection.`
 
-## Events: receive updates and finish
+### Events: receive updates and finish
 
 Everything the API sends arrives as a JSON message with a `type`. Read the `type` first, then the fields of that event:
 
@@ -265,11 +252,11 @@ Everything the API sends arrives as a JSON message with a `type`. Read the `type
 | `session.updated` | `session` | After each `session.update`, with the settings the session applies. |
 | `transcription.text.delta` | `text` | New text is ready, as the audio flows. |
 | `transcription.segment` | `text`, `speaker_id`, `start`, `end` | With `diarize` on, instead of `transcription.text.delta`. See [Diarize speakers](/studio/audio/speech-to-text/diarize-speakers#realtime). |
-| `turn.start`, `turn.eager_end`, `turn.resume`, `turn.end` | `time_s`, and `end_reason` on `turn.end` | With `turn_detection` on, at the moments of each turn. See [Turn detection](/studio/audio/speech-to-text/turn-detection#events). |
+| `turn.start`, `turn.eager_end`, `turn.resume`, `turn.end` | `time_s`, and `end_reason` on `turn.end` | With `turn_detection` on, at the moments of each turn. See [Turn detection](/studio/audio/speech-to-text/turn-detection#events-and-text-timing). |
 | `transcription.done` | `text`, `segments`, `language`, `model`, `usage` | After `input_audio.end`, once all the audio is transcribed. |
 | `error` | `error.message`, `error.code` | The API rejects a message or a setting. |
 
-### Show the text as it arrives
+#### Show the text as it arrives
 
 Each `transcription.text.delta` adds new text after the text already sent. A delta never corrects earlier text, so your application only appends: there's nothing to replace.
 
@@ -277,15 +264,15 @@ Each `transcription.text.delta` adds new text after the text already sent. A del
 - **Append** it as is. Deltas carry their own spaces and punctuation, such as `" for"` or `"."`, so don't add separators.
 - **Save** the `text` of `transcription.done` as the transcript of record.
 
-:::tip
-To show fast text first and replace it with more accurate text later, you need two sessions on the same audio. See [Variable transcription rate](#variable-transcription-rate).
-:::
+> **Tip:**
+>
+> To show fast text first and replace it with more accurate text later, you need two sessions on the same audio. See [Variable transcription rate](#variable-transcription-rate).
 
-### Finish the session
+#### Finish the session
 
 When the audio stops, send `input_audio.end`. The API sends the last deltas, then `transcription.done` with the full transcript. Close the connection once you've received it.
 
-## Control latency
+### Control latency
 
 The model uses a configurable delay to control how long it waits between the moment a word is spoken and the moment it's transcribed:
 
@@ -294,34 +281,14 @@ The model uses a configurable delay to control how long it waits between the mom
 
 `target_streaming_delay_ms` sets this delay for the session. Use a multiple of 80 from 80 to 1200 (80, 160, 240, and so on), or 2400. A value outside this range returns an error. Start with 480 ms, which balances latency and accuracy. The Python SDK can set it with `update_session()`, along with the audio format.
 
-:::info
-For where the delay fits in the wait your users notice, see [Latency](/studio/audio/concepts/latency#realtime-transcription). Turn events don't wait for the delay: see [Turn detection](/studio/audio/speech-to-text/turn-detection#text-timing).
-:::
+> **Info:**
+>
+> For where the delay fits in the wait your users notice, see [Latency](/studio/audio/concepts/latency#realtime-transcription). Turn events don't wait for the delay: see [Turn detection](/studio/audio/speech-to-text/turn-detection#the-last-words-arrive-after-the-turn-event).
 
-### Variable transcription rate
+#### Variable transcription rate
 
  Readers see words at once, and the text they keep is the accurate one. Live captions and note-taking benefit most.
 
-## Common issues
+Latency measured on a file doesn't match live use, because your client sends the file faster than real time. To measure latency, send each chunk at the pace of the audio, for example 100 ms of audio every 100 ms.
 
-Most issues come back as an `error` event with a message. These are the ones specific to live sessions:
-
-| Error or symptom | Cause | Fix |
-| --- | --- | --- |
-| `Session fields cannot be changed after audio has started.` | A `session.update` sent after the first audio chunk | Send every setting before the first `input_audio.append`. To change one, open a new session. |
-| `target_streaming_delay_ms must be one of the trained values` | A delay outside 80 to 1200, other than 2400 | Pick a multiple of 80 from 80 to 1200, or 2400. See [Control latency](#control-latency). |
-| `Diarization is not compatible with turn detection.` | `diarize` and `turn_detection` in the same session | Keep one of them. See [Turn detection](/studio/audio/speech-to-text/turn-detection). |
-| `Speaker references require diarization, set diarize=true.` | `speaker_references` without `diarize` | Set `diarize` to `true`. |
-| An error that mentions `Invalid language alpha2 code` | A `language` that isn't a two-letter ISO 639-1 code | Use a code such as `"en"` or `"fr"`. |
-| Latency measured on a file doesn't match live use | The file is sent faster than real time | To measure latency, send each chunk at the pace of the audio, for example 100 ms of audio every 100 ms. |
-
-For other errors, see [Troubleshooting](/studio/audio/speech-to-text/troubleshooting).
-
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/speech-to-text/turn-detection" title="Turn detection" />
-  <LinkCard href="/studio/audio/speech-to-text/diarize-speakers" title="Label speakers live" />
-  <LinkCard href="/studio/audio/concepts/latency" title="Latency" />
-  <LinkCard href="/studio/audio/speech-to-text/troubleshooting" title="Troubleshooting" />
-</UsefullLinkContainer>
+### Going further

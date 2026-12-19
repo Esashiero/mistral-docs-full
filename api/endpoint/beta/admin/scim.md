@@ -1,204 +1,614 @@
-# Beta Admin Scim Endpoints
+# Beta Admin SCIM
+
+Source: /api/endpoint/beta/admin/scim
+
+> (beta) Admin - Scim API.
+
+## Beta Admin SCIM Endpoints
 
 (beta) Admin - Scim API.
 
-### Examples
-
-Real world code examples
+### <b>POST</b> /v1/admin/scim/sync \{#operation-users_api_admin_scim_sync_trigger_scim_sync\}
 
 _Trigger Scim Sync_
 
-**POST** /v1/admin/scim/sync
-
----
-
 Trigger an on-demand SCIM synchronization for the Organization.
 
-Requires SAML authentication to be enabled and the Organization to be in SCIM user provisioning mode. A dry run previews every change without applying it; a real run applies the categories selected in `sync_config`. Only one run may be active at a time — a conflicting request returns the already-active run.
+Requires SAML authentication to be enabled and the Organization to be in SCIM
+user provisioning mode. A dry run previews every change without applying it;
+a real run applies the categories selected in `sync_config`. Only one run may
+be active at a time — a conflicting request returns the already-active run.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/scim/sync \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_scim_sync_trigger_scim_sync_security\}
 
-### Request Body
+###### AdminApiKey \{#operation-users_api_admin_scim_sync_trigger_scim_sync_security_adminapikey\}
 
-application/json
+#### Request Example \{#operation-users_api_admin_scim_sync_trigger_scim_sync_request-examples\}
 
-##### dry\_run
+```json
+{}
+```
 
-boolean
+#### Request Body \{#operation-users_api_admin_scim_sync_trigger_scim_sync_request\}
 
-_Default Value:_ `true`
+###### dry_run \{#operation-users_api_admin_scim_sync_trigger_scim_sync_request_dry_run\}
 
 Preview all synchronization changes without applying them.
 
-##### sync\_config
+_Example:_
 
-[AdminScimSyncConfig](https://docs.mistral.ai/api/endpoint/beta/admin/scim#operation-users_api_admin_scim_sync_trigger_scim_sync_request_sync_config_adminscimsyncconfig)
-|null
+```
+true
+```
 
-Categories to synchronize. Required when dry\_run is false; ignored for dry runs.
+_Default Value:_ `true`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### sync_config \{#operation-users_api_admin_scim_sync_trigger_scim_sync_request_sync_config\}
+
+Categories to synchronize. Required when dry_run is false; ignored for dry runs.
+
+##### AdminScimSyncConfig \{#operation-users_api_admin_scim_sync_trigger_scim_sync_request_sync_config_adminscimsyncconfig\}
+
+Categories to synchronize. Required when dry_run is false; ignored for dry runs.
+
+###### delete_missing_groups \{#operation-users_api_admin_scim_sync_trigger_scim_sync_request_sync_config_adminscimsyncconfig_delete_missing_groups\}
+
+Delete Organization groups that are absent from the SCIM provider.
+
+_Example:_
+
+```
+false
+```
+
+_Default Value:_ `false`
+
+###### deprovision_users \{#operation-users_api_admin_scim_sync_trigger_scim_sync_request_sync_config_adminscimsyncconfig_deprovision_users\}
+
+Remove Organization users that are inactive or absent from the SCIM provider.
+
+_Example:_
+
+```
+false
+```
+
+_Default Value:_ `false`
+
+###### sync_groups \{#operation-users_api_admin_scim_sync_trigger_scim_sync_request_sync_config_adminscimsyncconfig_sync_groups\}
+
+Synchronize group metadata from the SCIM provider.
+
+_Example:_
+
+```
+true
+```
+
+###### sync_memberships \{#operation-users_api_admin_scim_sync_trigger_scim_sync_request_sync_config_adminscimsyncconfig_sync_memberships\}
+
+Synchronize additions and removals of users in SCIM groups.
+
+_Example:_
+
+```
+true
+```
+
+###### sync_users \{#operation-users_api_admin_scim_sync_trigger_scim_sync_request_sync_config_adminscimsyncconfig_sync_users\}
+
+Add users found in the SCIM provider to the Organization.
+
+_Example:_
+
+```
+true
+```
+
+#### Responses Examples \{#operation-users_api_admin_scim_sync_trigger_scim_sync_responses-examples\}
+
+202
+
+```json
+{
+  "run_id": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
+}
+```
+
+#### Server-Side Events \{#operation-users_api_admin_scim_sync_trigger_scim_sync_responses\}
 
 202
 
 Accepted
 
-##### run\_id
-
-\*string
+###### run_id \{#operation-users_api_admin_scim_sync_trigger_scim_sync_responses_202_application-json_run_id\}
 
 Unique identifier of the created SCIM synchronization run.
 
-#### Playground
+_Example:_
 
-Test the endpoints **live**
+```
+6f9619ff-8b86-d011-b42d-00cf4fc964ff
+```
 
-cURL
-
-    curl https://api.mistral.ai/v1/admin/scim/sync \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-    curl https://api.mistral.ai/v1/admin/scim/sync \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-202
-
-    {
-      "run_id": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
-    }
-
-    {
-      "run_id": "6f9619ff-8b86-d011-b42d-00cf4fc964ff"
-    }
+### <b>GET</b> /v1/admin/scim/sync/\{run\_id\} \{#operation-users_api_admin_scim_sync_get_scim_sync_run\}
 
 _Get Scim Sync Run_
 
-**GET** /v1/admin/scim/sync/{run\_id}
-
----
-
 Retrieve an on-demand SCIM synchronization run for the Organization.
 
-Returns the run's lifecycle status along with the preview or result summary once the synchronization plan has been built.
+Returns the run's lifecycle status along with the preview or result summary
+once the synchronization plan has been built.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/scim/sync/{run_id} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_scim_sync_get_scim_sync_run_security\}
 
-### Parameters
+###### AdminApiKey \{#operation-users_api_admin_scim_sync_get_scim_sync_run_security_adminapikey\}
 
-application/json
+#### Parameters \{#operation-users_api_admin_scim_sync_get_scim_sync_run_parameters\}
 
-##### run\_id
-
-\*string
+###### run_id \{#operation-users_api_admin_scim_sync_get_scim_sync_run_parameters_run_id\}
 
 Identifier of the SCIM synchronization run.
+
+#### Responses Examples \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses-examples\}
+
+200
+
+```json
+{
+  "created_at": "2026-07-28T10:00:00Z",
+  "dry_run": "true",
+  "error_message": null,
+  "finished_at": null,
+  "run_id": "6f9619ff-8b86-d011-b42d-00cf4fc964ff",
+  "started_at": null,
+  "status": "PENDING",
+  "summary": null,
+  "sync_config": null
+}
+```
+
+#### Responses \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses\}
 
 200
 
 OK
 
-##### created\_at
-
-\*date-time
+###### created_at \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_created_at\}
 
 Time at which the synchronization run was created.
 
-##### dry\_run
+_Example:_
 
-\*boolean
+```
+2026-07-28T10:00:00Z
+```
+
+###### dry_run \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_dry_run\}
 
 Whether the run only previewed changes.
 
-##### error\_message
+_Example:_
 
-\*string|null
+```
+true
+```
+
+###### error_message \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_error_message\}
 
 Failure detail when the synchronization run could not complete.
 
-##### finished\_at
-
-\*date-time|null
+###### finished_at \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_finished_at\}
 
 Time at which processing finished, if it has finished.
 
-##### run\_id
+_Example:_
 
-\*string
+```
+2026-07-28T10:00:05Z
+```
+
+###### run_id \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_run_id\}
 
 Unique identifier of the SCIM synchronization run.
 
-##### started\_at
+_Example:_
 
-\*date-time|null
+```
+6f9619ff-8b86-d011-b42d-00cf4fc964ff
+```
+
+###### started_at \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_started_at\}
 
 Time at which processing started, if it has started.
 
-##### status
+_Example:_
 
-\*"PENDING"|"RUNNING"|"SUCCESS"|"SKIPPED"|"FAILED"
+```
+2026-07-28T10:00:01Z
+```
 
-##### summary
+###### status \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_status\}
 
-\*[ScimSyncSummaryOut](https://docs.mistral.ai/api/endpoint/beta/admin/scim#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout)
-|null
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### summary \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary\}
 
 Preview or result summary, available after the synchronization plan is built.
 
-##### sync\_config
+##### ScimSyncSummaryOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout\}
 
-\*[AdminScimSyncConfig](https://docs.mistral.ai/api/endpoint/beta/admin/scim#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_sync_config_adminscimsyncconfig)
-|null
+Preview or result summary, available after the synchronization plan is built.
 
-Categories to synchronize. Required when dry\_run is false; ignored for dry runs.
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-#### Playground
+###### groups \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups\}
 
-Test the endpoints **live**
+##### ScimSyncGroupsSummaryOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout\}
 
-cURL
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    curl https://api.mistral.ai/v1/admin/scim/sync/{run_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### create \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_create\}
 
-    curl https://api.mistral.ai/v1/admin/scim/sync/{run_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+##### ScimSyncGroupActionOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_create_scimsyncgroupactionout\}
 
-200
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    {
-      "created_at": "2026-07-28T10:00:00Z",
-      "dry_run": "true",
-      "error_message": null,
-      "finished_at": null,
-      "run_id": "6f9619ff-8b86-d011-b42d-00cf4fc964ff",
-      "started_at": null,
-      "status": "PENDING",
-      "summary": null,
-      "sync_config": null
-    }
+###### group \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_create_scimsyncgroupactionout_group\}
 
-    {
-      "created_at": "2026-07-28T10:00:00Z",
-      "dry_run": "true",
-      "error_message": null,
-      "finished_at": null,
-      "run_id": "6f9619ff-8b86-d011-b42d-00cf4fc964ff",
-      "started_at": null,
-      "status": "PENDING",
-      "summary": null,
-      "sync_config": null
-    }
+##### ScimSyncGroupRefOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_create_scimsyncgroupactionout_group_scimsyncgrouprefout\}
+
+###### groupName \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_create_scimsyncgroupactionout_group_scimsyncgrouprefout_groupname\}
+
+_Example:_
+
+```
+Platform Team
+```
+
+###### uuid \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_create_scimsyncgroupactionout_group_scimsyncgrouprefout_uuid\}
+
+_Example:_
+
+```
+33333333-3333-4333-8333-000000000001
+```
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### delete \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_delete\}
+
+##### ScimSyncGroupActionOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_delete_scimsyncgroupactionout\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### group \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_delete_scimsyncgroupactionout_group\}
+
+##### ScimSyncGroupRefOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_delete_scimsyncgroupactionout_group_scimsyncgrouprefout\}
+
+###### groupName \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_delete_scimsyncgroupactionout_group_scimsyncgrouprefout_groupname\}
+
+_Example:_
+
+```
+Platform Team
+```
+
+###### uuid \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_delete_scimsyncgroupactionout_group_scimsyncgrouprefout_uuid\}
+
+_Example:_
+
+```
+33333333-3333-4333-8333-000000000001
+```
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### update \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_update\}
+
+##### ScimSyncGroupUpdateActionOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_update_scimsyncgroupupdateactionout\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### group \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_update_scimsyncgroupupdateactionout_group\}
+
+##### ScimSyncGroupRefOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_update_scimsyncgroupupdateactionout_group_scimsyncgrouprefout\}
+
+###### groupName \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_update_scimsyncgroupupdateactionout_group_scimsyncgrouprefout_groupname\}
+
+_Example:_
+
+```
+Platform Team
+```
+
+###### uuid \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_update_scimsyncgroupupdateactionout_group_scimsyncgrouprefout_uuid\}
+
+_Example:_
+
+```
+33333333-3333-4333-8333-000000000001
+```
+
+###### previous_groupName \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_groups_scimsyncgroupssummaryout_update_scimsyncgroupupdateactionout_previous_groupname\}
+
+_Example:_
+
+```
+Platform Engineering
+```
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### memberships \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships\}
+
+##### ScimSyncMembershipActionOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### group \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout_group\}
+
+##### ScimSyncGroupRefOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout_group_scimsyncgrouprefout\}
+
+###### groupName \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout_group_scimsyncgrouprefout_groupname\}
+
+_Example:_
+
+```
+Platform Team
+```
+
+###### uuid \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout_group_scimsyncgrouprefout_uuid\}
+
+_Example:_
+
+```
+33333333-3333-4333-8333-000000000001
+```
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### users_added \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout_users_added\}
+
+##### ScimSyncUserRefOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout_users_added_scimsyncuserrefout\}
+
+###### userName \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout_users_added_scimsyncuserrefout_username\}
+
+_Example:_
+
+```
+ada@example.com
+```
+
+###### uuid \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout_users_added_scimsyncuserrefout_uuid\}
+
+_Example:_
+
+```
+11111111-1111-4111-8111-000000000001
+```
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### users_removed \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout_users_removed\}
+
+##### ScimSyncUserRefOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout_users_removed_scimsyncuserrefout\}
+
+###### userName \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout_users_removed_scimsyncuserrefout_username\}
+
+_Example:_
+
+```
+ada@example.com
+```
+
+###### uuid \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_memberships_scimsyncmembershipactionout_users_removed_scimsyncuserrefout_uuid\}
+
+_Example:_
+
+```
+11111111-1111-4111-8111-000000000001
+```
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### users \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users\}
+
+##### ScimSyncUsersSummaryOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### deprovision \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout_deprovision\}
+
+##### ScimSyncUserActionOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout_deprovision_scimsyncuseractionout\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### user \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout_deprovision_scimsyncuseractionout_user\}
+
+##### ScimSyncUserRefOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout_deprovision_scimsyncuseractionout_user_scimsyncuserrefout\}
+
+###### userName \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout_deprovision_scimsyncuseractionout_user_scimsyncuserrefout_username\}
+
+_Example:_
+
+```
+ada@example.com
+```
+
+###### uuid \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout_deprovision_scimsyncuseractionout_user_scimsyncuserrefout_uuid\}
+
+_Example:_
+
+```
+11111111-1111-4111-8111-000000000001
+```
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### provision \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout_provision\}
+
+##### ScimSyncUserActionOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout_provision_scimsyncuseractionout\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### user \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout_provision_scimsyncuseractionout_user\}
+
+##### ScimSyncUserRefOut \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout_provision_scimsyncuseractionout_user_scimsyncuserrefout\}
+
+###### userName \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout_provision_scimsyncuseractionout_user_scimsyncuserrefout_username\}
+
+_Example:_
+
+```
+ada@example.com
+```
+
+###### uuid \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_summary_scimsyncsummaryout_users_scimsyncuserssummaryout_provision_scimsyncuseractionout_user_scimsyncuserrefout_uuid\}
+
+_Example:_
+
+```
+11111111-1111-4111-8111-000000000001
+```
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### sync_config \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_sync_config\}
+
+Categories to synchronize. Required when dry_run is false; ignored for dry runs.
+
+##### AdminScimSyncConfig \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_sync_config_adminscimsyncconfig\}
+
+Categories to synchronize. Required when dry_run is false; ignored for dry runs.
+
+###### delete_missing_groups \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_sync_config_adminscimsyncconfig_delete_missing_groups\}
+
+Delete Organization groups that are absent from the SCIM provider.
+
+_Example:_
+
+```
+false
+```
+
+_Default Value:_ `false`
+
+###### deprovision_users \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_sync_config_adminscimsyncconfig_deprovision_users\}
+
+Remove Organization users that are inactive or absent from the SCIM provider.
+
+_Example:_
+
+```
+false
+```
+
+_Default Value:_ `false`
+
+###### sync_groups \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_sync_config_adminscimsyncconfig_sync_groups\}
+
+Synchronize group metadata from the SCIM provider.
+
+_Example:_
+
+```
+true
+```
+
+###### sync_memberships \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_sync_config_adminscimsyncconfig_sync_memberships\}
+
+Synchronize additions and removals of users in SCIM groups.
+
+_Example:_
+
+```
+true
+```
+
+###### sync_users \{#operation-users_api_admin_scim_sync_get_scim_sync_run_responses_200_application-json_sync_config_adminscimsyncconfig_sync_users\}
+
+Add users found in the SCIM provider to the Organization.
+
+_Example:_
+
+```
+true
+```

@@ -1,15 +1,19 @@
 # Voice cloning
 
+Source: /studio/audio/text-to-speech/voice-cloning
+
+> Clone a voice from a short recording, for one request or saved in your workspace.
+
 Voice cloning generates speech in the voice of a recording that you provide, with no training. Clone a voice for a single request, or save it in your workspace and reuse it by its ID.
 
-:::info
-For how a cloned voice compares with a preset voice, and what it keeps from its recording, see [Voices](/studio/audio/concepts/voices) in Concepts.
-:::
+> **Info:**
+>
+> For how a cloned voice compares with a preset voice, and what it keeps from its recording, see [Voices](/studio/audio/concepts/voices) in Concepts.
 
-<CtaButton href="/api/endpoint/audio/speech#operation-speech_v1_audio_speech_post">API reference — POST /v1/audio/speech</CtaButton>
-<CtaButton href="/api/endpoint/audio/voices#operation-create_voice_v1_audio_voices_post">API reference — POST /v1/audio/voices</CtaButton>
+API reference — POST /v1/audio/speech
+API reference — POST /v1/audio/voices
 
-## Prepare a reference clip
+### Prepare a reference clip
 
 The reference clip is the recording of the voice to clone. Check it before you send it:
 
@@ -17,16 +21,15 @@ The reference clip is the recording of the voice to clone. Check it before you s
 - **Encoding:** the audio itself, base64-encoded. A URL isn't accepted.
 - **Content:**
 
-## Zero-shot cloning
+### Zero-shot cloning
 
 Zero-shot cloning reproduces a voice from a short recording, without training. Use the recording for a single request, or save it as a voice in your workspace and reuse it by ID.
 
-### Clone a voice for one request
+#### Clone a voice for one request
 
 Pass the recording, base64-encoded, as `ref_audio`. The voice isn't saved.
 
-<Tabs groupId="code">
-  <TabItem value="curl" label="curl" default>
+**curl**
 
 ```bash
 jq -n --arg ref_audio "$(base64 < voice_sample.mp3 | tr -d '\n')" '{
@@ -40,8 +43,7 @@ jq -n --arg ref_audio "$(base64 < voice_sample.mp3 | tr -d '\n')" '{
   -d @- | jq -r '.audio_data' | base64 --decode > cloned_one_off.wav
 ```
 
-  </TabItem>
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 import base64
@@ -65,8 +67,7 @@ output.write_bytes(base64.b64decode(response.audio_data))
 print(f"Saved {output.resolve()}")
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { readFile, writeFile } from "node:fs/promises";
@@ -89,15 +90,11 @@ await writeFile(output, Buffer.from(response.audioData, "base64"));
 console.log(`Saved ${resolve(output)}`);
 ```
 
-  </TabItem>
-</Tabs>
-
-### Save a cloned voice
+#### Save a cloned voice
 
 Create a voice from the recording, then pass its ID as `voice_id`. Saved voices carry a `retention_notice` field (default 30 days, min 1, max 365). Set it when creating or updating a voice via the API. Voices created from the AI Studio UI default to 30 days.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import base64
@@ -129,8 +126,7 @@ output.write_bytes(base64.b64decode(response.audio_data))
 print(f"Saved {output.resolve()}")
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { readFile, writeFile } from "node:fs/promises";
@@ -161,27 +157,18 @@ await writeFile(output, Buffer.from(response.audioData, "base64"));
 console.log(`Saved ${resolve(output)}`);
 ```
 
-  </TabItem>
-</Tabs>
-
 The examples read the recording from `voice_sample.mp3` in the working directory.
 
-:::info
-To list, rename, or delete a saved voice, see [Manage voices](/studio/audio/text-to-speech/voices#manage-voices).
-:::
+> **Info:**
+>
+> To list, rename, or delete a saved voice, see [Manage voices](/studio/audio/text-to-speech/voices#manage-voices).
 
-## Use a cloned voice in other languages
+### Use a cloned voice in other languages
 
 A cloned voice isn't limited to the language of its recording.  For the supported languages, see [Languages](/studio/audio/specs-and-limits/languages).
 
-### Professional voice cloning
+#### Professional voice cloning
 
 For best results with professional voice cloning, we recommend 30 minutes to 3 hours of clean, high-quality audio featuring only one speaker. Record in a quiet room with minimal echo, using the same microphone, distance, and setup throughout, because consistency matters more than length. Speak naturally in the style you want the voice to reproduce, and depending on your application, include a range of emotions and expressions; a single flat tone throughout can make the cloned voice sound robotic. Avoid background noise, music, long pauses, or heavy audio processing such as noise reduction or effects.
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/text-to-speech/voices" title="Browse voices" />
-  <LinkCard href="/studio/audio/text-to-speech/style-instructions" title="Style instructions" />
-  <LinkCard href="/studio/audio/text-to-speech/troubleshooting" title="Troubleshooting" />
-</UsefullLinkContainer>
+### Going further

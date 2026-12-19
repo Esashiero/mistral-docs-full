@@ -1,16 +1,20 @@
 # Hardened deployments
 
-A **hardened deployment** is a [deployment](/studio/deployments/self-hosted/workflows) that restricts workflow registration to authorized users and service accounts. An authorization entry is called a **pin**. Use hardening to control which workers can register production workflows, especially [on-behalf-of (OBO) workflows](/studio/workflows/building-workflows/on_behalf_of) that act as the user who triggers an execution.
+Source: /studio/deployments/self-hosted/hardened-workflows
+
+> Restrict workflow registration to authorized users and service accounts with pins, as required for on-behalf-of workflows.
+
+A **hardened deployment** is a [deployment](/studio/deployments/self-hosted/workflows) that restricts workflow registration to authorized users and service accounts. An authorization entry is called a **pin**. Use hardening to control which workers can register production workflows, especially [on-behalf-of (OBO) workflows](/studio/workflows/building-workflows/on-behalf-of) that act as the user who triggers an execution.
 
 Hardening is an explicit setting, independent of how many pins exist. Removing the last pin leaves a hardened deployment **closed**: it does not reopen registration. This prevents removing access from accidentally granting access to everyone.
 
-## Why restrict registration?
+### Why restrict registration?
 
 If workers in the same deployment register different implementations under the same workflow name, you cannot predict which implementation handles an execution. Accidental or unauthorized registration can therefore disrupt production workflows.
 
 OBO workflows can use delegated access to the triggering user's resources, such as files and connectors. They require a hardened deployment so that only authorized principals can register those workflows.
 
-## Authorized principals and permissions
+### Authorized principals and permissions
 
 Pins authorize an identity rather than a particular worker process:
 
@@ -24,12 +28,12 @@ Deployment owners and workspace administrators can manage hardening and pins in 
 
 A user must have the `AccessWorkflows` permission in the target workspace to own a deployment, be pinned, or auto-claim a local OBO deployment. A user who cannot use Workflows must not gain access indirectly through ownership or a pin. Ask a workspace administrator for a role with Workflows access if you lack this permission.
 
-## Register your first local OBO workflow
+### Register your first local OBO workflow
 
 For an eligible user, the first local OBO registration under a new deployment name succeeds without an administrator preparing the deployment:
 
 1. Use an API key belonging to a user with `AccessWorkflows` in the target workspace.
-2. Configure an [OBO workflow](/studio/workflows/building-workflows/on_behalf_of) and start its worker with a new deployment name.
+2. Configure an [OBO workflow](/studio/workflows/building-workflows/on-behalf-of) and start its worker with a new deployment name.
 3. Registration atomically creates the deployment, assigns you as owner, pins your user principal, and enables hardening.
 4. Open the deployment's **Settings** tab in Studio to review or add authorized principals before teammates join it.
 
@@ -39,7 +43,7 @@ If the name already exists, registration does not take over an unowned deploymen
 
 Service-account callers are not auto-claimed and cannot become owners through this flow. A pinned service account can still run OBO workflows: the runtime's identity authorizes registration, while the triggering user's identity supplies the delegated access.
 
-## Initial hardening for managed deployments
+### Initial hardening for managed deployments
 
 New managed deployments created in Studio default to hardened, with an explicit opt-out during creation. The platform automatically pins the managed runtime's service account, so runtime credentials can rotate without changing registration authorization.
 
@@ -51,11 +55,13 @@ New managed deployments created in Studio default to hardened, with an explicit 
 
 Studio's default does not change every client's default. If you opt out or create an unhardened managed deployment through another client, enable hardening before registering OBO workflows.
 
-## Manage hardening in Studio
+### Manage hardening in Studio
 
 Open the deployment in Studio and select its **Settings** tab. You must be its owner or a workspace administrator to change hardening or manage pins.
 
-### Enable hardening
+Deployment-authorization refusals include a direct link to the deployment's **Settings** tab in Studio. The link selects the relevant organization, workspace, and deployment so that the person fixing access reaches the right controls.
+
+#### Enable hardening
 
 1. Stop the deployment's workers. For a managed deployment, stop the managed service as well.
 2. Wait until the deployment is inactive.
@@ -65,35 +71,25 @@ The platform automatically selects the initial pin: the owner for a local deploy
 
 Hardening requires inactivity because changing registration authorization does not stop workers that are already active on the deployment.
 
-### Add or remove pins
+#### Add or remove pins
 
 Use **Settings** to authorize users or service accounts for a hardened deployment. Multiple pins let several authorized principals register workers on the same deployment. Removing a pin removes that authorization entry; removing the final pin leaves hardening enabled and registration closed.
 
-### Disable hardening
+#### Disable hardening
 
 Disable hardening in **Settings** only when you intend to reopen registration. A successful request atomically disables hardening and deletes **every pin**, including the managed runtime's pin, so an open deployment retains no stale authorization state that might unexpectedly take effect later.
 
 Disabling hardening is rejected while **any OBO workflow is registered** on the deployment. Those workflows require controlled registration to protect delegated user access. Stopping workers alone is not enough: remove the OBO registrations before retrying.
 
-### Automatic pin reconciliation
+#### Automatic pin reconciliation
 
 Invalid user and service-account pins are reconciled periodically. A pin is deleted only when validation conclusively shows that the principal is no longer eligible. Dependency failures or missing context preserve the pin for a later retry, so a temporary validation failure does not revoke working production access.
 
-## Security guarantees and limits
+### Security guarantees and limits
 
 Hardening limits workflow registration to the principals you authorize. It does not validate the code submitted by an authorized principal, and it does not replace protecting that principal's credentials.
 
-## Troubleshoot registration
+### Related pages
 
-Deployment-authorization refusals include a direct link to the deployment's **Settings** tab in Studio. The link selects the relevant organization, workspace, and deployment so that the person fixing access reaches the right controls.
-
-| Problem | Cause | What to do |
-| --- | --- | --- |
-| User cannot auto-claim or be added as owner or pin | Missing `AccessWorkflows` permission | Ask a workspace administrator for Workflows access in the target workspace. |
-| Workflows access cannot be verified | The permission check is temporarily unavailable | Retry registration; a failed check does not create the user claim. |
-| Registration is refused on a hardened deployment | The worker's principal has no matching pin, possibly because the pin set is empty | Follow the Settings link and ask the owner or a workspace administrator to authorize the principal, or use a different deployment name. |
-| OBO registration is refused on an existing unhardened deployment | The deployment is not eligible for automatic hardening | Ask its owner or a workspace administrator to stop it and enable hardening in Settings, or use a new deployment name. |
-| Hardening is refused while workers are active | Registration authorization cannot be changed safely while workers are active | Stop the workers, stop the managed service if applicable, and wait for inactivity before retrying. |
-| Disabling hardening is refused | OBO workflow registrations still exist | Remove the OBO registrations before retrying; stopping workers alone does not remove them. |
-
-For workflow code and delegated credentials, continue with [On-behalf-of workflows](/studio/workflows/building-workflows/on_behalf_of).
+- [On-behalf-of workflows](/studio/workflows/building-workflows/on-behalf-of): write workflow code that uses delegated credentials.
+- [Managed deployments](/studio/deployments/managed/workflows): run workflow workers on Mistral-managed infrastructure.

@@ -1,761 +1,5454 @@
-# Responses Endpoints
+# Responses
 
-Responses API.
+Source: /api/endpoint/responses
 
-### Examples
+> Stateless Responses API for text, images, reasoning, function calls, and streaming.
 
-Real world code examples
+## Responses Endpoints
 
-Create a response
+Stateless Responses API for text, images, reasoning, function calls, and streaming.
 
-**POST** /v1/responses
+### <b>POST</b> /v1/responses \{#operation-create_response_v1_responses_post\}
 
----
+_Create Response_
 
-### Request Body
+Create a response.
 
-application/json
+Generate a model response from text, image, or file inputs. The response can
+include text, reasoning, and function calls. Set stream to true to
+receive Server-Sent Events.
 
-##### AdditionalProperties
-
-map<any\>
-
-##### background
-
-boolean
-
-_Default Value:_ `false`
-
-Must be `false`. The response is generated during the request.
-
-##### conversation
-
-any|null
-
-Must be omitted or `null`. Keep conversation history in your application and send it in `input`.
-
-##### input
-
-\*string|array<[ResponsesEasyInputMessage](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage)
-|[ResponsesMessage](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_request_input_responsesmessage)
-|[ResponsesOutputMessage](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_request_input_responsesoutputmessage)
-|[ResponsesFunctionToolCall](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall)
-|[ResponsesFunctionCallOutput](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput)
-|[ResponsesReasoningItem](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_request_input_responsesreasoningitem)
-\>
-
-A text prompt or an array of messages, prior output items, and function results. For a multi-turn conversation, include the conversation history in this array. Images and files can be included in user messages and function results; support depends on the model.
-
-##### instructions
-
-string|null
-
-Instructions for the model, added before the messages in `input`.
-
-##### max\_output\_tokens
-
-integer|null
-
-The maximum number of tokens to generate, including reasoning tokens and answer text.
-
-##### max\_tool\_calls
-
-integer|null
-
-Accepted for compatibility; currently ignored.
-
-##### metadata
-
-map<string\>|null
-
-String key-value pairs associated with the request.
-
-##### model
-
-\*string
-
-The ID of the model to use. See [Models](https://docs.mistral.ai/models)
- for available models and their capabilities.
-
-##### moderation
-
-any|null
-
-Must be omitted or `null`.
-
-##### parallel\_tool\_calls
-
-boolean
-
-_Default Value:_ `true`
-
-Whether the model can return multiple function calls in one response.
-
-##### previous\_response\_id
-
-any|null
-
-Must be omitted or `null`. This API is stateless; include prior output items in `input`.
-
-##### prompt
-
-any|null
-
-Must be omitted or `null`. Send your prompt in `input` and `instructions`.
-
-##### prompt\_cache\_key
-
-string|null
-
-A key used for prompt cache routing.
-
-##### reasoning
-
-[ResponsesSupportedReasoning](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_request_reasoning_responsessupportedreasoning)
-|null
-
-The reasoning effort to use. Choose an effort supported by the model; see [Reasoning](https://docs.mistral.ai/studio/conversations/reasoning)
-.
-
-##### store
-
-boolean|null
-
-Must be omitted, `false`, or `null`. Responses are stateless.
-
-##### stream
-
-boolean
-
-_Default Value:_ `false`
-
-Set to `true` to receive Server-Sent Events as the response is generated. In the Mistral SDKs, each frame contains an event in `data`.
-
-##### temperature
-
-number|null
-
-Controls sampling randomness. Lower values produce more consistent output. When omitted, the model's default is used.
-
-##### text
-
-[ResponsesTextConfig](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_request_text_responsestextconfig)
-|null
-
-Configure text output with `format`: plain text, JSON mode, or a JSON Schema.
-
-##### tool\_choice
-
-"none"|"auto"|"required"|[ResponsesToolChoiceFunction](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_request_tool_choice_responsestoolchoicefunction)
-
-Controls function calling: `"auto"` lets the model decide, `"none"` disables calls, and `"required"` requires a function call. You can also select a function by name.
-
-##### tools
-
-array<[ResponsesFunctionTool](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_request_tools_responsesfunctiontool)
-|[ResponsesNamespaceTool](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_request_tools_responsesnamespacetool)
-\>
-
-Function definitions that the model can call, optionally grouped into namespaces. Your application executes each function and sends its result in a later request.
-
-##### top\_logprobs
-
-integer|null
-
-Must be omitted, `0`, or `null`.
-
-##### top\_p
-
-number|null
-
-Nucleus sampling threshold. When omitted, the model's default is used.
-
-##### truncation
-
-string
-
-_Default Value:_ `"disabled"`
-
-Must be `"disabled"`. Keep the input within the model's context window.
-
-200 (application/json)
-
-200 (text/event-stream)
-
-Successful Response
-
-##### AdditionalProperties
-
-map<any\>
-
-##### background
-
-boolean|null
-
-##### completed\_at
-
-number|null
-
-##### created\_at
-
-\*number
-
-##### error
-
-[ResponsesError](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror)
-|null
-
-Error details when generation fails.
-
-##### id
-
-\*string
-
-##### incomplete\_details
-
-[ResponsesIncompleteDetails](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_200_application-json_incomplete_details_responsesincompletedetails)
-|null
-
-Details when generation stops before the response is complete.
-
-##### instructions
-
-string|null
-
-##### max\_output\_tokens
-
-integer|null
-
-##### max\_tool\_calls
-
-integer|null
-
-##### metadata
-
-map<string\>|null
-
-##### model
-
-\*string
-
-##### object
-
-\*string
-
-##### output
-
-\*array<[ResponsesOutputMessage](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage)
-|[ResponsesFunctionToolCall](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall)
-|[ResponsesReasoningItem](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem)
-\>
-
-The generated messages, reasoning items, and function calls. To continue the conversation, append these items to your next request's `input`.
-
-##### parallel\_tool\_calls
-
-\*boolean
-
-##### previous\_response\_id
-
-string|null
-
-##### prompt\_cache\_key
-
-string|null
-
-##### prompt\_cache\_retention
-
-"in\_memory"|"24h"
-
-##### reasoning
-
-[ResponsesSupportedReasoning](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_200_application-json_reasoning_responsessupportedreasoning)
-|null
-
-##### safety\_identifier
-
-string|null
-
-##### service\_tier
-
-"auto"|"default"|"flex"|"scale"|"priority"
-
-##### status
-
-"completed"|"failed"|"in\_progress"|"cancelled"|"queued"|"incomplete"
-
-The response status. Check this field to see whether generation completed.
-
-##### temperature
-
-number|null
-
-##### text
-
-[ResponsesTextConfig](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig)
-|null
-
-##### tool\_choice
-
-\*"none"|"auto"|"required"|[ResponsesToolChoiceFunction](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_200_application-json_tool_choice_responsestoolchoicefunction)
-
-##### tools
-
-\*array<[ResponsesFunctionTool](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesfunctiontool)
-|[ResponsesNamespaceTool](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesnamespacetool)
-\>
-
-##### top\_logprobs
-
-integer|null
-
-##### top\_p
-
-number|null
-
-##### truncation
-
-"auto"|"disabled"
-
-##### usage
-
-[ResponsesUsage](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage)
-|null
-
-Token usage for this response.
-
-##### user
-
-string|null
-
-Response Type
-
-[event-stream](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_responsesstreamframe)
-<[ResponsesStreamFrame](https://docs.mistral.ai/api/endpoint/responses#operation-create_response_v1_responses_post_responses_responsesstreamframe)
-\>
-
-Successful Response
-
-#### ResponsesStreamFrame
-
-{object}
+For multi-turn conversations, send the full history in input, including
+prior output items and function results. Responses are not stored. Only
+client-executed function tools are supported.
 
 cURL
 
-Python
+```curl
+curl https://api.mistral.ai/v1/responses \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "input": "ipsum eiusmod",
+  "model": "consequat do"
+}'
+```
 
-TypeScript
+#### Request Example \{#operation-create_response_v1_responses_post_request-examples\}
 
-    curl https://api.mistral.ai/v1/responses \
-      -H "Content-Type: application/json" \
-      -H "Authorization: Bearer $MISTRAL_API_KEY" \
-      -d '{
-      "model": "mistral-large-4",
-      "input": "Write a one-sentence greeting.",
-      "reasoning": {
-        "effort": "high"
-      },
-      "max_output_tokens": 4096
-    }'
+```json
+{
+  "input": "ipsum eiusmod",
+  "model": "consequat do"
+}
+```
 
-    curl https://api.mistral.ai/v1/responses \
-      -H "Content-Type: application/json" \
-      -H "Authorization: Bearer $MISTRAL_API_KEY" \
-      -d '{
-      "model": "mistral-large-4",
-      "input": "Write a one-sentence greeting.",
-      "reasoning": {
-        "effort": "high"
-      },
-      "max_output_tokens": 4096
-    }'
+#### Request Body \{#operation-create_response_v1_responses_post_request\}
 
-V2
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_additionalproperties\}
 
-    import os
-    from mistralai.client import Mistral
+###### background \{#operation-create_response_v1_responses_post_request_background\}
 
-    with Mistral(api_key=os.environ["MISTRAL_API_KEY"]) as client:
-        response = client.responses.create(
-            model="mistral-large-4",
-            input="Write a one-sentence greeting.",
-            reasoning={"effort": "high"},
-            max_output_tokens=4096,
-        )
+_Default Value:_ `false`
 
-        for item in response.output:
-            if item.type == "message":
-                for part in item.content:
-                    if part.type == "output_text":
-                        print(part.text)
+###### conversation \{#operation-create_response_v1_responses_post_request_conversation\}
 
-    import os
-    from mistralai.client import Mistral
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    with Mistral(api_key=os.environ["MISTRAL_API_KEY"]) as client:
-        response = client.responses.create(
-            model="mistral-large-4",
-            input="Write a one-sentence greeting.",
-            reasoning={"effort": "high"},
-            max_output_tokens=4096,
-        )
+###### input \{#operation-create_response_v1_responses_post_request_input\}
 
-        for item in response.output:
-            if item.type == "message":
-                for part in item.content:
-                    if part.type == "output_text":
-                        print(part.text)
+##### ResponsesEasyInputMessage \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_additionalproperties\}
 
-    const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    const response = await client.responses.create({
-      model: "mistral-large-4",
-      input: "Write a one-sentence greeting.",
-      reasoning: { effort: "high" },
-      maxOutputTokens: 4096,
-    });
+###### content \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content\}
 
-    for (const item of response.output) {
-      if (item.type === "message") {
-        for (const part of item.content) {
-          if (part.type === "output_text") console.log(part.text);
-        }
-      }
-    }
+##### ResponsesInputText \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputtext\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputtext_additionalproperties\}
 
-    const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    const response = await client.responses.create({
-      model: "mistral-large-4",
-      input: "Write a one-sentence greeting.",
-      reasoning: { effort: "high" },
-      maxOutputTokens: 4096,
-    });
+###### prompt_cache_breakpoint \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputtext_prompt_cache_breakpoint\}
 
-    for (const item of response.output) {
-      if (item.type === "message") {
-        for (const part of item.content) {
-          if (part.type === "output_text") console.log(part.text);
-        }
-      }
-    }
+##### ResponsesPromptCacheBreakpoint \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### text \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputtext_type\}
+
+##### ResponsesInputImage \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputimage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputimage_additionalproperties\}
+
+###### detail \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputimage_detail\}
+
+###### file_id \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputimage_file_id\}
+
+###### image_url \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputimage_image_url\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputimage_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputimage_type\}
+
+##### ResponsesInputFile \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile_additionalproperties\}
+
+###### detail \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile_detail\}
+
+###### file_data \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile_file_data\}
+
+###### file_id \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile_file_id\}
+
+###### file_url \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile_file_url\}
+
+###### filename \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile_filename\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_content_responsesinputfile_type\}
+
+###### phase \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_phase\}
+
+###### role \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_role\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responseseasyinputmessage_type\}
+
+##### ResponsesMessage \{#operation-create_response_v1_responses_post_request_input_responsesmessage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesmessage_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content\}
+
+##### ResponsesInputText \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputtext_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### text \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputtext_type\}
+
+##### ResponsesInputImage \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputimage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputimage_additionalproperties\}
+
+###### detail \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputimage_detail\}
+
+###### file_id \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputimage_file_id\}
+
+###### image_url \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputimage_image_url\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputimage_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputimage_type\}
+
+##### ResponsesInputFile \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile_additionalproperties\}
+
+###### detail \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile_detail\}
+
+###### file_data \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile_file_data\}
+
+###### file_id \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile_file_id\}
+
+###### file_url \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile_file_url\}
+
+###### filename \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile_filename\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesmessage_content_responsesinputfile_type\}
+
+###### role \{#operation-create_response_v1_responses_post_request_input_responsesmessage_role\}
+
+###### status \{#operation-create_response_v1_responses_post_request_input_responsesmessage_status\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesmessage_type\}
+
+##### ResponsesOutputMessage \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content\}
+
+##### ResponsesOutputText \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### annotations \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations\}
+
+##### ResponsesAnnotationFileCitation \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_filename\}
+
+###### index \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_index\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_type\}
+
+##### ResponsesAnnotationURLCitation \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_additionalproperties\}
+
+###### end_index \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_end_index\}
+
+###### start_index \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_start_index\}
+
+###### title \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_title\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_type\}
+
+###### url \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_url\}
+
+##### ResponsesAnnotationContainerFileCitation \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_additionalproperties\}
+
+###### container_id \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_container_id\}
+
+###### end_index \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_end_index\}
+
+###### file_id \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_filename\}
+
+###### start_index \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_start_index\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_type\}
+
+##### ResponsesAnnotationFilePath \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_file_id\}
+
+###### index \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_index\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_type\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs\}
+
+##### ResponsesOutputTextLogprob \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs\}
+
+##### ResponsesOutputTextLogprobTopLogprob \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_token\}
+
+###### text \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputtext_type\}
+
+##### ResponsesOutputRefusal \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputrefusal\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputrefusal_additionalproperties\}
+
+###### refusal \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputrefusal_refusal\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_content_responsesoutputrefusal_type\}
+
+###### id \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_id\}
+
+###### phase \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_phase\}
+
+###### role \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_role\}
+
+###### status \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_status\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesoutputmessage_type\}
+
+##### ResponsesFunctionToolCall \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_additionalproperties\}
+
+###### arguments \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_arguments\}
+
+###### async \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_async\}
+
+###### call_id \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_call_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### caller \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_caller\}
+
+##### ResponsesCallerDirect \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_caller_responsescallerdirect\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_caller_responsescallerdirect_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_caller_responsescallerdirect_type\}
+
+##### ResponsesCallerProgram \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_caller_responsescallerprogram\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_caller_responsescallerprogram_additionalproperties\}
+
+###### caller_id \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_caller_responsescallerprogram_caller_id\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_caller_responsescallerprogram_type\}
+
+###### id \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_id\}
+
+###### name \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_name\}
+
+###### namespace \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_namespace\}
+
+###### status \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_status\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesfunctiontoolcall_type\}
+
+##### ResponsesFunctionCallOutput \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_additionalproperties\}
+
+###### call_id \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_call_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### caller \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_caller\}
+
+##### ResponsesFunctionCallOutputCallerDirect \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerdirect\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerdirect_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerdirect_type\}
+
+##### ResponsesFunctionCallOutputCallerProgram \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerprogram\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerprogram_additionalproperties\}
+
+###### caller_id \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerprogram_caller_id\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerprogram_type\}
+
+###### id \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_id\}
+
+###### name \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_name\}
+
+###### namespace \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_namespace\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output\}
+
+##### ResponsesInputTextContent \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### text \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_text\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_type\}
+
+##### ResponsesInputImageContent \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_additionalproperties\}
+
+###### detail \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_detail\}
+
+###### file_id \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_file_id\}
+
+###### image_url \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_image_url\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_type\}
+
+##### ResponsesInputFileContent \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_additionalproperties\}
+
+###### detail \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_detail\}
+
+###### file_data \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_file_data\}
+
+###### file_id \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_file_id\}
+
+###### file_url \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_file_url\}
+
+###### filename \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_filename\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_type\}
+
+###### status \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_status\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesfunctioncalloutput_type\}
+
+##### ResponsesReasoningItem \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_content\}
+
+##### ResponsesContent \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_content_responsescontent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_content_responsescontent_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_content_responsescontent_text\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_content_responsescontent_type\}
+
+###### encrypted_content \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_encrypted_content\}
+
+###### id \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_id\}
+
+###### status \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_status\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### summary \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_summary\}
+
+##### ResponsesSummary \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_summary_responsessummary\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_summary_responsessummary_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_summary_responsessummary_text\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_summary_responsessummary_type\}
+
+###### type \{#operation-create_response_v1_responses_post_request_input_responsesreasoningitem_type\}
+
+###### instructions \{#operation-create_response_v1_responses_post_request_instructions\}
+
+###### max_output_tokens \{#operation-create_response_v1_responses_post_request_max_output_tokens\}
+
+###### max_tool_calls \{#operation-create_response_v1_responses_post_request_max_tool_calls\}
+
+###### metadata \{#operation-create_response_v1_responses_post_request_metadata\}
+
+###### model \{#operation-create_response_v1_responses_post_request_model\}
+
+###### moderation \{#operation-create_response_v1_responses_post_request_moderation\}
+
+###### parallel_tool_calls \{#operation-create_response_v1_responses_post_request_parallel_tool_calls\}
+
+_Default Value:_ `true`
+
+###### previous_response_id \{#operation-create_response_v1_responses_post_request_previous_response_id\}
+
+###### prompt \{#operation-create_response_v1_responses_post_request_prompt\}
+
+###### prompt_cache_key \{#operation-create_response_v1_responses_post_request_prompt_cache_key\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### reasoning \{#operation-create_response_v1_responses_post_request_reasoning\}
+
+##### ResponsesSupportedReasoning \{#operation-create_response_v1_responses_post_request_reasoning_responsessupportedreasoning\}
+
+###### effort \{#operation-create_response_v1_responses_post_request_reasoning_responsessupportedreasoning_effort\}
+
+###### store \{#operation-create_response_v1_responses_post_request_store\}
+
+###### stream \{#operation-create_response_v1_responses_post_request_stream\}
+
+_Default Value:_ `false`
+
+###### temperature \{#operation-create_response_v1_responses_post_request_temperature\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### text \{#operation-create_response_v1_responses_post_request_text\}
+
+##### ResponsesTextConfig \{#operation-create_response_v1_responses_post_request_text_responsestextconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### format \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format\}
+
+##### ResponsesFormatText \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformattext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformattext_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformattext_type\}
+
+##### ResponsesFormatTextJSONSchemaConfig \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig_description\}
+
+###### name \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig_name\}
+
+###### schema \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig_schema\}
+
+###### strict \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig_type\}
+
+##### ResponsesFormatJSONObject \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformatjsonobject\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformatjsonobject_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_format_responsesformatjsonobject_type\}
+
+###### verbosity \{#operation-create_response_v1_responses_post_request_text_responsestextconfig_verbosity\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tool_choice \{#operation-create_response_v1_responses_post_request_tool_choice\}
+
+##### ResponsesToolChoiceFunction \{#operation-create_response_v1_responses_post_request_tool_choice_responsestoolchoicefunction\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_tool_choice_responsestoolchoicefunction_additionalproperties\}
+
+###### name \{#operation-create_response_v1_responses_post_request_tool_choice_responsestoolchoicefunction_name\}
+
+###### type \{#operation-create_response_v1_responses_post_request_tool_choice_responsestoolchoicefunction_type\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tools \{#operation-create_response_v1_responses_post_request_tools\}
+
+##### ResponsesFunctionTool \{#operation-create_response_v1_responses_post_request_tools_responsesfunctiontool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_tools_responsesfunctiontool_additionalproperties\}
+
+###### allowed_callers \{#operation-create_response_v1_responses_post_request_tools_responsesfunctiontool_allowed_callers\}
+
+###### async \{#operation-create_response_v1_responses_post_request_tools_responsesfunctiontool_async\}
+
+###### defer_loading \{#operation-create_response_v1_responses_post_request_tools_responsesfunctiontool_defer_loading\}
+
+###### description \{#operation-create_response_v1_responses_post_request_tools_responsesfunctiontool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_request_tools_responsesfunctiontool_name\}
+
+###### output_schema \{#operation-create_response_v1_responses_post_request_tools_responsesfunctiontool_output_schema\}
+
+###### parameters \{#operation-create_response_v1_responses_post_request_tools_responsesfunctiontool_parameters\}
+
+###### strict \{#operation-create_response_v1_responses_post_request_tools_responsesfunctiontool_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_request_tools_responsesfunctiontool_type\}
+
+##### ResponsesNamespaceTool \{#operation-create_response_v1_responses_post_request_tools_responsesnamespacetool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_request_tools_responsesnamespacetool_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_request_tools_responsesnamespacetool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_request_tools_responsesnamespacetool_name\}
+
+###### type \{#operation-create_response_v1_responses_post_request_tools_responsesnamespacetool_type\}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_request_top_logprobs\}
+
+###### top_p \{#operation-create_response_v1_responses_post_request_top_p\}
+
+###### truncation \{#operation-create_response_v1_responses_post_request_truncation\}
+
+_Default Value:_ `"disabled"`
+
+#### Responses Examples \{#operation-create_response_v1_responses_post_responses-examples\}
 
 200 (application/json)
 
+```json
+{
+  "created_at": 87,
+  "id": "ipsum eiusmod",
+  "model": "consequat do",
+  "object": "reprehenderit ut dolore",
+  "output": [
+    {
+      "content": [
+        {
+          "annotations": [
+            {
+              "file_id": "occaecat dolor sit",
+              "filename": "nostrud",
+              "index": 14,
+              "type": "aute aliqua aute commodo"
+            }
+          ],
+          "text": "irure",
+          "type": "dolor"
+        }
+      ],
+      "id": "sunt",
+      "role": "nisi minim commodo irure minim",
+      "status": "in_progress",
+      "type": "do do sint mollit"
+    }
+  ],
+  "parallel_tool_calls": false,
+  "tool_choice": "none",
+  "tools": [
+    {
+      "name": "occaecat",
+      "type": "fugiat"
+    }
+  ]
+}
+```
+
 200 (text/event-stream)
 
-    {
-      "id": "resp_example",
-      "object": "response",
-      "created_at": 1792584000,
-      "model": "mistral-large-4",
-      "status": "completed",
-      "output": [\
-        {\
-          "type": "message",\
-          "id": "msg_example",\
-          "role": "assistant",\
-          "status": "completed",\
-          "content": [\
-            {\
-              "type": "output_text",\
-              "text": "Hello! How can I help you today?",\
-              "annotations": []\
-            }\
-          ]\
-        }\
-      ],
-      "parallel_tool_calls": true,
-      "tool_choice": "auto",
-      "tools": [],
-      "store": false,
-      "error": null,
-      "incomplete_details": null,
-      "usage": {
-        "input_tokens": 12,
-        "input_tokens_details": {
-          "cached_tokens": 0
-        },
-        "output_tokens": 10,
-        "output_tokens_details": {
-          "reasoning_tokens": 0
-        },
-        "total_tokens": 22
-      }
-    }
+```json
+null
+```
 
-    {
-      "id": "resp_example",
-      "object": "response",
-      "created_at": 1792584000,
-      "model": "mistral-large-4",
-      "status": "completed",
-      "output": [\
-        {\
-          "type": "message",\
-          "id": "msg_example",\
-          "role": "assistant",\
-          "status": "completed",\
-          "content": [\
-            {\
-              "type": "output_text",\
-              "text": "Hello! How can I help you today?",\
-              "annotations": []\
-            }\
-          ]\
-        }\
-      ],
-      "parallel_tool_calls": true,
-      "tool_choice": "auto",
-      "tools": [],
-      "store": false,
-      "error": null,
-      "incomplete_details": null,
-      "usage": {
-        "input_tokens": 12,
-        "input_tokens_details": {
-          "cached_tokens": 0
-        },
-        "output_tokens": 10,
-        "output_tokens_details": {
-          "reasoning_tokens": 0
-        },
-        "total_tokens": 22
-      }
-    }
+#### Responses \{#operation-create_response_v1_responses_post_responses\}
 
-    {
-      "event": "response.output_text.delta",
-      "data": {
-        "type": "response.output_text.delta",
-        "sequence_number": 4,
-        "item_id": "msg_example",
-        "output_index": 0,
-        "content_index": 0,
-        "delta": "Hello",
-        "logprobs": []
-      }
-    }
+200 (application/json)
 
-    {
-      "event": "response.output_text.delta",
-      "data": {
-        "type": "response.output_text.delta",
-        "sequence_number": 4,
-        "item_id": "msg_example",
-        "output_index": 0,
-        "content_index": 0,
-        "delta": "Hello",
-        "logprobs": []
-      }
-    }
+Successful Response
 
-_Count input tokens_
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_additionalproperties\}
 
-**POST** /v1/responses/input\_tokens
+###### background \{#operation-create_response_v1_responses_post_responses_200_application-json_background\}
 
----
+###### completed_at \{#operation-create_response_v1_responses_post_responses_200_application-json_completed_at\}
+
+###### created_at \{#operation-create_response_v1_responses_post_responses_200_application-json_created_at\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### error \{#operation-create_response_v1_responses_post_responses_200_application-json_error\}
+
+##### ResponsesError \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_additionalproperties\}
+
+###### code \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_code\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_message\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### misalignment \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_misalignment\}
+
+##### ResponsesMisalignment \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_misalignment_responsesmisalignment\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_misalignment_responsesmisalignment_additionalproperties\}
+
+###### detailed_explanation \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_misalignment_responsesmisalignment_detailed_explanation\}
+
+###### error_type \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_misalignment_responsesmisalignment_error_type\}
+
+###### review_target \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_misalignment_responsesmisalignment_review_target\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### steer \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_misalignment_responsesmisalignment_steer\}
+
+##### ResponsesMisalignmentSteer \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer_additionalproperties\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer_message\}
+
+###### param \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_param\}
+
+###### reason \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_reason\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_error_responseserror_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_application-json_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### incomplete_details \{#operation-create_response_v1_responses_post_responses_200_application-json_incomplete_details\}
+
+##### ResponsesIncompleteDetails \{#operation-create_response_v1_responses_post_responses_200_application-json_incomplete_details_responsesincompletedetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_incomplete_details_responsesincompletedetails_additionalproperties\}
+
+###### reason \{#operation-create_response_v1_responses_post_responses_200_application-json_incomplete_details_responsesincompletedetails_reason\}
+
+###### instructions \{#operation-create_response_v1_responses_post_responses_200_application-json_instructions\}
+
+###### max_output_tokens \{#operation-create_response_v1_responses_post_responses_200_application-json_max_output_tokens\}
+
+###### max_tool_calls \{#operation-create_response_v1_responses_post_responses_200_application-json_max_tool_calls\}
+
+###### metadata \{#operation-create_response_v1_responses_post_responses_200_application-json_metadata\}
+
+###### model \{#operation-create_response_v1_responses_post_responses_200_application-json_model\}
+
+###### object \{#operation-create_response_v1_responses_post_responses_200_application-json_object\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### output \{#operation-create_response_v1_responses_post_responses_200_application-json_output\}
+
+##### ResponsesOutputMessage \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content\}
+
+##### ResponsesOutputText \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### annotations \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations\}
+
+##### ResponsesAnnotationFileCitation \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_filename\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_type\}
+
+##### ResponsesAnnotationURLCitation \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_additionalproperties\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_end_index\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_start_index\}
+
+###### title \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_title\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_type\}
+
+###### url \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_url\}
+
+##### ResponsesAnnotationContainerFileCitation \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_additionalproperties\}
+
+###### container_id \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_container_id\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_end_index\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_filename\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_start_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_type\}
+
+##### ResponsesAnnotationFilePath \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_file_id\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_type\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_logprobs\}
+
+##### ResponsesOutputTextLogprob \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs\}
+
+##### ResponsesOutputTextLogprobTopLogprob \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_token\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputtext_type\}
+
+##### ResponsesOutputRefusal \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputrefusal\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputrefusal_additionalproperties\}
+
+###### refusal \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputrefusal_refusal\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_content_responsesoutputrefusal_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_id\}
+
+###### phase \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_phase\}
+
+###### role \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_role\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesoutputmessage_type\}
+
+##### ResponsesFunctionToolCall \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_additionalproperties\}
+
+###### arguments \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_arguments\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_async\}
+
+###### call_id \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_call_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### caller \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_caller\}
+
+##### ResponsesCallerDirect \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_caller_responsescallerdirect\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_caller_responsescallerdirect_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_caller_responsescallerdirect_type\}
+
+##### ResponsesCallerProgram \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_caller_responsescallerprogram\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_caller_responsescallerprogram_additionalproperties\}
+
+###### caller_id \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_caller_responsescallerprogram_caller_id\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_caller_responsescallerprogram_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_id\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_name\}
+
+###### namespace \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_namespace\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesfunctiontoolcall_type\}
+
+##### ResponsesReasoningItem \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_content\}
+
+##### ResponsesContent \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_content_responsescontent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_content_responsescontent_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_content_responsescontent_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_content_responsescontent_type\}
+
+###### encrypted_content \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_encrypted_content\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_id\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_status\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### summary \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_summary\}
+
+##### ResponsesSummary \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_summary_responsessummary\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_summary_responsessummary_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_summary_responsessummary_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_summary_responsessummary_type\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_output_responsesreasoningitem_type\}
+
+###### parallel_tool_calls \{#operation-create_response_v1_responses_post_responses_200_application-json_parallel_tool_calls\}
+
+###### previous_response_id \{#operation-create_response_v1_responses_post_responses_200_application-json_previous_response_id\}
+
+###### prompt_cache_key \{#operation-create_response_v1_responses_post_responses_200_application-json_prompt_cache_key\}
+
+###### prompt_cache_retention \{#operation-create_response_v1_responses_post_responses_200_application-json_prompt_cache_retention\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### reasoning \{#operation-create_response_v1_responses_post_responses_200_application-json_reasoning\}
+
+##### ResponsesSupportedReasoning \{#operation-create_response_v1_responses_post_responses_200_application-json_reasoning_responsessupportedreasoning\}
+
+###### effort \{#operation-create_response_v1_responses_post_responses_200_application-json_reasoning_responsessupportedreasoning_effort\}
+
+###### safety_identifier \{#operation-create_response_v1_responses_post_responses_200_application-json_safety_identifier\}
+
+###### service_tier \{#operation-create_response_v1_responses_post_responses_200_application-json_service_tier\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_application-json_status\}
+
+###### temperature \{#operation-create_response_v1_responses_post_responses_200_application-json_temperature\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_application-json_text\}
+
+##### ResponsesTextConfig \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### format \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format\}
+
+##### ResponsesFormatText \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformattext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformattext_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformattext_type\}
+
+##### ResponsesFormatTextJSONSchemaConfig \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformattextjsonschemaconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformattextjsonschemaconfig_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformattextjsonschemaconfig_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformattextjsonschemaconfig_name\}
+
+###### schema \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformattextjsonschemaconfig_schema\}
+
+###### strict \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformattextjsonschemaconfig_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformattextjsonschemaconfig_type\}
+
+##### ResponsesFormatJSONObject \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformatjsonobject\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformatjsonobject_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_format_responsesformatjsonobject_type\}
+
+###### verbosity \{#operation-create_response_v1_responses_post_responses_200_application-json_text_responsestextconfig_verbosity\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tool_choice \{#operation-create_response_v1_responses_post_responses_200_application-json_tool_choice\}
+
+##### ResponsesToolChoiceFunction \{#operation-create_response_v1_responses_post_responses_200_application-json_tool_choice_responsestoolchoicefunction\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_tool_choice_responsestoolchoicefunction_additionalproperties\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_application-json_tool_choice_responsestoolchoicefunction_name\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_tool_choice_responsestoolchoicefunction_type\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tools \{#operation-create_response_v1_responses_post_responses_200_application-json_tools\}
+
+##### ResponsesFunctionTool \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesfunctiontool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesfunctiontool_additionalproperties\}
+
+###### allowed_callers \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesfunctiontool_allowed_callers\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesfunctiontool_async\}
+
+###### defer_loading \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesfunctiontool_defer_loading\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesfunctiontool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesfunctiontool_name\}
+
+###### output_schema \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesfunctiontool_output_schema\}
+
+###### parameters \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesfunctiontool_parameters\}
+
+###### strict \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesfunctiontool_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesfunctiontool_type\}
+
+##### ResponsesNamespaceTool \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesnamespacetool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesnamespacetool_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesnamespacetool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesnamespacetool_name\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_application-json_tools_responsesnamespacetool_type\}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_application-json_top_logprobs\}
+
+###### top_p \{#operation-create_response_v1_responses_post_responses_200_application-json_top_p\}
+
+###### truncation \{#operation-create_response_v1_responses_post_responses_200_application-json_truncation\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### usage \{#operation-create_response_v1_responses_post_responses_200_application-json_usage\}
+
+##### ResponsesUsage \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_additionalproperties\}
+
+###### input_tokens \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_input_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### input_tokens_details \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_input_tokens_details\}
+
+##### ResponsesInputTokensDetails \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_input_tokens_details_responsesinputtokensdetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_additionalproperties\}
+
+###### cache_write_tokens \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_cache_write_tokens\}
+
+###### cached_tokens \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_cached_tokens\}
+
+###### output_tokens \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_output_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output_tokens_details \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_output_tokens_details\}
+
+##### ResponsesOutputTokensDetails \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails_additionalproperties\}
+
+###### reasoning_tokens \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails_reasoning_tokens\}
+
+###### total_tokens \{#operation-create_response_v1_responses_post_responses_200_application-json_usage_responsesusage_total_tokens\}
+
+###### user \{#operation-create_response_v1_responses_post_responses_200_application-json_user\}
+
+200 (text/event-stream)
+
+<FrontMatterDisplayType
+/>
+
+Successful Response
+
+##### ResponsesStreamFrame \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### data \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data\}
+
+##### ResponsesCreatedEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### response \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response\}
+
+##### CreateResponseResponse \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_additionalproperties\}
+
+###### background \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_background\}
+
+###### completed_at \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_completed_at\}
+
+###### created_at \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_created_at\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### error \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error\}
+
+##### ResponsesError \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_additionalproperties\}
+
+###### code \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_code\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_message\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### misalignment \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_misalignment\}
+
+##### ResponsesMisalignment \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_additionalproperties\}
+
+###### detailed_explanation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_detailed_explanation\}
+
+###### error_type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_error_type\}
+
+###### review_target \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_review_target\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### steer \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer\}
+
+##### ResponsesMisalignmentSteer \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer_additionalproperties\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer_message\}
+
+###### param \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_param\}
+
+###### reason \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_reason\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_error_responseserror_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### incomplete_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_incomplete_details\}
+
+##### ResponsesIncompleteDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_incomplete_details_responsesincompletedetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_incomplete_details_responsesincompletedetails_additionalproperties\}
+
+###### reason \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_incomplete_details_responsesincompletedetails_reason\}
+
+###### instructions \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_instructions\}
+
+###### max_output_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_max_output_tokens\}
+
+###### max_tool_calls \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_max_tool_calls\}
+
+###### metadata \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_metadata\}
+
+###### model \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_model\}
+
+###### object \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_object\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output\}
+
+##### ResponsesOutputMessage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content\}
+
+##### ResponsesOutputText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### annotations \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations\}
+
+##### ResponsesAnnotationFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_filename\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_type\}
+
+##### ResponsesAnnotationURLCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_additionalproperties\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_end_index\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_start_index\}
+
+###### title \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_title\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_type\}
+
+###### url \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_url\}
+
+##### ResponsesAnnotationContainerFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_additionalproperties\}
+
+###### container_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_container_id\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_end_index\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_filename\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_start_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_type\}
+
+##### ResponsesAnnotationFilePath \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_file_id\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_type\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs\}
+
+##### ResponsesOutputTextLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs\}
+
+##### ResponsesOutputTextLogprobTopLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_token\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_type\}
+
+##### ResponsesOutputRefusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_additionalproperties\}
+
+###### refusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_refusal\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_id\}
+
+###### phase \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_phase\}
+
+###### role \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_role\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesoutputmessage_type\}
+
+##### ResponsesFunctionToolCall \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_additionalproperties\}
+
+###### arguments \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_arguments\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_async\}
+
+###### call_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_call_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### caller \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller\}
+
+##### ResponsesCallerDirect \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect_type\}
+
+##### ResponsesCallerProgram \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_additionalproperties\}
+
+###### caller_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_caller_id\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_id\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_name\}
+
+###### namespace \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_namespace\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesfunctiontoolcall_type\}
+
+##### ResponsesReasoningItem \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_content\}
+
+##### ResponsesContent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_type\}
+
+###### encrypted_content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_encrypted_content\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_id\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_status\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### summary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_summary\}
+
+##### ResponsesSummary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_type\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_output_responsesreasoningitem_type\}
+
+###### parallel_tool_calls \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_parallel_tool_calls\}
+
+###### previous_response_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_previous_response_id\}
+
+###### prompt_cache_key \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_prompt_cache_key\}
+
+###### prompt_cache_retention \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_prompt_cache_retention\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### reasoning \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_reasoning\}
+
+##### ResponsesSupportedReasoning \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_reasoning_responsessupportedreasoning\}
+
+###### effort \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_reasoning_responsessupportedreasoning_effort\}
+
+###### safety_identifier \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_safety_identifier\}
+
+###### service_tier \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_service_tier\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_status\}
+
+###### temperature \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_temperature\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text\}
+
+##### ResponsesTextConfig \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### format \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format\}
+
+##### ResponsesFormatText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext_type\}
+
+##### ResponsesFormatTextJSONSchemaConfig \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_name\}
+
+###### schema \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_schema\}
+
+###### strict \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_type\}
+
+##### ResponsesFormatJSONObject \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject_type\}
+
+###### verbosity \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_text_responsestextconfig_verbosity\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tool_choice \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tool_choice\}
+
+##### ResponsesToolChoiceFunction \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_additionalproperties\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_name\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_type\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tools \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools\}
+
+##### ResponsesFunctionTool \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesfunctiontool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesfunctiontool_additionalproperties\}
+
+###### allowed_callers \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesfunctiontool_allowed_callers\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesfunctiontool_async\}
+
+###### defer_loading \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesfunctiontool_defer_loading\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesfunctiontool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesfunctiontool_name\}
+
+###### output_schema \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesfunctiontool_output_schema\}
+
+###### parameters \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesfunctiontool_parameters\}
+
+###### strict \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesfunctiontool_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesfunctiontool_type\}
+
+##### ResponsesNamespaceTool \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesnamespacetool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesnamespacetool_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesnamespacetool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesnamespacetool_name\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_tools_responsesnamespacetool_type\}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_top_logprobs\}
+
+###### top_p \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_top_p\}
+
+###### truncation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_truncation\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### usage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage\}
+
+##### ResponsesUsage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_additionalproperties\}
+
+###### input_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_input_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### input_tokens_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details\}
+
+##### ResponsesInputTokensDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_additionalproperties\}
+
+###### cache_write_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_cache_write_tokens\}
+
+###### cached_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_cached_tokens\}
+
+###### output_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_output_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output_tokens_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_output_tokens_details\}
+
+##### ResponsesOutputTokensDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails_additionalproperties\}
+
+###### reasoning_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails_reasoning_tokens\}
+
+###### total_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_usage_responsesusage_total_tokens\}
+
+###### user \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_response_createresponseresponse_user\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescreatedevent_type\}
+
+##### ResponsesInProgressEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### response \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response\}
+
+##### CreateResponseResponse \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_additionalproperties\}
+
+###### background \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_background\}
+
+###### completed_at \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_completed_at\}
+
+###### created_at \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_created_at\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### error \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error\}
+
+##### ResponsesError \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_additionalproperties\}
+
+###### code \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_code\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_message\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### misalignment \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_misalignment\}
+
+##### ResponsesMisalignment \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_additionalproperties\}
+
+###### detailed_explanation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_detailed_explanation\}
+
+###### error_type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_error_type\}
+
+###### review_target \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_review_target\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### steer \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer\}
+
+##### ResponsesMisalignmentSteer \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer_additionalproperties\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer_message\}
+
+###### param \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_param\}
+
+###### reason \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_reason\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_error_responseserror_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### incomplete_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_incomplete_details\}
+
+##### ResponsesIncompleteDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_incomplete_details_responsesincompletedetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_incomplete_details_responsesincompletedetails_additionalproperties\}
+
+###### reason \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_incomplete_details_responsesincompletedetails_reason\}
+
+###### instructions \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_instructions\}
+
+###### max_output_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_max_output_tokens\}
+
+###### max_tool_calls \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_max_tool_calls\}
+
+###### metadata \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_metadata\}
+
+###### model \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_model\}
+
+###### object \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_object\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output\}
+
+##### ResponsesOutputMessage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content\}
+
+##### ResponsesOutputText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### annotations \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations\}
+
+##### ResponsesAnnotationFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_filename\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_type\}
+
+##### ResponsesAnnotationURLCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_additionalproperties\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_end_index\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_start_index\}
+
+###### title \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_title\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_type\}
+
+###### url \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_url\}
+
+##### ResponsesAnnotationContainerFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_additionalproperties\}
+
+###### container_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_container_id\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_end_index\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_filename\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_start_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_type\}
+
+##### ResponsesAnnotationFilePath \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_file_id\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_type\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs\}
+
+##### ResponsesOutputTextLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs\}
+
+##### ResponsesOutputTextLogprobTopLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_token\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_type\}
+
+##### ResponsesOutputRefusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_additionalproperties\}
+
+###### refusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_refusal\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_id\}
+
+###### phase \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_phase\}
+
+###### role \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_role\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesoutputmessage_type\}
+
+##### ResponsesFunctionToolCall \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_additionalproperties\}
+
+###### arguments \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_arguments\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_async\}
+
+###### call_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_call_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### caller \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller\}
+
+##### ResponsesCallerDirect \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect_type\}
+
+##### ResponsesCallerProgram \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_additionalproperties\}
+
+###### caller_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_caller_id\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_id\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_name\}
+
+###### namespace \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_namespace\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesfunctiontoolcall_type\}
+
+##### ResponsesReasoningItem \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_content\}
+
+##### ResponsesContent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_type\}
+
+###### encrypted_content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_encrypted_content\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_id\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_status\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### summary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_summary\}
+
+##### ResponsesSummary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_type\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_output_responsesreasoningitem_type\}
+
+###### parallel_tool_calls \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_parallel_tool_calls\}
+
+###### previous_response_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_previous_response_id\}
+
+###### prompt_cache_key \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_prompt_cache_key\}
+
+###### prompt_cache_retention \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_prompt_cache_retention\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### reasoning \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_reasoning\}
+
+##### ResponsesSupportedReasoning \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_reasoning_responsessupportedreasoning\}
+
+###### effort \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_reasoning_responsessupportedreasoning_effort\}
+
+###### safety_identifier \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_safety_identifier\}
+
+###### service_tier \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_service_tier\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_status\}
+
+###### temperature \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_temperature\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text\}
+
+##### ResponsesTextConfig \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### format \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format\}
+
+##### ResponsesFormatText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext_type\}
+
+##### ResponsesFormatTextJSONSchemaConfig \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_name\}
+
+###### schema \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_schema\}
+
+###### strict \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_type\}
+
+##### ResponsesFormatJSONObject \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject_type\}
+
+###### verbosity \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_text_responsestextconfig_verbosity\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tool_choice \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tool_choice\}
+
+##### ResponsesToolChoiceFunction \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_additionalproperties\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_name\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_type\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tools \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools\}
+
+##### ResponsesFunctionTool \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesfunctiontool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesfunctiontool_additionalproperties\}
+
+###### allowed_callers \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesfunctiontool_allowed_callers\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesfunctiontool_async\}
+
+###### defer_loading \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesfunctiontool_defer_loading\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesfunctiontool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesfunctiontool_name\}
+
+###### output_schema \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesfunctiontool_output_schema\}
+
+###### parameters \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesfunctiontool_parameters\}
+
+###### strict \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesfunctiontool_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesfunctiontool_type\}
+
+##### ResponsesNamespaceTool \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesnamespacetool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesnamespacetool_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesnamespacetool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesnamespacetool_name\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_tools_responsesnamespacetool_type\}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_top_logprobs\}
+
+###### top_p \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_top_p\}
+
+###### truncation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_truncation\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### usage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage\}
+
+##### ResponsesUsage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_additionalproperties\}
+
+###### input_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_input_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### input_tokens_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_input_tokens_details\}
+
+##### ResponsesInputTokensDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_additionalproperties\}
+
+###### cache_write_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_cache_write_tokens\}
+
+###### cached_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_cached_tokens\}
+
+###### output_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_output_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output_tokens_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_output_tokens_details\}
+
+##### ResponsesOutputTokensDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails_additionalproperties\}
+
+###### reasoning_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails_reasoning_tokens\}
+
+###### total_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_usage_responsesusage_total_tokens\}
+
+###### user \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_response_createresponseresponse_user\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesinprogressevent_type\}
+
+##### ResponsesCompletedEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### response \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response\}
+
+##### CreateResponseResponse \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_additionalproperties\}
+
+###### background \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_background\}
+
+###### completed_at \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_completed_at\}
+
+###### created_at \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_created_at\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### error \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error\}
+
+##### ResponsesError \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_additionalproperties\}
+
+###### code \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_code\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_message\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### misalignment \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_misalignment\}
+
+##### ResponsesMisalignment \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_additionalproperties\}
+
+###### detailed_explanation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_detailed_explanation\}
+
+###### error_type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_error_type\}
+
+###### review_target \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_review_target\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### steer \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer\}
+
+##### ResponsesMisalignmentSteer \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer_additionalproperties\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer_message\}
+
+###### param \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_param\}
+
+###### reason \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_reason\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_error_responseserror_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### incomplete_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_incomplete_details\}
+
+##### ResponsesIncompleteDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_incomplete_details_responsesincompletedetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_incomplete_details_responsesincompletedetails_additionalproperties\}
+
+###### reason \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_incomplete_details_responsesincompletedetails_reason\}
+
+###### instructions \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_instructions\}
+
+###### max_output_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_max_output_tokens\}
+
+###### max_tool_calls \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_max_tool_calls\}
+
+###### metadata \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_metadata\}
+
+###### model \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_model\}
+
+###### object \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_object\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output\}
+
+##### ResponsesOutputMessage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content\}
+
+##### ResponsesOutputText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### annotations \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations\}
+
+##### ResponsesAnnotationFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_filename\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_type\}
+
+##### ResponsesAnnotationURLCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_additionalproperties\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_end_index\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_start_index\}
+
+###### title \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_title\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_type\}
+
+###### url \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_url\}
+
+##### ResponsesAnnotationContainerFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_additionalproperties\}
+
+###### container_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_container_id\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_end_index\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_filename\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_start_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_type\}
+
+##### ResponsesAnnotationFilePath \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_file_id\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_type\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs\}
+
+##### ResponsesOutputTextLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs\}
+
+##### ResponsesOutputTextLogprobTopLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_token\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_type\}
+
+##### ResponsesOutputRefusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_additionalproperties\}
+
+###### refusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_refusal\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_id\}
+
+###### phase \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_phase\}
+
+###### role \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_role\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesoutputmessage_type\}
+
+##### ResponsesFunctionToolCall \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_additionalproperties\}
+
+###### arguments \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_arguments\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_async\}
+
+###### call_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_call_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### caller \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller\}
+
+##### ResponsesCallerDirect \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect_type\}
+
+##### ResponsesCallerProgram \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_additionalproperties\}
+
+###### caller_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_caller_id\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_id\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_name\}
+
+###### namespace \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_namespace\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesfunctiontoolcall_type\}
+
+##### ResponsesReasoningItem \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_content\}
+
+##### ResponsesContent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_type\}
+
+###### encrypted_content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_encrypted_content\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_id\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_status\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### summary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_summary\}
+
+##### ResponsesSummary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_type\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_output_responsesreasoningitem_type\}
+
+###### parallel_tool_calls \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_parallel_tool_calls\}
+
+###### previous_response_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_previous_response_id\}
+
+###### prompt_cache_key \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_prompt_cache_key\}
+
+###### prompt_cache_retention \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_prompt_cache_retention\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### reasoning \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_reasoning\}
+
+##### ResponsesSupportedReasoning \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_reasoning_responsessupportedreasoning\}
+
+###### effort \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_reasoning_responsessupportedreasoning_effort\}
+
+###### safety_identifier \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_safety_identifier\}
+
+###### service_tier \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_service_tier\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_status\}
+
+###### temperature \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_temperature\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text\}
+
+##### ResponsesTextConfig \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### format \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format\}
+
+##### ResponsesFormatText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext_type\}
+
+##### ResponsesFormatTextJSONSchemaConfig \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_name\}
+
+###### schema \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_schema\}
+
+###### strict \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_type\}
+
+##### ResponsesFormatJSONObject \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject_type\}
+
+###### verbosity \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_text_responsestextconfig_verbosity\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tool_choice \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tool_choice\}
+
+##### ResponsesToolChoiceFunction \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_additionalproperties\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_name\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_type\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tools \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools\}
+
+##### ResponsesFunctionTool \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesfunctiontool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesfunctiontool_additionalproperties\}
+
+###### allowed_callers \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesfunctiontool_allowed_callers\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesfunctiontool_async\}
+
+###### defer_loading \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesfunctiontool_defer_loading\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesfunctiontool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesfunctiontool_name\}
+
+###### output_schema \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesfunctiontool_output_schema\}
+
+###### parameters \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesfunctiontool_parameters\}
+
+###### strict \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesfunctiontool_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesfunctiontool_type\}
+
+##### ResponsesNamespaceTool \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesnamespacetool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesnamespacetool_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesnamespacetool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesnamespacetool_name\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_tools_responsesnamespacetool_type\}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_top_logprobs\}
+
+###### top_p \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_top_p\}
+
+###### truncation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_truncation\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### usage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage\}
+
+##### ResponsesUsage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_additionalproperties\}
+
+###### input_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_input_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### input_tokens_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details\}
+
+##### ResponsesInputTokensDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_additionalproperties\}
+
+###### cache_write_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_cache_write_tokens\}
+
+###### cached_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_cached_tokens\}
+
+###### output_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_output_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output_tokens_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_output_tokens_details\}
+
+##### ResponsesOutputTokensDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails_additionalproperties\}
+
+###### reasoning_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails_reasoning_tokens\}
+
+###### total_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_usage_responsesusage_total_tokens\}
+
+###### user \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_response_createresponseresponse_user\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescompletedevent_type\}
+
+##### ResponsesIncompleteEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### response \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response\}
+
+##### CreateResponseResponse \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_additionalproperties\}
+
+###### background \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_background\}
+
+###### completed_at \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_completed_at\}
+
+###### created_at \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_created_at\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### error \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error\}
+
+##### ResponsesError \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_additionalproperties\}
+
+###### code \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_code\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_message\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### misalignment \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_misalignment\}
+
+##### ResponsesMisalignment \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_additionalproperties\}
+
+###### detailed_explanation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_detailed_explanation\}
+
+###### error_type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_error_type\}
+
+###### review_target \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_review_target\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### steer \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer\}
+
+##### ResponsesMisalignmentSteer \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer_additionalproperties\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer_message\}
+
+###### param \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_param\}
+
+###### reason \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_reason\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_error_responseserror_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### incomplete_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_incomplete_details\}
+
+##### ResponsesIncompleteDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_incomplete_details_responsesincompletedetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_incomplete_details_responsesincompletedetails_additionalproperties\}
+
+###### reason \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_incomplete_details_responsesincompletedetails_reason\}
+
+###### instructions \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_instructions\}
+
+###### max_output_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_max_output_tokens\}
+
+###### max_tool_calls \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_max_tool_calls\}
+
+###### metadata \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_metadata\}
+
+###### model \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_model\}
+
+###### object \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_object\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output\}
+
+##### ResponsesOutputMessage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content\}
+
+##### ResponsesOutputText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### annotations \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations\}
+
+##### ResponsesAnnotationFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_filename\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_type\}
+
+##### ResponsesAnnotationURLCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_additionalproperties\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_end_index\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_start_index\}
+
+###### title \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_title\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_type\}
+
+###### url \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_url\}
+
+##### ResponsesAnnotationContainerFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_additionalproperties\}
+
+###### container_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_container_id\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_end_index\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_filename\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_start_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_type\}
+
+##### ResponsesAnnotationFilePath \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_file_id\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_type\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs\}
+
+##### ResponsesOutputTextLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs\}
+
+##### ResponsesOutputTextLogprobTopLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_token\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_type\}
+
+##### ResponsesOutputRefusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_additionalproperties\}
+
+###### refusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_refusal\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_id\}
+
+###### phase \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_phase\}
+
+###### role \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_role\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesoutputmessage_type\}
+
+##### ResponsesFunctionToolCall \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_additionalproperties\}
+
+###### arguments \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_arguments\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_async\}
+
+###### call_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_call_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### caller \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller\}
+
+##### ResponsesCallerDirect \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect_type\}
+
+##### ResponsesCallerProgram \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_additionalproperties\}
+
+###### caller_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_caller_id\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_id\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_name\}
+
+###### namespace \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_namespace\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesfunctiontoolcall_type\}
+
+##### ResponsesReasoningItem \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_content\}
+
+##### ResponsesContent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_type\}
+
+###### encrypted_content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_encrypted_content\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_id\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_status\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### summary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_summary\}
+
+##### ResponsesSummary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_type\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_output_responsesreasoningitem_type\}
+
+###### parallel_tool_calls \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_parallel_tool_calls\}
+
+###### previous_response_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_previous_response_id\}
+
+###### prompt_cache_key \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_prompt_cache_key\}
+
+###### prompt_cache_retention \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_prompt_cache_retention\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### reasoning \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_reasoning\}
+
+##### ResponsesSupportedReasoning \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_reasoning_responsessupportedreasoning\}
+
+###### effort \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_reasoning_responsessupportedreasoning_effort\}
+
+###### safety_identifier \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_safety_identifier\}
+
+###### service_tier \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_service_tier\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_status\}
+
+###### temperature \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_temperature\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text\}
+
+##### ResponsesTextConfig \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### format \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format\}
+
+##### ResponsesFormatText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext_type\}
+
+##### ResponsesFormatTextJSONSchemaConfig \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_name\}
+
+###### schema \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_schema\}
+
+###### strict \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_type\}
+
+##### ResponsesFormatJSONObject \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject_type\}
+
+###### verbosity \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_text_responsestextconfig_verbosity\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tool_choice \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tool_choice\}
+
+##### ResponsesToolChoiceFunction \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_additionalproperties\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_name\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_type\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tools \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools\}
+
+##### ResponsesFunctionTool \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesfunctiontool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesfunctiontool_additionalproperties\}
+
+###### allowed_callers \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesfunctiontool_allowed_callers\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesfunctiontool_async\}
+
+###### defer_loading \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesfunctiontool_defer_loading\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesfunctiontool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesfunctiontool_name\}
+
+###### output_schema \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesfunctiontool_output_schema\}
+
+###### parameters \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesfunctiontool_parameters\}
+
+###### strict \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesfunctiontool_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesfunctiontool_type\}
+
+##### ResponsesNamespaceTool \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesnamespacetool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesnamespacetool_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesnamespacetool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesnamespacetool_name\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_tools_responsesnamespacetool_type\}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_top_logprobs\}
+
+###### top_p \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_top_p\}
+
+###### truncation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_truncation\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### usage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage\}
+
+##### ResponsesUsage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_additionalproperties\}
+
+###### input_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_input_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### input_tokens_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_input_tokens_details\}
+
+##### ResponsesInputTokensDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_additionalproperties\}
+
+###### cache_write_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_cache_write_tokens\}
+
+###### cached_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_cached_tokens\}
+
+###### output_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_output_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output_tokens_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_output_tokens_details\}
+
+##### ResponsesOutputTokensDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails_additionalproperties\}
+
+###### reasoning_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails_reasoning_tokens\}
+
+###### total_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_usage_responsesusage_total_tokens\}
+
+###### user \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_response_createresponseresponse_user\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesincompleteevent_type\}
+
+##### ResponsesFailedEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### response \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response\}
+
+##### CreateResponseResponse \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_additionalproperties\}
+
+###### background \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_background\}
+
+###### completed_at \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_completed_at\}
+
+###### created_at \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_created_at\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### error \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error\}
+
+##### ResponsesError \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_additionalproperties\}
+
+###### code \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_code\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_message\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### misalignment \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_misalignment\}
+
+##### ResponsesMisalignment \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_additionalproperties\}
+
+###### detailed_explanation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_detailed_explanation\}
+
+###### error_type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_error_type\}
+
+###### review_target \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_review_target\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### steer \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer\}
+
+##### ResponsesMisalignmentSteer \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer_additionalproperties\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_misalignment_responsesmisalignment_steer_responsesmisalignmentsteer_message\}
+
+###### param \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_param\}
+
+###### reason \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_reason\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_error_responseserror_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### incomplete_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_incomplete_details\}
+
+##### ResponsesIncompleteDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_incomplete_details_responsesincompletedetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_incomplete_details_responsesincompletedetails_additionalproperties\}
+
+###### reason \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_incomplete_details_responsesincompletedetails_reason\}
+
+###### instructions \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_instructions\}
+
+###### max_output_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_max_output_tokens\}
+
+###### max_tool_calls \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_max_tool_calls\}
+
+###### metadata \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_metadata\}
+
+###### model \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_model\}
+
+###### object \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_object\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output\}
+
+##### ResponsesOutputMessage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content\}
+
+##### ResponsesOutputText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### annotations \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations\}
+
+##### ResponsesAnnotationFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_filename\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_type\}
+
+##### ResponsesAnnotationURLCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_additionalproperties\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_end_index\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_start_index\}
+
+###### title \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_title\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_type\}
+
+###### url \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_url\}
+
+##### ResponsesAnnotationContainerFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_additionalproperties\}
+
+###### container_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_container_id\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_end_index\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_filename\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_start_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_type\}
+
+##### ResponsesAnnotationFilePath \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_file_id\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_type\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs\}
+
+##### ResponsesOutputTextLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs\}
+
+##### ResponsesOutputTextLogprobTopLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_token\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputtext_type\}
+
+##### ResponsesOutputRefusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_additionalproperties\}
+
+###### refusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_refusal\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_content_responsesoutputrefusal_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_id\}
+
+###### phase \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_phase\}
+
+###### role \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_role\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesoutputmessage_type\}
+
+##### ResponsesFunctionToolCall \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_additionalproperties\}
+
+###### arguments \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_arguments\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_async\}
+
+###### call_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_call_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### caller \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller\}
+
+##### ResponsesCallerDirect \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerdirect_type\}
+
+##### ResponsesCallerProgram \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_additionalproperties\}
+
+###### caller_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_caller_id\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_caller_responsescallerprogram_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_id\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_name\}
+
+###### namespace \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_namespace\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesfunctiontoolcall_type\}
+
+##### ResponsesReasoningItem \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_content\}
+
+##### ResponsesContent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_content_responsescontent_type\}
+
+###### encrypted_content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_encrypted_content\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_id\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_status\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### summary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_summary\}
+
+##### ResponsesSummary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_summary_responsessummary_type\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_output_responsesreasoningitem_type\}
+
+###### parallel_tool_calls \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_parallel_tool_calls\}
+
+###### previous_response_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_previous_response_id\}
+
+###### prompt_cache_key \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_prompt_cache_key\}
+
+###### prompt_cache_retention \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_prompt_cache_retention\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### reasoning \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_reasoning\}
+
+##### ResponsesSupportedReasoning \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_reasoning_responsessupportedreasoning\}
+
+###### effort \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_reasoning_responsessupportedreasoning_effort\}
+
+###### safety_identifier \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_safety_identifier\}
+
+###### service_tier \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_service_tier\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_status\}
+
+###### temperature \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_temperature\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text\}
+
+##### ResponsesTextConfig \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### format \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format\}
+
+##### ResponsesFormatText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattext_type\}
+
+##### ResponsesFormatTextJSONSchemaConfig \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_name\}
+
+###### schema \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_schema\}
+
+###### strict \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformattextjsonschemaconfig_type\}
+
+##### ResponsesFormatJSONObject \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_format_responsesformatjsonobject_type\}
+
+###### verbosity \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_text_responsestextconfig_verbosity\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tool_choice \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tool_choice\}
+
+##### ResponsesToolChoiceFunction \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_additionalproperties\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_name\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tool_choice_responsestoolchoicefunction_type\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tools \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools\}
+
+##### ResponsesFunctionTool \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesfunctiontool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesfunctiontool_additionalproperties\}
+
+###### allowed_callers \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesfunctiontool_allowed_callers\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesfunctiontool_async\}
+
+###### defer_loading \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesfunctiontool_defer_loading\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesfunctiontool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesfunctiontool_name\}
+
+###### output_schema \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesfunctiontool_output_schema\}
+
+###### parameters \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesfunctiontool_parameters\}
+
+###### strict \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesfunctiontool_strict\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesfunctiontool_type\}
+
+##### ResponsesNamespaceTool \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesnamespacetool\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesnamespacetool_additionalproperties\}
+
+###### description \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesnamespacetool_description\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesnamespacetool_name\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_tools_responsesnamespacetool_type\}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_top_logprobs\}
+
+###### top_p \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_top_p\}
+
+###### truncation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_truncation\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### usage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage\}
+
+##### ResponsesUsage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_additionalproperties\}
+
+###### input_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_input_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### input_tokens_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details\}
+
+##### ResponsesInputTokensDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_additionalproperties\}
+
+###### cache_write_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_cache_write_tokens\}
+
+###### cached_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_input_tokens_details_responsesinputtokensdetails_cached_tokens\}
+
+###### output_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_output_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output_tokens_details \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_output_tokens_details\}
+
+##### ResponsesOutputTokensDetails \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails_additionalproperties\}
+
+###### reasoning_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_output_tokens_details_responsesoutputtokensdetails_reasoning_tokens\}
+
+###### total_tokens \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_usage_responsesusage_total_tokens\}
+
+###### user \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_response_createresponseresponse_user\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfailedevent_type\}
+
+##### ResponsesErrorEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responseserrorevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responseserrorevent_additionalproperties\}
+
+###### code \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responseserrorevent_code\}
+
+###### message \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responseserrorevent_message\}
+
+###### param \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responseserrorevent_param\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responseserrorevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responseserrorevent_type\}
+
+##### ResponsesOutputItemAddedEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### item \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item\}
+
+##### ResponsesOutputMessage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content\}
+
+##### ResponsesOutputText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### annotations \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations\}
+
+##### ResponsesAnnotationFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_filename\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_type\}
+
+##### ResponsesAnnotationURLCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_additionalproperties\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_end_index\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_start_index\}
+
+###### title \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_title\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_type\}
+
+###### url \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_url\}
+
+##### ResponsesAnnotationContainerFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_additionalproperties\}
+
+###### container_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_container_id\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_end_index\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_filename\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_start_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_type\}
+
+##### ResponsesAnnotationFilePath \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_file_id\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_type\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs\}
+
+##### ResponsesOutputTextLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs\}
+
+##### ResponsesOutputTextLogprobTopLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_token\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputtext_type\}
+
+##### ResponsesOutputRefusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputrefusal\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputrefusal_additionalproperties\}
+
+###### refusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputrefusal_refusal\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_content_responsesoutputrefusal_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_id\}
+
+###### phase \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_phase\}
+
+###### role \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_role\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesoutputmessage_type\}
+
+##### ResponsesFunctionToolCall \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_additionalproperties\}
+
+###### arguments \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_arguments\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_async\}
+
+###### call_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_call_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### caller \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_caller\}
+
+##### ResponsesCallerDirect \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_caller_responsescallerdirect\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_caller_responsescallerdirect_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_caller_responsescallerdirect_type\}
+
+##### ResponsesCallerProgram \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_caller_responsescallerprogram\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_caller_responsescallerprogram_additionalproperties\}
+
+###### caller_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_caller_responsescallerprogram_caller_id\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_caller_responsescallerprogram_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_id\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_name\}
+
+###### namespace \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_namespace\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesfunctiontoolcall_type\}
+
+##### ResponsesReasoningItem \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_content\}
+
+##### ResponsesContent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_content_responsescontent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_content_responsescontent_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_content_responsescontent_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_content_responsescontent_type\}
+
+###### encrypted_content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_encrypted_content\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_id\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_status\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### summary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_summary\}
+
+##### ResponsesSummary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_summary_responsessummary\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_summary_responsessummary_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_summary_responsessummary_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_summary_responsessummary_type\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_item_responsesreasoningitem_type\}
+
+###### output_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_output_index\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemaddedevent_type\}
+
+##### ResponsesOutputItemDoneEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### item \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item\}
+
+##### ResponsesOutputMessage \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content\}
+
+##### ResponsesOutputText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### annotations \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations\}
+
+##### ResponsesAnnotationFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_filename\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_type\}
+
+##### ResponsesAnnotationURLCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_additionalproperties\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_end_index\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_start_index\}
+
+###### title \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_title\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_type\}
+
+###### url \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_url\}
+
+##### ResponsesAnnotationContainerFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_additionalproperties\}
+
+###### container_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_container_id\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_end_index\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_filename\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_start_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_type\}
+
+##### ResponsesAnnotationFilePath \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_file_id\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_type\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs\}
+
+##### ResponsesOutputTextLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs\}
+
+##### ResponsesOutputTextLogprobTopLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_token\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputtext_type\}
+
+##### ResponsesOutputRefusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputrefusal\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputrefusal_additionalproperties\}
+
+###### refusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputrefusal_refusal\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_content_responsesoutputrefusal_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_id\}
+
+###### phase \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_phase\}
+
+###### role \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_role\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesoutputmessage_type\}
+
+##### ResponsesFunctionToolCall \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_additionalproperties\}
+
+###### arguments \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_arguments\}
+
+###### async \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_async\}
+
+###### call_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_call_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### caller \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_caller\}
+
+##### ResponsesCallerDirect \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_caller_responsescallerdirect\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_caller_responsescallerdirect_additionalproperties\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_caller_responsescallerdirect_type\}
+
+##### ResponsesCallerProgram \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_caller_responsescallerprogram\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_caller_responsescallerprogram_additionalproperties\}
+
+###### caller_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_caller_responsescallerprogram_caller_id\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_caller_responsescallerprogram_type\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_id\}
+
+###### name \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_name\}
+
+###### namespace \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_namespace\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_status\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesfunctiontoolcall_type\}
+
+##### ResponsesReasoningItem \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_content\}
+
+##### ResponsesContent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_content_responsescontent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_content_responsescontent_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_content_responsescontent_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_content_responsescontent_type\}
+
+###### encrypted_content \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_encrypted_content\}
+
+###### id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_id\}
+
+###### status \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_status\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### summary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_summary\}
+
+##### ResponsesSummary \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_summary_responsessummary\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_summary_responsessummary_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_summary_responsessummary_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_summary_responsessummary_type\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_item_responsesreasoningitem_type\}
+
+###### output_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_output_index\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesoutputitemdoneevent_type\}
+
+##### ResponsesContentPartAddedEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_additionalproperties\}
+
+###### content_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_content_index\}
+
+###### item_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_item_id\}
+
+###### output_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_output_index\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### part \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part\}
+
+##### ResponsesOutputText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### annotations \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations\}
+
+##### ResponsesAnnotationFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationfilecitation_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationfilecitation_filename\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationfilecitation_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationfilecitation_type\}
+
+##### ResponsesAnnotationURLCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationurlcitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationurlcitation_additionalproperties\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationurlcitation_end_index\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationurlcitation_start_index\}
+
+###### title \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationurlcitation_title\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationurlcitation_type\}
+
+###### url \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationurlcitation_url\}
+
+##### ResponsesAnnotationContainerFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_additionalproperties\}
+
+###### container_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_container_id\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_end_index\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_filename\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_start_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_type\}
+
+##### ResponsesAnnotationFilePath \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationfilepath\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationfilepath_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationfilepath_file_id\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationfilepath_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_annotations_responsesannotationfilepath_type\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_logprobs\}
+
+##### ResponsesOutputTextLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs\}
+
+##### ResponsesOutputTextLogprobTopLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_token\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputtext_type\}
+
+##### ResponsesOutputRefusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputrefusal\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputrefusal_additionalproperties\}
+
+###### refusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputrefusal_refusal\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsesoutputrefusal_type\}
+
+##### ResponsesPartReasoningText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsespartreasoningtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsespartreasoningtext_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsespartreasoningtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_part_responsespartreasoningtext_type\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartaddedevent_type\}
+
+##### ResponsesContentPartDoneEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_additionalproperties\}
+
+###### content_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_content_index\}
+
+###### item_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_item_id\}
+
+###### output_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_output_index\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### part \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part\}
+
+##### ResponsesOutputText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### annotations \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations\}
+
+##### ResponsesAnnotationFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationfilecitation_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationfilecitation_filename\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationfilecitation_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationfilecitation_type\}
+
+##### ResponsesAnnotationURLCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationurlcitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationurlcitation_additionalproperties\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationurlcitation_end_index\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationurlcitation_start_index\}
+
+###### title \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationurlcitation_title\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationurlcitation_type\}
+
+###### url \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationurlcitation_url\}
+
+##### ResponsesAnnotationContainerFileCitation \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_additionalproperties\}
+
+###### container_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_container_id\}
+
+###### end_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_end_index\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_file_id\}
+
+###### filename \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_filename\}
+
+###### start_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_start_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_type\}
+
+##### ResponsesAnnotationFilePath \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationfilepath\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationfilepath_additionalproperties\}
+
+###### file_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationfilepath_file_id\}
+
+###### index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationfilepath_index\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_annotations_responsesannotationfilepath_type\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_logprobs\}
+
+##### ResponsesOutputTextLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs\}
+
+##### ResponsesOutputTextLogprobTopLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_additionalproperties\}
+
+###### bytes \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_bytes\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_token\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputtext_type\}
+
+##### ResponsesOutputRefusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputrefusal\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputrefusal_additionalproperties\}
+
+###### refusal \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputrefusal_refusal\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsesoutputrefusal_type\}
+
+##### ResponsesPartReasoningText \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsespartreasoningtext\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsespartreasoningtext_additionalproperties\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsespartreasoningtext_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_part_responsespartreasoningtext_type\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsescontentpartdoneevent_type\}
+
+##### ResponsesTextDeltaEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_additionalproperties\}
+
+###### content_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_content_index\}
+
+###### delta \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_delta\}
+
+###### item_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_item_id\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_logprobs\}
+
+##### ResponsesTextDeltaEventLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_logprobs_responsestextdeltaeventlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_logprobs_responsestextdeltaeventlogprob_additionalproperties\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_logprobs_responsestextdeltaeventlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_logprobs_responsestextdeltaeventlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_logprobs_responsestextdeltaeventlogprob_top_logprobs\}
+
+##### ResponsesTextDeltaEventLogprobTopLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_logprobs_responsestextdeltaeventlogprob_top_logprobs_responsestextdeltaeventlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_logprobs_responsestextdeltaeventlogprob_top_logprobs_responsestextdeltaeventlogprobtoplogprob_additionalproperties\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_logprobs_responsestextdeltaeventlogprob_top_logprobs_responsestextdeltaeventlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_logprobs_responsestextdeltaeventlogprob_top_logprobs_responsestextdeltaeventlogprobtoplogprob_token\}
+
+###### output_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_output_index\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdeltaevent_type\}
+
+##### ResponsesTextDoneEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_additionalproperties\}
+
+###### content_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_content_index\}
+
+###### item_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_item_id\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_logprobs\}
+
+##### ResponsesTextDoneEventLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_logprobs_responsestextdoneeventlogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_logprobs_responsestextdoneeventlogprob_additionalproperties\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_logprobs_responsestextdoneeventlogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_logprobs_responsestextdoneeventlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_logprobs_responsestextdoneeventlogprob_top_logprobs\}
+
+##### ResponsesTextDoneEventLogprobTopLogprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_logprobs_responsestextdoneeventlogprob_top_logprobs_responsestextdoneeventlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_logprobs_responsestextdoneeventlogprob_top_logprobs_responsestextdoneeventlogprobtoplogprob_additionalproperties\}
+
+###### logprob \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_logprobs_responsestextdoneeventlogprob_top_logprobs_responsestextdoneeventlogprobtoplogprob_logprob\}
+
+###### token \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_logprobs_responsestextdoneeventlogprob_top_logprobs_responsestextdoneeventlogprobtoplogprob_token\}
+
+###### output_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_output_index\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_sequence_number\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsestextdoneevent_type\}
+
+##### ResponsesReasoningTextDeltaEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdeltaevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdeltaevent_additionalproperties\}
+
+###### content_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdeltaevent_content_index\}
+
+###### delta \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdeltaevent_delta\}
+
+###### item_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdeltaevent_item_id\}
+
+###### output_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdeltaevent_output_index\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdeltaevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdeltaevent_type\}
+
+##### ResponsesReasoningTextDoneEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdoneevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdoneevent_additionalproperties\}
+
+###### content_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdoneevent_content_index\}
+
+###### item_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdoneevent_item_id\}
+
+###### output_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdoneevent_output_index\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdoneevent_sequence_number\}
+
+###### text \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdoneevent_text\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesreasoningtextdoneevent_type\}
+
+##### ResponsesFunctionCallArgumentsDeltaEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdeltaevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdeltaevent_additionalproperties\}
+
+###### delta \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdeltaevent_delta\}
+
+###### item_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdeltaevent_item_id\}
+
+###### output_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdeltaevent_output_index\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdeltaevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdeltaevent_type\}
+
+##### ResponsesFunctionCallArgumentsDoneEvent \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdoneevent\}
+
+###### AdditionalProperties \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdoneevent_additionalproperties\}
+
+###### arguments \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdoneevent_arguments\}
+
+###### item_id \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdoneevent_item_id\}
+
+###### output_index \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdoneevent_output_index\}
+
+###### sequence_number \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdoneevent_sequence_number\}
+
+###### type \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_data_responsesfunctioncallargumentsdoneevent_type\}
+
+###### event \{#operation-create_response_v1_responses_post_responses_200_text-event-stream_responsesstreamframe_event\}
+
+### <b>POST</b> /v1/responses/input\_tokens \{#operation-count_input_tokens_v1_responses_input_tokens_post\}
+
+_Count Input Tokens_
 
 Count response input tokens.
 
-Count the input tokens for a Responses request without generating a response. The count includes the supplied conversation, instructions, and tool definitions.
+Count the input tokens for a Responses request without generating a
+response. The count includes the supplied conversation, instructions,
+and tool definitions.
 
-Use the same input, instructions, and tools that you plan to send when creating a response. For multi-turn conversations, include prior output items and function results in input.
+Use the same input, instructions, and tools that you plan to send when
+creating a response. For multi-turn conversations, include prior output
+items and function results in input.
 
-### Request Body
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/responses/input_tokens \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "input": "ipsum eiusmod",
+  "model": "consequat do"
+}'
+```
 
-##### AdditionalProperties
+#### Request Example \{#operation-count_input_tokens_v1_responses_input_tokens_post_request-examples\}
 
-map<any\>
+```json
+{
+  "input": "ipsum eiusmod",
+  "model": "consequat do"
+}
+```
 
-##### conversation
+#### Request Body \{#operation-count_input_tokens_v1_responses_input_tokens_post_request\}
 
-any|null
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_additionalproperties\}
 
-Must be omitted or `null`. Keep conversation history in your application and send it in `input`.
+###### conversation \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_conversation\}
 
-##### input
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*string|array<[ResponsesEasyInputMessage](https://docs.mistral.ai/api/endpoint/responses#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage)
-|[ResponsesMessage](https://docs.mistral.ai/api/endpoint/responses#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage)
-|[ResponsesOutputMessage](https://docs.mistral.ai/api/endpoint/responses#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage)
-|[ResponsesFunctionToolCall](https://docs.mistral.ai/api/endpoint/responses#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall)
-|[ResponsesFunctionCallOutput](https://docs.mistral.ai/api/endpoint/responses#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput)
-|[ResponsesReasoningItem](https://docs.mistral.ai/api/endpoint/responses#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem)
-\>
+###### input \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input\}
 
-A text prompt or an array of messages, prior output items, and function results. For a multi-turn conversation, include the conversation history in this array. Images and files can be included in user messages and function results; support depends on the model.
+##### ResponsesEasyInputMessage \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage\}
 
-##### instructions
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_additionalproperties\}
 
-string|null
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-Instructions for the model, added before the messages in `input`.
+###### content \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content\}
 
-##### model
+##### ResponsesInputText \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputtext\}
 
-\*string
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputtext_additionalproperties\}
 
-The ID of the model to use. See [Models](https://docs.mistral.ai/models)
- for available models and their capabilities.
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### parallel\_tool\_calls
+###### prompt_cache_breakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputtext_prompt_cache_breakpoint\}
 
-boolean
+##### ResponsesPromptCacheBreakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### text \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputtext_text\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputtext_type\}
+
+##### ResponsesInputImage \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputimage\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputimage_additionalproperties\}
+
+###### detail \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputimage_detail\}
+
+###### file_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputimage_file_id\}
+
+###### image_url \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputimage_image_url\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputimage_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputimage_type\}
+
+##### ResponsesInputFile \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile_additionalproperties\}
+
+###### detail \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile_detail\}
+
+###### file_data \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile_file_data\}
+
+###### file_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile_file_id\}
+
+###### file_url \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile_file_url\}
+
+###### filename \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile_filename\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_content_responsesinputfile_type\}
+
+###### phase \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_phase\}
+
+###### role \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_role\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responseseasyinputmessage_type\}
+
+##### ResponsesMessage \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content\}
+
+##### ResponsesInputText \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputtext\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputtext_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputtext_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### text \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputtext_text\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputtext_type\}
+
+##### ResponsesInputImage \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputimage\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputimage_additionalproperties\}
+
+###### detail \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputimage_detail\}
+
+###### file_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputimage_file_id\}
+
+###### image_url \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputimage_image_url\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputimage_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputimage_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputimage_type\}
+
+##### ResponsesInputFile \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile_additionalproperties\}
+
+###### detail \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile_detail\}
+
+###### file_data \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile_file_data\}
+
+###### file_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile_file_id\}
+
+###### file_url \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile_file_url\}
+
+###### filename \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile_filename\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_content_responsesinputfile_type\}
+
+###### role \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_role\}
+
+###### status \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_status\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesmessage_type\}
+
+##### ResponsesOutputMessage \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content\}
+
+##### ResponsesOutputText \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### annotations \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations\}
+
+##### ResponsesAnnotationFileCitation \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_additionalproperties\}
+
+###### file_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_file_id\}
+
+###### filename \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_filename\}
+
+###### index \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_index\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilecitation_type\}
+
+##### ResponsesAnnotationURLCitation \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_additionalproperties\}
+
+###### end_index \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_end_index\}
+
+###### start_index \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_start_index\}
+
+###### title \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_title\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_type\}
+
+###### url \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationurlcitation_url\}
+
+##### ResponsesAnnotationContainerFileCitation \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_additionalproperties\}
+
+###### container_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_container_id\}
+
+###### end_index \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_end_index\}
+
+###### file_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_file_id\}
+
+###### filename \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_filename\}
+
+###### start_index \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_start_index\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationcontainerfilecitation_type\}
+
+##### ResponsesAnnotationFilePath \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_additionalproperties\}
+
+###### file_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_file_id\}
+
+###### index \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_index\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_annotations_responsesannotationfilepath_type\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### logprobs \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs\}
+
+##### ResponsesOutputTextLogprob \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_additionalproperties\}
+
+###### bytes \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_bytes\}
+
+###### logprob \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_logprob\}
+
+###### token \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_token\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### top_logprobs \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs\}
+
+##### ResponsesOutputTextLogprobTopLogprob \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_additionalproperties\}
+
+###### bytes \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_bytes\}
+
+###### logprob \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_logprob\}
+
+###### token \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_logprobs_responsesoutputtextlogprob_top_logprobs_responsesoutputtextlogprobtoplogprob_token\}
+
+###### text \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_text\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputtext_type\}
+
+##### ResponsesOutputRefusal \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputrefusal\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputrefusal_additionalproperties\}
+
+###### refusal \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputrefusal_refusal\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_content_responsesoutputrefusal_type\}
+
+###### id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_id\}
+
+###### phase \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_phase\}
+
+###### role \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_role\}
+
+###### status \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_status\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesoutputmessage_type\}
+
+##### ResponsesFunctionToolCall \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_additionalproperties\}
+
+###### arguments \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_arguments\}
+
+###### async \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_async\}
+
+###### call_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_call_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### caller \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_caller\}
+
+##### ResponsesCallerDirect \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_caller_responsescallerdirect\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_caller_responsescallerdirect_additionalproperties\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_caller_responsescallerdirect_type\}
+
+##### ResponsesCallerProgram \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_caller_responsescallerprogram\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_caller_responsescallerprogram_additionalproperties\}
+
+###### caller_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_caller_responsescallerprogram_caller_id\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_caller_responsescallerprogram_type\}
+
+###### id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_id\}
+
+###### name \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_name\}
+
+###### namespace \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_namespace\}
+
+###### status \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_status\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctiontoolcall_type\}
+
+##### ResponsesFunctionCallOutput \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_additionalproperties\}
+
+###### call_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_call_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### caller \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_caller\}
+
+##### ResponsesFunctionCallOutputCallerDirect \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerdirect\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerdirect_additionalproperties\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerdirect_type\}
+
+##### ResponsesFunctionCallOutputCallerProgram \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerprogram\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerprogram_additionalproperties\}
+
+###### caller_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerprogram_caller_id\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_caller_responsesfunctioncalloutputcallerprogram_type\}
+
+###### id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_id\}
+
+###### name \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_name\}
+
+###### namespace \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_namespace\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### output \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output\}
+
+##### ResponsesInputTextContent \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### text \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_text\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputtextcontent_type\}
+
+##### ResponsesInputImageContent \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_additionalproperties\}
+
+###### detail \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_detail\}
+
+###### file_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_file_id\}
+
+###### image_url \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_image_url\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputimagecontent_type\}
+
+##### ResponsesInputFileContent \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_additionalproperties\}
+
+###### detail \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_detail\}
+
+###### file_data \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_file_data\}
+
+###### file_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_file_id\}
+
+###### file_url \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_file_url\}
+
+###### filename \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_filename\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prompt_cache_breakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_prompt_cache_breakpoint\}
+
+##### ResponsesPromptCacheBreakpoint \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_additionalproperties\}
+
+###### mode \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_mode\}
+
+###### ttl \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_prompt_cache_breakpoint_responsespromptcachebreakpoint_ttl\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_output_responsesinputfilecontent_type\}
+
+###### status \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_status\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesfunctioncalloutput_type\}
+
+##### ResponsesReasoningItem \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_additionalproperties\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_content\}
+
+##### ResponsesContent \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_content_responsescontent\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_content_responsescontent_additionalproperties\}
+
+###### text \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_content_responsescontent_text\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_content_responsescontent_type\}
+
+###### encrypted_content \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_encrypted_content\}
+
+###### id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_id\}
+
+###### status \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_status\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### summary \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_summary\}
+
+##### ResponsesSummary \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_summary_responsessummary\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_summary_responsessummary_additionalproperties\}
+
+###### text \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_summary_responsessummary_text\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_summary_responsessummary_type\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_input_responsesreasoningitem_type\}
+
+###### instructions \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_instructions\}
+
+###### model \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_model\}
+
+###### parallel_tool_calls \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_parallel_tool_calls\}
 
 _Default Value:_ `true`
 
-Whether the model can return multiple function calls in one response.
+###### previous_response_id \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_previous_response_id\}
 
-##### previous\_response\_id
+###### prompt \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_prompt\}
 
-any|null
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
 
-Must be omitted or `null`. This API is stateless; include prior output items in `input`.
+###### reasoning \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_reasoning\}
 
-##### prompt
+##### ResponsesSupportedReasoning \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_reasoning_responsessupportedreasoning\}
 
-any|null
+###### effort \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_reasoning_responsessupportedreasoning_effort\}
 
-Must be omitted or `null`. Send your prompt in `input` and `instructions`.
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
 
-##### reasoning
+###### text \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text\}
 
-[ResponsesSupportedReasoning](https://docs.mistral.ai/api/endpoint/responses#operation-count_input_tokens_v1_responses_input_tokens_post_request_reasoning_responsessupportedreasoning)
-|null
+##### ResponsesTextConfig \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig\}
 
-The reasoning effort to use. Choose an effort supported by the model; see [Reasoning](https://docs.mistral.ai/studio/conversations/reasoning)
-.
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_additionalproperties\}
 
-##### text
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-[ResponsesTextConfig](https://docs.mistral.ai/api/endpoint/responses#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig)
-|null
+###### format \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format\}
 
-Configure text output with `format`: plain text, JSON mode, or a JSON Schema.
+##### ResponsesFormatText \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformattext\}
 
-##### tool\_choice
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformattext_additionalproperties\}
 
-"none"|"auto"|"required"|[ResponsesToolChoiceFunction](https://docs.mistral.ai/api/endpoint/responses#operation-count_input_tokens_v1_responses_input_tokens_post_request_tool_choice_responsestoolchoicefunction)
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformattext_type\}
 
-Controls function calling: `"auto"` lets the model decide, `"none"` disables calls, and `"required"` requires a function call. You can also select a function by name.
+##### ResponsesFormatTextJSONSchemaConfig \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig\}
 
-##### tools
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig_additionalproperties\}
 
-array<[ResponsesFunctionTool](https://docs.mistral.ai/api/endpoint/responses#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesfunctiontool)
-|[ResponsesNamespaceTool](https://docs.mistral.ai/api/endpoint/responses#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesnamespacetool)
-\>
+###### description \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig_description\}
 
-Function definitions that the model can call, optionally grouped into namespaces. Your application executes each function and sends its result in a later request.
+###### name \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig_name\}
 
-##### truncation
+###### schema \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig_schema\}
 
-string
+###### strict \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig_strict\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformattextjsonschemaconfig_type\}
+
+##### ResponsesFormatJSONObject \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformatjsonobject\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformatjsonobject_additionalproperties\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_format_responsesformatjsonobject_type\}
+
+###### verbosity \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_text_responsestextconfig_verbosity\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tool_choice \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tool_choice\}
+
+##### ResponsesToolChoiceFunction \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tool_choice_responsestoolchoicefunction\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tool_choice_responsestoolchoicefunction_additionalproperties\}
+
+###### name \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tool_choice_responsestoolchoicefunction_name\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tool_choice_responsestoolchoicefunction_type\}
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tools \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools\}
+
+##### ResponsesFunctionTool \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesfunctiontool\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesfunctiontool_additionalproperties\}
+
+###### allowed_callers \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesfunctiontool_allowed_callers\}
+
+###### async \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesfunctiontool_async\}
+
+###### defer_loading \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesfunctiontool_defer_loading\}
+
+###### description \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesfunctiontool_description\}
+
+###### name \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesfunctiontool_name\}
+
+###### output_schema \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesfunctiontool_output_schema\}
+
+###### parameters \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesfunctiontool_parameters\}
+
+###### strict \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesfunctiontool_strict\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesfunctiontool_type\}
+
+##### ResponsesNamespaceTool \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesnamespacetool\}
+
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesnamespacetool_additionalproperties\}
+
+###### description \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesnamespacetool_description\}
+
+###### name \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesnamespacetool_name\}
+
+###### type \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_tools_responsesnamespacetool_type\}
+
+###### truncation \{#operation-count_input_tokens_v1_responses_input_tokens_post_request_truncation\}
 
 _Default Value:_ `"disabled"`
 
-Must be `"disabled"`. Keep the input within the model's context window.
+#### Responses Examples \{#operation-count_input_tokens_v1_responses_input_tokens_post_responses-examples\}
+
+200
+
+```json
+{
+  "input_tokens": 87,
+  "object": "ipsum eiusmod"
+}
+```
+
+#### Responses \{#operation-count_input_tokens_v1_responses_input_tokens_post_responses\}
 
 200
 
 Successful Response
 
-##### AdditionalProperties
+###### AdditionalProperties \{#operation-count_input_tokens_v1_responses_input_tokens_post_responses_200_application-json_additionalproperties\}
 
-map<any\>
+###### input_tokens \{#operation-count_input_tokens_v1_responses_input_tokens_post_responses_200_application-json_input_tokens\}
 
-##### input\_tokens
-
-\*integer
-
-The number of input tokens, including conversation history, instructions, and tool definitions.
-
-##### object
-
-\*string
-
-cURL
-
-Python
-
-TypeScript
-
-    curl https://api.mistral.ai/v1/responses/input_tokens \
-      -H "Content-Type: application/json" \
-      -H "Authorization: Bearer $MISTRAL_API_KEY" \
-      -d '{
-      "model": "mistral-large-4",
-      "input": "Write a one-sentence greeting."
-    }'
-
-    curl https://api.mistral.ai/v1/responses/input_tokens \
-      -H "Content-Type: application/json" \
-      -H "Authorization: Bearer $MISTRAL_API_KEY" \
-      -d '{
-      "model": "mistral-large-4",
-      "input": "Write a one-sentence greeting."
-    }'
-
-V2
-
-    import os
-    from mistralai.client import Mistral
-
-    with Mistral(api_key=os.environ["MISTRAL_API_KEY"]) as client:
-        response = client.responses.count_input_tokens(
-            model="mistral-large-4",
-            input="Write a one-sentence greeting.",
-        )
-
-        print(response.input_tokens)
-
-    import os
-    from mistralai.client import Mistral
-
-    with Mistral(api_key=os.environ["MISTRAL_API_KEY"]) as client:
-        response = client.responses.count_input_tokens(
-            model="mistral-large-4",
-            input="Write a one-sentence greeting.",
-        )
-
-        print(response.input_tokens)
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
-
-    const response = await client.responses.countInputTokens({
-      model: "mistral-large-4",
-      input: "Write a one-sentence greeting.",
-    });
-
-    console.log(response.inputTokens);
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
-
-    const response = await client.responses.countInputTokens({
-      model: "mistral-large-4",
-      input: "Write a one-sentence greeting.",
-    });
-
-    console.log(response.inputTokens);
-
-200
-
-    {
-      "object": "response.input_tokens",
-      "input_tokens": 12
-    }
-
-    {
-      "object": "response.input_tokens",
-      "input_tokens": 12
-    }
+###### object \{#operation-count_input_tokens_v1_responses_input_tokens_post_responses_200_application-json_object\}

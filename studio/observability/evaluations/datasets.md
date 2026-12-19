@@ -1,8 +1,12 @@
 # Datasets
 
-A dataset is the set of test cases that drives an offline evaluation. In the [Evaluation SDK](/studio/observability/evaluations#installation), a dataset is either a **list of Python dicts**, where each dict is an input record and you define the keys to match what your task function expects, or a [Studio dataset](#studio-datasets) that the SDK fetches for you.
+Source: /studio/observability/evaluations/datasets
 
-## Record structure
+> Build the test cases that drive an offline evaluation, from Python dicts or Studio datasets.
+
+A dataset is the set of test cases that drives an offline evaluation. In the [Evaluation SDK](/studio/observability/evaluations#installation), a dataset is either a **list of Python dicts**, where each dict is an input record and you define the keys to match what your task function expects, or a [Studio dataset](#use-a-studio-dataset) that the SDK fetches for you.
+
+### Record structure
 
 Each record is a plain dict. The keys are up to you:
 
@@ -26,11 +30,11 @@ def scorer(ctx: ScorerContext) -> int:
     return 1 if ctx.input_record["groundtruth"].lower() == str(ctx.output).lower() else 0
 ```
 
-## Use a Studio dataset
+### Use a Studio dataset
 
-:::note
-Studio datasets are in public preview. Behavior and limits can change during the preview.
-:::
+> **Note:**
+>
+> Studio datasets are in public preview. Behavior and limits can change during the preview.
 
 If you curate records in Studio, pass the dataset to `evaluation.run()` with `Dataset`, by slug or by ID. The SDK fetches every record before the run starts:
 
@@ -67,13 +71,37 @@ When importing those records from JSONL, wrap each payload in the Studio Dataset
 
 Record properties and source information aren't added to the input record. On runs saved to Studio, the run keeps the dataset ID, and each input record keeps the ID of the Studio record it came from.
 
-:::info
-**Studio datasets aren't snapshots.** Each run reads the records that exist when it starts. A dataset with more than 10,000 records fails before the run starts. Later edits to the dataset affect future runs only. If records are added or removed while the SDK fetches them, the run fails before it starts instead of running on an inconsistent set.
-:::
+> **Info:**
+>
+> **Studio datasets aren't snapshots.** Each run reads the records that exist when it starts. A dataset with more than 10,000 records fails before the run starts. Later edits to the dataset affect future runs only. If records are added or removed while the SDK fetches them, the run fails before it starts instead of running on an inconsistent set.
 
 `Dataset` is accepted by `evaluation.run()` and, from SDK 0.9.0, by `evaluation.optimize()` (see [Optimization](/studio/observability/evaluations/optimization#a-first-optimization)). [Retry failed records](/studio/observability/evaluations/advanced-guides/retry-failed-records) takes a list of records.
 
-### Transform records before the run
+#### Add records to a Studio dataset
+
+To grow a Studio dataset from code, for example with the cases a pipeline collected, call `add_dataset_records()`. Select the dataset with `Dataset(id=...)` or `Dataset(slug=...)`. Each record is the record's payload: the dict a run reads as its input record.
+
+```python
+from mistralai.evaluations import Dataset
+
+ids = await client.evaluation.add_dataset_records(
+    dataset=Dataset(slug="customer-support-golden-set"),
+    records=[
+        {"input": "How do I reset my password?", "expected": "Settings > Security"},
+        {"input": "Can I get a refund after 30 days?", "expected": "No"},
+    ],
+)
+```
+
+It returns the IDs of the new records, in order. The SDK sends the records in batches of up to 100 records and 9 MB, and each batch is added whole or not at all. The SDK gives every record an ID, so a batch it retries after a lost response isn't added twice. When a call fails, the batches sent before the failure stay in the dataset.
+
+A run reads at most 10,000 records: to evaluate a larger dataset, run on slices of it (see [Run on part of a dataset](/studio/observability/evaluations/api-reference#run-on-part-of-a-dataset)). See [Limits](/studio/observability/evaluations/limits#datasets).
+
+> **Info:**
+>
+> `add_dataset_records()` requires SDK **0.11.0+**. From a workflow, use the [plugin's `evaluation.add_dataset_records()`](/studio/observability/evaluations/workflows-plugin/api-reference#evaluation-add_dataset_records).
+
+#### Transform records before the run
 
 When your Studio records don't match the shape your task expects, or when you need a list of records, for example to optimize, fetch and transform them yourself.
 
@@ -194,7 +222,7 @@ asyncio.run(main())
 
 Validate the fields you need from `record.payload`, then return the exact dict shape your task and scorers expect.
 
-## Type safety with TypedDict
+### Type safety with TypedDict
 
 Use `TypedDict` to make record schemas explicit and get IDE autocompletion:
 
@@ -211,7 +239,7 @@ dataset: list[LanguageRecord] = [
 ]
 ```
 
-## What to include in records
+### What to include in records
 
 Records can contain anything your task or scorer needs:
 
@@ -241,27 +269,27 @@ def accuracy_scorer(ctx: ScorerContext) -> int:
     return 1 if ctx.input_record["expected"].lower() in str(ctx.output).lower() else 0
 ```
 
-## Best practices
+### Best practices
 
-### Keep datasets focused
+#### Keep datasets focused
 
 A dataset built around a single task or capability produces clearer signals than a broad, mixed-topic collection. Maintain separate datasets for distinct evaluation goals (for example, `language_detection`, `qa_factual`, `code_generation`).
 
-### Curate for representativeness
+#### Curate for representativeness
 
 - Include edge cases and failure modes, not easy examples alone.
 - Balance your dataset: if 90% of records are easy cases, the evaluation won't reveal real problems.
 - Remove records where even a human couldn't reliably score the response (ambiguous inputs add noise).
 
-### Version your datasets
+#### Version your datasets
 
 Freeze your dataset between runs if you want to track performance over time. Even small changes to records can make runs incomparable. Studio datasets are mutable: each run reads their current records. Use meaningful names like `qa_baseline_2025_06` rather than `test_data`.
 
-### Ground truth quality matters
+#### Ground truth quality matters
 
-Inaccurate or ambiguous ground truth produces noisy scores. If you use an LLM judge (see [Evaluators](/studio/observability/evaluations/evaluators#llm-as-judge)), include a `grading_guidance` field to give the judge explicit scoring instructions per record.
+Inaccurate or ambiguous ground truth produces noisy scores. If you use an LLM judge (see [Evaluators](/studio/observability/evaluations/evaluators#llm-as-judge-scorers)), include a `grading_guidance` field to give the judge explicit scoring instructions per record.
 
-## Organizing in Studio
+### Organizing in Studio
 
 The Evaluation SDK organizes results using **Projects**, **Evaluations**, and **Runs** in Studio, not by the dataset itself. Pass your dataset to `evaluation.run()`:
 
@@ -281,25 +309,8 @@ Tags and metadata on the run help you trace back which dataset version was used:
 
 ```python
 run = await client.evaluation.run(
-    ...
+    # ...
     tags=["dataset:qa_baseline_2025_06", "model:mistral-small"],
     metadata={"dataset_version": "2025-06", "record_count": len(dataset)},
 )
 ```
-
-## FAQ
-
-<Faq>
-  <FaqItem question="How large can my dataset be?">
-  A run accepts up to 10,000 records. In practice, keep datasets small enough to run during iteration. Pass a slice of your records (for example `dataset[:20]`) with `local=True` to test on a subset before a full run: `local=True` skips the upload but still runs every record you pass. See [Limits](/studio/observability/evaluations/limits) for the size limits on each record.
-  </FaqItem>
-  <FaqItem question="Can I pass a Studio Dataset ID directly to evaluation.run()?">
-  Yes. Pass `dataset=Dataset(id=...)` or `dataset=Dataset(slug=...)`. See [Use a Studio dataset](#studio-datasets).
-  </FaqItem>
-  <FaqItem question="Can I load records from a file?">
-  Yes. Load any file format (JSONL, CSV, and other formats) into a list of dicts before passing to `evaluation.run()`.
-  </FaqItem>
-  <FaqItem question="My scores are noisy. Is it the dataset or the scorer?">
-  Start with the dataset. Inspect low-scoring records: are the inputs ambiguous? Is the ground truth accurate? Fix the dataset first, then tune the scorer or judge instructions.
-  </FaqItem>
-</Faq>

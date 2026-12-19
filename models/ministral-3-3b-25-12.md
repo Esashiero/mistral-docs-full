@@ -1,18 +1,43 @@
-# Ministral 3 3B
+# Ministral 3 (3B)
 
-Ministral 3 3B is the smallest and most efficient model in the Ministral 3 family, offering robust language and vision capabilities in a compact package. Designed for edge deployment, it delivers high performance across diverse hardware, including local setups.
+Source: /models/ministral-3-3b-25-12
 
-- API names: `ministral-3b-2512`, `ministral-3b-latest`
-- Status: GA
-- Type: Open, Generalist
-- Release date: 2025-12-02
-- Version: 25.12
-- Context length: 256k
-- Input: text, image
-- Output: text
-- Features: structured-outputs, function-calling, document-qna, prefix, chat-completions, batching
-- Speed rating: 4/5
-- Performance rating: 1/5
-- Pricing: Input $0.1 /M Tokens; Output $0.1 /M Tokens
-- Licenses: Apache 2.0
-- Open weights: [Instruct Weights](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512), 3B parameters, Apache 2.0; [Reasoning Weights](https://huggingface.co/mistralai/Ministral-3-3B-Reasoning-2512), 3B parameters, Apache 2.0; [Base Weights](https://huggingface.co/mistralai/Ministral-3-3B-Base-2512), 3B parameters, Apache 2.0
+> Best-in-class frontier AI to the edge.
+
+## Overview
+
+- **Version:** `v25.12`
+- **Status:** GA
+- **License:** Open
+- **API model IDs:** `ministral-3b-2512`, `ministral-3b-latest`
+- **Aliases:** `ministral-3-3b-25-12`, `ministral-3b-2512`, `ministral-3b-latest`
+- **Released:** 2025-12-02
+- **Context window:** 256K tokens
+- **Input modalities:** Text, Image
+- **Output modalities:** Text
+- **Ratings:** Speed: 4/4, Performance: 1/4
+- **Links:** [Playground](https://console.mistral.ai/build/playground) · [Blog](https://mistral.ai/news/mistral-3) · [Technical Report](https://arxiv.org/abs/2601.08584)
+
+## Pricing
+
+| Type | USD | EUR | Unit |
+| --- | --- | --- | --- |
+| Input | $0.1 | 0.085€ | /M Tokens |
+| Output | $0.1 | 0.085€ | /M Tokens |
+
+## Features
+
+- Structured Outputs
+- Function Calling
+- Document QnA
+- Prefix
+- Chat Completions
+- Batching
+
+## Weights
+
+| Weights | License | Parameters (B) | Active (B) | Min GPU RAM | Context size |
+| --- | --- | --- | --- | --- | --- |
+| [Instruct Weights](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt) | 3 | 3 | bf16: 43 GB, fp8: 22 GB, fp4: 11 GB, fp4 (16k): 5 GB | 256K |
+| [Reasoning Weights](https://huggingface.co/mistralai/Ministral-3-3B-Reasoning-2512) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt) | 3 | 3 | bf16: 43 GB, fp8: 22 GB, fp4: 11 GB, fp4 (16k): 5 GB | 256K |
+| [Base Weights](https://huggingface.co/mistralai/Ministral-3-3B-Base-2512) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt) | 3 | 3 | bf16: 43 GB, fp8: 22 GB, fp4: 11 GB, fp4 (16k): 5 GB | 256K |

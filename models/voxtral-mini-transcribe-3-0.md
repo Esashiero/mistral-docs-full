@@ -1,16 +1,30 @@
 # Voxtral Mini Transcribe 3
 
-Voxtral Mini Transcribe 3 achieves strong transcription and diarization performance at a competitive price point. It ranks 3rd on the FLEURS multilingual transcription and English diarization benchmarks, surpassing state-of-the-art models such as Gemini 3.5 Transcribe, while being small enough to be deployed in resource-constrained environments.
+Source: /models/voxtral-mini-transcribe-3-0
 
-- API names: `voxtral-mini-transcribe-3-0`, `voxtral-mini-transcribe-3`, `voxtral-mini-transcribe-latest`
-- Status: Public Preview
-- Type: Premier, Specialist
-- Release date: 2026-10-20
-- Version: 3.0
-- Context length: 32k
-- Input: audio
-- Output: text
-- Features: timestamps, transcriptions
-- Speed rating: 4/5
-- Performance rating: 4/5
-- Pricing: Input $0.0035 /Min
+> Efficient, low-latency speech transcription model. Supports multilingual transcription, diarization and context biasing in over 50 languages.
+
+## Overview
+
+- **Version:** `v3.0`
+- **Status:** Public Preview
+- **License:** Premier
+- **API model IDs:** `voxtral-mini-transcribe-3-0`, `voxtral-mini-transcribe-3`, `voxtral-mini-transcribe-latest`
+- **Aliases:** `voxtral-mini-transcribe-3-0`, `voxtral-mini-transcribe-latest`
+- **Released:** 2026-10-20
+- **Context window:** 32K tokens
+- **Input modalities:** Audio
+- **Output modalities:** Text
+- **Ratings:** Speed: 4/4, Performance: 4/4
+- **Links:** [Playground](https://console.mistral.ai/build/audio/speech-to-text)
+
+## Pricing
+
+| Type | USD | EUR | Unit |
+| --- | --- | --- | --- |
+| Input | $0.0035 | 0.003€ | /Min |
+
+## Features
+
+- Timestamps
+- Transcriptions

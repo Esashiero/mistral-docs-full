@@ -1,8 +1,12 @@
 # Skills
 
+Source: /vibe/code/cli/skills
+
+> Write SKILL.md files to add reusable workflows and custom slash commands to Vibe Code, and choose where skills load from.
+
 Skills are **reusable instruction sets** that extend Vibe Code with new workflows and custom slash commands. Vibe follows the [Agent Skills specification](https://agentskills.io/specification), so skills you write here are portable to other agents that adopt the same spec.
 
-## Skill format
+### Skill format
 
 A skill is a **directory containing a `SKILL.md` file**. The file starts with YAML frontmatter and continues with the skill instructions in Markdown.
 
@@ -31,7 +35,7 @@ Common frontmatter fields:
 - **`disable-model-invocation`**: set to `true` to stop the agent from loading the skill on its own. You can still run it with `/skill-name`.
 - **`allowed-tools`**: lists the tools the skill expects to use. Vibe reads this field but doesn't enforce it: a skill can call any tool the active agent allows.
 
-## Skill locations
+### Skill locations
 
 The CLI discovers skills from several locations, in order:
 
@@ -41,7 +45,7 @@ The CLI discovers skills from several locations, in order:
 
 A running session picks up skills you add or edit in these locations. If a change doesn't show up, run `/reload`.
 
-## Enable, disable, or filter skills
+### Enable, disable, or filter skills
 
 Use patterns to control which skills load:
 
@@ -52,14 +56,19 @@ disabled_skills = ["experimental-*"]
 
 Skill filters support **exact names**, **glob patterns**, and **regex** with the `re:` prefix, just like tool filters. If `enabled_skills` is non-empty, it acts as an allow-list; otherwise every discovered skill is available minus those matched by `disabled_skills`.
 
-To turn skills on or off without editing the file, run `/skills`. It lists your installed skills with their scope and source, and shows the content of the highlighted skill.
+To manage skills without editing files, run `/skills`. It lists your installed skills by name with their scope and source, and shows the description of the highlighted skill. Skills that failed to load appear under **Failed to load**, with their file and the reason.
 
 - Press `/` to search.
+- Press `Enter` to open the skill's page: its status, source, scope, file, and `SKILL.md` content.
 - Press `Space` to turn the highlighted skill on or off. Vibe updates `disabled_skills` for you.
+- Press `e` to open a local skill's `SKILL.md` in your editor, or `x` to delete its folder after a confirmation.
+- Press `n` to start a new skill with the `vibe:skill-creator` skill.
+
+`/skills` also opens while the agent works. A change you make then applies when the turn ends.
 
 You can't toggle plugin skills, skills that a pattern in `disabled_skills` matches, or any skill while `enabled_skills` is set.
 
-## Custom slash commands
+### Custom slash commands
 
 Skills are the recommended way to add your own slash commands. `user-invocable` defaults to `true`, so the skill name becomes available with `/skill-name` autocompletion in the CLI prompt, and in the [VS Code extension](/vibe/code/vs-code-extension/commands-slash-commands#slash-commands) slash picker too.
 
@@ -67,11 +76,11 @@ In the `/` menu, each skill's description starts with its scope: `project`, `use
 
 Type `/skill-name` followed by your request, for example `/code-review focus on error handling`. Vibe adds the skill's instructions to your message.
 
-## Plugins
+### Plugins
 
 [Plugins](/vibe/code/cli/plugins) are packages that bundle skills with other extensions, such as MCP servers, hooks, and subagents. Vibe loads them from `~/.vibe/plugins/` and, in trusted folders, from `./.vibe/plugins/`. Vibe prefixes plugin skills with the plugin name, for example `/vibe:skill-creator`. Run `/plugins` to list the plugins in your session, and `/reload-plugins` to pick up changes.
 
-## Stay in control
+### Stay in control
 
 - **Review a skill before enabling it** if it can call write-capable tools.
 - To limit what a skill can do, **restrict the agent's tools and permissions**. `allowed-tools` doesn't restrict anything.

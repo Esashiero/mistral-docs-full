@@ -1,12 +1,16 @@
 # Priority Tier
 
+Source: /inference/priority-tier
+
+> Send completion requests with Priority Tier for priority queueing, check which tier served a request, and review access, quotas and billing.
+
 Priority Tier gives eligible API requests priority queueing for workloads that need more predictable access to shared infrastructure. This page is for enterprise administrators who plan API capacity and developers who add Priority Tier routing to completion requests.
 
-:::info
-Priority Tier requires account setup with Mistral. Contact your account executive or Mistral contact to configure model-specific Priority Tier rate limits for your organization.
-:::
+> **Info:**
+>
+> Priority Tier requires account setup with Mistral. Contact your account executive or Mistral contact to configure model-specific Priority Tier rate limits for your organization.
 
-## How Priority Tier works
+### How Priority Tier works
 
 Priority Tier routes eligible API requests through a priority queue before Standard Tier traffic during periods of high load. It is intended for real-time and business-critical workloads that need predictable access to hosted Mistral models.
 
@@ -19,7 +23,7 @@ Priority Tier availability depends on all of the following:
 
 If a request is not eligible for Priority Tier, it can still run as Standard Tier traffic depending on the `service_tier` value you send.
 
-## Compare service tiers
+### Compare service tiers
 
 | Feature | Batch | Standard Tier | Priority Tier |
 |---|---|---|---|
@@ -31,7 +35,7 @@ If a request is not eligible for Priority Tier, it can still run as Standard Tie
 | Availability | Global | Global or regional, depending on endpoint and model | Global or regional, depending on account setup, model, and capacity |
 | Reliability | High | High to medium | High |
 
-## Request Priority Tier
+### Request Priority Tier
 
 Set the `service_tier` request parameter on supported completion requests.
 
@@ -42,14 +46,13 @@ Set the `service_tier` request parameter on supported completion requests.
 
 If you omit `service_tier`, the request defaults to `standard_only`.
 
-:::tip
-Set `service_tier` to `auto` only for requests that should use Priority Tier when it is available. Leave it unset or use `standard_only` for standard traffic.
-:::
+> **Tip:**
+>
+> Set `service_tier` to `auto` only for requests that should use Priority Tier when it is available. Leave it unset or use `standard_only` for standard traffic.
 
-### Send a Priority Tier request
+#### Send a Priority Tier request
 
-<Tabs groupId="code">
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/chat/completions \
@@ -64,8 +67,7 @@ curl https://api.mistral.ai/v1/chat/completions \
   }'
 ```
 
-  </TabItem>
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 import os
@@ -88,8 +90,7 @@ print(response.choices[0].message.content)
 print(response.usage.service_tier)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -112,10 +113,7 @@ console.log(response.usage?.serviceTier);
 
 The REST API uses `service_tier`. SDK field names may differ by language and version. If your SDK does not accept the field shown here, update to the latest SDK or send the REST request directly.
 
-  </TabItem>
-</Tabs>
-
-## Check which tier served a request
+### Check which tier served a request
 
 The response usage object includes the service tier that processed the request. Use this field to confirm Priority Tier usage, detect fallback to Standard Tier, and monitor unexpected downgrades.
 
@@ -140,7 +138,7 @@ Example response excerpt:
 }
 ```
 
-## Before you start
+### Before you start
 
 Before you send Priority Tier traffic, make sure you have:
 
@@ -150,7 +148,7 @@ Before you send Priority Tier traffic, make sure you have:
 - A supported SDK version if you use Python or TypeScript.
 - Confirmation that your target model is eligible for Priority Tier.
 
-## Get access to Priority Tier
+### Get access to Priority Tier
 
 1. Contact your account executive or Mistral contact.
 2. Share your target models and expected traffic profile.
@@ -158,17 +156,17 @@ Before you send Priority Tier traffic, make sure you have:
 4. Update eligible requests to set `service_tier` to `auto`.
 5. Check the served tier in the response usage object.
 
-:::note
-If you need more Priority Tier capacity, coordinate with Mistral ahead of time. Capacity increases may require advance notice.
-:::
+> **Note:**
+>
+> If you need more Priority Tier capacity, coordinate with Mistral ahead of time. Capacity increases may require advance notice.
 
-## Quotas and limits
+### Quotas and limits
 
 Priority Tier limits are custom and model-specific. Your configured limits can include requests per minute, tokens per minute, or other limits agreed with Mistral.
 
 When a request with `service_tier` set to `auto` exceeds your configured Priority Tier limits, the request falls back to Standard Tier instead of failing only because Priority Tier capacity is exhausted.
 
-## Billing and pricing
+### Billing and pricing
 
 Priority Tier is billed as a premium multiplier on top of Standard Tier list pricing. The multiplier is 1.75x standard list pricing, which is a 75% premium on input, output, and cached tokens.
 
@@ -176,37 +174,4 @@ Priority requests retain full eligibility for prompt caching discounts, up to 90
 
 Requests served as Priority Tier traffic are billed according to your Priority Tier terms. Requests that fall back to Standard Tier are handled as Standard Tier traffic.
 
-## FAQ
-
-<Faq>
-  <FaqItem question="What happens if I omit service_tier?">
-    The request uses `standard_only`. It is served as Standard Tier traffic and does not consume Priority Tier limits.
-  </FaqItem>
-
-  <FaqItem question="What happens when I set service_tier to auto?">
-    We attempt to serve the request with Priority Tier. If Priority Tier is not available for that request, we serve it as Standard Tier traffic.
-  </FaqItem>
-
-  <FaqItem question="Why did my request return service_tier: standard?">
-    The request was served as Standard Tier traffic. Common causes include exceeded Priority Tier limits, a model that is not eligible for Priority Tier, missing entitlement, expired access, or unavailable Priority Tier capacity.
-  </FaqItem>
-
-  <FaqItem question="Can I use Priority Tier on every model?">
-    No. Priority Tier availability is model-specific and depends on your account configuration and available capacity.
-  </FaqItem>
-
-  <FaqItem question="Does Priority Tier work with regional inference?">
-    Priority Tier can be configured for global or regional API traffic, depending on your agreement, target model, and available capacity. See [Regional Inference](/inference/regional-inference) for regional endpoint details.
-  </FaqItem>
-
-  <FaqItem question="How do I increase my Priority Tier limits?">
-    Contact your account executive or Mistral contact. Capacity increases may require advance notice.
-  </FaqItem>
-</Faq>
-
-## Related resources
-
-- [Regional Inference](/inference/regional-inference)
-- [Batch Processing](/inference/batch-processing)
-- [SDKs](/resources/sdks)
-- [API reference](/api)
+### Related resources

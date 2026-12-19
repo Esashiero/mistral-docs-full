@@ -1,10 +1,14 @@
 # Browser (TypeScript) guide
 
+Source: /studio/audio/voice-agents/browser
+
+> Run voice agents in the browser with a server-assisted session.
+
 This guide runs a voice agent in a web page with the TypeScript SDK. The difference with the local path is security: your API key must never reach the browser, so your server creates the session, and the page connects with the credentials the server returns. The browser records and plays audio itself with `getUserMedia()`, so there's no audio tool to install.
 
-## How the browser flow works
+### How the browser flow works
 
-```text
+```txt
 Browser  --(1) ask for a session-->  Your server  --(2) create session, with the API key-->  Mistral
 Browser  <--(3) session credentials--  Your server
 Browser  <=====(4) audio, in real time=====>  Mistral
@@ -15,13 +19,13 @@ Browser  <=====(4) audio, in real time=====>  Mistral
 3. Your server returns the session ID and connection credentials to the page.
 4. The page connects with them and streams audio directly. When the conversation ends, the page asks your server to close the session.
 
-## Prerequisites
+### Prerequisites
 
 - The browser SDK is TypeScript only.
 - A server, or serverless route, that holds your API key and creates sessions.
 - A secure context for the page, HTTPS or `localhost`, so the browser can access the microphone.
 
-## Create the session on your server
+### Create the session on your server
 
 `Mistral` exposes the session endpoints through `client.audio.sessions`. This Next.js route handler creates a session with the options sent by the page, returns what the page needs to connect, and closes the session on request:
 
@@ -54,7 +58,7 @@ export async function DELETE(request: Request) {
 }
 ```
 
-## Connect, talk, and close
+### Connect, talk, and close
 
 In the page, `initSession()` connects to the session. You give it two callbacks that call your server: one to create the session, one to close it. Then subscribe to the events you need, here the transcript:
 
@@ -92,11 +96,11 @@ await session.close(); // disconnect the media plane, then delete server-side
 
 `close()` stops the microphone track, leaves the real-time room, then calls your `deleteSession` callback so your server closes the session. The browser never holds the API key.
 
-:::warning
-Keeping the API key on your server isn't enough on its own: the route that creates sessions is public to anyone who can reach your page. Protect it with your app's own authentication, and don't rely on a browser tool handler to authorize anything.
-:::
+> **Warning:**
+>
+> Keeping the API key on your server isn't enough on its own: the route that creates sessions is public to anyone who can reach your page. Protect it with your app's own authentication, and don't rely on a browser tool handler to authorize anything.
 
-## Client-side tools
+### Client-side tools
 
 In the browser, you define client-side tools in the page with `functionTool`. `initSession()` passes their declarations to your `createSession` callback, so your server can forward them in the session request. The handler runs in the browser: your server only relays the declaration, and the API key stays on the server.
 
@@ -131,9 +135,9 @@ const session = await initSession({
 });
 ```
 
-Your server route passes `tools` straight to `client.audio.sessions.create()`, as in the [server example](#server).
+Your server route passes `tools` straight to `client.audio.sessions.create()`, as in the [server example](#create-the-session-on-your-server).
 
-## Audio tracks
+### Audio tracks
 
 The microphone and the agent's voice are available as standard `MediaStreamTrack` objects, for visualization, recording, or custom processing:
 
@@ -154,10 +158,4 @@ session.on("audio_track", (event: AudioTrackEvent) => {
 });
 ```
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/voice-agents/sessions" title="Manage agent sessions" />
-  <LinkCard href="/studio/audio/voice-agents/tools" title="Tools" />
-  <LinkCard href="/studio/audio/voice-agents/quickstarts/build-a-voice-agent" title="Build a voice agent (local path)" />
-</UsefullLinkContainer>
+### Going further

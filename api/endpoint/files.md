@@ -1,993 +1,816 @@
-# Files Endpoints
+# Files
+
+Source: /api/endpoint/files
+
+> Files API
+
+## Files Endpoints
 
 Files API
 
-### Examples
-
-Real world code examples
+### <b>GET</b> /v1/files \{#operation-files_api_routes_list_files\}
 
 _List Files_
 
-**GET** /v1/files
-
----
-
 Returns a list of files that belong to the user's organization.
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### page
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-integer
+async function run() {
+  const result = await mistral.files.list({});
 
-##### page\_size
+  console.log(result);
+}
 
-integer
+run();
 
-##### include\_total
+```
 
-boolean
+Python
 
-##### sample\_type
+```python
+from mistralai.client import Mistral
+import os
 
-array<"pretrain"|"instruct"|"batch\_request"|"batch\_result"|"batch\_error"\>|null
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
 
-##### source
+    res = mistral.files.list(page=0, page_size=100, include_total=True)
 
-array<"upload"|"repository"|"mistral"\>|null
+    # Handle response
+    print(res)
 
-##### search
+```
 
-string|null
+cURL
 
-##### purpose
+```curl
+curl https://api.mistral.ai/v1/files \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-"fine-tune"|"batch"|"ocr"|"agentic\_safety"
+#### Parameters \{#operation-files_api_routes_list_files_parameters\}
 
-##### mimetypes
+###### page \{#operation-files_api_routes_list_files_parameters_page\}
 
-array<string\>|null
+###### page_size \{#operation-files_api_routes_list_files_parameters_page_size\}
+
+###### include_total \{#operation-files_api_routes_list_files_parameters_include_total\}
+
+###### sample_type \{#operation-files_api_routes_list_files_parameters_sample_type\}
+
+###### source \{#operation-files_api_routes_list_files_parameters_source\}
+
+###### search \{#operation-files_api_routes_list_files_parameters_search\}
+
+###### purpose \{#operation-files_api_routes_list_files_parameters_purpose\}
+
+###### mimetypes \{#operation-files_api_routes_list_files_parameters_mimetypes\}
+
+#### Responses Examples \{#operation-files_api_routes_list_files_responses-examples\}
+
+200
+
+```json
+{
+  "data": [
+    {
+      "id": "<your_file_id>",
+      "object": "file",
+      "bytes": null,
+      "created_at": 1759491994,
+      "filename": "<your_file_name>",
+      "purpose": "batch",
+      "sample_type": "batch_result",
+      "source": "mistral",
+      "num_lines": 2,
+      "mimetype": "application/jsonl",
+      "signature": null
+    },
+    {
+      "id": "<your_file_id>",
+      "object": "file",
+      "bytes": null,
+      "created_at": 1759491994,
+      "filename": "<your_file_name>",
+      "purpose": "batch",
+      "sample_type": "batch_result",
+      "source": "mistral",
+      "num_lines": 2,
+      "mimetype": "application/jsonl",
+      "signature": null
+    }
+  ],
+  "object": "list",
+  "total": 2
+}
+```
+
+#### Responses \{#operation-files_api_routes_list_files_responses\}
 
 200
 
 OK
 
-##### data
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/files#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema)
-<[FileSchema](https://docs.mistral.ai/api/endpoint/files#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema)
-\>
+###### data \{#operation-files_api_routes_list_files_responses_200_application-json_data\}
 
-##### object
+##### FileSchema \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema\}
 
-\*string
+###### bytes \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_bytes\}
 
-##### total
+The size of the file, in bytes.
 
-integer|null
+_Example:_
 
-#### Playground
+```
+13000
+```
 
-Test the endpoints **live**
+###### created_at \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_created_at\}
 
-TypeScript
+The UNIX timestamp (in seconds) of the event.
 
-Python
+_Example:_
 
-cURL
+```
+1716963433
+```
 
-    import { Mistral } from "@mistralai/mistralai";
+###### expires_at \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_expires_at\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### filename \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_filename\}
 
-    async function run() {
-      const result = await mistral.files.list({});
+The name of the uploaded file.
 
-      console.log(result);
-    }
+_Example:_
 
-    run();
+```
+files_upload.jsonl
+```
 
-    import { Mistral } from "@mistralai/mistralai";
+###### id \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_id\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+The unique identifier of the file.
 
-    async function run() {
-      const result = await mistral.files.list({});
+_Example:_
 
-      console.log(result);
-    }
+```
+497f6eca-6276-4993-bfeb-53cbbbba6f09
+```
 
-    run();
+###### mimetype \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_mimetype\}
 
-V2V1
+###### num_lines \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_num_lines\}
 
-    from mistralai.client import Mistral
-    import os
+###### object \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_object\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+The object type, which is always "file".
 
-        res = mistral.files.list(page=0, page_size=100, include_total=True)
+_Example:_
 
-        # Handle response
-        print(res)
+```
+file
+```
 
-    from mistralai.client import Mistral
-    import os
+###### purpose \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_purpose\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### sample_type \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_sample_type\}
 
-        res = mistral.files.list(page=0, page_size=100, include_total=True)
+###### signature \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_signature\}
 
-        # Handle response
-        print(res)
+###### source \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_source\}
 
-    curl https://api.mistral.ai/v1/files \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### visibility \{#operation-files_api_routes_list_files_responses_200_application-json_data_fileschema_visibility\}
 
-    curl https://api.mistral.ai/v1/files \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### object \{#operation-files_api_routes_list_files_responses_200_application-json_object\}
 
-200
+###### total \{#operation-files_api_routes_list_files_responses_200_application-json_total\}
 
-    {
-      "data": [\
-        {\
-          "id": "497f6eca-6276-4993-bfeb-53cbbbba6f09",\
-          "object": "file",\
-          "bytes": 13000,\
-          "created_at": 1716963433,\
-          "filename": "files_upload.jsonl",\
-          "purpose": "batch",\
-          "sample_type": "batch_result",\
-          "source": "mistral",\
-          "num_lines": 2,\
-          "mimetype": "application/jsonl",\
-          "signature": null\
-        },\
-        {\
-          "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",\
-          "object": "file",\
-          "bytes": 9000,\
-          "created_at": 1716963500,\
-          "filename": "fine_tune.jsonl",\
-          "purpose": "fine-tune",\
-          "sample_type": "pretrain",\
-          "source": "upload",\
-          "num_lines": 10,\
-          "mimetype": "application/jsonl",\
-          "signature": null\
-        }\
-      ],
-      "total": 2
-    }
-
-    {
-      "data": [\
-        {\
-          "id": "497f6eca-6276-4993-bfeb-53cbbbba6f09",\
-          "object": "file",\
-          "bytes": 13000,\
-          "created_at": 1716963433,\
-          "filename": "files_upload.jsonl",\
-          "purpose": "batch",\
-          "sample_type": "batch_result",\
-          "source": "mistral",\
-          "num_lines": 2,\
-          "mimetype": "application/jsonl",\
-          "signature": null\
-        },\
-        {\
-          "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",\
-          "object": "file",\
-          "bytes": 9000,\
-          "created_at": 1716963500,\
-          "filename": "fine_tune.jsonl",\
-          "purpose": "fine-tune",\
-          "sample_type": "pretrain",\
-          "source": "upload",\
-          "num_lines": 10,\
-          "mimetype": "application/jsonl",\
-          "signature": null\
-        }\
-      ],
-      "total": 2
-    }
+### <b>POST</b> /v1/files \{#operation-files_api_routes_upload_file\}
 
 _Upload File_
 
-**POST** /v1/files
-
----
-
 Upload a file that can be used across various endpoints.
 
-The size of individual files can be a maximum of 512 MB. The Fine-tuning API only supports .jsonl files.
+The size of individual files can be a maximum of 512 MB.
 
 Please contact us if you need to increase these storage limits.
 
-### Request Body
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+import { openAsBlob } from "node:fs";
 
-##### expiry
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-integer|null
+async function run() {
+  const result = await mistral.files.upload({
+    file: await openAsBlob("example.file"),
+  });
 
-##### file
+  console.log(result);
+}
 
-\*[File](https://docs.mistral.ai/api/endpoint/files#operation-files_api_routes_upload_file_request_file_file)
+run();
 
-The File object (not file name) to be uploaded. To upload a file and specify a custom file name you should format your request as such:
+```
 
-    file=@path/to/your/file.jsonl;filename=custom_name.jsonl
+Python
 
-    file=@path/to/your/file.jsonl;filename=custom_name.jsonl
+```python
+from mistralai.client import Mistral
+import os
 
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.files.upload(file={
+        "file_name": "example.file",
+        "content": open("example.file", "rb"),
+    }, visibility="workspace")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/files \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "file": {
+    "content": "ipsum eiusmod",
+    "fileName": "consequat do"
+  }
+}'
+```
+
+#### Request Example \{#operation-files_api_routes_upload_file_request-examples\}
+
+```json
+{
+  "purpose": "batch",
+  "file": "example.file"
+}
+```
+
+#### Request Body \{#operation-files_api_routes_upload_file_request\}
+
+###### expiry \{#operation-files_api_routes_upload_file_request_expiry\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### file \{#operation-files_api_routes_upload_file_request_file\}
+
+The File object (not file name) to be uploaded.
+To upload a file and specify a custom file name you should format your request as such:
+```bash
+file=@path/to/your/file.jsonl;filename=custom_name.jsonl
+```
 Otherwise, you can just keep the original file name:
+```bash
+file=@path/to/your/file.jsonl
+```
 
-    file=@path/to/your/file.jsonl
+##### File \{#operation-files_api_routes_upload_file_request_file_file\}
 
-    file=@path/to/your/file.jsonl
+The File object (not file name) to be uploaded.
+To upload a file and specify a custom file name you should format your request as such:
+```bash
+file=@path/to/your/file.jsonl;filename=custom_name.jsonl
+```
+Otherwise, you can just keep the original file name:
+```bash
+file=@path/to/your/file.jsonl
+```
 
-##### purpose
+###### content \{#operation-files_api_routes_upload_file_request_file_file_content\}
 
-"fine-tune"|"batch"|"ocr"|"agentic\_safety"
+###### fileName \{#operation-files_api_routes_upload_file_request_file_file_filename\}
 
-##### visibility
+###### purpose \{#operation-files_api_routes_upload_file_request_purpose\}
 
-"workspace"|"user"
+###### visibility \{#operation-files_api_routes_upload_file_request_visibility\}
 
 _Default Value:_ `"workspace"`
 
+#### Responses Examples \{#operation-files_api_routes_upload_file_responses-examples\}
+
+200
+
+```json
+{
+  "id": "e85980c9-409e-4a46-9304-36588f6292b0",
+  "object": "file",
+  "bytes": null,
+  "created_at": 1759500189,
+  "filename": "example.file.jsonl",
+  "purpose": "batch",
+  "sample_type": "batch_request",
+  "source": "upload",
+  "num_lines": 2,
+  "mimetype": "application/jsonl",
+  "signature": "d4821d2de1917341"
+}
+```
+
+#### Responses \{#operation-files_api_routes_upload_file_responses\}
+
 200
 
 OK
 
-##### bytes
-
-\*integer
+###### bytes \{#operation-files_api_routes_upload_file_responses_200_application-json_bytes\}
 
 The size of the file, in bytes.
 
-##### created\_at
+_Example:_
 
-\*integer
+```
+13000
+```
+
+###### created_at \{#operation-files_api_routes_upload_file_responses_200_application-json_created_at\}
 
 The UNIX timestamp (in seconds) of the event.
 
-##### expires\_at
+_Example:_
 
-integer|null
+```
+1716963433
+```
 
-##### filename
+###### expires_at \{#operation-files_api_routes_upload_file_responses_200_application-json_expires_at\}
 
-\*string
+###### filename \{#operation-files_api_routes_upload_file_responses_200_application-json_filename\}
 
 The name of the uploaded file.
 
-##### id
+_Example:_
 
-\*string
+```
+files_upload.jsonl
+```
+
+###### id \{#operation-files_api_routes_upload_file_responses_200_application-json_id\}
 
 The unique identifier of the file.
 
-##### mimetype
+_Example:_
 
-string|null
+```
+497f6eca-6276-4993-bfeb-53cbbbba6f09
+```
 
-##### num\_lines
+###### mimetype \{#operation-files_api_routes_upload_file_responses_200_application-json_mimetype\}
 
-integer|null
+###### num_lines \{#operation-files_api_routes_upload_file_responses_200_application-json_num_lines\}
 
-##### object
-
-\*string
+###### object \{#operation-files_api_routes_upload_file_responses_200_application-json_object\}
 
 The object type, which is always "file".
 
-##### purpose
+_Example:_
 
-\*"fine-tune"|"batch"|"ocr"|"agentic\_safety"
+```
+file
+```
 
-##### sample\_type
+###### purpose \{#operation-files_api_routes_upload_file_responses_200_application-json_purpose\}
 
-\*"pretrain"|"instruct"|"batch\_request"|"batch\_result"|"batch\_error"
+###### sample_type \{#operation-files_api_routes_upload_file_responses_200_application-json_sample_type\}
 
-##### signature
+###### signature \{#operation-files_api_routes_upload_file_responses_200_application-json_signature\}
 
-string|null
+###### source \{#operation-files_api_routes_upload_file_responses_200_application-json_source\}
 
-##### source
+###### visibility \{#operation-files_api_routes_upload_file_responses_200_application-json_visibility\}
 
-\*"upload"|"repository"|"mistral"
-
-##### visibility
-
-"workspace"|"user"
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-    import { openAsBlob } from "node:fs";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.files.upload({
-        file: await openAsBlob("example.file"),
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-    import { openAsBlob } from "node:fs";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.files.upload({
-        file: await openAsBlob("example.file"),
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.files.upload(file={
-            "file_name": "example.file",
-            "content": open("example.file", "rb"),
-        }, visibility="workspace")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.files.upload(file={
-            "file_name": "example.file",
-            "content": open("example.file", "rb"),
-        }, visibility="workspace")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/files \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "file": {
-        "content": "ipsum eiusmod",
-        "fileName": "consequat do"
-      }
-    }'
-
-    curl https://api.mistral.ai/v1/files \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "file": {
-        "content": "ipsum eiusmod",
-        "fileName": "consequat do"
-      }
-    }'
-
-200
-
-    {
-      "id": "e85980c9-409e-4a46-9304-36588f6292b0",
-      "object": "file",
-      "bytes": null,
-      "created_at": 1759500189,
-      "filename": "example.file.jsonl",
-      "purpose": "fine-tune",
-      "sample_type": "instruct",
-      "source": "upload",
-      "num_lines": 2,
-      "mimetype": "application/jsonl",
-      "signature": "d4821d2de1917341"
-    }
-
-    {
-      "id": "e85980c9-409e-4a46-9304-36588f6292b0",
-      "object": "file",
-      "bytes": null,
-      "created_at": 1759500189,
-      "filename": "example.file.jsonl",
-      "purpose": "fine-tune",
-      "sample_type": "instruct",
-      "source": "upload",
-      "num_lines": 2,
-      "mimetype": "application/jsonl",
-      "signature": "d4821d2de1917341"
-    }
+### <b>GET</b> /v1/files/\{file\_id\} \{#operation-files_api_routes_retrieve_file\}
 
 _Retrieve File_
 
-**GET** /v1/files/{file\_id}
-
----
-
 Returns information about a specific file.
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### file\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.files.retrieve({
+    fileId: "f2a27685-ca4e-4dc2-9f2b-88c422c3e0f6",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.files.retrieve(file_id="f2a27685-ca4e-4dc2-9f2b-88c422c3e0f6")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/files/{file_id} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-files_api_routes_retrieve_file_parameters\}
+
+###### file_id \{#operation-files_api_routes_retrieve_file_parameters_file_id\}
+
+#### Responses Examples \{#operation-files_api_routes_retrieve_file_responses-examples\}
+
+200
+
+```json
+{
+  "id": "e85980c9-409e-4a46-9304-36588f6292b0",
+  "object": "file",
+  "bytes": null,
+  "created_at": 1759500189,
+  "filename": "example.file.jsonl",
+  "purpose": "fine-tune",
+  "sample_type": "instruct",
+  "source": "upload",
+  "deleted": false,
+  "num_lines": 2,
+  "mimetype": "application/jsonl",
+  "signature": "d4821d2de1917341"
+}
+```
+
+#### Responses \{#operation-files_api_routes_retrieve_file_responses\}
 
 200
 
 OK
 
-##### bytes
-
-\*integer
+###### bytes \{#operation-files_api_routes_retrieve_file_responses_200_application-json_bytes\}
 
 The size of the file, in bytes.
 
-##### created\_at
+_Example:_
 
-\*integer
+```
+13000
+```
+
+###### created_at \{#operation-files_api_routes_retrieve_file_responses_200_application-json_created_at\}
 
 The UNIX timestamp (in seconds) of the event.
 
-##### deleted
+_Example:_
 
-\*boolean
+```
+1716963433
+```
 
-##### expires\_at
+###### deleted \{#operation-files_api_routes_retrieve_file_responses_200_application-json_deleted\}
 
-integer|null
+###### expires_at \{#operation-files_api_routes_retrieve_file_responses_200_application-json_expires_at\}
 
-##### filename
-
-\*string
+###### filename \{#operation-files_api_routes_retrieve_file_responses_200_application-json_filename\}
 
 The name of the uploaded file.
 
-##### id
+_Example:_
 
-\*string
+```
+files_upload.jsonl
+```
+
+###### id \{#operation-files_api_routes_retrieve_file_responses_200_application-json_id\}
 
 The unique identifier of the file.
 
-##### mimetype
+_Example:_
 
-string|null
+```
+497f6eca-6276-4993-bfeb-53cbbbba6f09
+```
 
-##### num\_lines
+###### mimetype \{#operation-files_api_routes_retrieve_file_responses_200_application-json_mimetype\}
 
-integer|null
+###### num_lines \{#operation-files_api_routes_retrieve_file_responses_200_application-json_num_lines\}
 
-##### object
-
-\*string
+###### object \{#operation-files_api_routes_retrieve_file_responses_200_application-json_object\}
 
 The object type, which is always "file".
 
-##### purpose
+_Example:_
 
-\*"fine-tune"|"batch"|"ocr"|"agentic\_safety"
+```
+file
+```
 
-##### sample\_type
+###### purpose \{#operation-files_api_routes_retrieve_file_responses_200_application-json_purpose\}
 
-\*"pretrain"|"instruct"|"batch\_request"|"batch\_result"|"batch\_error"
+###### sample_type \{#operation-files_api_routes_retrieve_file_responses_200_application-json_sample_type\}
 
-##### signature
+###### signature \{#operation-files_api_routes_retrieve_file_responses_200_application-json_signature\}
 
-string|null
+###### source \{#operation-files_api_routes_retrieve_file_responses_200_application-json_source\}
 
-##### source
+###### visibility \{#operation-files_api_routes_retrieve_file_responses_200_application-json_visibility\}
 
-\*"upload"|"repository"|"mistral"
-
-##### visibility
-
-"workspace"|"user"
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.files.retrieve({
-        fileId: "f2a27685-ca4e-4dc2-9f2b-88c422c3e0f6",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.files.retrieve({
-        fileId: "f2a27685-ca4e-4dc2-9f2b-88c422c3e0f6",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.files.retrieve(file_id="f2a27685-ca4e-4dc2-9f2b-88c422c3e0f6")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.files.retrieve(file_id="f2a27685-ca4e-4dc2-9f2b-88c422c3e0f6")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/files/{file_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/files/{file_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "id": "e85980c9-409e-4a46-9304-36588f6292b0",
-      "object": "file",
-      "bytes": null,
-      "created_at": 1759500189,
-      "filename": "example.file.jsonl",
-      "purpose": "fine-tune",
-      "sample_type": "instruct",
-      "source": "upload",
-      "deleted": false,
-      "num_lines": 2,
-      "mimetype": "application/jsonl",
-      "signature": "d4821d2de1917341"
-    }
-
-    {
-      "id": "e85980c9-409e-4a46-9304-36588f6292b0",
-      "object": "file",
-      "bytes": null,
-      "created_at": 1759500189,
-      "filename": "example.file.jsonl",
-      "purpose": "fine-tune",
-      "sample_type": "instruct",
-      "source": "upload",
-      "deleted": false,
-      "num_lines": 2,
-      "mimetype": "application/jsonl",
-      "signature": "d4821d2de1917341"
-    }
+### <b>DELETE</b> /v1/files/\{file\_id\} \{#operation-files_api_routes_delete_file\}
 
 _Delete File_
 
-**DELETE** /v1/files/{file\_id}
-
----
-
 Delete a file.
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### file\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.files.delete({
+    fileId: "3b6d45eb-e30b-416f-8019-f47e2e93d930",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.files.delete(file_id="3b6d45eb-e30b-416f-8019-f47e2e93d930")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/files/{file_id} \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
+
+#### Parameters \{#operation-files_api_routes_delete_file_parameters\}
+
+###### file_id \{#operation-files_api_routes_delete_file_parameters_file_id\}
+
+#### Responses Examples \{#operation-files_api_routes_delete_file_responses-examples\}
+
+200
+
+```json
+{
+  "id": "e85980c9-409e-4a46-9304-36588f6292b0",
+  "object": "file",
+  "deleted": true
+}
+```
+
+#### Responses \{#operation-files_api_routes_delete_file_responses\}
 
 200
 
 OK
 
-##### deleted
-
-\*boolean
+###### deleted \{#operation-files_api_routes_delete_file_responses_200_application-json_deleted\}
 
 The deletion status.
 
-##### id
+_Example:_
 
-\*string
+```
+true
+```
+
+###### id \{#operation-files_api_routes_delete_file_responses_200_application-json_id\}
 
 The ID of the deleted file.
 
-##### object
+_Example:_
 
-\*string
+```
+497f6eca-6276-4993-bfeb-53cbbbba6f09
+```
+
+###### object \{#operation-files_api_routes_delete_file_responses_200_application-json_object\}
 
 The object type that was deleted
 
-#### Playground
+_Example:_
 
-Test the endpoints **live**
+```
+file
+```
 
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.files.delete({
-        fileId: "3b6d45eb-e30b-416f-8019-f47e2e93d930",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.files.delete({
-        fileId: "3b6d45eb-e30b-416f-8019-f47e2e93d930",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.files.delete(file_id="3b6d45eb-e30b-416f-8019-f47e2e93d930")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.files.delete(file_id="3b6d45eb-e30b-416f-8019-f47e2e93d930")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/files/{file_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-    curl https://api.mistral.ai/v1/files/{file_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-200
-
-    {
-      "id": "e85980c9-409e-4a46-9304-36588f6292b0",
-      "object": "file",
-      "deleted": true
-    }
-
-    {
-      "id": "e85980c9-409e-4a46-9304-36588f6292b0",
-      "object": "file",
-      "deleted": true
-    }
+### <b>GET</b> /v1/files/\{file\_id\}/content \{#operation-files_api_routes_download_file\}
 
 _Download File_
 
-**GET** /v1/files/{file\_id}/content
-
----
-
 Download a file
-
-### Parameters
-
-application/json
-
-##### file\_id
-
-\*string
-
-200
-
-Response Type
-
-binary
-
-OK
-
-#### Playground
-
-Test the endpoints **live**
 
 TypeScript
 
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.files.download({
+    fileId: "f8919994-a4a1-46b2-8b5b-06335a4300ce",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
 Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.files.download(file_id="f8919994-a4a1-46b2-8b5b-06335a4300ce")
+
+    # Handle response
+    print(res)
+
+```
 
 cURL
 
-    import { Mistral } from "@mistralai/mistralai";
+```curl
+curl https://api.mistral.ai/v1/files/{file_id}/content \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+#### Parameters \{#operation-files_api_routes_download_file_parameters\}
 
-    async function run() {
-      const result = await mistral.files.download({
-        fileId: "f8919994-a4a1-46b2-8b5b-06335a4300ce",
-      });
+###### file_id \{#operation-files_api_routes_download_file_parameters_file_id\}
 
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.files.download({
-        fileId: "f8919994-a4a1-46b2-8b5b-06335a4300ce",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.files.download(file_id="f8919994-a4a1-46b2-8b5b-06335a4300ce")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.files.download(file_id="f8919994-a4a1-46b2-8b5b-06335a4300ce")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/files/{file_id}/content \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/files/{file_id}/content \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+#### Responses Examples \{#operation-files_api_routes_download_file_responses-examples\}
 
 200
 
-    "base64-encoded-data"
+```json
+"ipsum eiusmod"
+```
 
-    "base64-encoded-data"
+#### Responses \{#operation-files_api_routes_download_file_responses\}
+
+200
+
+OK
+
+### <b>GET</b> /v1/files/\{file\_id\}/url \{#operation-files_api_routes_get_signed_url\}
 
 _Get Signed Url_
 
-**GET** /v1/files/{file\_id}/url
-
----
-
 Get Signed Url
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### file\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.files.getSignedUrl({
+    fileId: "06a020ab-355c-49a6-b19d-304b7c01699f",
+  });
 
-##### expiry
+  console.log(result);
+}
 
-integer
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.files.get_signed_url(file_id="06a020ab-355c-49a6-b19d-304b7c01699f", expiry=24)
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/files/{file_id}/url \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-files_api_routes_get_signed_url_parameters\}
+
+###### file_id \{#operation-files_api_routes_get_signed_url_parameters_file_id\}
+
+###### expiry \{#operation-files_api_routes_get_signed_url_parameters_expiry\}
 
 Number of hours before the URL becomes invalid. Defaults to 24h. Must be between 1h and 168h.
+
+#### Responses Examples \{#operation-files_api_routes_get_signed_url_responses-examples\}
+
+200
+
+```json
+{
+  "url": "https://mistralaifilesapiprodswe.blob.core.windows.net/fine-tune/.../.../e85980c9409e4a46930436588f6292b0.jsonl?se=2025-10-04T14%3A16%3A17Z&sp=r&sv=2025-01-05&sr=b&sig=..."
+}
+```
+
+#### Responses \{#operation-files_api_routes_get_signed_url_responses\}
 
 200
 
 OK
 
-##### url
-
-\*string
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.files.getSignedUrl({
-        fileId: "06a020ab-355c-49a6-b19d-304b7c01699f",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.files.getSignedUrl({
-        fileId: "06a020ab-355c-49a6-b19d-304b7c01699f",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.files.get_signed_url(file_id="06a020ab-355c-49a6-b19d-304b7c01699f", expiry=24)
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.files.get_signed_url(file_id="06a020ab-355c-49a6-b19d-304b7c01699f", expiry=24)
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/files/{file_id}/url \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/files/{file_id}/url \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "url": "https://mistralaifilesapiprodswe.blob.core.windows.net/fine-tune/.../.../e85980c9409e4a46930436588f6292b0.jsonl?se=2025-10-04T14%3A16%3A17Z&sp=r&sv=2025-01-05&sr=b&sig=..."
-    }
-
-    {
-      "url": "https://mistralaifilesapiprodswe.blob.core.windows.net/fine-tune/.../.../e85980c9409e4a46930436588f6292b0.jsonl?se=2025-10-04T14%3A16%3A17Z&sp=r&sv=2025-01-05&sr=b&sig=..."
-    }
+###### url \{#operation-files_api_routes_get_signed_url_responses_200_application-json_url\}

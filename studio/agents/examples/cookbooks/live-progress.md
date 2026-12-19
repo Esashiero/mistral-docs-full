@@ -1,6 +1,10 @@
 # Show live progress from a hook
 
-This cookbook shows a progress bar while an agent checks six invoices. After each invoice, a hook sends
+Source: /studio/agents/examples/cookbooks/live-progress
+
+> A hook pushes each finished step of an agent to a progress bar in your app, from your process or from an agent deployed with Studio.
+
+A progress bar follows an agent as it checks six invoices. After each invoice, a hook sends
 an update to a **reporter**, an object the hook holds, and your app redraws the bar.
 
 The reporter depends on where the agent runs:
@@ -8,23 +12,22 @@ The reporter depends on where the agent runs:
 | Where the agent runs | The reporter |
 | --- | --- |
 | In your process | the progress board itself |
-| `agents serve` or `agents deploy` | an HTTP client that posts to your app |
+| `mistral agents serve` or `mistral agents deploy` | an HTTP client that posts to your app |
 
 If the app that shows the bar also runs the session, follow its tool results with `on_event` instead:
-see [Events](/studio/agents/learn/sessions/events#on-event). A hook pushes the steps itself, so the bar also
+see [Events](/studio/agents/learn/sessions/events#follow-a-turn-while-you-wait). A hook pushes the steps itself, so the bar also
 works in an app that does not follow the session, such as a dashboard of every session.
 
-**Demonstrates:** [`post_tool_call`](/studio/agents/reference/hooks-and-contexts#Hook.post_tool_call),
-a hook's [private attributes](/studio/agents/reference/hooks-and-contexts#Hook),
+**Demonstrates:** [`post_tool_call`](/studio/agents/reference/hooks-and-contexts#hook-post_tool_call),
+a hook's [private attributes](/studio/agents/reference/hooks-and-contexts#hook),
 [secrets](/studio/agents/learn/agent/secrets),
-[`agents serve`](/studio/agents/learn/where-it-runs/serve) and [`agents deploy`](/studio/agents/learn/where-it-runs/deploy).
+[`mistral agents serve`](/studio/agents/learn/where-it-runs/serve) and [`mistral agents deploy`](/studio/agents/learn/where-it-runs/deploy).
 
 **Run**: put the five files below in one folder. With `MISTRAL_API_KEY` set, run
 `uv run python run_local.py` there: it runs the agent in your process. Steps 5 and 6 serve and deploy
 it.
 
-<details>
-<summary>pyproject.toml</summary>
+**pyproject.toml**
 
 ```toml title="pyproject.toml"
 [project]
@@ -33,7 +36,7 @@ version = "0.1.0"
 description = "An invoice checking agent whose hook pushes each step to a progress bar, in your process or when deployed."
 requires-python = "==3.12.*"
 dependencies = [
-    "mistralai-agents==1.1.0",
+    "mistralai-agents>=1.2.1,<1.3",
     "httpx>=0.28",
     "starlette>=0.46",
     "uvicorn>=0.34",
@@ -46,9 +49,7 @@ entrypoint = "invoice_checker:agent"
 package = false
 ```
 
-</details>
-
-## 1. Build the progress board
+### 1. Build the progress board
 
 The agent's tool, `check_invoice`, compares an invoice with its purchase order. In the example it
 returns fixed amounts after half a second. Your app's side is a **progress board** that receives one
@@ -68,8 +69,7 @@ new step arrives; here `on_change` prints a bar. It ignores a step it already ha
 often checks an invoice twice and a deployed agent can run a hook again after a failure. `receiver(board, token)` is the endpoint a
 deployed agent's hook posts to: it checks a bearer token, then hands the update to the board.
 
-<details>
-<summary>progress_board.py, the whole file</summary>
+**progress_board.py, the whole file**
 
 ```python title="progress_board.py"
 """Your app's side: the progress board the hook pushes to, and the endpoint a deployed agent posts to."""
@@ -84,7 +84,6 @@ from starlette.requests import Request
 from starlette.responses import Response
 from starlette.routing import Route
 
-
 class StepUpdate(BaseModel):
     """One finished step of a session, such as one invoice checked."""
 
@@ -92,12 +91,10 @@ class StepUpdate(BaseModel):
     step: str  # what the step worked on: the same step sent twice counts once
     status: Literal["done", "failed"]
 
-
 def print_bar(session_id: str, finished: int, total: int, update: StepUpdate) -> None:
     width = 20
     filled = width * finished // total
     print(f"progress: [{'#' * filled}{'.' * (width - filled)}] {finished}/{total} {update.step} {update.status}")
-
 
 class ProgressBoard:
     """The progress of each session your app follows, keyed by session id."""
@@ -119,7 +116,6 @@ class ProgressBoard:
         steps[update.step] = update
         self._on_change(update.session_id, len(steps), self._totals[update.session_id], update)
 
-
 def receiver(board: ProgressBoard, token: str) -> Starlette:
     """The endpoint a deployed agent's hook posts each step to."""
 
@@ -137,9 +133,7 @@ def receiver(board: ProgressBoard, token: str) -> Starlette:
     return Starlette(routes=[Route("/progress", receive, methods=["POST"])])
 ```
 
-</details>
-
-## 2. Write the hook
+### 2. Write the hook
 
 ```python title="invoice_checker.py"
 class ReportProgress(agents.Hook):
@@ -152,6 +146,7 @@ class ReportProgress(agents.Hook):
         super().__init__(**settings)
         self._reporter = reporter
 
+    @override
     async def post_tool_call(self, ctx, result):
         if result.tool_id not in self.steps:
             return
@@ -166,7 +161,7 @@ class ReportProgress(agents.Hook):
             log.warning("progress update lost: %r", error)
 ```
 
-## 3. Build the agent
+### 3. Build the agent
 
 `build_agent` takes the reporter, so the same agent works in your process and when deployed:
 
@@ -185,23 +180,22 @@ def build_agent(reporter: Reporter, **options) -> agents.Agent:
     )
 ```
 
-<details>
-<summary>invoice_checker.py, the whole file</summary>
+**invoice_checker.py, the whole file**
 
 ```python title="invoice_checker.py"
 """An invoice checking agent whose hook pushes each step to a progress board.
 
 The hook holds a reporter in a PrivateAttr. In your process, the reporter is the board itself. When the
-agent is deployed (`agents serve` or `agents deploy`), it is an HttpReporter that posts each step to
+agent is deployed (`mistral agents serve` or `mistral agents deploy`), it is an HttpReporter that posts each step to
 your app. The accounting system is faked, so the example runs with only a Mistral API key.
 
-`agents serve` and `agents deploy` load `agent`, at the bottom of this file.
+`mistral agents serve` and `mistral agents deploy` load `agent`, at the bottom of this file.
 """
 
 import asyncio
 import logging
 import os
-from typing import Protocol
+from typing import Protocol, override
 
 import httpx
 from progress_board import StepUpdate
@@ -225,7 +219,6 @@ _INVOICES = {
 BATCH = list(_INVOICES)
 DELAY_SECONDS = 0.5  # the accounting system is slow
 
-
 @agents.tool
 async def check_invoice(invoice_id: str) -> dict[str, object]:
     """Compare an invoice with its purchase order. Returns both amounts and whether they match."""
@@ -233,13 +226,10 @@ async def check_invoice(invoice_id: str) -> dict[str, object]:
     invoiced, ordered = _INVOICES[invoice_id]
     return {"invoice_id": invoice_id, "invoiced": invoiced, "ordered": ordered, "matches": invoiced == ordered}
 
-
 # --- Where the hook pushes ----------------------------------------------------------------------
-
 
 class Reporter(Protocol):
     async def report(self, update: StepUpdate) -> None: ...
-
 
 class HttpReporter:
     """When deployed: post each step to your app, at PROGRESS_URL, with the PROGRESS_TOKEN bearer token."""
@@ -253,9 +243,7 @@ class HttpReporter:
             )
             response.raise_for_status()
 
-
 # --- The hook -----------------------------------------------------------------------------------
-
 
 class ReportProgress(agents.Hook):
     """Push a step to the reporter each time one of the `steps` tools finishes."""
@@ -267,6 +255,7 @@ class ReportProgress(agents.Hook):
         super().__init__(**settings)
         self._reporter = reporter
 
+    @override
     async def post_tool_call(self, ctx, result):
         if result.tool_id not in self.steps:
             return
@@ -280,9 +269,7 @@ class ReportProgress(agents.Hook):
         except Exception as error:  # a progress bar never stops the agent
             log.warning("progress update lost: %r", error)
 
-
 # --- The agent ----------------------------------------------------------------------------------
-
 
 def build_agent(reporter: Reporter, **options) -> agents.Agent:
     return agents.Agent(
@@ -297,8 +284,7 @@ def build_agent(reporter: Reporter, **options) -> agents.Agent:
         **options,
     )
 
-
-# What `agents serve` and `agents deploy` load: the hook posts each step to your app.
+# What `mistral agents serve` and `mistral agents deploy` load: the hook posts each step to your app.
 agent = build_agent(
     HttpReporter(),
     secrets={
@@ -310,9 +296,7 @@ agent = build_agent(
 PROMPT = f"Check these invoices: {', '.join(BATCH)}."
 ```
 
-</details>
-
-## 4. Run it in your process
+### 4. Run it in your process
 
 In your process, the reporter is the board itself:
 
@@ -328,9 +312,9 @@ async def main() -> None:
         await session.cancel()
 ```
 
-`uv run python run_local.py` printed this, one line each half second:
+The run prints one line each half second:
 
-```text
+```txt
 progress: [###.................] 1/6 INV-1001 done
 progress: [######..............] 2/6 INV-1002 done
 progress: [##########..........] 3/6 INV-1003 done
@@ -340,8 +324,7 @@ progress: [####################] 6/6 INV-1006 done
 agent: I checked all six invoices one by one against their purchase orders. The invoices whose amounts do not match their purchase orders are **INV-1003** (invoiced 3,100 vs. ordered 2,900) and **INV-1006** (invoiced 430 vs. ordered 340), while INV-1001, INV-1002, INV-1004, and INV-1005 all match.
 ```
 
-<details>
-<summary>run_local.py, the whole file</summary>
+**run_local.py, the whole file**
 
 ```python title="run_local.py"
 """Run the invoice checker in your process: the hook pushes each step straight to the board.
@@ -357,7 +340,6 @@ from progress_board import ProgressBoard
 
 from mistralai import agents
 
-
 async def main() -> None:
     board = ProgressBoard()
     checker = build_agent(board)  # the hook holds the board itself
@@ -368,16 +350,13 @@ async def main() -> None:
         print(f"agent: {state.text}")
         await session.cancel()
 
-
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-</details>
+### 5. Deploy it with Studio (self-hosted, `mistral agents serve`)
 
-## 5. Deploy it on your own infrastructure (`agents serve`)
-
-With `agents serve`, the hook runs in the served agent's process, where your board is not. `HttpReporter` posts each
+With `mistral agents serve`, the hook runs in the served agent's process, where your board is not. `HttpReporter` posts each
 update to your app instead:
 
 ```python title="invoice_checker.py"
@@ -395,8 +374,8 @@ class HttpReporter:
 ```
 
 The agent the CLI loads, `entrypoint = "invoice_checker:agent"` in `pyproject.toml`, uses it, and
-declares the URL and the token as [secrets](/studio/agents/learn/agent/secrets): `agents serve` does not
-start without them, and `agents deploy` fails:
+declares the URL and the token as [secrets](/studio/agents/learn/agent/secrets): `mistral agents serve` does not
+start without them, and `mistral agents deploy` fails:
 
 ```python title="invoice_checker.py"
 agent = build_agent(
@@ -408,25 +387,24 @@ agent = build_agent(
 )
 ```
 
-Do not take the URL from a [session input](/studio/agents/learn/sessions/sessions#session-inputs): whoever
+Do not take the URL from a [session input](/studio/agents/learn/agent/tools#give-a-tool-a-value-per-session): whoever
 starts a session sets those, and could send your token to their own server.
 
 ```bash
 export PROGRESS_TOKEN=$(openssl rand -hex 32)
-PROGRESS_URL=http://127.0.0.1:8765/progress uv run agents serve
+PROGRESS_URL=http://127.0.0.1:8765/progress mistral agents serve
 ```
 
 In another terminal, set `PROGRESS_TOKEN` to the same value (`echo $PROGRESS_TOKEN` in the first one
 prints it), then run `uv run python run_remote.py`. It serves the receiver on port 8765, loads the agent
 with `agents.Agent.load_from(agent_name="invoice-checker")`, and follows the session on the board.
 
-<details>
-<summary>run_remote.py, the whole file</summary>
+**run_remote.py, the whole file**
 
 ```python title="run_remote.py"
-"""Drive the served or deployed invoice checker, and show the steps its hook posts to this app.
+"""Drive the deployed invoice checker, and show the steps its hook posts to this app.
 
-Serve or deploy the agent first (see the cookbook), then run in this folder, with the same
+Deploy the agent with Studio first (see the cookbook), then run in this folder, with the same
 PROGRESS_TOKEN as the deployed agent:
     uv run python run_remote.py
 """
@@ -439,7 +417,6 @@ from invoice_checker import BATCH, PROMPT
 from progress_board import ProgressBoard, receiver
 
 from mistralai import agents
-
 
 async def main() -> None:
     board = ProgressBoard()
@@ -457,16 +434,13 @@ async def main() -> None:
         server.should_exit = True
         await serving
 
-
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-</details>
+The served agent's hook posts each step:
 
-`uv run python run_remote.py` printed this, each step posted by the served agent's hook:
-
-```text
+```txt
 progress: [###.................] 1/6 INV-1001 done
 progress: [######..............] 2/6 INV-1002 done
 progress: [##########..........] 3/6 INV-1003 done
@@ -476,25 +450,25 @@ progress: [####################] 6/6 INV-1006 done
 agent: All six invoices have been checked. The invoices whose amount does not match its purchase order are **INV-1003** (invoiced 3,100 vs. ordered 2,900) and **INV-1006** (invoiced 430 vs. ordered 340); INV-1001, INV-1002, INV-1004, and INV-1005 all match their purchase orders.
 ```
 
-## 6. Let Mistral host it (`agents deploy`)
+### 6. Deploy it with Studio (Mistral-managed, `mistral agents deploy`)
 
-An agent that Mistral hosts reaches your app only at a public HTTPS URL. To try it from your machine,
-put a tunnel such as `ngrok http 8765` in front of `run_remote.py`. Create the workspace secrets
+In the Mistral-managed deployment, the agent reaches your app only at a public HTTPS URL. To try it
+from your machine, put a tunnel such as `ngrok http 8765` in front of `run_remote.py`. Create the workspace secrets
 `progress-url`, your tunnel's HTTPS URL followed by `/progress`, and `progress-token`, the same value
 as `PROGRESS_TOKEN`, at [console.mistral.ai → Secrets](https://console.mistral.ai/secrets). Then deploy,
-with the [prerequisites of `agents deploy`](/studio/agents/learn/where-it-runs/deploy). Stop `agents serve`
+with the [prerequisites of `mistral agents deploy`](/studio/agents/learn/where-it-runs/deploy). Stop `mistral agents serve`
 from step 5 first: both register `invoice-checker` in your workspace.
 
 ```bash
-uv run agents deploy \
+mistral agents deploy \
   --secret-binding PROGRESS_URL=secret:workspace:progress-url \
   --secret-binding PROGRESS_TOKEN=secret:workspace:progress-token
 ```
 
 `run_remote.py` does not change.
 
-## Next steps
+### Next
 
-- [`agents.Hook`](/studio/agents/reference/hooks-and-contexts#Hook) in the API reference: fields,
+- [`agents.Hook`](/studio/agents/reference/hooks-and-contexts#hook) in the SDK reference: fields,
   private attributes and saved values.
 - [Loop breaker](/studio/agents/examples/cookbooks/loop-breaker): a hook that keeps counts in fields, saved per session.

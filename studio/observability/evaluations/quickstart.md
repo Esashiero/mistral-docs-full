@@ -1,16 +1,34 @@
 # Quickstart: run your first evaluation
 
+Source: /studio/observability/evaluations/quickstart
+
+> Evaluate a prompt on a small dataset with the Evaluation SDK, then read the scores in your terminal and in Studio.
+
 This quickstart evaluates a prompt that detects the language of a sentence. You run it on a three-sentence dataset, score each answer, and read the results in your terminal and in Studio.
 
 An evaluation has four parts: a **dataset** of test cases, a **task** that produces an output for each case, **evaluators** that score each output, and the **results**.
 
 You need Python 3.12 or later, [uv](https://docs.astral.sh/uv/getting-started/installation/), and a [Mistral API key](https://console.mistral.ai/api-keys). Offline evaluations are available to Enterprise-tier organizations. For other organizations, the **Evaluate** section doesn't appear in Studio and the evaluations API returns a `403` error.
 
-:::tip Not an Enterprise organization?
-Run the evaluation locally: pass `local=True` to `client.evaluation.run()`. Your task and scorers run as usual and the results print in your terminal, but nothing is sent to Studio, so the run works for every organization. See [Iterate locally](/studio/observability/evaluations/advanced-guides/local-mode).
-:::
+> **Tip:**
+>
+> **Not an Enterprise organization?**
+>
+> Run the evaluation locally: pass `local=True` to `client.evaluation.run()`. Your task and scorers run as usual and the results print in your terminal, but nothing is sent to Studio, so the run works for every organization. See [Iterate locally](/studio/observability/evaluations/advanced-guides/local-mode).
 
-## Install the SDK
+> **Info:**
+>
+> **Studio runs on your own infrastructure?**
+>
+> Create the client with your deployment's API host, or the calls go to `api.mistral.ai` and fail with a `401` error:
+>
+> ```python
+> client = Mistral(api_key=os.environ["MISTRAL_API_KEY"], server_url="https://api.<your-domain>")
+> ```
+>
+> Also install the SDK version of your release (`uv add "mistralai-evaluations==0.11.1"` for 2026.11) instead of the unpinned command below. See [On-premises deployments](/studio/observability/evaluations#on-premises-deployments).
+
+### Install the SDK
 
 Create a project and add the Evaluation SDK:
 
@@ -20,7 +38,7 @@ uv add mistralai-evaluations
 export MISTRAL_API_KEY="your-api-key"
 ```
 
-## Write the evaluation
+### Write the evaluation
 
 Create `eval.py`:
 
@@ -83,13 +101,13 @@ asyncio.run(main())
 
 The `System` holds the model and the prompt apart from the task code. To compare two prompts or two models, run the same evaluation again with a different `System`: Studio shows the runs side by side. `Goal.gte(0.8)` marks the evaluator as passed when the score is at least 0.8.
 
-## Run it
+### Run it
 
 ```bash
 uv run eval.py
 ```
 
-## You should see
+### You should see
 
 The terminal prints the run summary first: the `accuracy` statistics (average, min, max, standard deviation, and count) and whether the `Goal.gte(0.8)` goal passes. Then it prints one block per sentence with its input, its `accuracy` score, and a `PASS` or `FAIL` verdict against the goal. Before this output, while the run executes, the SDK logs its progress and, once the run is saved, a link to the run in Studio. To see the model's answer for each sentence, use `level="generations"`.
 
@@ -97,13 +115,4 @@ In Studio, open **Evaluate > Evaluations > Offline**. The run appears under the 
 
 To iterate without uploading anything to Studio, pass `local=True` to `client.evaluation.run()`. See [Iterate locally](/studio/observability/evaluations/advanced-guides/local-mode).
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/observability/evaluations" title="Offline evaluations" />
-  <LinkCard href="/studio/observability/evaluations/datasets" title="Datasets" />
-  <LinkCard href="/studio/observability/evaluations/evaluators" title="Evaluators" />
-  <LinkCard href="/studio/observability/evaluations/system-params" title="Configure system params" />
-  <LinkCard href="/studio/observability/traces/quickstart" title="Quickstart: send your first trace" />
-  <LinkCard href="/studio/observability/online-evaluations/quickstart" title="Quickstart: score your first span with online evaluations" />
-</UsefullLinkContainer>
+### Going further

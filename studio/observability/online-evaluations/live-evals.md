@@ -1,8 +1,12 @@
 # Live evals
 
+Source: /studio/observability/online-evaluations/live-evals
+
+> Select traffic, map variables, sample.
+
 A live eval chooses which spans to score and which scorers score them. The API calls it a **pipeline** (`/v1/observability/pipelines`). In AI Studio it is under **Evaluate → Evaluations → Live**.
 
-## Anatomy
+### Anatomy
 
 ```json
 {
@@ -33,7 +37,7 @@ A live eval chooses which spans to score and which scorers score them. The API c
 | `definitions` | At least one. Each entry attaches one scorer, by scorer slug. |
 | `enabled` | Defaults to `true` on create. |
 
-## Selecting traffic
+### Selecting traffic
 
 A span is selected when it matches **any** selector. A selector without `filter` matches every span.
 
@@ -57,7 +61,7 @@ Function calls such as `has(...)` and free-text terms pass validation but never 
 
 To check a filter before using it, build it in the AI Studio **Target traffic** step, which previews how many spans match.
 
-## Mapping variables
+### Mapping variables
 
 `mapping` fills each [scorer variable](/studio/observability/online-evaluations/scorers#template-variables) from the span being scored. Keys must be variables of the scorer, or the request returns 422. Values are one of:
 
@@ -70,7 +74,7 @@ To check a filter before using it, build it in the AI Studio **Target traffic** 
 
 If the source is missing on a span, the variable is left unset and the scorer still runs. Variables with no mapping behave the same way.
 
-## Sampling
+### Sampling
 
 Sampling is set per attached scorer, so one live eval can run a cheap judge on all traffic and an expensive one on a slice.
 
@@ -82,7 +86,7 @@ Sampling is set per attached scorer, so one live eval can run a cheap judge on a
 
 `percentage` must be greater than 0 and at most 100. In AI Studio, the **Sampling rate** section sets one rate for all judges of the live eval, and **Advanced → Stable sample cohort** switches to `attribute_hash`. To set a different rate per scorer, use the API.
 
-## Lifecycle
+### Lifecycle
 
 | Action | Request | Effect |
 |---|---|---|
@@ -93,7 +97,7 @@ Sampling is set per attached scorer, so one live eval can run a cheap judge on a
 
 Workers pick up every change shortly after it is committed. No restart or deploy is needed.
 
-## In AI Studio
+### In AI Studio
 
 **Evaluate → Evaluations → Live → New evaluation** builds the same object:
 

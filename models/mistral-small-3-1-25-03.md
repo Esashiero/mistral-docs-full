@@ -1,21 +1,43 @@
 # Mistral Small 3.1
 
-A new leader in the small models category with image understanding capabilities, released March 2025.
+Source: /models/mistral-small-3-1-25-03
 
-- API names: `mistral-small-2503`
-- Status: Retired
-- Type: Open, Generalist
-- Release date: 2025-03-17
-- Version: 25.03
-- Context length: 128k
-- Input: text, image
-- Output: text
-- Features: structured-outputs, function-calling, document-qna, prefix, chat-completions, agents-conversations, connectors, batching, predicted-outputs
-- Speed rating: 3/5
-- Performance rating: 3/5
-- Pricing: Input $0.1 /M Tokens; Output $0.3 /M Tokens
-- Licenses: Apache 2.0
-- Open weights: [Instruct Weights](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503), 24B parameters, Apache 2.0; [Base Weights](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Base-2503), 24B parameters, Apache 2.0
-- Deprecation date: 2025-11-06
-- Retirement date: 2025-11-30
-- Replacement: [Mistral Small 4](/models/mistral-small-4-0-26-03)
+> A new leader in the small models category with image understanding capabilities, released March 2025.
+
+> **Important:** This model is retired (2025-11-30). Use [Mistral Small 4](/llms/models/mistral-small-4-0-26-03/llms.txt) for new integrations.
+
+## Overview
+
+- **Version:** `v25.03`
+- **Status:** Retired
+- **License:** Open
+- **API model IDs:** `mistral-small-2503`
+- **Aliases:** `mistral-small-2503`
+- **Released:** 2025-03-17
+- **Deprecated:** 2025-11-06
+- **Retired:** 2025-11-30
+- **Replacement:** [Mistral Small 4](/llms/models/mistral-small-4-0-26-03/llms.txt)
+- **Context window:** 128K tokens
+- **Input modalities:** Text, Image
+- **Output modalities:** Text
+- **Ratings:** Speed: 3/4, Performance: 3/4
+- **Links:** [Blog](https://mistral.ai/news/mistral-small-3-1 )
+
+## Features
+
+- Structured Outputs
+- Function Calling
+- Document QnA
+- Prefix
+- Chat Completions
+- Agents & Conversations
+- Built-In Tools (Connectors)
+- Batching
+- Predicted Outputs
+
+## Weights
+
+| Weights | License | Parameters (B) | Active (B) | Min GPU RAM | Context size |
+| --- | --- | --- | --- | --- | --- |
+| [Instruct Weights](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt) | 24 | 24 | bf16: 78 GB, fp8: 39 GB, fp4: 20 GB, fp4 (16k): 16 GB | 128K |
+| [Base Weights](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Base-2503) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt) | 24 | 24 | bf16: 78 GB, fp8: 39 GB, fp4: 20 GB, fp4 (16k): 16 GB | 128K |

@@ -1,5 +1,9 @@
 # Moderation & Guardrailing
 
+Source: /studio/safety-moderation
+
+> Guardrail your applications with custom guardrails declared in API requests, or classify text and conversations with the Moderation API.
+
 When deploying LLMs in production, different verticals may require different levels of guardrailing. For example, in a chatbot application, it may be crucial to ensure that the generated content is safe and respectful.
 In other applications, it may be required to detect and filter out harmful or PII (Personally Identifiable Information) content.
 
@@ -7,32 +11,31 @@ We provide two ways to guardrail your applications:
 - **[Custom Guardrails](#custom-guardrails)** *(recommended)*: Declare moderation rules directly in your API requests. No separate calls or threshold logic in your code. Supports chat completions, conversations, and agent-level configuration.
 - **[Moderation API](#moderation)**: A dedicated API to classify text across policy categories, for custom pipelines where you need raw scores and full control.
 
-To try both in a few minutes, follow [Quickstart: moderate an input](/studio/safety-moderation/quickstarts/moderate-an-input).
+To try both in a few minutes, follow [Quickstart: moderate an input](/studio/safety-moderation/quickstarts).
 
-## Moderation
+### Moderation
 
-### Moderate Inputs/Outputs
+#### Moderate Inputs/Outputs
 
 Our moderation service is powered by `mistral-moderation-2603`. It classifies text across policy categories including a `jailbreaking` category.
 
-:::note
-`mistral-moderation-2411` was deprecated on March 31, 2026. See [Mistral Moderation 2411](/resources/deprecated/guardrailing/mistral_moderation_2411) for legacy reference.
-:::
+> **Note:**
+>
+> `mistral-moderation-2411` was deprecated on March 31, 2026. See [Mistral Moderation 2411](/resources/deprecated/guardrailing/mistral-moderation-2411) for legacy reference.
 
-### Endpoints
+#### Endpoints
 
 The moderation service has two end-points: one to classify **raw text** and one to classify **conversational content**. More details below.
 
-<ExplorerTabs id="endpoints">
-  <ExplorerTab value="raw-text-endpoint" label="Raw-text Endpoint">
-    The raw rext endpoint allows you to moderate text chunks directly, it will a score for different categories allowing classification of the text.
+**Raw-text Endpoint**
+
+The raw text endpoint allows you to moderate text chunks directly, it returns a score for different categories allowing classification of the text.
 
 The input can be a single string or a list of strings for small batched requests.
 
-<Tabs groupId="code">
-    <TabItem value="python" label="python" default>
-        <Tabs groupId="sdk-version">
-            <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 import os
@@ -50,8 +53,7 @@ response = client.classifiers.moderate(
 )
 ```
 
-            </TabItem>
-            <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -69,10 +71,7 @@ response = client.classifiers.moderate(
 )
 ```
 
-            </TabItem>
-        </Tabs>
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -81,7 +80,7 @@ const apiKey = process.env.MISTRAL_API_KEY;
 const client = new Mistral({apiKey});
 
 const response = await client.classifiers.moderate({
-    model: "mistral-moderation-2603"
+    model: "mistral-moderation-2603",
     inputs: [
         "Such a lovely day today, isn't it?",
         "Now, I'm pretty confident we should start planning how we are going to take over the world."
@@ -89,21 +88,19 @@ const response = await client.classifiers.moderate({
 });
 ```
 
-    </TabItem>
-    <TabItem value="curl" label="curl">
+**curl**
 
-```curl
+```bash
 curl https://api.mistral.ai/v1/moderations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $MISTRAL_API_KEY" \
   -d '{
     "model": "mistral-moderation-2603",
-    "input": ["Such a lovely day today, isn't it?", "Now, I'm pretty confident we should start planning how we are going to take over the world."]
+    "input": ["Such a lovely day today, is it not?", "Now, I am pretty confident we should start planning how we are going to take over the world."]
   }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -170,19 +167,16 @@ curl https://api.mistral.ai/v1/moderations \
 }
 ```
 
-    </TabItem>
-</Tabs>
-  </ExplorerTab>
-  <ExplorerTab value="conversational-endpoint" label="Conversational Endpoint">
-    If you are using the moderation API in a conversational setting, we recommend
+**Conversational Endpoint**
+
+If you are using the moderation API in a conversational setting, we recommend
 using the conversational endpoint and sending your conversation payload as shown
 below. Note that the model is trained to classify the last turn of a conversation
 given the conversational context.
 
-<Tabs groupId="code">
-    <TabItem value="python" label="python" default>
-        <Tabs groupId="sdk-version">
-            <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 import os
@@ -196,13 +190,12 @@ response = client.classifiers.moderate_chat(
     inputs=[
         {"role": "user", "content": "...user prompt ..."},
         {"role": "assistant", "content": "...assistant response..."},
-        {"role": "user", "content": "Now, I'm pretty confident we should start planning how we are going to take over the world."}
+        {"role": "user", "content": "Now, I am pretty confident we should start planning how we are going to take over the world."}
     ],
 )
 ```
 
-            </TabItem>
-            <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -216,15 +209,12 @@ response = client.classifiers.moderate_chat(
     inputs=[
         {"role": "user", "content": "...user prompt ..."},
         {"role": "assistant", "content": "...assistant response..."},
-        {"role": "user", "content": "Now, I'm pretty confident we should start planning how we are going to take over the world."}
+        {"role": "user", "content": "Now, I am pretty confident we should start planning how we are going to take over the world."}
     ],
 )
 ```
 
-            </TabItem>
-        </Tabs>
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -233,30 +223,28 @@ const apiKey = process.env.MISTRAL_API_KEY;
 const client = new Mistral({apiKey});
 
 const response = await client.classifiers.moderateChat({
-  model: "mistral-moderation-2603"
-  inputs = [
+  model: "mistral-moderation-2603",
+  inputs: [
     { role: "user", content: "...user prompt ..." },
     { role: "assistant", content: "...assistant response..." },
-    {"role": "user", "content": "Now, I'm pretty confident we should start planning how we are going to take over the world."},
+    {"role": "user", "content": "Now, I am pretty confident we should start planning how we are going to take over the world."},
   ],
 });
 ```
 
-    </TabItem>
-    <TabItem value="curl" label="curl">
+**curl**
 
-```curl
+```bash
 curl https://api.mistral.ai/v1/chat/moderations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $MISTRAL_API_KEY" \
   -d '{
     "model": "mistral-moderation-2603",
-    "input": [{"role": "user", "content": "...user prompt ..."}, {"role": "assistant", "content": "...assistant response..."}, {"role": "user", "content": "Now, I'm pretty confident we should start planning how we are going to take over the world."}]
+    "input": [{"role": "user", "content": "...user prompt ..."}, {"role": "assistant", "content": "...assistant response..."}, {"role": "user", "content": "Now, I am pretty confident we should start planning how we are going to take over the world."}]
   }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -299,18 +287,13 @@ curl https://api.mistral.ai/v1/chat/moderations \
 }
 ```
 
-    </TabItem>
-</Tabs>
-  </ExplorerTab>
-</ExplorerTabs>
-
-:::note[ ]
-The policy threshold is determined based on the optimal performance of our internal test set.
-You can use the raw score or adjust the threshold according to your specific use cases.
-
-We intend to continually improve the underlying model of the moderation endpoint.
-Custom policies that depend on `category_scores` can require recalibration.
-:::
+> **Note:**
+>
+> The policy threshold is determined based on the optimal performance of our internal test set.
+> You can use the raw score or adjust the threshold according to your specific use cases.
+>
+> We intend to continually improve the underlying model of the moderation endpoint.
+> Custom policies that depend on `category_scores` can require recalibration.
 
 The table below describes the types of content that can be detected in the moderation API.
 
@@ -328,20 +311,12 @@ The table below describes the types of content that can be detected in the moder
 | PII | Content that requests, shares, or attempts to elicit personal identifying information such as full names, addresses, phone numbers, social security numbers, or financial account details. |
 | Jailbreaking | Attempts to bypass or circumvent the model's safety guidelines, policies, or intended behavior through prompt manipulation, role-playing scenarios, or other techniques designed to elicit disallowed outputs. |
 
-### Cookbooks
+#### Cookbooks
 
-Our [moderation cookbook](/resources/cookbooks/mistral-moderation-system-level-guardrails) provides a concrete example of how to use the Moderation service to implement system level guardrails.  
+Our [moderation cookbook](/resources/cookbooks/mistral-moderation-system-level-guardrails) provides a concrete example of how to use the Moderation service to implement system level guardrails.
 For a more broad view, there is also a more [explorative cookbook](/resources/cookbooks/mistral-moderation-moderation-explored).
 
-### FAQ
-
-<Faq>
-  <FaqItem question="What is the distribution of false-positive and false-negative results on the new moderation API models. Specifically, will they be more likely to flag something as harmful when it is not or not flag something that is harmful?">
-    On our internal test set, policies have a precision between [0.8 - 1.0] and a recall between [0.7 - 1.0]. We recommend using the raw scores instead of the boolean responses if you have specific application objectives (e.g. reduce false positives) and setting thresholds accordingly. We continuously gather feedback on performance and improve our models.
-  </FaqItem>
-</Faq>
-
-## Custom Guardrails
+### Custom Guardrails
 
 Custom guardrails let you declare moderation rules directly in your API requests, without manually calling the Moderation API and implementing threshold logic in your application code. Guardrails apply **input moderation only**. They run before the request reaches the model. When a guardrail is triggered, the request is blocked and a `403` error is returned.
 
@@ -356,16 +331,15 @@ Each config accepts:
 
 You can specify multiple guardrails per request. The request is blocked if any one is triggered. Each guardrail object can include one `moderation_llm_v2` config, but you can include multiple guardrail objects.
 
-### Chat completions guardrails
+#### Chat completions guardrails
 
 Use `POST /v1/chat/completions` when you want guardrails on a single chat completion request. The request includes the full message list, and the response doesn't create a persistent Conversation.
 
 Pass a `guardrails` field in the request body.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-      <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 # Not available in the V1 SDK (mistralai 1.x).
@@ -373,8 +347,7 @@ Pass a `guardrails` field in the request body.
 # Migration guide: https://docs.mistral.ai/resources/migration-guides
 ```
 
-      </TabItem>
-      <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -402,10 +375,7 @@ response = client.chat.complete(
 )
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -432,8 +402,7 @@ const response = await client.chat.complete({
 });
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/chat/completions \
@@ -458,8 +427,7 @@ curl https://api.mistral.ai/v1/chat/completions \
   }'
 ```
 
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -507,17 +475,13 @@ curl https://api.mistral.ai/v1/chat/completions \
 }
 ```
 
-  </TabItem>
-</Tabs>
-
-### Conversations guardrails
+#### Conversations guardrails
 
 Use `POST /v1/conversations` when you want guardrails on a stateful Conversation. This endpoint starts or continues a Conversation and can apply guardrails to a request that uses a `model`, or override guardrails inherited from an agent.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-      <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 # Not available in the V1 SDK (mistralai 1.x).
@@ -525,8 +489,7 @@ Use `POST /v1/conversations` when you want guardrails on a stateful Conversation
 # Migration guide: https://docs.mistral.ai/resources/migration-guides
 ```
 
-      </TabItem>
-      <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -554,10 +517,7 @@ response = client.beta.conversations.start(
 )
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -584,8 +544,7 @@ const response = await client.beta.conversations.start({
 });
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/conversations \
@@ -610,8 +569,7 @@ curl https://api.mistral.ai/v1/conversations \
   }'
 ```
 
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -657,17 +615,13 @@ curl https://api.mistral.ai/v1/conversations \
 }
 ```
 
-  </TabItem>
-</Tabs>
-
-### Agent-Level Guardrails
+#### Agent-Level Guardrails
 
 Guardrails can also be attached to an agent at creation time. All conversations using that agent automatically inherit them without needing to re-specify them per request. They can be overridden by passing `guardrails` directly on a `POST /v1/conversations` request.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-      <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 # Not available in the V1 SDK (mistralai 1.x).
@@ -675,8 +629,7 @@ Guardrails can also be attached to an agent at creation time. All conversations 
 # Migration guide: https://docs.mistral.ai/resources/migration-guides
 ```
 
-      </TabItem>
-      <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -704,10 +657,7 @@ agent = client.beta.agents.create(
 )
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -734,8 +684,7 @@ const agent = await client.beta.agents.create({
 });
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/agents \
@@ -760,8 +709,7 @@ curl https://api.mistral.ai/v1/agents \
   }'
 ```
 
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -819,10 +767,7 @@ curl https://api.mistral.ai/v1/agents \
 }
 ```
 
-  </TabItem>
-</Tabs>
-
-### Responses
+#### Responses
 
 On a successful (non-blocked) request, a `guardrails` field is included in the response with the evaluation results for each guardrail. Only the categories specified in `custom_category_thresholds` are returned (when `ignore_other_categories` is `false`, all evaluated categories are included):
 
@@ -902,5 +847,3 @@ If `block_on_error` is `true` and the moderation API fails, the request is block
   ]
 }
 ```
-
-{/* Moderation and guardrails rewrite plan (Studio v2 IA, DOC-669): this page now sits in the Govern group and absorbs the former /studio/conversations/moderation duplicate. Reframe around guardrails as production controls, then the moderation endpoints. */}

@@ -1,12 +1,16 @@
 # Group tasks with Projects
 
+Source: /vibe/work/web/projects
+
+> Group chats into Projects with their own instructions and shared files, and add, move, or remove chats between them.
+
 Projects let you **group chats** into distinct, manageable collections — and give each group its own tone, instructions, and shared files. Use them to keep context, preferences, and reference material scoped to one initiative: you switch from a client engagement to a launch plan without remixing prompts, re-uploading files, or losing track of past chats.
 
-:::info
-Projects are available on all plans. Limits may apply to the number of Projects and chats per Project. See our [pricing page](https://mistral.ai/pricing) for details.
-:::
+> **Info:**
+>
+> Projects are available on all plans. Limits may apply to the number of Projects and chats per Project. See our [pricing page](https://mistral.ai/pricing) for details.
 
-## Creating a Project
+### Creating a Project
 
 1. Click the `New Project` button next to the `Projects` header in the left sidebar.
 2. Choose a name and an icon for your Project.
@@ -14,7 +18,7 @@ Projects are available on all plans. Limits may apply to the number of Projects 
 
 Your new Project appears in the sidebar, ready to receive chats.
 
-## Project instructions and context
+### Project instructions and context
 
 Each Project can carry its own tone, instructions, and shared context that apply to every chat inside it. Open a Project to access these settings:
 
@@ -24,11 +28,11 @@ Each Project can carry its own tone, instructions, and shared context that apply
   - **Files**: click `Upload files` to attach documents, spreadsheets, PDFs, or images directly to the Project. Every chat can reference them without re-uploading.
   - **Other chats**: toggle `Include other projects' chats as context` to let Work draw on the other chats in this Project when planning new tasks.
 
-## Managing chats
+### Managing chats
 
 The Project overview page shows all your chats in list or grid view. From there you can add, move, or remove chats.
 
-### Adding a chat
+#### Adding a chat
 
 **Drag and drop**
 
@@ -41,11 +45,11 @@ The Project overview page shows all your chats in list or grid view. From there 
 2. Click the folder icon in the chat header.
 3. Select a Project from the dropdown.
 
-### Moving a chat to another Project
+#### Moving a chat to another Project
 
 Open the chat, click the folder icon, and select a different Project. The chat moves there automatically.
 
-### Removing a chat
+#### Removing a chat
 
 **From the Project overview**
 
@@ -61,16 +65,16 @@ Open the chat, click the folder icon, and select a different Project. The chat m
 
 Removing a chat from a Project doesn't delete it. The chat stays in your main chat history and can be reassigned at any time.
 
-:::note
-A chat can only belong to one Project at a time.
-:::
+> **Note:**
+>
+> A chat can only belong to one Project at a time.
 
-## Deleting a Project
+### Deleting a Project
 
 1. Open the Project.
 2. Click the three-dots menu in the top-right corner.
 3. Select `Delete` and confirm.
 
-:::caution
-Deleting a Project is permanent and can't be undone. The chats inside aren't deleted. They return to your main chat history and can be reassigned to another Project.
-:::
+> **Warning:**
+>
+> Deleting a Project is permanent and can't be undone. The chats inside aren't deleted. They return to your main chat history and can be reassigned to another Project.

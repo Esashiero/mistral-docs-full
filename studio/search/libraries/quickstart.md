@@ -1,13 +1,17 @@
 # Quickstart: create a library and ask it a question
 
+Source: /studio/search/libraries/quickstart
+
+> Create a library, add a document, and get an answer grounded in it, in about 10 minutes.
+
 In this quickstart, you create a library, add a short FAQ document to it, and ask a model a question that it answers from that document. It takes about 10 minutes. For what libraries are and how agents use them, see [Libraries](/studio/search/libraries).
 
-## Before you begin
+### Before you begin
 
 - A Mistral API key. To create one, see [Create your first API key](/getting-started/quickstarts/studio/activate-and-generate-api-key).
 - Python 3.10 or later and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
-## Set up your environment
+### Set up your environment
 
 Create a project, install the Mistral SDK, and export your API key:
 
@@ -17,7 +21,7 @@ uv add mistralai
 export MISTRAL_API_KEY="your-api-key"
 ```
 
-## 1. Create a library
+### 1. Create a library
 
 Create `create_library.py`:
 
@@ -42,11 +46,11 @@ uv run create_library.py
 export LIBRARY_ID="<library-id>"
 ```
 
-```text
+```txt
 Library ID: 01a1a1f4-2c20-7612-8037-3a354dcc6c16
 ```
 
-## 2. Add a document
+### 2. Add a document
 
 Create the document to upload, `faq.md`:
 
@@ -99,12 +103,12 @@ Run it:
 uv run upload.py
 ```
 
-```text
+```txt
 Uploaded faq.md
 Processing status: done
 ```
 
-## 3. Ask a question
+### 3. Ask a question
 
 Create `ask.py`. It starts a conversation with the `document_library` tool pointed at your library, so the model searches the library before it answers. `store=False` keeps the conversation out of your history.
 
@@ -142,11 +146,11 @@ Run it:
 uv run ask.py
 ```
 
-## You should see
+### You should see
 
 The model calls `document_library`, then answers with the refund period from `faq.md`:
 
-```text
+```txt
 Tool called: document_library
 You have **30 days from the date of purchase** to request a refund for an annual plan.
 ```
@@ -155,7 +159,7 @@ The 30-day period comes from your document, not from the model's general knowled
 
 If the answer says that no library or document is available, run `uv run ask.py` again. If it fails with `401 Unauthorized`, check `MISTRAL_API_KEY`.
 
-## Clean up
+### Clean up
 
 To delete the library and its document, create `delete_library.py`:
 
@@ -176,16 +180,8 @@ Run it:
 uv run delete_library.py
 ```
 
-```text
+```txt
 Deleted library quickstart-library
 ```
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/search/libraries#uploading-documents" title="Upload documents and check their status" />
-  <LinkCard href="/studio/search/libraries#adding-web-pages" title="Index a website" />
-  <LinkCard href="/studio/search/libraries#controlling-access" title="Share a library" />
-  <LinkCard href="/studio/search/agentic-search" title="Agentic Search" />
-  <LinkCard href="/studio/search/search-index/quickstarts/create-and-query-an-index" title="Quickstart: create and query an index" />
-</UsefullLinkContainer>
+### Going further

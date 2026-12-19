@@ -1,15 +1,23 @@
 # Manage connectors
 
+Source: /studio/connectors/management
+
+> Create, connect, list, update, and delete connectors, and list the tools that each connector exposes.
+
+> **Info:**
+>
+> This page covers registering a custom connector for your own workspace. If you want your connector listed in the Mistral Marketplace for all Mistral users, apply through the [Mistral Marketplace connector submission form](https://forms.gle/gkqsqruSPxnzTrJh7).
+
 Before you use a connector in conversations or call its tools, register it. This page covers the full lifecycle of a connector:
 
 1. **Test** the MCP server in the [Connectors Debugger](/studio/connectors/debugger), if you want to check it first.
 2. **Create** a connector with the MCP server URL and visibility scope.
 3. **Connect** it with credentials, or with OAuth if the MCP server requires it.
 4. **List tools** to discover what the connector exposes.
-5. **Use** the connector in [conversations](/studio/connectors/conversations) or with [direct tool calls](/studio/connectors/tool_calling).
+5. **Use** the connector in [conversations](/studio/connectors/conversations) or with [direct tool calls](/studio/connectors/tool-calling).
 6. **Update** it, or **delete** it when you no longer need it.
 
-## Create a connector
+### Create a connector
 
 To register an MCP connector, send a name, a description, the MCP server URL, and a visibility scope:
 
@@ -21,15 +29,13 @@ The `name` accepts up to 64 characters: letters, digits, underscores, and dashes
 
 In the SDKs, set `protocol` to `mcp`: the same call also creates [HTTP connectors](/studio/connectors/http-connectors).
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
 from mistralai.client import Mistral
 
 client = Mistral(api_key="your-api-key")
-
 
 async def main() -> None:
     connector = await client.beta.connectors.create_async(
@@ -50,12 +56,10 @@ async def main() -> None:
     print(f"Created at:  {connector.created_at}")
     print(f"Modified at: {connector.modified_at}")
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -84,8 +88,7 @@ async function main(): Promise<void> {
 main();
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/connectors" \
@@ -99,9 +102,6 @@ curl -X POST "https://api.mistral.ai/v1/connectors" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
 The `create` endpoint also accepts these optional fields:
 
 | Field | Type | Description |
@@ -114,21 +114,19 @@ The `create` endpoint also accepts these optional fields:
 
 For the full list, see the [create connector API reference](/api/endpoint/beta/connectors#operation-connector_create_v1).
 
-## Connect a connector
+### Connect a connector
 
 A new connector isn't connected yet: connect it before you list or call its tools.
 
 When the MCP server needs no credentials, create empty credentials for your user (`consumer_scope` set to `user`) and make them the default:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
 from mistralai.client import Mistral
 
 client = Mistral(api_key="your-api-key")
-
 
 async def main() -> None:
     await client.beta.connectors.create_credentials_async(
@@ -139,12 +137,10 @@ async def main() -> None:
         is_default=True,
     )
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -166,29 +162,24 @@ async function main(): Promise<void> {
 main();
 ```
 
-  </TabItem>
-</Tabs>
-
 If the MCP server requires OAuth, get the authorization URL and redirect the user to it to grant access. After the user completes the flow, the browser returns to `app_return_url`.
 
-:::warning
-You can't pass OAuth tokens to the API. To connect an OAuth connector without building this flow, use [Studio](https://console.mistral.ai/build/connectors).
-:::
+> **Warning:**
+>
+> You can't pass OAuth tokens to the API. To connect an OAuth connector without building this flow, use [Studio](https://console.mistral.ai/build/connectors).
 
 The response contains two fields:
 
 - `auth_url`: the URL to redirect the user to.
 - `ttl`: how long the URL stays valid, in seconds.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
 from mistralai.client import Mistral
 
 client = Mistral(api_key="your-api-key")
-
 
 async def main() -> None:
     result = await client.beta.connectors.get_auth_url_async(
@@ -198,12 +189,10 @@ async def main() -> None:
     print(f"Auth URL: {result.auth_url}")
     print(f"TTL:      {result.ttl}s")
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -222,32 +211,26 @@ async function main(): Promise<void> {
 main();
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl "https://api.mistral.ai/v1/connectors/gmail/auth_url?app_return_url=https://myapp.example.com/oauth/callback" \
   -H "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-  </TabItem>
-</Tabs>
+### Retrieve connectors
 
-## Retrieve connectors
-
-### Get a connector
+#### Get a connector
 
 Get a connector by its name or ID. When the tools are already discovered, the response includes them in a `tools` array. To list or refresh the tools, see [List tools](#list-tools).
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
 from mistralai.client import Mistral
 
 client = Mistral(api_key="your-api-key")
-
 
 async def main() -> None:
     # By name
@@ -263,12 +246,10 @@ async def main() -> None:
     )
     print(f"Description: {connector_by_id.description}")
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -296,8 +277,7 @@ async function main(): Promise<void> {
 main();
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 # By name
@@ -309,24 +289,19 @@ curl "https://api.mistral.ai/v1/connectors/a1b2c3d4-5678-90ab-cdef-1234567890ab"
   -H "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-  </TabItem>
-</Tabs>
-
-### List connectors
+#### List connectors
 
 The list uses cursor-based pagination: pass the `next_cursor` of a page to get the next one.
 
 To filter the results, pass `query_filters`. For example, `supports_mcp: true` returns only the connectors that expose MCP tools.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
 from mistralai.client import Mistral
 
 client = Mistral(api_key="your-api-key")
-
 
 async def main() -> None:
     # List all connectors (first page)
@@ -353,12 +328,10 @@ async def main() -> None:
     )
     print(f"MCP connectors: {len(mcp_page.items)}")
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -398,8 +371,7 @@ async function main(): Promise<void> {
 main();
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 # First page
@@ -411,26 +383,21 @@ curl "https://api.mistral.ai/v1/connectors?page_size=10&cursor=<next_cursor>" \
   -H "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-  </TabItem>
-</Tabs>
+### List tools
 
-## List tools
+List the tools of a connector to check their exact names before you use them in [conversations](/studio/connectors/conversations) or [call them directly](/studio/connectors/tool-calling).
 
-List the tools of a connector to check their exact names before you use them in [conversations](/studio/connectors/conversations) or [call them directly](/studio/connectors/tool_calling).
+> **Info:**
+>
+> [Connect the connector](#connect-a-connector) before you list or call its tools.
 
-:::info
-[Connect the connector](#get-auth-url) before you list or call its tools.
-:::
-
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
 from mistralai.client import Mistral
 
 client = Mistral(api_key="your-api-key")
-
 
 async def main() -> None:
     tools = await client.beta.connectors.list_tools_async(
@@ -439,12 +406,10 @@ async def main() -> None:
     for tool in tools:
         print(f"  - {tool.name}: {tool.description}")
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -463,8 +428,7 @@ async function main(): Promise<void> {
 main();
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl "https://api.mistral.ai/v1/connectors/my_deepwiki/tools" \
@@ -475,9 +439,6 @@ curl "https://api.mistral.ai/v1/connectors/my_deepwiki/tools?pretty=true" \
   -H "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-  </TabItem>
-</Tabs>
-
 The endpoint supports these query parameters:
 
 | Parameter | Default | Description |
@@ -487,19 +448,17 @@ The endpoint supports these query parameters:
 | `pretty` | `false` | Return a simplified payload with only `name`, `description`, `annotations`, and a compact `inputSchema`. |
 | `credentials_name` | Default credentials | Name of the credentials to use. |
 
-## Update a connector
+### Update a connector
 
 Send only the fields that you want to change. The `connector_id` must be the ID, not the name. In the SDKs, also set `protocol` to `mcp`.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
 from mistralai.client import Mistral
 
 client = Mistral(api_key="your-api-key")
-
 
 async def main() -> None:
     connector_id = "a1b2c3d4-5678-90ab-cdef-1234567890ab"
@@ -513,12 +472,10 @@ async def main() -> None:
     )
     print(f"New description: {updated.description}")
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -544,8 +501,7 @@ async function main(): Promise<void> {
 main();
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl -X PATCH "https://api.mistral.ai/v1/connectors/$CONNECTOR_ID" \
@@ -554,24 +510,19 @@ curl -X PATCH "https://api.mistral.ai/v1/connectors/$CONNECTOR_ID" \
   -d '{"description": "Updated: DeepWiki connector for code exploration"}'
 ```
 
-  </TabItem>
-</Tabs>
-
 You can update these fields: `title`, `description`, `server`, `icon_url`, `system_prompt`, and `auth_methods`. You can change `server` on private connectors only. You can't change the name of a connector.
 
-## Delete a connector
+### Delete a connector
 
 Deleting a connector is permanent. Agents that reference it lose access to its tools.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
 from mistralai.client import Mistral
 
 client = Mistral(api_key="your-api-key")
-
 
 async def main() -> None:
     connector_id = "a1b2c3d4-5678-90ab-cdef-1234567890ab"
@@ -581,12 +532,10 @@ async def main() -> None:
     )
     print(f"Delete response: {result.message}")
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -603,13 +552,9 @@ async function main(): Promise<void> {
 main();
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl -X DELETE "https://api.mistral.ai/v1/connectors/$CONNECTOR_ID" \
   -H "Authorization: Bearer $MISTRAL_API_KEY"
 ```
-
-  </TabItem>
-</Tabs>

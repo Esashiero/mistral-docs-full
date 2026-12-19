@@ -1,5 +1,9 @@
 # Several clients on one session: live views and approvals
 
+Source: /studio/agents/examples/cookbooks/several-clients
+
+> A desktop view and a web view watch one session, show its approvals, race to answer one, and reload without showing anything twice.
+
 Show one session in several clients at once, for example a desktop app and a browser tab. Each client
 follows the session's events from its own cursor and draws the approval buttons and the answers.
 Any client can answer an approval; when two click at once, one answer counts and both learn which.
@@ -7,13 +11,13 @@ For the full app, with a real terminal and a browser view, see [Mini Vibe](/stud
 
 **Demonstrates:** [following a session's events](/studio/agents/learn/sessions/events) with a cursor,
 [answering an approval](/studio/agents/learn/agent/approvals) from any client,
-[sending a message](/studio/agents/learn/sessions/turns#busy) that starts a turn or steers the
+[sending a message](/studio/agents/learn/sessions/turns#when-a-turn-already-runs) that starts a turn or steers the
 running one.
 
 **Run**: put the code blocks titled `several_clients.py` in one file, in order, and run `python several_clients.py`
 ([setup](/studio/agents/examples#run-an-example)).
 
-## The code
+### Two views on one session
 
 The agent can publish a report, and `permission_mode="ask"` makes that call wait for a click. Each
 view is a task that reads `session.iter_events(after=screen.cursor)` and redraws its `Screen`:
@@ -72,6 +76,8 @@ async def click(
     session: agents.Session, callback: agents.OpenCallback, mine: agents.AllowApproval | agents.DenyApproval
 ) -> str:
     match await session.turn(callback.turn_id).answer(callback.id, mine):
+        case agents.Answered(answer=None):
+            return "answered; read the turn to see which answer counted"
         case agents.Answered(answer=applied) if applied != mine:
             return "the other view answered first"
         case agents.Answered():
@@ -92,8 +98,9 @@ async def until(check: Callable[[], bool], seconds: float = 120) -> None:
 
 `view` never answers anything; it only draws. `click` answers through the turn, and the match tells
 the view what happened: `Answered` with your own answer, `Answered` with the other view's answer
-when it came first, `AlreadySettled`, or `NotFound`. `on_typed` sends what the user types: it starts a
-turn, or [steers the running turn](/studio/agents/learn/sessions/turns#busy).
+when it came first, `Answered` with no answer when the answer that counted could not be read in
+time, `AlreadySettled`, or `NotFound`. `on_typed` sends what the user types: it starts a
+turn, or [steers the running turn](/studio/agents/learn/sessions/turns#when-a-turn-already-runs).
 
 `main` plays the user. It types a request, makes both views click at once (the desktop allows, the
 web view denies), then reloads the web view and types again. When the Deny counts, the model may
@@ -149,9 +156,9 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-## Output
+### Output
 
-```output
+```txt
 > Publish the weekly report, titled 'Week 44'.
   [desktop] buttons: [], answers: 0
   [web] buttons: [], answers: 0
@@ -171,12 +178,12 @@ web: You're welcome!
 
 Each view prints a line when its screen changes. Both views showed the button, and both
 removed it when the approval was settled. In this run the desktop's Allow counted; the web view's
-Deny got `Answered` with the desktop's answer, so it said so. On a served agent the two clicks are
+Deny got `Answered` with the desktop's answer, so it said so. On a deployed agent the two clicks are
 two requests, so the web view's Deny can count instead: the desktop then says so, the model asks
 again, and the desktop allows the new approval. After the reload, the web view read on from its
 cursor and showed each answer once.
 
-## Test it
+### Test it
 
 The test runs the same `main` with a scripted model, so it needs no API key. It checks that both
 views end with the same two answers, and that the race reports one winner. A second test makes the
@@ -250,9 +257,4 @@ async def test_when_the_deny_counts_the_desktop_allows_the_next_approval(
 
 The [testing API](/studio/agents/reference/testing) lists the scripted model's helpers.
 
-## Next steps
-
-- [Events](/studio/agents/learn/sessions/events): every event a session records, and cursors.
-- [Approvals](/studio/agents/learn/agent/approvals): answering from any client.
-- [When a turn already runs](/studio/agents/learn/sessions/turns#busy): what a message sent while a turn
-  runs does.
+### Next

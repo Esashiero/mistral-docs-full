@@ -1,14 +1,18 @@
 # Function Calling
 
+Source: /inference/conversations/function-calling
+
+> Connect Mistral models to your own functions and APIs, and follow the five steps of a function calling exchange.
+
 Function calling, under the Tool Calling umbrella, allows Mistral models to connect to external local tools. By integrating Mistral models with external tools such as user defined functions or APIs, users can build applications catering to specific use cases and practical problems. In this guide, for instance, we wrote two functions for tracking payment status and payment date. We can use these two tools to provide answers for payment-related queries.
 
-:::tip
-Before continuing, we recommend reading the [Chat Completions](/inference/conversations/chat-completion) documentation to learn more about the chat completions API and how to use it before proceeding.
-:::
+> **Tip:**
+>
+> Before continuing, we recommend reading the [Chat Completions](/inference/conversations/chat-completion) documentation to learn more about the chat completions API and how to use it before proceeding.
 
-## Before You Start
+### Before You Start
 
-### Available Models
+#### Available Models
 
 Currently, among the function calling capable models, we have the following non-exhaustive list:
 
@@ -24,17 +28,17 @@ Currently, among the function calling capable models, we have the following non-
 
 For more exhaustive information about all our models, visit the [Models Page](/models).
 
-## Five Steps
+### Five Steps
 
-<CollabButton colabUrl="https://colab.research.google.com/github/mistralai/cookbook/blob/main/mistral/function_calling/function_calling.ipynb" />
+Open in Colab
 
 At a glance, there are five main steps with function calling:
 
-- **[1. Developer:](#step-1)** Specify Functions/Tools, and a System Prompt (optional)
-- **[2. User:](#step-2)** Query the Model powered with the new Functions/Tools
-- **[3. Model:](#step-3)** Generates function arguments if applicable when necessary
-- **[4. Developer:](#step-4)** Executes the corresponding function to obtain tool results
-- **[5. Model:](#step-5)** Generates an answer based on the tool results
+- **[1. Developer:](#step-1-developer)** Specify Functions/Tools, and a System Prompt (optional)
+- **[2. User:](#step-2-user)** Query the Model powered with the new Functions/Tools
+- **[3. Model:](#step-3-model)** Generates function arguments if applicable when necessary
+- **[4. Developer:](#step-4-developer)** Executes the corresponding function to obtain tool results
+- **[5. Model:](#step-5-model)** Generates an answer based on the tool results
 
 In general, a chat with function calling will always look like the following:
 | Sequence Type                    | Role Flow                                                                                               |
@@ -47,20 +51,11 @@ _*optional_
 
 In this guide, we will walk through a **simple function calling example** to demonstrate how function calling works with Mistral models in these five steps.
 
-<div style={{ textAlign: 'center' }}>
-  <img
-    src="/img/fc_steps.png"
-    alt="functioncalling_steps"
-    width="700"
-    style={{ borderRadius: '15px' }}
-    className='mx-auto'
-  />
-</div>
+![functioncalling_steps](/images/fc_steps.png)
 
 Before we get started, let's assume we have a dataframe consisting of payment transactions. When users ask questions about this dataframe, they can use certain tools to answer questions about this data. This is just an example to emulate an external database that the LLM cannot directly access.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import pandas as pd
@@ -78,8 +73,7 @@ data = {
 df = pd.DataFrame(data)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 // Assuming we have the following data
@@ -101,29 +95,17 @@ const transactions = data.transactionId.map((id, index) => ({
 }));
 ```
 
-  </TabItem>
-</Tabs>
+#### Step 1. Developer
 
-### Step 1. Developer
+#### Functions and System Definitions
 
-### Functions and System Definitions
-
-<div style={{ textAlign: 'center' }}>
-  <img
-    src="/img/fc_step1.png"
-    alt="functioncalling_step1"
-    width="600"
-    style={{ borderRadius: '15px' }}
-    className='mx-auto'
-  />
-</div>
+![functioncalling_step1](/images/fc_step1.png)
 
 Developers can define all the necessary tools for their use cases. Often, we might have multiple tools at our disposal. For this example, let's consider we have two functions as our two tools:
 - `retrieve_payment_status`: To retrieve payment status given a transaction ID.
 - `retrieve_payment_date`: To retrieve payment date given a transaction ID.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 def retrieve_payment_status(transaction_id: str) -> str:
@@ -139,8 +121,7 @@ def retrieve_payment_date(transaction_id: str) -> str:
     return json.dumps({'error': 'transaction id not found.'})
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 function retrievePaymentStatus(transactionId) {
@@ -160,14 +141,10 @@ function retrievePaymentDate(transactionId) {
 }
 ```
 
-  </TabItem>
-</Tabs>
-
-For ease of use, we will organize the two functions into a dictionary where keys represent the functions names, and values are the functions themselves.
+For ease of use, we will organize the two functions into a dictionary where keys represent the function names, and values are the functions themselves.
 **This allows us to dynamically call each function based on its function name.**
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 names_to_functions = {
@@ -176,8 +153,7 @@ names_to_functions = {
 }
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const namesToFunctions = {
@@ -186,14 +162,10 @@ const namesToFunctions = {
 };
 ```
 
-  </TabItem>
-</Tabs>
-
 When setting up a model capable of function calling and agentic workflows, it is **recommended to provide context and custom instructions** under the `system` role umbrella. You can do this by adding a `system` message to the chat history.
 For this example, we will define a very simple system prompt to guide the model on how to use the provided tools.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 messages = [
@@ -204,8 +176,7 @@ messages = [
 ]
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const messages = [
@@ -216,13 +187,9 @@ const messages = [
 ];
 ```
 
-  </TabItem>
-</Tabs>
-
 In order for models to understand these functions, we need to outline the **function specifications with a JSON schema**. Specifically, we need to describe the type, function name, function description, function parameters, and the required parameter for the function. Since we have two functions here, let's list two function specifications in a list.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 tools = [
@@ -264,8 +231,7 @@ tools = [
 # Note: You can specify multiple parameters for each function in the `properties` object.
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const tools = [
@@ -308,8 +274,7 @@ const tools = [
 // Note: You can specify multiple parameters for each function in the `properties` object.
 ```
 
-  </TabItem>
-  <TabItem value="json" label="Raw JSON">
+**Raw JSON**
 
 ```json
 "tools": [
@@ -350,57 +315,33 @@ const tools = [
 ]
 ```
 
-  </TabItem>
-</Tabs>
+#### Step 2. User
 
-### Step 2. User
+#### Query the Model
 
-### Query the Model
+![functioncalling_step2](/images/fc_step2.png)
 
-<div style={{ textAlign: 'center' }}>
-  <img
-    src="/img/fc_step2.png"
-    alt="functioncalling_step2"
-    width="700"
-    style={{ borderRadius: '15px' }}
-    className='mx-auto'
-  />
-</div>
+With our functions and instructions ready, suppose a user asks the following question: "What's the status of my transaction T1001?" A standalone LLM would not be able to answer this question, as it needs to query the business logic backend to access the necessary data. **But with function calling, we can use the tools we have defined to answer accordingly.**
 
-With our functions and instructions ready, lets Suppose a user asks the following question: "What's the status of my transaction T1001?" A standalone LLM would not be able to answer this question, as it needs to query the business logic backend to access the necessary data. **But with function calling, we can use the tools we have defined to answer accordingly.**
-
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 messages.append({"role": "user", "content": "What's the status of my transaction T1001?"})
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 messages.push({ role: 'user', content: 'What\'s the status of my transaction T1001?' });
 ```
 
-  </TabItem>
-</Tabs>
-
 The previous question expects the model to use the `retrieve_payment_status` function to get the payment status of transaction T1001.
 
-### Step 3. Model
+#### Step 3. Model
 
-### Generate Function Arguments
+#### Generate Function Arguments
 
-<div style={{ textAlign: 'center' }}>
-  <img
-    src="/img/fc_step3.png"
-    alt="functioncalling_step3"
-    width="700"
-    style={{ borderRadius: '15px' }}
-    className='mx-auto'
-  />
-</div>
+![functioncalling_step3](/images/fc_step3.png)
 
 How do models know about these functions and know which function to use? We provide both the user query and the tools specifications to models. The goal in this step is not for the Mistral model to run the function directly. It's to:
 - Determine the appropriate function to use.
@@ -418,10 +359,9 @@ And `parallel_tool_calls` to specify whether parallel tool calling is allowed.
 
 With all our tools, system and query ready, we can call the model to **either reply or use the tools, generating the necessary arguments for the chosen function**.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-        <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 import os
@@ -440,8 +380,7 @@ response = client.chat.complete(
 )
 ```
 
-        </TabItem>
-        <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -460,10 +399,7 @@ response = client.chat.complete(
 )
 ```
 
-        </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from '@mistralai/mistralai';
@@ -482,8 +418,7 @@ let response = await client.chat.complete({
 });
 ```
 
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -520,9 +455,6 @@ let response = await client.chat.complete({
 }
 ```
 
-  </TabItem>
-</Tabs>
-
 The model provided a tool call as a response, visit the raw output for more information:
 ```json
 [
@@ -539,45 +471,31 @@ The model provided a tool call as a response, visit the raw output for more info
 
 Let's add the response message to the `messages` list history to continue the conversation.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 messages.append(response.choices[0].message)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 messages.push(response.choices[0].message);
 ```
 
-  </TabItem>
-</Tabs>
-
 Here, we got the response including `tool_calls` with the chosen function name `retrieve_payment_status` and the arguments for this function, the next step is to execute the function.
 
-### Step 4. Developer
+#### Step 4. Developer
 
-### Execute Functions
+#### Execute Functions
 
-<div style={{ textAlign: 'center' }}>
-  <img
-    src="/img/fc_step4.png"
-    alt="functioncalling_step4"
-    width="700"
-    style={{ borderRadius: '15px' }}
-    className='mx-auto'
-  />
-</div>
+![functioncalling_step4](/images/fc_step4.png)
 
 How do we execute the function? Currently, it is the developer's responsibility to execute these functions and the function execution lies on the user/developer side. We have also introduced some tools executed server side for our Agents and Conversations API, visit [Tools](/studio/agents/agent-tools).
 
 To execute it, we extract some useful function information from the model response including `function_name` and `function_params`. It's clear here that our model has chosen to use `retrieve_payment_status` with the parameter `transaction_id` set to T1001.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import json
@@ -588,8 +506,7 @@ function_params = json.loads(tool_call.function.arguments) # The function argume
 print("\nfunction_name: ", function_name, "\nfunction_params: ", function_params)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const toolCall = response.choices[0].message.toolCalls[0];
@@ -603,29 +520,23 @@ console.log(
 );
 ```
 
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 function_name:  retrievePaymentStatus
 function_params:  { transactionId: 'T1001' }
 ```
 
-  </TabItem>
-</Tabs>
-
 We then execute the corresponding function and we get the function output `'{"status": "Paid"}'`.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 function_result = names_to_functions[function_name](**function_params)
 print(function_result)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const functionResult = namesToFunctions[functionName](
@@ -634,34 +545,21 @@ const functionResult = namesToFunctions[functionName](
 console.log(functionResult);
 ```
 
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 {"status":"Paid"}
 ```
 
-  </TabItem>
-</Tabs>
+#### Step 5. Model
 
-### Step 5. Model
+#### Generate Followup Answer
 
-### Generate Followup Answer
-
-<div style={{ textAlign: 'center' }}>
-  <img
-    src="/img/fc_step5.png"
-    alt="functioncalling_step5"
-    width="700"
-    style={{ borderRadius: '15px' }}
-    className='mx-auto'
-  />
-</div>
+![functioncalling_step5](/images/fc_step5.png)
 
 We can now provide the output from the tools/functions to our model, and in return, the model can produce a customised final response for the specific user (or in some cases, another tool call)
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 messages.append({
@@ -678,8 +576,7 @@ response = client.chat.complete(
 response.choices[0].message.content
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 messages.push({
@@ -696,31 +593,26 @@ response = await client.chat.complete({
 console.log(response.choices[0].message.content);
 ```
 
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 The status of your transaction with ID T1001 is "Paid". Is there anything else I can assist you with?
 ```
 
-  </TabItem>
-</Tabs>
-
 Our model has successfully generated a response using the output from the tool, providing the final answer:
 - **"The status of your transaction with ID T1001 is Paid. Is there anything else I can assist you with?"**
 
-:::note
-A model is allowed to followup a tool call with another tool call. To handle such scenarios, you should **recursively call the model with the new tool call until it generates a final answer**.
-:::
+> **Note:**
+>
+> A model is allowed to followup a tool call with another tool call. To handle such scenarios, you should **recursively call the model with the new tool call until it generates a final answer**.
 
-## Full Example
+### Full Example
 
-Below you can find a full example of the above steps looping to simulate a chat session, interactivelly handling successive and/or parallel tool calls.
+Below you can find a full example of the above steps looping to simulate a chat session, interactively handling successive and/or parallel tool calls.
 
-<Tabs groupdId="code">
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-        <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 # Imports
@@ -814,7 +706,7 @@ top_p = 0.9
 # Chat loop
 while True:
 
-    # The user query, example: "What's the status of my transaction T1001? After receiving the answer, provide the current status of T1001. Afte that, look for the next one between T1002 if previous status was 'Paid' and T1003 if previous status was 'Unpaid'."
+    # The user query, example: "What's the status of my transaction T1001? After receiving the answer, provide the current status of T1001. After that, look for the next one between T1002 if previous status was 'Paid' and T1003 if previous status was 'Unpaid'."
     user_query = input("User: ")
     if not user_query:
         break
@@ -872,8 +764,7 @@ while True:
     print("Assistant:", response.choices[0].message.content)
 ```
 
-        </TabItem>
-        <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 # Imports
@@ -967,7 +858,7 @@ top_p = 0.9
 # Chat loop
 while True:
 
-    # The user query, example: "What's the status of my transaction T1001? After receiving the answer, provide the current status of T1001. Afte that, look for the next one between T1002 if previous status was 'Paid' and T1003 if previous status was 'Unpaid'."
+    # The user query, example: "What's the status of my transaction T1001? After receiving the answer, provide the current status of T1001. After that, look for the next one between T1002 if previous status was 'Paid' and T1003 if previous status was 'Unpaid'."
     user_query = input("User: ")
     if not user_query:
         break
@@ -1025,10 +916,7 @@ while True:
     print("Assistant:", response.choices[0].message.content)
 ```
 
-        </TabItem>
-    </Tabs>
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from '@mistralai/mistralai';
@@ -1130,7 +1018,7 @@ const topP = 0.9;
 // Chat loop
 async function chatLoop() {
     while (true) {
-        // The user query, example: "What's the status of my transaction T1001? After receiving the answer, provide the current status of T1001. Afte that, look for the next one between T1002 if previous status was 'Paid' and T1003 if previous status was 'Unpaid'."
+        // The user query, example: "What's the status of my transaction T1001? After receiving the answer, provide the current status of T1001. After that, look for the next one between T1002 if previous status was 'Paid' and T1003 if previous status was 'Unpaid'."
         const userQuery = await new Promise<string>((resolve) => {
             const readline = require('readline').createInterface({
                 input: process.stdin,
@@ -1205,9 +1093,6 @@ async function chatLoop() {
 chatLoop().catch(console.error);
 ```
 
-    </TabItem>
-</Tabs>
+### More
 
-## More
-
-If you are interested in function calling and want to explore built-in solutions, MCP, and other agentic use cases, we invite you to visit the Agents documentation [here](/studio/agents/overview).
+If you are interested in function calling and want to explore built-in solutions, MCP, and other agentic use cases, we invite you to visit the Agents documentation [here](/studio/agents).

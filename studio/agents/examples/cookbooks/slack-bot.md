@@ -1,21 +1,25 @@
 # Slack bot: one session per thread
 
+Source: /studio/agents/examples/cookbooks/slack-bot
+
+> A chat bot keeps one session per Slack thread, binds it by id in every handler, and resumes from a stored cursor after a restart.
+
 A Slack bot keeps one session per thread, and the bot can restart at any time. It stores three
 values per thread: the session id, the cursor it has read up to, and the last turn id. Every
 handler binds the session again from the store, so any process that Slack calls can answer.
 
-**Demonstrates:** [binding a session by its id](/studio/agents/learn/sessions/sessions#handles),
+**Demonstrates:** [binding a session by its id](/studio/agents/learn/sessions#find-a-session-again),
 [following its events](/studio/agents/learn/sessions/events) from a stored cursor,
 [answering an approval by id](/studio/agents/learn/agent/approvals#answer-by-id), and a message that starts a
 turn or steers the running one.
 
 **Run**: put the code blocks titled `slack_bot.py` in one file, in order. With the SDK
-[installed](/studio/agents/getting-started/quickstart#install) and `MISTRAL_API_KEY` set, run
+[installed](/studio/agents/getting-started/quickstart#manual-installation) and `MISTRAL_API_KEY` set, run
 `python slack_bot.py`.
 
 For a full Slack app, with a real Slack connection and issues filed in Linear, see
-the [Slack feedback triage bot](/studio/agents/examples/slack-feedback-triage-bot). This page keeps only the session
-handling, with Slack faked in the terminal.
+the [Slack feedback triage bot](/studio/agents/examples/slack-feedback-triage-bot). Here Slack is faked in the terminal, to show only
+the session handling.
 
 On an agent deployed with Studio (self-hosted or Mistral-managed), any process can bind the session. In
 your process, only the event loop that started it can, so the demo runs in one program.
@@ -23,7 +27,7 @@ your process, only the event loop that started it can, so the demo runs in one p
 The demo keeps the store in a dict. For a bot that restarts, keep it in a database: on start, read
 it back and start one `follower` per stored thread.
 
-## The agent
+### The agent
 
 The agent asks before each tool call:
 
@@ -50,7 +54,7 @@ agent = agents.Agent(
 )
 ```
 
-## The bot's code
+### The bot's code
 
 A `FakeSlack` stub plays Slack. It clicks Allow as soon as it shows the buttons, then clicks the same button again:
 
@@ -83,7 +87,7 @@ class SlackBot:
 
     async def on_message(self, thread: str, timestamp: str, text: str) -> None:
         if thread not in self.store:
-            session = await self.agent.start_session()  # the conversation outlives the bot
+            session = await self.agent.start_session()  # the session outlives the bot
             self.store[thread] = [session.id, None, None]
             self.followers.append(asyncio.create_task(self.follower(thread)))
         session = self.agent.session(self.store[thread][0])
@@ -94,7 +98,7 @@ class SlackBot:
         turn_id, callback_id = value.split("/")
         answer = agents.AllowApproval() if allow else agents.DenyApproval()
         match await self.agent.session(self.store[thread][0]).turn(turn_id).answer(callback_id, answer):
-            case agents.Answered(answer=applied) if applied != answer:
+            case agents.Answered(answer=applied) if applied is not None and applied != answer:
                 await self.slack.post(thread, "someone answered first")
             case agents.AlreadySettled():
                 await self.slack.post(thread, "someone already answered that")
@@ -156,7 +160,9 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-```output
+Output:
+
+```txt
 [C042/1730290000.1] buttons: Allow tools.client.delete_branch?
 [C042/1730290000.1] someone already answered that
 buttons closed
@@ -166,15 +172,4 @@ buttons closed
 The first click allowed the deletion. The second click came after the answer, so it got
 `AlreadySettled`. Then the follower read the answer and closed the buttons.
 
-## Common issues
-
-- **`SessionNotFoundError` for a session your process started.** The handle was bound in another
-  event loop or process. Serve or deploy the agent to bind it from any process.
-- **The follower posts a turn's text twice after a restart.** It resumed from an older cursor.
-  Store each event's `id` once you have handled it.
-
-## Next steps
-
-- [Sessions](/studio/agents/learn/sessions/sessions#handles): bind a session again by its id.
-- [Approvals](/studio/agents/learn/agent/approvals#answer-by-id): answer an approval by id from any process.
-- [Serve](/studio/agents/learn/where-it-runs/serve): run the agent where every process can bind its sessions.
+### Next

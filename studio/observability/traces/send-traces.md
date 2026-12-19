@@ -1,12 +1,16 @@
 # Send traces
 
+Source: /studio/observability/traces/send-traces
+
+> Instrument Mistral products, the Mistral SDK, and your own code to send OpenTelemetry traces to Mistral.
+
 This page covers how to instrument each supported data source so it sends [OpenTelemetry](https://opentelemetry.io/) traces to Mistral. After traces are flowing, you can explore them in the [Trace Explorer](https://console.mistral.ai/observability/traces).
 
 Sending traces requires only a valid Mistral API key: no feature flag or special role is needed. If an Org Admin disabled observability for the organization, Mistral rejects the traces.
 
-The Mistral SDKs and Vibe Work send no traces until you enable tracing, as described in [Enable tracing](#enable-tracing). Workflows and Managed Agents send traces by default. To block traces for your whole organization, an Org Admin can [disable observability](#disable-observability).
+The Mistral SDKs and Vibe Work send no traces until you enable tracing, as described in [Enable tracing](#enable-tracing). Workflows and Managed Agents send traces by default. To block traces for your whole organization, an Org Admin can [disable observability](#disable-observability-for-your-organization).
 
-## Coverage by integration
+### Coverage by integration
 
 | Integration | Enablement | LLM calls | Tool calls | Agent spans |
 |-------------|-----------|-----------|------------|-------------|
@@ -16,9 +20,9 @@ The Mistral SDKs and Vibe Work send no traces until you enable tracing, as descr
 | Vibe Work | Opt-in (workspace toggle in the admin console) | Yes | Yes | Yes |
 | Managed Agents | Automatic (on by default in the Agents SDK worker; `AGENTS_SDK_STUDIO_TRACING_ENABLED=0` turns it off) | Yes | Yes | Yes |
 
-:::info
-Every source above redacts spans client-side before export by default. See [Data redaction](./data-redaction) to review the policy or change what is masked.
-:::
+> **Info:**
+>
+> Every source above redacts spans client-side before export by default. See [Data redaction](./data-redaction) to review the policy or change what is masked.
 
 The following Mistral products don't send traces:
 
@@ -26,12 +30,11 @@ The following Mistral products don't send traces:
 - Vibe Code Web
 - Studio Playground
 
-## Enable tracing
+### Enable tracing
 
 Observability is in Public Preview and the SDK integration changes quickly. Keep the Mistral SDK up to date: the examples need at least `mistralai` 2.6.0 for Python and `@mistralai/mistralai` 2.6.1 for TypeScript.
 
-<ExplorerTabs id="enable-tracing">
-  <ExplorerTab value="python" label="Mistral SDK (Python)">
+**Mistral SDK (Python)**
 
 **Requirements:** Mistral Python SDK with the `telemetry` extra. The code examples require `mistralai[telemetry] >= 2.6.0`.
 
@@ -76,8 +79,7 @@ with tracer.start_as_current_span("invoke_agent"):
         # run your tool here
 ```
 
-  </ExplorerTab>
-  <ExplorerTab value="typescript" label="Mistral SDK (TypeScript)">
+**Mistral SDK (TypeScript)**
 
 **Requirements:** `@mistralai/mistralai >= 2.6.1` and the OpenTelemetry packages it loads at runtime:
 
@@ -133,24 +135,21 @@ await tracer.startActiveSpan("invoke_agent", async (agentSpan) => {
 await shutdownTelemetry(client);
 ```
 
-  </ExplorerTab>
-  <ExplorerTab value="workflows" label="Workflows">
+**Workflows**
 
 Workflow workers send traces by default: every workflow execution generates traces with no per-workflow configuration. To turn tracing off on a worker you run, set `OTEL_ENABLED=false` in its environment.
 
 Workflow traces include every step: LLM calls, tool invocations, branching decisions, and retry attempts.
 
-  </ExplorerTab>
-  <ExplorerTab value="vibe-work" label="Vibe Work">
+**Vibe Work**
 
 A Workspace Admin or Org Admin enables conversation tracing for Vibe Work per workspace. In the admin console, go to `Workspace > Settings` and turn on the **Conversations tracing** toggle.
 
-:::warning
-Traces include tool call arguments and results, which can contain sensitive data. These are redacted client-side by default; see [Data redaction](./data-redaction) to review or adjust the policy.
-:::
+> **Warning:**
+>
+> Traces include tool call arguments and results, which can contain sensitive data. These are redacted client-side by default; see [Data redaction](./data-redaction) to review or adjust the policy.
 
-  </ExplorerTab>
-  <ExplorerTab value="managed-agents" label="Managed Agents">
+**Managed Agents**
 
 Agents you run with the Agents SDK (`agents serve` or `agents deploy`) send traces to Studio by default. The worker exports agent turns, model calls, and tool calls, including prompt and completion content. No extra package or setting is needed.
 
@@ -167,12 +166,11 @@ An organization that disabled observability in Studio gets no traces, whatever t
 
 Each turn of a session produces one trace. See [Managed Agents traces](./explorer#managed-agents-traces) for the span structure and how to move between a trace and its session.
 
-:::warning
-Traces include prompts, completions, and tool call arguments and results, which can contain sensitive data. These are redacted client-side by default; see [Data redaction](./data-redaction) to review or adjust the policy.
-:::
+> **Warning:**
+>
+> Traces include prompts, completions, and tool call arguments and results, which can contain sensitive data. These are redacted client-side by default; see [Data redaction](./data-redaction) to review or adjust the policy.
 
-  </ExplorerTab>
-  <ExplorerTab value="custom" label="Custom (OTEL)">
+**Custom (OTEL)**
 
 Any application instrumented with OpenTelemetry can send traces directly to Mistral's telemetry collector.
 
@@ -184,42 +182,22 @@ Any application instrumented with OpenTelemetry can send traces directly to Mist
 
 No feature flag is needed: any valid Mistral API key works. Follow the [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai) when naming spans and attributes.
 
-  </ExplorerTab>
-</ExplorerTabs>
-
-## Disable observability for your organization
+### Disable observability for your organization
 
 Org Admins can turn off observability for the entire organization. Use this if your organization doesn't want any trace data collected or explored.
 
 To disable observability, open the [Observability page](https://admin.mistral.ai/studio/observability) in the admin console and turn off the **Enable Observability** toggle.
 
-:::warning
-When observability is disabled at the organization level, it applies to every workspace in the organization. Workspace-level settings, such as **Conversations tracing**, and any instrumentation you configured have no effect until an Org Admin turns the toggle back on.
-:::
+> **Warning:**
+>
+> When observability is disabled at the organization level, it applies to every workspace in the organization. Workspace-level settings, such as **Conversations tracing**, and any instrumentation you configured have no effect until an Org Admin turns the toggle back on.
 
-## Verify traces are arriving
+### Verify traces are arriving
 
 After enabling instrumentation, make one or more requests through your application, then open the [Trace Explorer](https://console.mistral.ai/observability/traces) in Studio. Traces typically appear within a few seconds.
 
 If you don't see any traces, check that:
 
-1. Your organization is on the Enterprise tier, and an Org Admin hasn't [disabled observability for the organization](#disable-observability).
+1. Your organization is on the Enterprise tier, and an Org Admin hasn't [disabled observability for the organization](#disable-observability-for-your-organization).
 2. You called `configure_telemetry(client)` (or the TypeScript equivalent) before making any API calls.
 3. Your workspace role is Org Admin, Workspace Admin, or Observability Viewer.
-
-## FAQ
-
-<Faq>
-  <FaqItem question="Do I need to change my application code?">
-  For the Mistral SDK, two lines are enough: install the telemetry extra and call `configure_telemetry(client)`. All subsequent SDK calls are traced automatically.
-  </FaqItem>
-  <FaqItem question="Are traces stored securely?">
-  Traces are stored in Mistral's infrastructure and are only accessible to users with the appropriate role in your workspace. Data is retained for 30 days. For private cloud or on-premises deployments, the retention period is configurable.
-  </FaqItem>
-  <FaqItem question="Can I turn off observability completely?">
-  Yes. An Org Admin can disable observability for the whole organization with the **Enable Observability** toggle on the [Observability page](https://admin.mistral.ai/studio/observability) in the admin console. See [Disable observability for your organization](#disable-observability).
-  </FaqItem>
-  <FaqItem question="Can I send traces from a non-Mistral LLM framework?">
-  Yes. Any application that follows the OpenTelemetry GenAI semantic conventions can send traces to `https://api.mistral.ai/telemetry/v1/traces` using OTLP/HTTP and a valid Mistral API key.
-  </FaqItem>
-</Faq>

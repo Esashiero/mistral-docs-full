@@ -1,1516 +1,1239 @@
-# Beta Observability Traces Endpoints
+# Beta Observability Traces
+
+Source: /api/endpoint/beta/observability/traces
+
+> (beta) Observability API - traces.
+
+## Beta Observability Traces Endpoints
 
 (beta) Observability API - traces.
 
-### Examples
-
-Real world code examples
+### <b>POST</b> /v1/observability/traces/search \{#operation-search_traces_v1_observability_traces_search_post\}
 
 _Search traces_
 
-**POST** /v1/observability/traces/search
-
----
-
 Search traces
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### from
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-date-time|null
+async function run() {
+  const result = await mistral.beta.observability.traces.search({
+    tracesRequest: {},
+  });
 
-##### to
+  console.log(result);
+}
 
-date-time|null
+run();
 
-##### page\_size
+```
 
-integer
+Python
 
-##### cursor
+```python
+from mistralai.client import Mistral
+import os
 
-string|null
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
 
-### Request Body
+    res = mistral.beta.observability.traces.search(page_size=50)
 
-application/json
+    # Handle response
+    print(res)
 
-##### search\_expression
+```
 
-string|null
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/traces/search \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
+
+#### Parameters \{#operation-search_traces_v1_observability_traces_search_post_parameters\}
+
+###### from \{#operation-search_traces_v1_observability_traces_search_post_parameters_from\}
+
+###### to \{#operation-search_traces_v1_observability_traces_search_post_parameters_to\}
+
+###### page_size \{#operation-search_traces_v1_observability_traces_search_post_parameters_page_size\}
+
+###### cursor \{#operation-search_traces_v1_observability_traces_search_post_parameters_cursor\}
+
+#### Request Example \{#operation-search_traces_v1_observability_traces_search_post_request-examples\}
+
+```json
+{}
+```
+
+#### Request Body \{#operation-search_traces_v1_observability_traces_search_post_request\}
+
+###### search_expression \{#operation-search_traces_v1_observability_traces_search_post_request_search_expression\}
+
+Filter expression. Trace fields (e.g. `service_name`, `error_count`, `models_used`) are evaluated on the aggregated trace. Span attribute fields (e.g. `temporalWorkflowID`, `wf.type`, `gen_ai.provider.name`) are evaluated on the spans of the trace: a trace matches when one of its spans matches. Span attribute conditions combined with AND must hold on the same span, e.g. `temporalWorkflowID = 'wf-1' AND wf.type = 'activity'` only matches traces with a span carrying both attributes. Results are always one row per trace.
+
+#### Responses Examples \{#operation-search_traces_v1_observability_traces_search_post_responses-examples\}
+
+200
+
+```json
+{
+  "traces": {}
+}
+```
+
+#### Responses \{#operation-search_traces_v1_observability_traces_search_post_responses\}
 
 200
 
 Successful Response
 
-##### traces
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[FeedResultGetTrace](https://docs.mistral.ai/api/endpoint/beta/observability/traces#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace)
+###### traces \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces\}
 
-#### Playground
+##### FeedResultGetTrace \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace\}
 
-Test the endpoints **live**
+###### cursor \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_cursor\}
 
-TypeScript
+###### next \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_next\}
 
-Python
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-cURL
+###### results \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results\}
 
-    import { Mistral } from "@mistralai/mistralai";
+##### GetTrace \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### agent_id \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_agent_id\}
 
-    async function run() {
-      const result = await mistral.beta.observability.traces.search({
-        tracesRequest: {},
-      });
+###### agent_name \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_agent_name\}
 
-      console.log(result);
-    }
+###### cache_creation_input_tokens \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_cache_creation_input_tokens\}
 
-    run();
+###### cache_read_input_tokens \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_cache_read_input_tokens\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### conversation_id \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_conversation_id\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### customer_id \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_customer_id\}
 
-    async function run() {
-      const result = await mistral.beta.observability.traces.search({
-        tracesRequest: {},
-      });
+###### duration_ns \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_duration_ns\}
 
-      console.log(result);
-    }
+###### end_time \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_end_time\}
 
-    run();
+###### environment \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_environment\}
 
-V2
+###### error_count \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_error_count\}
 
-    from mistralai.client import Mistral
-    import os
+###### evaluation_count \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_evaluation_count\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### first_turn_last_input_message \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_first_turn_last_input_message\}
 
-        res = mistral.beta.observability.traces.search(page_size=50)
+###### first_turn_last_output_message \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_first_turn_last_output_message\}
 
-        # Handle response
-        print(res)
+###### gen_ai_span_count \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_gen_ai_span_count\}
 
-    from mistralai.client import Mistral
-    import os
+###### input_tokens \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_input_tokens\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### last_turn_last_input_message \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_last_turn_last_input_message\}
 
-        res = mistral.beta.observability.traces.search(page_size=50)
+###### last_turn_last_output_message \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_last_turn_last_output_message\}
 
-        # Handle response
-        print(res)
+###### llm_call_count \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_llm_call_count\}
 
-    curl https://api.mistral.ai/v1/observability/traces/search \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+###### models_used \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_models_used\}
 
-    curl https://api.mistral.ai/v1/observability/traces/search \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+###### organization_id \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_organization_id\}
 
-200
+###### output_tokens \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_output_tokens\}
 
-    {
-      "traces": {}
-    }
+###### retrieval_count \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_retrieval_count\}
 
-    {
-      "traces": {}
-    }
+###### root_span_id \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_root_span_id\}
+
+###### root_span_name \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_root_span_name\}
+
+###### service_account_id \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_service_account_id\}
+
+_Default Value:_ `""`
+
+###### service_name \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_service_name\}
+
+###### span_count \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_span_count\}
+
+###### start_time \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_start_time\}
+
+###### status_code \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_status_code\}
+
+###### tool_call_count \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_tool_call_count\}
+
+###### tools_used \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_tools_used\}
+
+###### trace_id \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_trace_id\}
+
+###### user_id \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_user_id\}
+
+###### workflow_name \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_workflow_name\}
+
+###### workspace_id \{#operation-search_traces_v1_observability_traces_search_post_responses_200_application-json_traces_feedresultgettrace_results_gettrace_workspace_id\}
+
+### <b>POST</b> /v1/observability/traces/aggregate \{#operation-aggregate_traces_v1_observability_traces_aggregate_post\}
 
 _Aggregate traces_
 
-**POST** /v1/observability/traces/aggregate
-
----
-
 Aggregate traces
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### from
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-date-time|null
+async function run() {
+  const result = await mistral.beta.observability.traces.aggregate({
+    aggregationRequest: {
+      metric: {
+        measure: "<value>",
+        aggregation: "p95",
+      },
+    },
+  });
 
-##### to
+  console.log(result);
+}
 
-date-time|null
+run();
 
-### Request Body
+```
 
-application/json
+Python
 
-##### dimensions
+```python
+from mistralai.client import Mistral
+import os
 
-array<string\>
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
 
-##### limit
+    res = mistral.beta.observability.traces.aggregate(metric={
+        "measure": "<value>",
+        "aggregation": "p95",
+    }, limit=1000)
 
-integer
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/traces/aggregate \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "metric": {
+    "aggregation": "count",
+    "measure": "ipsum eiusmod"
+  }
+}'
+```
+
+#### Parameters \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_parameters\}
+
+###### from \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_parameters_from\}
+
+###### to \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_parameters_to\}
+
+#### Request Example \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request-examples\}
+
+```json
+{
+  "metric": {
+    "aggregation": "count",
+    "measure": "ipsum eiusmod"
+  }
+}
+```
+
+#### Request Body \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request\}
+
+###### dimensions \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_dimensions\}
+
+###### limit \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_limit\}
 
 _Default Value:_ `1000`
 
-##### metric
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[MetricDefinition](https://docs.mistral.ai/api/endpoint/beta/observability/traces#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_metric_metricdefinition)
+###### metric \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_metric\}
 
-##### order\_by
+##### MetricDefinition \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_metric_metricdefinition\}
 
-[array](https://docs.mistral.ai/api/endpoint/beta/observability/traces#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_order_by_orderbyclause)
-<[OrderByClause](https://docs.mistral.ai/api/endpoint/beta/observability/traces#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_order_by_orderbyclause)
-\>|null
+###### aggregation \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_metric_metricdefinition_aggregation\}
 
-##### search\_expression
+###### measure \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_metric_metricdefinition_measure\}
 
-string|null
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### time\_dimension
+###### order_by \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_order_by\}
 
-[TimeDimension](https://docs.mistral.ai/api/endpoint/beta/observability/traces#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_time_dimension_timedimension)
-|null
+##### OrderByClause \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_order_by_orderbyclause\}
+
+###### direction \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_order_by_orderbyclause_direction\}
+
+_Default Value:_ `"asc"`
+
+###### field \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_order_by_orderbyclause_field\}
+
+###### search_expression \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_search_expression\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### time_dimension \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_time_dimension\}
+
+##### TimeDimension \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_time_dimension_timedimension\}
+
+###### granularity \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_request_time_dimension_timedimension_granularity\}
+
+#### Responses Examples \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses-examples\}
+
+200
+
+```json
+{
+  "data": [
+    {
+      "metric_name": "ipsum eiusmod"
+    }
+  ],
+  "meta": {
+    "from_timestamp": "2025-10-07T20:56:01.974Z",
+    "to_timestamp": "2025-10-07T20:56:01.974Z"
+  }
+}
+```
+
+#### Responses \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses\}
 
 200
 
 Successful Response
 
-##### data
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/beta/observability/traces#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_data_aggregationrow)
-<[AggregationRow](https://docs.mistral.ai/api/endpoint/beta/observability/traces#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_data_aggregationrow)
-\>
+###### data \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_data\}
 
-##### meta
+##### AggregationRow \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_data_aggregationrow\}
 
-\*[AggregationMeta](https://docs.mistral.ai/api/endpoint/beta/observability/traces#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_meta_aggregationmeta)
+###### dimensions \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_data_aggregationrow_dimensions\}
 
-#### Playground
+###### metric_name \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_data_aggregationrow_metric_name\}
 
-Test the endpoints **live**
+###### metric_value \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_data_aggregationrow_metric_value\}
 
-TypeScript
+###### time_bucket \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_data_aggregationrow_time_bucket\}
 
-Python
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-cURL
+###### meta \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_meta\}
 
-    import { Mistral } from "@mistralai/mistralai";
+##### AggregationMeta \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_meta_aggregationmeta\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### from_timestamp \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_meta_aggregationmeta_from_timestamp\}
 
-    async function run() {
-      const result = await mistral.beta.observability.traces.aggregate({
-        aggregationRequest: {
-          metric: {
-            measure: "<value>",
-            aggregation: "p95",
-          },
-        },
-      });
+###### granularity_seconds \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_meta_aggregationmeta_granularity_seconds\}
 
-      console.log(result);
-    }
+###### to_timestamp \{#operation-aggregate_traces_v1_observability_traces_aggregate_post_responses_200_application-json_meta_aggregationmeta_to_timestamp\}
 
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.traces.aggregate({
-        aggregationRequest: {
-          metric: {
-            measure: "<value>",
-            aggregation: "p95",
-          },
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.traces.aggregate(metric={
-            "measure": "<value>",
-            "aggregation": "p95",
-        }, limit=1000)
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.traces.aggregate(metric={
-            "measure": "<value>",
-            "aggregation": "p95",
-        }, limit=1000)
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/traces/aggregate \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "metric": {
-        "aggregation": "count",
-        "measure": "ipsum eiusmod"
-      }
-    }'
-
-    curl https://api.mistral.ai/v1/observability/traces/aggregate \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "metric": {
-        "aggregation": "count",
-        "measure": "ipsum eiusmod"
-      }
-    }'
-
-200
-
-    {
-      "data": [\
-        {\
-          "metric_name": "ipsum eiusmod"\
-        }\
-      ],
-      "meta": {
-        "from_timestamp": "2025-12-17T10:25:07.818693Z",
-        "to_timestamp": "2025-12-17T10:25:07.818693Z"
-      }
-    }
-
-    {
-      "data": [\
-        {\
-          "metric_name": "ipsum eiusmod"\
-        }\
-      ],
-      "meta": {
-        "from_timestamp": "2025-12-17T10:25:07.818693Z",
-        "to_timestamp": "2025-12-17T10:25:07.818693Z"
-      }
-    }
+### <b>GET</b> /v1/observability/traces/fields \{#operation-get_trace_fields_v1_observability_traces_fields_get\}
 
 _Get trace field definitions_
 
-**GET** /v1/observability/traces/fields
-
----
-
 Get trace field definitions
+
+TypeScript
+
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.beta.observability.traces.getTraceFields();
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.traces.get_trace_fields()
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/traces/fields \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Responses Examples \{#operation-get_trace_fields_v1_observability_traces_fields_get_responses-examples\}
+
+200
+
+```json
+{
+  "field_definitions": [
+    {
+      "label": "ipsum eiusmod",
+      "name": "consequat do",
+      "supported_aggregations": [
+        "count"
+      ],
+      "supported_operators": [
+        "eq"
+      ],
+      "type": "ENUM"
+    }
+  ]
+}
+```
+
+#### Responses \{#operation-get_trace_fields_v1_observability_traces_fields_get_responses\}
 
 200
 
 Successful Response
 
-##### field\_definitions
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/beta/observability/traces#operation-get_trace_fields_v1_observability_traces_fields_get_responses_200_application-json_field_definitions_otelfielddefinition)
-<[OtelFieldDefinition](https://docs.mistral.ai/api/endpoint/beta/observability/traces#operation-get_trace_fields_v1_observability_traces_fields_get_responses_200_application-json_field_definitions_otelfielddefinition)
-\>
+###### field_definitions \{#operation-get_trace_fields_v1_observability_traces_fields_get_responses_200_application-json_field_definitions\}
 
-#### Playground
+##### OtelFieldDefinition \{#operation-get_trace_fields_v1_observability_traces_fields_get_responses_200_application-json_field_definitions_otelfielddefinition\}
 
-Test the endpoints **live**
+###### group \{#operation-get_trace_fields_v1_observability_traces_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_group\}
 
-TypeScript
+###### label \{#operation-get_trace_fields_v1_observability_traces_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_label\}
 
-Python
+###### name \{#operation-get_trace_fields_v1_observability_traces_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_name\}
 
-cURL
+###### source_attribute_key \{#operation-get_trace_fields_v1_observability_traces_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_source_attribute_key\}
 
-    import { Mistral } from "@mistralai/mistralai";
+Raw OpenTelemetry attribute key this field is projected from, whether a span attribute (e.g. `gen_ai.request.model` for `request_model`) or a resource attribute (e.g. `service.name` for `service_name`). None when the field is a native OTLP field (like `span_name` or `trace_id`) or a nested attribute map (like `span_attributes`).
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### supported_aggregations \{#operation-get_trace_fields_v1_observability_traces_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_supported_aggregations\}
 
-    async function run() {
-      const result = await mistral.beta.observability.traces.getTraceFields();
+###### supported_operators \{#operation-get_trace_fields_v1_observability_traces_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_supported_operators\}
 
-      console.log(result);
-    }
+###### type \{#operation-get_trace_fields_v1_observability_traces_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_type\}
 
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.traces.getTraceFields();
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.traces.get_trace_fields()
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.traces.get_trace_fields()
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/traces/fields \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/observability/traces/fields \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "field_definitions": [\
-        {\
-          "label": "approved",\
-          "name": "My resource",\
-          "supported_aggregations": [\
-            "count"\
-          ],\
-          "supported_operators": [\
-            "eq"\
-          ],\
-          "type": "ENUM"\
-        }\
-      ]
-    }
-
-    {
-      "field_definitions": [\
-        {\
-          "label": "approved",\
-          "name": "My resource",\
-          "supported_aggregations": [\
-            "count"\
-          ],\
-          "supported_operators": [\
-            "eq"\
-          ],\
-          "type": "ENUM"\
-        }\
-      ]
-    }
+### <b>GET</b> /v1/observability/traces/\{trace\_id\} \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get\}
 
 _Get trace by id_
 
-**GET** /v1/observability/traces/{trace\_id}
-
----
-
 Get trace by id
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### trace\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.traces.getTraceById({
+    traceId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.traces.get_trace_by_id(trace_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/traces/{trace_id} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_parameters\}
+
+###### trace_id \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_parameters_trace_id\}
+
+#### Responses Examples \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses-examples\}
+
+200
+
+```json
+{
+  "agent_id": "ipsum eiusmod",
+  "agent_name": "consequat do",
+  "cache_creation_input_tokens": 87,
+  "cache_read_input_tokens": 14,
+  "conversation_id": "reprehenderit ut dolore",
+  "customer_id": "occaecat dolor sit",
+  "duration_ns": 56,
+  "end_time": "2025-10-07T20:56:01.974Z",
+  "environment": "nostrud",
+  "error_count": 91,
+  "evaluation_count": 32,
+  "first_turn_last_input_message": "aute aliqua aute commodo",
+  "first_turn_last_output_message": "irure",
+  "gen_ai_span_count": 78,
+  "input_tokens": 5,
+  "last_turn_last_input_message": "dolor",
+  "last_turn_last_output_message": "sunt",
+  "llm_call_count": 69,
+  "models_used": [
+    "nisi minim commodo irure minim"
+  ],
+  "organization_id": "do do sint mollit",
+  "output_tokens": 41,
+  "retrieval_count": 18,
+  "root_span_id": "occaecat",
+  "root_span_name": "fugiat",
+  "service_name": "non nisi proident Lorem",
+  "span_count": 74,
+  "start_time": "2025-10-07T20:56:01.974Z",
+  "status_code": "Error",
+  "tool_call_count": 29,
+  "tools_used": [
+    "nostrud anim"
+  ],
+  "trace_id": "exercitation aliqua sint",
+  "user_id": "ut sint",
+  "workflow_name": "dolor voluptate eu",
+  "workspace_id": "quis minim non magna quis"
+}
+```
+
+#### Responses \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses\}
 
 200
 
 Successful Response
 
-##### agent\_id
+###### agent_id \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_agent_id\}
 
-\*string
+###### agent_name \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_agent_name\}
 
-##### agent\_name
+###### cache_creation_input_tokens \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_cache_creation_input_tokens\}
 
-\*string
+###### cache_read_input_tokens \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_cache_read_input_tokens\}
 
-##### cache\_creation\_input\_tokens
+###### conversation_id \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_conversation_id\}
 
-\*integer
+###### customer_id \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_customer_id\}
 
-##### cache\_read\_input\_tokens
+###### duration_ns \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_duration_ns\}
 
-\*integer
+###### end_time \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_end_time\}
 
-##### conversation\_id
+###### environment \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_environment\}
 
-\*string
+###### error_count \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_error_count\}
 
-##### customer\_id
+###### evaluation_count \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_evaluation_count\}
 
-\*string
+###### first_turn_last_input_message \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_first_turn_last_input_message\}
 
-##### duration\_ns
+###### first_turn_last_output_message \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_first_turn_last_output_message\}
 
-\*integer
+###### gen_ai_span_count \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_gen_ai_span_count\}
 
-##### end\_time
+###### input_tokens \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_input_tokens\}
 
-\*date-time
+###### last_turn_last_input_message \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_last_turn_last_input_message\}
 
-##### environment
+###### last_turn_last_output_message \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_last_turn_last_output_message\}
 
-\*string
+###### llm_call_count \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_llm_call_count\}
 
-##### error\_count
+###### models_used \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_models_used\}
 
-\*integer
+###### organization_id \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_organization_id\}
 
-##### evaluation\_count
+###### output_tokens \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_output_tokens\}
 
-\*integer
+###### retrieval_count \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_retrieval_count\}
 
-##### first\_turn\_last\_input\_message
+###### root_span_id \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_root_span_id\}
 
-\*string
+###### root_span_name \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_root_span_name\}
 
-##### first\_turn\_last\_output\_message
+###### service_account_id \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_service_account_id\}
 
-\*string
+_Default Value:_ `""`
 
-##### gen\_ai\_span\_count
+###### service_name \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_service_name\}
 
-\*integer
+###### span_count \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_span_count\}
 
-##### input\_tokens
+###### start_time \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_start_time\}
 
-\*integer
+###### status_code \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_status_code\}
 
-##### last\_turn\_last\_input\_message
+###### tool_call_count \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_tool_call_count\}
 
-\*string
+###### tools_used \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_tools_used\}
 
-##### last\_turn\_last\_output\_message
+###### trace_id \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_trace_id\}
 
-\*string
+###### user_id \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_user_id\}
 
-##### llm\_call\_count
+###### workflow_name \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_workflow_name\}
 
-\*integer
+###### workspace_id \{#operation-get_trace_by_id_v1_observability_traces_trace_id_get_responses_200_application-json_workspace_id\}
 
-##### models\_used
-
-\*array<string\>
-
-##### organization\_id
-
-\*string
-
-##### output\_tokens
-
-\*integer
-
-##### retrieval\_count
-
-\*integer
-
-##### root\_span\_id
-
-\*string
-
-##### root\_span\_name
-
-\*string
-
-##### service\_name
-
-\*string
-
-##### span\_count
-
-\*integer
-
-##### start\_time
-
-\*date-time
-
-##### status\_code
-
-\*"Error"|"Unset"
-
-##### tool\_call\_count
-
-\*integer
-
-##### tools\_used
-
-\*array<string\>
-
-##### trace\_id
-
-\*string
-
-##### user\_id
-
-\*string
-
-##### workflow\_name
-
-\*string
-
-##### workspace\_id
-
-\*string
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.traces.getTraceById({
-        traceId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.traces.getTraceById({
-        traceId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.traces.get_trace_by_id(trace_id="<id>")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.traces.get_trace_by_id(trace_id="<id>")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/traces/{trace_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/observability/traces/{trace_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "agent_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "agent_name": "support-assistant",
-      "cache_creation_input_tokens": 87,
-      "cache_read_input_tokens": 14,
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "customer_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "duration_ns": 56,
-      "end_time": "2025-12-17T10:25:07.818693Z",
-      "environment": "nostrud",
-      "error_count": 91,
-      "evaluation_count": 32,
-      "first_turn_last_input_message": "aute aliqua aute commodo",
-      "first_turn_last_output_message": "irure",
-      "gen_ai_span_count": 78,
-      "input_tokens": 5,
-      "last_turn_last_input_message": "dolor",
-      "last_turn_last_output_message": "sunt",
-      "llm_call_count": 69,
-      "models_used": [\
-        "nisi minim commodo irure minim"\
-      ],
-      "organization_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "output_tokens": 41,
-      "retrieval_count": 18,
-      "root_span_id": "occaecat",
-      "root_span_name": "fugiat",
-      "service_name": "workflow-worker",
-      "span_count": 74,
-      "start_time": "2025-12-17T10:25:07.818693Z",
-      "status_code": "Error",
-      "tool_call_count": 29,
-      "tools_used": [\
-        "nostrud anim"\
-      ],
-      "trace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "user_id": "9c0ab39f-0cd0-46cd-bd30-8bf2d50be5ce",
-      "workflow_name": "support-workflow",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "agent_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "agent_name": "support-assistant",
-      "cache_creation_input_tokens": 87,
-      "cache_read_input_tokens": 14,
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "customer_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "duration_ns": 56,
-      "end_time": "2025-12-17T10:25:07.818693Z",
-      "environment": "nostrud",
-      "error_count": 91,
-      "evaluation_count": 32,
-      "first_turn_last_input_message": "aute aliqua aute commodo",
-      "first_turn_last_output_message": "irure",
-      "gen_ai_span_count": 78,
-      "input_tokens": 5,
-      "last_turn_last_input_message": "dolor",
-      "last_turn_last_output_message": "sunt",
-      "llm_call_count": 69,
-      "models_used": [\
-        "nisi minim commodo irure minim"\
-      ],
-      "organization_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "output_tokens": 41,
-      "retrieval_count": 18,
-      "root_span_id": "occaecat",
-      "root_span_name": "fugiat",
-      "service_name": "workflow-worker",
-      "span_count": 74,
-      "start_time": "2025-12-17T10:25:07.818693Z",
-      "status_code": "Error",
-      "tool_call_count": 29,
-      "tools_used": [\
-        "nostrud anim"\
-      ],
-      "trace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "user_id": "9c0ab39f-0cd0-46cd-bd30-8bf2d50be5ce",
-      "workflow_name": "support-workflow",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+### <b>GET</b> /v1/observability/traces/\{trace\_id\}/spans \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get\}
 
 _Get trace spans_
 
-**GET** /v1/observability/traces/{trace\_id}/spans
-
----
-
 Get trace spans
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### trace\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.traces.getTraceSpans({
+    traceId: "<id>",
+  });
 
-##### from
+  console.log(result);
+}
 
-date-time|null
+run();
 
-##### to
+```
 
-date-time|null
+Python
 
-##### page\_size
+```python
+from mistralai.client import Mistral
+import os
 
-integer
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
 
-##### cursor
+    res = mistral.beta.observability.traces.get_trace_spans(trace_id="<id>", page_size=50)
 
-string|null
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/traces/{trace_id}/spans \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_parameters\}
+
+###### trace_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_parameters_trace_id\}
+
+###### from \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_parameters_from\}
+
+###### to \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_parameters_to\}
+
+###### page_size \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_parameters_page_size\}
+
+###### cursor \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_parameters_cursor\}
+
+#### Responses Examples \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses-examples\}
+
+200
+
+```json
+{
+  "spans": {}
+}
+```
+
+#### Responses \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses\}
 
 200
 
 Successful Response
 
-##### spans
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[FeedResultGetSpan](https://docs.mistral.ai/api/endpoint/beta/observability/traces#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan)
+###### spans \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans\}
 
-#### Playground
+##### FeedResultGetSpan \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan\}
 
-Test the endpoints **live**
+###### cursor \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_cursor\}
 
-TypeScript
+###### next \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_next\}
 
-Python
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-cURL
+###### results \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results\}
 
-    import { Mistral } from "@mistralai/mistralai";
+##### GetSpan \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### agent_description \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_agent_description\}
 
-    async function run() {
-      const result = await mistral.beta.observability.traces.getTraceSpans({
-        traceId: "<id>",
-      });
+###### agent_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_agent_id\}
 
-      console.log(result);
-    }
+###### agent_name \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_agent_name\}
 
-    run();
+###### agent_version \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_agent_version\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### conversation_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_conversation_id\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### customer_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_customer_id\}
 
-    async function run() {
-      const result = await mistral.beta.observability.traces.getTraceSpans({
-        traceId: "<id>",
-      });
+###### data_source_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_data_source_id\}
 
-      console.log(result);
-    }
+###### duration_ns \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_duration_ns\}
 
-    run();
+###### end_time \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_end_time\}
 
-V2
+###### error_type \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_error_type\}
 
-    from mistralai.client import Mistral
-    import os
+###### input_messages \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_input_messages\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### operation_name \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_operation_name\}
 
-        res = mistral.beta.observability.traces.get_trace_spans(trace_id="<id>", page_size=50)
+###### organization_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_organization_id\}
 
-        # Handle response
-        print(res)
+###### output_messages \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_output_messages\}
 
-    from mistralai.client import Mistral
-    import os
+###### output_type \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_output_type\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### parent_span_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_parent_span_id\}
 
-        res = mistral.beta.observability.traces.get_trace_spans(trace_id="<id>", page_size=50)
+###### prompt_name \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_prompt_name\}
 
-        # Handle response
-        print(res)
+###### provider_name \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_provider_name\}
 
-    curl https://api.mistral.ai/v1/observability/traces/{trace_id}/spans \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### request_choice_count \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_request_choice_count\}
 
-    curl https://api.mistral.ai/v1/observability/traces/{trace_id}/spans \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### request_encoding_formats \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_request_encoding_formats\}
 
-200
+###### request_frequency_penalty \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_request_frequency_penalty\}
 
-    {
-      "spans": {}
-    }
+###### request_max_tokens \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_request_max_tokens\}
 
-    {
-      "spans": {}
-    }
+###### request_model \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_request_model\}
+
+###### request_presence_penalty \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_request_presence_penalty\}
+
+###### request_seed \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_request_seed\}
+
+###### request_stop_sequences \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_request_stop_sequences\}
+
+###### request_temperature \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_request_temperature\}
+
+###### request_top_k \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_request_top_k\}
+
+###### request_top_p \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_request_top_p\}
+
+###### resource_attributes \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_resource_attributes\}
+
+###### response_finish_reasons \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_response_finish_reasons\}
+
+###### response_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_response_id\}
+
+###### response_model \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_response_model\}
+
+###### scope_name \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_scope_name\}
+
+###### scope_version \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_scope_version\}
+
+###### service_account_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_service_account_id\}
+
+_Default Value:_ `""`
+
+###### service_name \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_service_name\}
+
+###### span_attributes \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_span_attributes\}
+
+###### span_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_span_id\}
+
+###### span_kind \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_span_kind\}
+
+###### span_name \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_span_name\}
+
+###### start_time \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_start_time\}
+
+###### status_code \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_status_code\}
+
+###### status_message \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_status_message\}
+
+###### system_instructions \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_system_instructions\}
+
+###### tool_call_arguments \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_tool_call_arguments\}
+
+###### tool_call_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_tool_call_id\}
+
+###### tool_call_result \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_tool_call_result\}
+
+###### tool_definitions \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_tool_definitions\}
+
+###### tool_name \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_tool_name\}
+
+###### tool_type \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_tool_type\}
+
+###### trace_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_trace_id\}
+
+###### trace_state \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_trace_state\}
+
+###### usage_cache_creation_input_tokens \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_usage_cache_creation_input_tokens\}
+
+###### usage_cache_read_input_tokens \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_usage_cache_read_input_tokens\}
+
+###### usage_input_tokens \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_usage_input_tokens\}
+
+###### usage_output_tokens \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_usage_output_tokens\}
+
+###### user_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_user_id\}
+
+###### workflow_name \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_workflow_name\}
+
+###### workspace_id \{#operation-get_trace_spans_v1_observability_traces_trace_id_spans_get_responses_200_application-json_spans_feedresultgetspan_results_getspan_workspace_id\}
+
+### <b>GET</b> /v1/observability/traces/fields/\{field\_name\}/options \{#operation-get_trace_field_options_v1_observability_traces_fields_field_name_options_get\}
 
 _Get options for a trace field_
 
-**GET** /v1/observability/traces/fields/{field\_name}/options
-
----
-
 Get options for a trace field
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### field\_name
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.traces.fetchOptions({
+    fieldName: "<value>",
+  });
 
-##### from
+  console.log(result);
+}
 
-date-time|null
+run();
 
-##### to
+```
 
-date-time|null
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.traces.fetch_options(field_name="<value>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/traces/fields/{field_name}/options \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_trace_field_options_v1_observability_traces_fields_field_name_options_get_parameters\}
+
+###### field_name \{#operation-get_trace_field_options_v1_observability_traces_fields_field_name_options_get_parameters_field_name\}
+
+###### from \{#operation-get_trace_field_options_v1_observability_traces_fields_field_name_options_get_parameters_from\}
+
+###### to \{#operation-get_trace_field_options_v1_observability_traces_fields_field_name_options_get_parameters_to\}
+
+#### Responses Examples \{#operation-get_trace_field_options_v1_observability_traces_fields_field_name_options_get_responses-examples\}
+
+200
+
+```json
+{
+  "options": null
+}
+```
+
+#### Responses \{#operation-get_trace_field_options_v1_observability_traces_fields_field_name_options_get_responses\}
 
 200
 
 Successful Response
 
-##### options
+###### options \{#operation-get_trace_field_options_v1_observability_traces_fields_field_name_options_get_responses_200_application-json_options\}
 
-\*array<string\>|null
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.traces.fetchOptions({
-        fieldName: "<value>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.traces.fetchOptions({
-        fieldName: "<value>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.traces.fetch_options(field_name="<value>")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.traces.fetch_options(field_name="<value>")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/traces/fields/{field_name}/options \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/observability/traces/fields/{field_name}/options \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "options": null
-    }
-
-    {
-      "options": null
-    }
+### <b>GET</b> /v1/observability/traces/\{trace\_id\}/spans/\{span\_id\} \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get\}
 
 _Get span by id_
 
-**GET** /v1/observability/traces/{trace\_id}/spans/{span\_id}
-
----
-
 Get span by id
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### trace\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.traces.getSpanById({
+    traceId: "<id>",
+    spanId: "<id>",
+  });
 
-##### span\_id
+  console.log(result);
+}
 
-\*string
+run();
 
-##### from
+```
 
-date-time|null
+Python
 
-##### to
+```python
+from mistralai.client import Mistral
+import os
 
-date-time|null
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.traces.get_span_by_id(trace_id="<id>", span_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/traces/{trace_id}/spans/{span_id} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_parameters\}
+
+###### trace_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_parameters_trace_id\}
+
+###### span_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_parameters_span_id\}
+
+###### from \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_parameters_from\}
+
+###### to \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_parameters_to\}
+
+#### Responses Examples \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses-examples\}
+
+200
+
+```json
+{
+  "agent_description": "ipsum eiusmod",
+  "agent_id": "consequat do",
+  "agent_name": "reprehenderit ut dolore",
+  "agent_version": "occaecat dolor sit",
+  "conversation_id": "nostrud",
+  "customer_id": "aute aliqua aute commodo",
+  "data_source_id": "irure",
+  "duration_ns": 87,
+  "end_time": "2025-10-07T20:56:01.974Z",
+  "error_type": "dolor",
+  "input_messages": "sunt",
+  "operation_name": "nisi minim commodo irure minim",
+  "organization_id": "do do sint mollit",
+  "output_messages": "occaecat",
+  "output_type": "fugiat",
+  "parent_span_id": "non nisi proident Lorem",
+  "prompt_name": "nostrud anim",
+  "provider_name": "exercitation aliqua sint",
+  "request_choice_count": 14,
+  "request_encoding_formats": [
+    "ut sint"
+  ],
+  "request_frequency_penalty": null,
+  "request_max_tokens": 56,
+  "request_model": "dolor voluptate eu",
+  "request_presence_penalty": null,
+  "request_seed": 91,
+  "request_stop_sequences": [
+    "quis minim non magna quis"
+  ],
+  "request_temperature": null,
+  "request_top_k": null,
+  "request_top_p": null,
+  "resource_attributes": [
+    "et voluptate"
+  ],
+  "response_finish_reasons": [
+    "commodo labore aliqua ad"
+  ],
+  "response_id": "elit culpa est non",
+  "response_model": "dolore aliqua eu",
+  "scope_name": "proident",
+  "scope_version": "anim eiusmod labore",
+  "service_name": "ullamco",
+  "span_attributes": [
+    "voluptate aliquip"
+  ],
+  "span_id": "et excepteur dolore commodo id",
+  "span_kind": "in consectetur excepteur sint",
+  "span_name": "sunt amet",
+  "start_time": "2025-10-07T20:56:01.974Z",
+  "status_code": "Error",
+  "status_message": "duis ea",
+  "system_instructions": "nisi laborum",
+  "tool_call_arguments": "cupidatat nulla velit",
+  "tool_call_id": "magna est commodo officia",
+  "tool_call_result": "velit qui velit ullamco",
+  "tool_definitions": "ad do deserunt exercitation",
+  "tool_name": "quis deserunt anim",
+  "tool_type": "velit laboris fugiat",
+  "trace_id": "ad occaecat elit proident ea",
+  "trace_state": "cillum culpa aute minim",
+  "usage_cache_creation_input_tokens": 32,
+  "usage_cache_read_input_tokens": 78,
+  "usage_input_tokens": 5,
+  "usage_output_tokens": 69,
+  "user_id": "ipsum eiusmod",
+  "workflow_name": "consequat do",
+  "workspace_id": "reprehenderit ut dolore"
+}
+```
+
+#### Responses \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses\}
 
 200
 
 Successful Response
 
-##### agent\_description
+###### agent_description \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_agent_description\}
 
-\*string
+###### agent_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_agent_id\}
 
-##### agent\_id
+###### agent_name \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_agent_name\}
 
-\*string
+###### agent_version \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_agent_version\}
 
-##### agent\_name
+###### conversation_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_conversation_id\}
 
-\*string
+###### customer_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_customer_id\}
 
-##### agent\_version
+###### data_source_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_data_source_id\}
 
-\*string
+###### duration_ns \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_duration_ns\}
 
-##### conversation\_id
+###### end_time \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_end_time\}
 
-\*string
+###### error_type \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_error_type\}
 
-##### customer\_id
+###### input_messages \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_input_messages\}
 
-\*string
+###### operation_name \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_operation_name\}
 
-##### data\_source\_id
+###### organization_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_organization_id\}
 
-\*string
+###### output_messages \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_output_messages\}
 
-##### duration\_ns
+###### output_type \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_output_type\}
 
-\*integer
+###### parent_span_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_parent_span_id\}
 
-##### end\_time
+###### prompt_name \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_prompt_name\}
 
-\*date-time
+###### provider_name \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_provider_name\}
 
-##### error\_type
+###### request_choice_count \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_request_choice_count\}
 
-\*string
+###### request_encoding_formats \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_request_encoding_formats\}
 
-##### input\_messages
+###### request_frequency_penalty \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_request_frequency_penalty\}
 
-\*string
+###### request_max_tokens \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_request_max_tokens\}
 
-##### operation\_name
+###### request_model \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_request_model\}
 
-\*string
+###### request_presence_penalty \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_request_presence_penalty\}
 
-##### organization\_id
+###### request_seed \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_request_seed\}
 
-\*string
+###### request_stop_sequences \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_request_stop_sequences\}
 
-##### output\_messages
+###### request_temperature \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_request_temperature\}
 
-\*string
+###### request_top_k \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_request_top_k\}
 
-##### output\_type
+###### request_top_p \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_request_top_p\}
 
-\*string
+###### resource_attributes \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_resource_attributes\}
 
-##### parent\_span\_id
+###### response_finish_reasons \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_response_finish_reasons\}
 
-\*string
+###### response_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_response_id\}
 
-##### prompt\_name
+###### response_model \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_response_model\}
 
-\*string
+###### scope_name \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_scope_name\}
 
-##### provider\_name
+###### scope_version \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_scope_version\}
 
-\*string
+###### service_account_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_service_account_id\}
 
-##### request\_choice\_count
+_Default Value:_ `""`
 
-\*integer
+###### service_name \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_service_name\}
 
-##### request\_encoding\_formats
+###### span_attributes \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_span_attributes\}
 
-\*array<string\>
+###### span_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_span_id\}
 
-##### request\_frequency\_penalty
+###### span_kind \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_span_kind\}
 
-\*number|null
+###### span_name \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_span_name\}
 
-##### request\_max\_tokens
+###### start_time \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_start_time\}
 
-\*integer
+###### status_code \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_status_code\}
 
-##### request\_model
+###### status_message \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_status_message\}
 
-\*string
+###### system_instructions \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_system_instructions\}
 
-##### request\_presence\_penalty
+###### tool_call_arguments \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_tool_call_arguments\}
 
-\*number|null
+###### tool_call_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_tool_call_id\}
 
-##### request\_seed
+###### tool_call_result \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_tool_call_result\}
 
-\*integer
+###### tool_definitions \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_tool_definitions\}
 
-##### request\_stop\_sequences
+###### tool_name \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_tool_name\}
 
-\*array<string\>
+###### tool_type \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_tool_type\}
 
-##### request\_temperature
+###### trace_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_trace_id\}
 
-\*number|null
+###### trace_state \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_trace_state\}
 
-##### request\_top\_k
+###### usage_cache_creation_input_tokens \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_usage_cache_creation_input_tokens\}
 
-\*number|null
+###### usage_cache_read_input_tokens \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_usage_cache_read_input_tokens\}
 
-##### request\_top\_p
+###### usage_input_tokens \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_usage_input_tokens\}
 
-\*number|null
+###### usage_output_tokens \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_usage_output_tokens\}
 
-##### resource\_attributes
+###### user_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_user_id\}
 
-\*map<string\>
+###### workflow_name \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_workflow_name\}
 
-##### response\_finish\_reasons
-
-\*array<string\>
-
-##### response\_id
-
-\*string
-
-##### response\_model
-
-\*string
-
-##### scope\_name
-
-\*string
-
-##### scope\_version
-
-\*string
-
-##### service\_name
-
-\*string
-
-##### span\_attributes
-
-\*map<string\>
-
-##### span\_id
-
-\*string
-
-##### span\_kind
-
-\*string
-
-##### span\_name
-
-\*string
-
-##### start\_time
-
-\*date-time
-
-##### status\_code
-
-\*"Error"|"Ok"|"Unset"
-
-##### status\_message
-
-\*string
-
-##### system\_instructions
-
-\*string
-
-##### tool\_call\_arguments
-
-\*string
-
-##### tool\_call\_id
-
-\*string
-
-##### tool\_call\_result
-
-\*string
-
-##### tool\_definitions
-
-\*string
-
-##### tool\_name
-
-\*string
-
-##### tool\_type
-
-\*string
-
-##### trace\_id
-
-\*string
-
-##### trace\_state
-
-\*string
-
-##### usage\_cache\_creation\_input\_tokens
-
-\*integer
-
-##### usage\_cache\_read\_input\_tokens
-
-\*integer
-
-##### usage\_input\_tokens
-
-\*integer
-
-##### usage\_output\_tokens
-
-\*integer
-
-##### user\_id
-
-\*string
-
-##### workflow\_name
-
-\*string
-
-##### workspace\_id
-
-\*string
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.traces.getSpanById({
-        traceId: "<id>",
-        spanId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.traces.getSpanById({
-        traceId: "<id>",
-        spanId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.traces.get_span_by_id(trace_id="<id>", span_id="<id>")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.traces.get_span_by_id(trace_id="<id>", span_id="<id>")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/traces/{trace_id}/spans/{span_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/observability/traces/{trace_id}/spans/{span_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "agent_description": "ipsum eiusmod",
-      "agent_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "agent_name": "support-assistant",
-      "agent_version": "occaecat dolor sit",
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "customer_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "data_source_id": "irure",
-      "duration_ns": 87,
-      "end_time": "2025-12-17T10:25:07.818693Z",
-      "error_type": "dolor",
-      "input_messages": "sunt",
-      "operation_name": "nisi minim commodo irure minim",
-      "organization_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "output_messages": "occaecat",
-      "output_type": "fugiat",
-      "parent_span_id": "non nisi proident Lorem",
-      "prompt_name": "nostrud anim",
-      "provider_name": "exercitation aliqua sint",
-      "request_choice_count": 14,
-      "request_encoding_formats": [\
-        "ut sint"\
-      ],
-      "request_frequency_penalty": null,
-      "request_max_tokens": 56,
-      "request_model": "dolor voluptate eu",
-      "request_presence_penalty": null,
-      "request_seed": 91,
-      "request_stop_sequences": [\
-        "quis minim non magna quis"\
-      ],
-      "request_temperature": null,
-      "request_top_k": null,
-      "request_top_p": null,
-      "resource_attributes": [\
-        "et voluptate"\
-      ],
-      "response_finish_reasons": [\
-        "commodo labore aliqua ad"\
-      ],
-      "response_id": "elit culpa est non",
-      "response_model": "dolore aliqua eu",
-      "scope_name": "proident",
-      "scope_version": "anim eiusmod labore",
-      "service_name": "workflow-worker",
-      "span_attributes": [\
-        "voluptate aliquip"\
-      ],
-      "span_id": "et excepteur dolore commodo id",
-      "span_kind": "in consectetur excepteur sint",
-      "span_name": "sunt amet",
-      "start_time": "2025-12-17T10:25:07.818693Z",
-      "status_code": "Error",
-      "status_message": "duis ea",
-      "system_instructions": "nisi laborum",
-      "tool_call_arguments": "cupidatat nulla velit",
-      "tool_call_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "tool_call_result": "velit qui velit ullamco",
-      "tool_definitions": "ad do deserunt exercitation",
-      "tool_name": "search",
-      "tool_type": "velit laboris fugiat",
-      "trace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "trace_state": "cillum culpa aute minim",
-      "usage_cache_creation_input_tokens": 32,
-      "usage_cache_read_input_tokens": 78,
-      "usage_input_tokens": 5,
-      "usage_output_tokens": 69,
-      "user_id": "9c0ab39f-0cd0-46cd-bd30-8bf2d50be5ce",
-      "workflow_name": "support-workflow",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "agent_description": "ipsum eiusmod",
-      "agent_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "agent_name": "support-assistant",
-      "agent_version": "occaecat dolor sit",
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "customer_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "data_source_id": "irure",
-      "duration_ns": 87,
-      "end_time": "2025-12-17T10:25:07.818693Z",
-      "error_type": "dolor",
-      "input_messages": "sunt",
-      "operation_name": "nisi minim commodo irure minim",
-      "organization_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "output_messages": "occaecat",
-      "output_type": "fugiat",
-      "parent_span_id": "non nisi proident Lorem",
-      "prompt_name": "nostrud anim",
-      "provider_name": "exercitation aliqua sint",
-      "request_choice_count": 14,
-      "request_encoding_formats": [\
-        "ut sint"\
-      ],
-      "request_frequency_penalty": null,
-      "request_max_tokens": 56,
-      "request_model": "dolor voluptate eu",
-      "request_presence_penalty": null,
-      "request_seed": 91,
-      "request_stop_sequences": [\
-        "quis minim non magna quis"\
-      ],
-      "request_temperature": null,
-      "request_top_k": null,
-      "request_top_p": null,
-      "resource_attributes": [\
-        "et voluptate"\
-      ],
-      "response_finish_reasons": [\
-        "commodo labore aliqua ad"\
-      ],
-      "response_id": "elit culpa est non",
-      "response_model": "dolore aliqua eu",
-      "scope_name": "proident",
-      "scope_version": "anim eiusmod labore",
-      "service_name": "workflow-worker",
-      "span_attributes": [\
-        "voluptate aliquip"\
-      ],
-      "span_id": "et excepteur dolore commodo id",
-      "span_kind": "in consectetur excepteur sint",
-      "span_name": "sunt amet",
-      "start_time": "2025-12-17T10:25:07.818693Z",
-      "status_code": "Error",
-      "status_message": "duis ea",
-      "system_instructions": "nisi laborum",
-      "tool_call_arguments": "cupidatat nulla velit",
-      "tool_call_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "tool_call_result": "velit qui velit ullamco",
-      "tool_definitions": "ad do deserunt exercitation",
-      "tool_name": "search",
-      "tool_type": "velit laboris fugiat",
-      "trace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "trace_state": "cillum culpa aute minim",
-      "usage_cache_creation_input_tokens": 32,
-      "usage_cache_read_input_tokens": 78,
-      "usage_input_tokens": 5,
-      "usage_output_tokens": 69,
-      "user_id": "9c0ab39f-0cd0-46cd-bd30-8bf2d50be5ce",
-      "workflow_name": "support-workflow",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+###### workspace_id \{#operation-get_span_by_id_v1_observability_traces_trace_id_spans_span_id_get_responses_200_application-json_workspace_id\}

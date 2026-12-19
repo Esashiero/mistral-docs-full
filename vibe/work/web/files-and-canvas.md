@@ -1,18 +1,22 @@
 # Work with Files and Canvas
 
+Source: /vibe/work/web/files-and-canvas
+
+> Upload documents, images, audio, and spreadsheets into a task, then review, edit, and refine Work's output in Canvas.
+
 **Files** bring source material into a task. **Canvas** is the built-in editor where Work produces, previews, and refines outputs.
 
 Together, they let you go from a raw upload (CSV, PDF, screenshot, document) to a polished, editable deliverable without leaving the chat interface.
 
-:::info
-Files and Canvas are available on **all plans** with no setup required. Usage limits apply based on your plan. See our [pricing page](https://mistral.ai/pricing) for details.
-:::
+> **Info:**
+>
+> Files and Canvas are available on **all plans** with no setup required. Usage limits apply based on your plan. See our [pricing page](https://mistral.ai/pricing) for details.
 
-## Files: bring source material into a task
+### Files: bring source material into a task
 
 Upload documents, images, and spreadsheets directly into a chat. Work reads the content and uses it as context, so you can ask questions, extract information, and get answers based on your data.
 
-### How to upload
+#### How to upload
 
 Two ways to get files into a chat:
 
@@ -21,11 +25,11 @@ Two ways to get files into a chat:
 
 You can upload multiple files at once (or even a folder). Work keeps them in context for the full chat, so you can ask follow-up questions without re-uploading.
 
-:::tip
-Use descriptive filenames. They make it easier to reference specific files when you have several in the same chat.
-:::
+> **Tip:**
+>
+> Use descriptive filenames. They make it easier to reference specific files when you have several in the same chat.
 
-### Supported formats
+#### Supported formats
 
 | Category | Formats |
 |----------|---------|
@@ -38,7 +42,7 @@ Use descriptive filenames. They make it easier to reference specific files when 
 | **Email** | EML, MSG |
 | **Audio** |  |
 
-### Querying text documents
+#### Querying text documents
 
 Upload a PDF, Word file, or presentation and ask Work to focus on what matters to you. Answers come directly from the uploaded content, not from general knowledge.
 
@@ -51,7 +55,7 @@ Typical prompts:
 
 Follow up to go deeper. Work remembers uploaded files throughout the chat, so you can refine, drill into specifics, or ask for translations without re-uploading.
 
-### Analyzing images
+#### Analyzing images
 
 Work can interpret photos, diagrams, screenshots, and scanned pages. Upload an image with the `+` button and ask your question.
 
@@ -59,11 +63,11 @@ Work can interpret photos, diagrams, screenshots, and scanned pages. Upload an i
 - **Diagram interpretation**: *"Describe the architecture shown in this diagram."*
 - **Screenshot analysis**: *"What error is shown in this screenshot?"*
 
-:::note
-For heavier document processing needs (structured extraction from scanned PDFs, multi-page forms, or handwritten content in bulk), check Studio's [Document AI](/studio/document-processing/overview) features.
-:::
+> **Note:**
+>
+> For heavier document processing needs (structured extraction from scanned PDFs, multi-page forms, or handwritten content in bulk), check Studio's [Document AI](/studio/document-processing) features.
 
-### Analyzing audio
+#### Analyzing audio
 
 Upload a recording, such as a meeting, a voice memo, or a call, and ask Work about it. Work transcribes the audio, then answers from the transcript: it can quote the transcript, summarize it, translate it, or find a detail.
 
@@ -71,11 +75,11 @@ Upload a recording, such as a meeting, a voice memo, or a call, and ask Work abo
 - **Details**: *"Find the number in this recording."*
 - **Summaries**: *"Summarize this meeting and list the action items."*
 
-:::note
-For transcription at scale, speaker labels, timestamps, or custom vocabulary, use Studio's [Speech to Text](/studio/audio/speech-to-text/overview) features.
-:::
+> **Note:**
+>
+> For transcription at scale, speaker labels, timestamps, or custom vocabulary, use Studio's [Speech to Text](/studio/audio/speech-to-text) features.
 
-### Analyzing spreadsheets
+#### Analyzing spreadsheets
 
 For tabular files like CSV or Excel, Work can answer questions, summarize, and extract data directly from the upload.
 
@@ -85,15 +89,15 @@ Typical prompts:
 - *"What's the average deal size by quarter?"*
 - *"List the top 10 customers by revenue."*
 
-:::note
-For data analysis (custom statistics, charts, transformations), use [Code Interpreter](/vibe/work/web/code-interpreter) in Work — a native sandbox available on paid plans.
-:::
+> **Note:**
+>
+> For data analysis (custom statistics, charts, transformations), use [Code Interpreter](/vibe/work/web/code-interpreter) in Work — a native sandbox available on paid plans.
 
-## Canvas: review, edit, and iterate on Work's output
+### Canvas: review, edit, and iterate on Work's output
 
 Canvas is the built-in editor where Work produces and refines text, data, code, and presentations. You go from a raw upload to a polished deliverable without leaving the chat.
 
-### Activation
+#### Activation
 
 1. Click the `+` icon or type `/` in the chat window.
 2. Select `Tools` then enable `Canvas`.
@@ -106,10 +110,9 @@ Typical prompts that open Canvas:
 - *"Analyze the attached CSV and show it as a table."*
 - *"Write a Python script to parse JSON logs."*
 
-### Canvas features
+#### Canvas features
 
-<ExplorerTabs>
-<ExplorerTab value="editing" label="Editing" default>
+**Editing**
 
 Work directly in the Canvas like you would in any editor.
 
@@ -117,8 +120,7 @@ Work directly in the Canvas like you would in any editor.
 - **Multiple Canvases**: open several Canvases in one chat. Each one appears as a tab, so you can switch between a data table and a draft report without losing context.
 - **Version control**: use the navigation arrows to move between versions. Toggle the change-tracking view to see exactly what changed. Restore any previous version at any time.
 
-</ExplorerTab>
-<ExplorerTab value="ai-assistance" label="AI assistance">
+**AI assistance**
 
 Let Work refine, translate, or transform your content.
 
@@ -126,19 +128,19 @@ Let Work refine, translate, or transform your content.
 - **Quick actions**: click the sparkle icon for context-aware shortcuts like translate, optimize, or visualize. Available actions depend on the content type.
 - **Preview mode**: click the eye icon to toggle between raw content and rendered output. Supports HTML, React components, [Mermaid](https://mermaid.js.org/) diagrams (text-based charts and flowcharts), and [Marp](https://marp.app/) presentations (text-based slides).
 
-</ExplorerTab>
-<ExplorerTab value="export" label="Export and sharing">
+**Export and sharing**
 
 Get your work out of Canvas and into your tools.
 
 - **Export**: save Canvas output as a file. For example, export a slide deck as PowerPoint or a table as a CSV/Excel file.
-- **Share**: distribute the full chat, including Canvas content.
+- **Share**: create a link to the Canvas. Only the Canvas is shared, not your chat messages.
 - **Copy**: transfer raw Canvas content to your clipboard.
 
-</ExplorerTab>
-</ExplorerTabs>
+A share link is a snapshot of the Canvas as it was when you shared it. If you edit the Canvas afterwards, the link still shows the earlier version. To share your latest changes, open the `Share` dialog and click `Update link`.
 
-## Common use cases
+PDF, PNG, JPEG, and SVG exports carry Content Credentials, signed metadata that shows that the file comes from Mistral Vibe. Markdown, HTML, CSV, Excel, PowerPoint, and code exports don't. See [Content Credentials in Vibe](/vibe/work/web/content-credentials).
+
+### Common use cases
 
 - **Quarterly reports**: upload financial data, generate tables and summaries, export as slides.
 - **Project briefs**: draft structured documents with inline AI editing.
@@ -149,39 +151,39 @@ Get your work out of Canvas and into your tools.
 - **Code prototyping**: write and iterate on Python scripts or React components.
 - **Email and content drafts**: compose, refine, and translate written content with inline prompts.
 
-## Worked example: from data to slides
+### Worked example: from data to slides
 
 Files and Canvas shine when chained together. Here's a typical sequence for turning a raw upload into a shareable deliverable.
 
-### Upload and explore your data
+#### Upload and explore your data
 
 Import a CSV or spreadsheet using the `+` button and select `Upload Files`, then ask:
 
-```text
+```txt
 Analyze the attached CSV and open it in Canvas.
 ```
 
 Canvas displays your data as an editable table. Click into cells to fix headers, rename columns, or remove empty rows.
 
-:::tip
-If Canvas opens in the wrong format, ask *"Show this as a table"* and it will switch.
-:::
+> **Tip:**
+>
+> If Canvas opens in the wrong format, ask *"Show this as a table"* and it will switch.
 
-### Generate a written summary
+#### Generate a written summary
 
 Once your data looks right, ask Canvas to produce a text summary:
 
-```text
+```txt
 Transform this table into a concise executive summary.
 ```
 
 Canvas drafts a write-up based on your data. You can edit the result directly or use inline prompts to refine specific sections.
 
-### Create a slide deck
+#### Create a slide deck
 
 Turn your analysis into presentation-ready slides:
 
-```text
+```txt
 Create slide-ready bullet points with the key insights and recommendations.
 ```
 
@@ -189,11 +191,11 @@ Canvas generates slides using [Marp](https://marp.app/) syntax, a text-based for
 
 When the slides look good, use the export button to save the deck as a PowerPoint file for final adjustments in your preferred tool.
 
-:::tip
-To create a PowerPoint presentation that you can edit, present, and share directly in Canvas, see [Slides](/vibe/work/web/slides/overview), available on paid plans.
-:::
+> **Tip:**
+>
+> To create a PowerPoint presentation that you can edit, present, and share directly in Canvas, see [Slides](/vibe/work/web/slides), available on paid plans.
 
-## Tips for better results
+### Tips for better results
 
 - **Be specific.** Tell Work what to focus on: *"Summarize this contract for a compliance officer"* gives better results than *"Summarize this file."*
 - **Use action verbs.** Summarize, extract, compare, explain, highlight, list, convert.

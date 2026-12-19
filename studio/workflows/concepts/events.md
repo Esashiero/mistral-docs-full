@@ -1,8 +1,12 @@
 # Events
 
+Source: /studio/workflows/concepts/events
+
+> Understand how events form the execution history that workers replay to resume workflows, the event types, and history limits.
+
 Every significant action in a workflow's lifetime produces an **event**: the workflow started, an activity was scheduled, an activity completed, a signal was received, the workflow finished. These events are recorded in order, forming an append-only log called the **execution history**.
 
-## Why events matter
+### Why events matter
 
 The execution history is what makes durable execution possible. It is the source of truth for a workflow's state. When a worker needs to resume a workflow (after a crash, a restart, or a task reassignment), it replays the execution history from the beginning.
 
@@ -10,7 +14,7 @@ During replay, workflow code runs again from the top, but completed activities a
 
 Reliable replay depends on workflow code being deterministic. See [Workflows > Determinism](/studio/workflows/concepts/workflows#determinism) for the constraint and how the SDK enforces it.
 
-## Event types
+### Event types
 
 | Type | Emitted when |
 |------|-------------|
@@ -26,10 +30,12 @@ Reliable replay depends on workflow code being deterministic. See [Workflows > D
 | `ACTIVITY_TASK_RETRYING` | An activity is being retried |
 | `ACTIVITY_TASK_FAILED` | An activity fails |
 
-## History limits
+Workers on Workflows SDK v4 don't send `ACTIVITY_TASK_*` events by default. See [Emitted event categories](/studio/workflows/building-workflows/consuming-events#emitted-event-categories) to turn them on.
 
-Each execution history is bounded: **51,200 events** or **50MB**, whichever comes first. For workflows that run for a very long time or process very large volumes of work, the platform provides a mechanism called [**continue-as-new**](/studio/workflows/building-workflows/continue_as_new), which allows a workflow to carry its essential state forward into a fresh history without interrupting its execution.
+### History limits
 
-:::note
-The events described here are **execution history events**: the internal record of workflow progress used for durability and replay. The platform also supports **streaming events** that can be consumed in real time by external systems. These are a separate concept covered in [Streaming](/studio/workflows/building-workflows/streaming).
-:::
+Each execution history is bounded: **51,200 events** or **50MB**, whichever comes first. For workflows that run for a very long time or process very large volumes of work, the platform provides a mechanism called [**continue-as-new**](/studio/workflows/building-workflows/continue-as-new), which allows a workflow to carry its essential state forward into a fresh history without interrupting its execution.
+
+> **Note:**
+>
+> The events described here are **execution history events**: the internal record of workflow progress used for durability and replay. The platform also supports **streaming events** that can be consumed in real time by external systems. These are a separate concept covered in [Streaming](/studio/workflows/building-workflows/streaming).

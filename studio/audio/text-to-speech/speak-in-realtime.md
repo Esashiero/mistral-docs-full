@@ -1,14 +1,18 @@
 # Speak in realtime
 
+Source: /studio/audio/text-to-speech/speak-in-realtime
+
+> Speak text as it's written over a WebSocket session: the session lifecycle, its settings, the events to send and read, and how to run multiple generations in one connection.
+
 Realtime TTS speaks text while it's still being written. You open a WebSocket session, send text in pieces as it arrives — for example, from a model streaming tokens — and the API sends speech back as it's ready. The listener hears the first words before the text is complete.
 
 One session supports multiple sequential generations: finish one, start the next, without reconnecting.
 
-:::info
-If the text is already complete, use [Speech generation](/studio/audio/text-to-speech/generate-speech) or [Stream speech](/studio/audio/text-to-speech/stream-speech) instead. To choose between the modes, see [Offline and realtime audio](/studio/audio/concepts/offline-and-realtime).
-:::
+> **Info:**
+>
+> If the text is already complete, use [Speech generation](/studio/audio/text-to-speech/generate-speech) or [Stream speech](/studio/audio/text-to-speech/stream-speech) instead. To choose between the modes, see [Offline and realtime audio](/studio/audio/concepts/offline-and-realtime).
 
-## Understand the lifecycle
+### Understand the lifecycle
 
 A session is one WebSocket connection that goes through four stages, always in the same order. Your application sends the text, and the API sends the audio back while the text still flows.
 
@@ -16,18 +20,20 @@ At each stage, your application does the following:
 
 | Stage | You send | You receive | What your application does |
 | --- | --- | --- | --- |
-| [Open](#connect) | A connection with the model and your API key | `session.created`, with the default settings | Wait for it before you send anything else. |
-| [Configure](#configure) | `session.update`, with your settings | `session.updated`, with the settings the session applies | Check the values. They're fixed for the session until you update again. |
+| [Open](#connect-to-a-session) | A connection with the model and your API key | `session.created`, with the default settings | Wait for it before you send anything else. |
+| [Configure](#configure-the-session) | `session.update`, with your settings | `session.updated`, with the settings the session applies | Check the values. They're fixed for the session until you update again. |
 | [Send text](#send-text-and-receive-audio) | `input_text.append`, one text delta at a time | `speech.audio.delta`, with each chunk of audio | Decode each chunk and pass it to your player, or append it to the file you write. |
 | [Finish](#finish-a-generation) | `input_text.flush` to end a generation, or `input_text.end` to end the session | `speech.audio.done`, with usage for the generation | Start the next generation after `flush`, or close the connection after `end`. |
 
-If the API rejects a message, it sends an `error` event at that stage instead. See [Common issues](#common-issues).
+If the API rejects a message, it sends an `error` event at that stage instead.
 
-## Connect to a session
+If a generation fails, the server sends an `error` event and closes the connection. Check the error message, then open a new session.
+
+### Connect to a session
 
 Open a WebSocket connection to the realtime TTS endpoint, with the model in the query string and your API key in the `Authorization` header:
 
-```text
+```txt
 wss://api.mistral.ai/v1/audio/speech/realtime?model=voxtral-mini-tts-3-0
 Authorization: Bearer $MISTRAL_API_KEY
 ```
@@ -46,7 +52,7 @@ The server responds with `session.created`, with the default settings:
 }
 ```
 
-## Configure the session
+### Configure the session
 
 Send a `session.update` message to change settings for subsequent generations. The server acknowledges with `session.updated`:
 
@@ -61,7 +67,7 @@ Send a `session.update` message to change settings for subsequent generations. T
 }
 ```
 
-### Session fields
+#### Session fields
 
 | Field | Type | Default | Use it to |
 | --- | --- | --- | --- |
@@ -70,11 +76,11 @@ Send a `session.update` message to change settings for subsequent generations. T
 | `streaming_mode` | String | `responsive` | `responsive` (lower latency) or `long_form` (higher quality for longer text). |
 | `response_format` | String | `wav` | `pcm`, `wav`, `mp3`, `flac`, `opus`. See [Audio formats](/studio/audio/specs-and-limits/audio-formats). |
 
-:::note
-Update session settings before input starts, or after all pending generations finish with no unflushed input. Updating during an active generation is a recoverable error: the update is rejected, and the connection stays open.
-:::
+> **Note:**
+>
+> Update session settings before input starts, or after all pending generations finish with no unflushed input. Updating during an active generation is a recoverable error: the update is rejected, and the connection stays open.
 
-## Send text and receive audio
+### Send text and receive audio
 
 Send text in pieces with `input_text.append`. Each message carries only the new delta — spaces are not inserted automatically, so include them in the text you send.
 
@@ -96,7 +102,7 @@ Audio can arrive **before** `flush` or `end` once enough text is available. The 
 
 Here is a full session with two generations:
 
-```text
+```txt
 Client: WebSocket connect
 Server: session.created
 
@@ -118,8 +124,7 @@ Server: WebSocket close 1000
 
 The following script runs the same session, saves each generation's audio to a separate file, and measures the time to first audio:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
@@ -134,7 +139,6 @@ import websockets
 MODEL = "voxtral-mini-tts-3-0"
 URL = f"wss://api.mistral.ai/v1/audio/speech/realtime?model={MODEL}"
 HEADERS = {"Authorization": f"Bearer {os.environ['MISTRAL_API_KEY']}"}
-
 
 async def receive_audio(ws, label, start):
     """Receive audio for one generation. Returns the raw bytes."""
@@ -152,7 +156,6 @@ async def receive_audio(ws, label, start):
             return b"".join(chunks)
         elif msg["type"] == "error":
             raise RuntimeError(msg["error"]["message"])
-
 
 async def main():
     start = time.perf_counter()
@@ -190,12 +193,10 @@ async def main():
     print(f"Total: {time.perf_counter() - start:.2f}s")
     print("Saved realtime_gen1.wav and realtime_gen2.wav")
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { writeFileSync } from "node:fs";
@@ -270,37 +271,14 @@ async function main() {
 main().catch(console.error);
 ```
 
-  </TabItem>
-</Tabs>
-
-## Finish a generation
+### Finish a generation
 
 After a `flush`, the next `input_text.append` starts a new generation. Session settings persist, but the previous generation's model context does not. `speech.audio.done` means all audio for that generation has been sent — not that the client has finished playing it.
 
 After `end`, keep receiving until the server closes the connection. The server drains any queued generations, sends their audio, then closes with code `1000`.
 
-:::caution
-Each `speech.audio.delta` contains base64 audio in `audio_data`. Decode each delta separately and concatenate the bytes in order. WAV output has one header per generation; individual deltas are not standalone files.
-:::
+> **Warning:**
+>
+> Each `speech.audio.delta` contains base64 audio in `audio_data`. Decode each delta separately and concatenate the bytes in order. WAV output has one header per generation; individual deltas are not standalone files.
 
-## Common issues
-
-These issues are specific to realtime sessions. For errors on the request itself, such as an unknown voice or an invalid format, see [Troubleshooting](/studio/audio/text-to-speech/troubleshooting).
-
-| Symptom | Cause | Fix |
-| --- | --- | --- |
-| No audio arrives | You sent `input_text.append` but never `flush` or `end` | The server doesn't auto-flush. Send `flush` when a generation's text is complete, or `end` to finish and close. |
-| Audio arrives in the wrong order | You decoded or wrote chunks out of order | Decode every `speech.audio.delta` and write the bytes in the order they arrived. |
-| The connection closes mid-generation | A generation failed | The server emits `error` and closes on failure. Check the error message, then open a new session. |
-| `session.update` is rejected | You sent it during an active generation | Update settings before input starts, or after `speech.audio.done` with no unflushed input. |
-| The saved WAV file doesn't play | You concatenated multiple generations into one file | Each generation has its own WAV header. Save each generation to a separate file, or use a format without headers such as `pcm`. |
-
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/text-to-speech/stream-speech" title="Stream speech" />
-  <LinkCard href="/studio/audio/text-to-speech/generate-speech" title="Speech generation" />
-  <LinkCard href="/studio/audio/concepts/offline-and-realtime" title="Offline and realtime audio" />
-  <LinkCard href="/studio/audio/text-to-speech/troubleshooting" title="Troubleshooting" />
-  <LinkCard href="/studio/audio/voice-agents/overview" title="Voice agents" />
-</UsefullLinkContainer>
+### Going further

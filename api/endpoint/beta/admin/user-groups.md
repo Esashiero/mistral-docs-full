@@ -1,1093 +1,1043 @@
-# Beta Admin User Groups Endpoints
+# Beta Admin User Groups
+
+Source: /api/endpoint/beta/admin/user-groups
+
+> (beta) Admin API - manage user groups. Requires an admin API key.
+
+## Beta Admin User Groups Endpoints
 
 (beta) Admin API - manage user groups. Requires an admin API key.
 
-### Examples
-
-Real world code examples
+### <b>GET</b> /v1/admin/user-groups \{#operation-users_api_admin_user_groups_get_user_groups\}
 
 _Get User Groups_
 
-**GET** /v1/admin/user-groups
-
----
-
 Get all user groups across the organization.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_user_groups_get_user_groups_security\}
 
-### Parameters
+###### AdminApiKey \{#operation-users_api_admin_user_groups_get_user_groups_security_adminapikey\}
 
-application/json
+#### Parameters \{#operation-users_api_admin_user_groups_get_user_groups_parameters\}
 
-##### page
-
-integer
+###### page \{#operation-users_api_admin_user_groups_get_user_groups_parameters_page\}
 
 Page number to return.
 
-##### page\_size
-
-integer
+###### page_size \{#operation-users_api_admin_user_groups_get_user_groups_parameters_page_size\}
 
 Maximum number of results per page.
 
-##### search
-
-string|null
+###### search \{#operation-users_api_admin_user_groups_get_user_groups_parameters_search\}
 
 Search term used to filter user groups by name.
 
+###### workspace_uuid \{#operation-users_api_admin_user_groups_get_user_groups_parameters_workspace_uuid\}
+
+Filter groups to those assigned to this Workspace. Assignments to archived Workspaces never match.
+
+###### role \{#operation-users_api_admin_user_groups_get_user_groups_parameters_role\}
+
+Filter groups to those holding this role on a Workspace. When combined with workspace_uuid, the role must be held on that Workspace. Assignments to archived Workspaces never match.
+
+#### Responses Examples \{#operation-users_api_admin_user_groups_get_user_groups_responses-examples\}
+
+200
+
+```json
+{
+  "items": [
+    {
+      "description": null,
+      "name": "Engineering Team",
+      "uuid": "consequat do"
+    }
+  ],
+  "page": "1",
+  "page_size": "25",
+  "total": "4"
+}
+```
+
+#### Responses \{#operation-users_api_admin_user_groups_get_user_groups_responses\}
+
 200
 
 OK
 
-##### page
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*integer
+###### items \{#operation-users_api_admin_user_groups_get_user_groups_responses_200_application-json_items\}
+
+User groups on this page.
+
+##### AdminUserGroupOut \{#operation-users_api_admin_user_groups_get_user_groups_responses_200_application-json_items_adminusergroupout\}
+
+###### description \{#operation-users_api_admin_user_groups_get_user_groups_responses_200_application-json_items_adminusergroupout_description\}
+
+Optional description of the user group.
+
+_Example:_
+
+```
+Members of the platform engineering team
+```
+
+###### externally_managed \{#operation-users_api_admin_user_groups_get_user_groups_responses_200_application-json_items_adminusergroupout_externally_managed\}
+
+Whether the group is managed by an external system.
+
+###### name \{#operation-users_api_admin_user_groups_get_user_groups_responses_200_application-json_items_adminusergroupout_name\}
+
+Name of the user group.
+
+_Example:_
+
+```
+Engineering Team
+```
+
+###### organization_role \{#operation-users_api_admin_user_groups_get_user_groups_responses_200_application-json_items_adminusergroupout_organization_role\}
+
+Organization role assigned to the group.
+
+###### uuid \{#operation-users_api_admin_user_groups_get_user_groups_responses_200_application-json_items_adminusergroupout_uuid\}
+
+User group ID.
+
+###### page \{#operation-users_api_admin_user_groups_get_user_groups_responses_200_application-json_page\}
 
 Page number returned.
 
-##### page\_size
+_Example:_
 
-\*integer
+```
+1
+```
+
+###### page_size \{#operation-users_api_admin_user_groups_get_user_groups_responses_200_application-json_page_size\}
 
 Maximum number of results per page.
 
-##### total
+_Example:_
 
-\*integer
+```
+25
+```
+
+###### total \{#operation-users_api_admin_user_groups_get_user_groups_responses_200_application-json_total\}
 
 Total number of user groups that match the request.
 
-#### Playground
+_Example:_
 
-Test the endpoints **live**
+```
+4
+```
 
-cURL
-
-    curl https://api.mistral.ai/v1/admin/user-groups \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/admin/user-groups \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "items": [\
-        {\
-          "description": null,\
-          "name": "Engineering Team",\
-          "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ],
-      "page": "1",
-      "page_size": "1000",
-      "total": 56
-    }
-
-    {
-      "items": [\
-        {\
-          "description": null,\
-          "name": "Engineering Team",\
-          "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ],
-      "page": "1",
-      "page_size": "1000",
-      "total": 56
-    }
+### <b>POST</b> /v1/admin/user-groups \{#operation-users_api_admin_user_groups_create_user_group\}
 
 _Create User Group_
 
-**POST** /v1/admin/user-groups
-
----
-
 Create a new user group.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "name": "Engineering Team"
+}'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_user_groups_create_user_group_security\}
 
-### Request Body
+###### AdminApiKey \{#operation-users_api_admin_user_groups_create_user_group_security_adminapikey\}
 
-application/json
+#### Request Example \{#operation-users_api_admin_user_groups_create_user_group_request-examples\}
 
-##### description
+```json
+{
+  "name": "Engineering Team"
+}
+```
 
-string|null
+#### Request Body \{#operation-users_api_admin_user_groups_create_user_group_request\}
+
+###### description \{#operation-users_api_admin_user_groups_create_user_group_request_description\}
 
 Optional description of the user group.
 
-##### name
+_Example:_
 
-\*string
+```
+Members of the platform engineering team
+```
+
+###### name \{#operation-users_api_admin_user_groups_create_user_group_request_name\}
 
 Name of the user group.
+
+_Example:_
+
+```
+Engineering Team
+```
+
+#### Responses Examples \{#operation-users_api_admin_user_groups_create_user_group_responses-examples\}
+
+200
+
+```json
+{
+  "description": null,
+  "name": "Engineering Team",
+  "uuid": "consequat do"
+}
+```
+
+#### Responses \{#operation-users_api_admin_user_groups_create_user_group_responses\}
 
 200
 
 OK
 
-##### description
-
-\*string|null
+###### description \{#operation-users_api_admin_user_groups_create_user_group_responses_200_application-json_description\}
 
 Optional description of the user group.
 
-##### externally\_managed
+_Example:_
 
-boolean|null
+```
+Members of the platform engineering team
+```
+
+###### externally_managed \{#operation-users_api_admin_user_groups_create_user_group_responses_200_application-json_externally_managed\}
 
 Whether the group is managed by an external system.
 
-##### name
-
-\*string
+###### name \{#operation-users_api_admin_user_groups_create_user_group_responses_200_application-json_name\}
 
 Name of the user group.
 
-##### organization\_role
+_Example:_
 
-string|null
+```
+Engineering Team
+```
+
+###### organization_role \{#operation-users_api_admin_user_groups_create_user_group_responses_200_application-json_organization_role\}
 
 Organization role assigned to the group.
 
-##### uuid
-
-\*string
+###### uuid \{#operation-users_api_admin_user_groups_create_user_group_responses_200_application-json_uuid\}
 
 User group ID.
 
-#### Playground
-
-Test the endpoints **live**
-
-cURL
-
-    curl https://api.mistral.ai/v1/admin/user-groups \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "name": "Engineering Team"
-    }'
-
-    curl https://api.mistral.ai/v1/admin/user-groups \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "name": "Engineering Team"
-    }'
-
-200
-
-    {
-      "description": null,
-      "name": "Engineering Team",
-      "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "description": null,
-      "name": "Engineering Team",
-      "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+### <b>POST</b> /v1/admin/user-groups/provision-workspace \{#operation-users_api_admin_user_groups_provision_group_to_workspace\}
 
 _Provision Group To Workspace_
 
-**POST** /v1/admin/user-groups/provision-workspace
-
----
-
 Deprecated: provision all users from a user group to a workspace with a specific role.
 
-Use `POST /user-groups/{group_uuid}/workspaces` with `role_names` to assign the group to a workspace, and `PATCH /user-groups/{group_uuid}/workspaces/{workspace_uuid}` to change the roles of an existing assignment.
+Use `POST /user-groups/\{group_uuid\}/workspaces` with `role_names` to assign the group to a workspace, and
+`PATCH /user-groups/\{group_uuid\}/workspaces/\{workspace_uuid\}` to change the roles of an existing assignment.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups/provision-workspace \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "user_group_uuid": "ipsum eiusmod",
+  "workspace_uuid": "consequat do"
+}'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_user_groups_provision_group_to_workspace_security\}
 
-### Request Body
+###### AdminApiKey \{#operation-users_api_admin_user_groups_provision_group_to_workspace_security_adminapikey\}
 
-application/json
+#### Request Example \{#operation-users_api_admin_user_groups_provision_group_to_workspace_request-examples\}
 
-##### user\_group\_uuid
+```json
+{
+  "user_group_uuid": "ipsum eiusmod",
+  "workspace_uuid": "consequat do"
+}
+```
 
-\*string
+#### Request Body \{#operation-users_api_admin_user_groups_provision_group_to_workspace_request\}
+
+###### user_group_uuid \{#operation-users_api_admin_user_groups_provision_group_to_workspace_request_user_group_uuid\}
 
 User group ID to provision.
 
-##### workspace\_role
+###### workspace_role \{#operation-users_api_admin_user_groups_provision_group_to_workspace_request_workspace_role\}
 
-"A"|"M"|"d7ea77c5-9260-41d0-ab26-52b5add3ee56"|"48436751-ee56-44bd-8a2d-712233977821"|"375cd0db-3bbe-4b79-80f3-954ccf04f3d1"|"578584f1-4319-4c88-9948-38a5184483b6"|"d79b3027-4eb2-4521-8722-825acfee7d8b"|"252a0825-40b9-4b98-be80-7658956f13e9"|"17aa61c5-1c61-477e-a40a-e52c8ccd74b9"|"348fc8da-f6da-4464-ad3e-af7bc137e221"|"b23cd6e0-91cd-4a8a-9869-b30366bf3966"|"731eb2be-a74f-4070-b797-35bf7009e553"|"ff86d432-7f27-47f8-b02f-b5c102ef6a55"|"0f9acbf6-93b5-42c7-a227-fc7652755f65"|"94ef59cf-56bf-4383-9dd6-1fee77d370af"|"7e69e493-caf6-4671-af60-84951754d9fc"|null
+Workspace role value to assign to the group. Mutually exclusive with 'workspace_role_name'.
 
-Workspace role value to assign to the group. Mutually exclusive with 'workspace\_role\_name'.
+###### workspace_role_name \{#operation-users_api_admin_user_groups_provision_group_to_workspace_request_workspace_role_name\}
 
-##### workspace\_role\_name
+Workspace role name to assign to the group. Mutually exclusive with 'workspace_role'.
 
-"billing"|"user"|"contributor"|"dev"|"dev\_contributor"|"mistral\_code\_user"|"cloud\_user"|"mistral\_cloud\_admin"|"workspace\_contributor"|"workspace\_admin"|"observability\_viewer"|"workflow\_executor"|"secret\_revealer"|"member"
-
-Workspace role name to assign to the group. Mutually exclusive with 'workspace\_role'.
-
-##### workspace\_uuid
-
-\*string
+###### workspace_uuid \{#operation-users_api_admin_user_groups_provision_group_to_workspace_request_workspace_uuid\}
 
 Workspace ID where the group is provisioned.
 
-#### Playground
-
-Test the endpoints **live**
-
-cURL
-
-    curl https://api.mistral.ai/v1/admin/user-groups/provision-workspace \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "user_group_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "workspace_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }'
-
-    curl https://api.mistral.ai/v1/admin/user-groups/provision-workspace \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "user_group_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "workspace_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }'
+### <b>GET</b> /v1/admin/user-groups/\{group\_uuid\} \{#operation-users_api_admin_user_groups_get_user_group\}
 
 _Get User Group_
 
-**GET** /v1/admin/user-groups/{group\_uuid}
-
----
-
 Get a specific user group.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_user_groups_get_user_group_security\}
 
-### Parameters
+###### AdminApiKey \{#operation-users_api_admin_user_groups_get_user_group_security_adminapikey\}
 
-application/json
+#### Parameters \{#operation-users_api_admin_user_groups_get_user_group_parameters\}
 
-##### group\_uuid
-
-\*string
+###### group_uuid \{#operation-users_api_admin_user_groups_get_user_group_parameters_group_uuid\}
 
 User group ID.
+
+#### Responses Examples \{#operation-users_api_admin_user_groups_get_user_group_responses-examples\}
+
+200
+
+```json
+{
+  "description": null,
+  "name": "Engineering Team",
+  "uuid": "consequat do"
+}
+```
+
+#### Responses \{#operation-users_api_admin_user_groups_get_user_group_responses\}
 
 200
 
 OK
 
-##### description
-
-\*string|null
+###### description \{#operation-users_api_admin_user_groups_get_user_group_responses_200_application-json_description\}
 
 Optional description of the user group.
 
-##### externally\_managed
+_Example:_
 
-boolean|null
+```
+Members of the platform engineering team
+```
+
+###### externally_managed \{#operation-users_api_admin_user_groups_get_user_group_responses_200_application-json_externally_managed\}
 
 Whether the group is managed by an external system.
 
-##### name
-
-\*string
+###### name \{#operation-users_api_admin_user_groups_get_user_group_responses_200_application-json_name\}
 
 Name of the user group.
 
-##### organization\_role
+_Example:_
 
-string|null
+```
+Engineering Team
+```
+
+###### organization_role \{#operation-users_api_admin_user_groups_get_user_group_responses_200_application-json_organization_role\}
 
 Organization role assigned to the group.
 
-##### uuid
-
-\*string
+###### uuid \{#operation-users_api_admin_user_groups_get_user_group_responses_200_application-json_uuid\}
 
 User group ID.
 
-#### Playground
-
-Test the endpoints **live**
-
-cURL
-
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "description": null,
-      "name": "Engineering Team",
-      "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "description": null,
-      "name": "Engineering Team",
-      "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+### <b>DELETE</b> /v1/admin/user-groups/\{group\_uuid\} \{#operation-users_api_admin_user_groups_delete_user_group\}
 
 _Delete User Group_
 
-**DELETE** /v1/admin/user-groups/{group\_uuid}
-
----
-
 Delete a user group.
-
-### Security
-
-application/json
-
-##### AdminApiKey
-
-### Parameters
-
-application/json
-
-##### group\_uuid
-
-\*string
-
-User group ID.
-
-#### Playground
-
-Test the endpoints **live**
 
 cURL
 
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid} \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
 
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+#### Security \{#operation-users_api_admin_user_groups_delete_user_group_security\}
+
+###### AdminApiKey \{#operation-users_api_admin_user_groups_delete_user_group_security_adminapikey\}
+
+#### Parameters \{#operation-users_api_admin_user_groups_delete_user_group_parameters\}
+
+###### group_uuid \{#operation-users_api_admin_user_groups_delete_user_group_parameters_group_uuid\}
+
+User group ID.
+
+### <b>PATCH</b> /v1/admin/user-groups/\{group\_uuid\} \{#operation-users_api_admin_user_groups_update_user_group\}
 
 _Update User Group_
 
-**PATCH** /v1/admin/user-groups/{group\_uuid}
-
----
-
 Update User Group
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid} \
+ -X PATCH \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_user_groups_update_user_group_security\}
 
-### Parameters
+###### AdminApiKey \{#operation-users_api_admin_user_groups_update_user_group_security_adminapikey\}
 
-application/json
+#### Parameters \{#operation-users_api_admin_user_groups_update_user_group_parameters\}
 
-##### group\_uuid
+###### group_uuid \{#operation-users_api_admin_user_groups_update_user_group_parameters_group_uuid\}
 
-\*string
+#### Request Example \{#operation-users_api_admin_user_groups_update_user_group_request-examples\}
 
-### Request Body
+```json
+{}
+```
 
-application/json
+#### Request Body \{#operation-users_api_admin_user_groups_update_user_group_request\}
 
-##### description
-
-string|null
+###### description \{#operation-users_api_admin_user_groups_update_user_group_request_description\}
 
 Updated description of the user group. Pass an empty string to clear it; omit the field or pass null to leave it unchanged.
 
-##### name
+_Example:_
 
-string|null
+```
+Members of the platform engineering team
+```
+
+###### name \{#operation-users_api_admin_user_groups_update_user_group_request_name\}
 
 Updated name of the user group.
 
+_Example:_
+
+```
+Engineering Team
+```
+
+#### Responses Examples \{#operation-users_api_admin_user_groups_update_user_group_responses-examples\}
+
+200
+
+```json
+{
+  "description": null,
+  "name": "Engineering Team",
+  "uuid": "consequat do"
+}
+```
+
+#### Responses \{#operation-users_api_admin_user_groups_update_user_group_responses\}
+
 200
 
 OK
 
-##### description
-
-\*string|null
+###### description \{#operation-users_api_admin_user_groups_update_user_group_responses_200_application-json_description\}
 
 Optional description of the user group.
 
-##### externally\_managed
+_Example:_
 
-boolean|null
+```
+Members of the platform engineering team
+```
+
+###### externally_managed \{#operation-users_api_admin_user_groups_update_user_group_responses_200_application-json_externally_managed\}
 
 Whether the group is managed by an external system.
 
-##### name
-
-\*string
+###### name \{#operation-users_api_admin_user_groups_update_user_group_responses_200_application-json_name\}
 
 Name of the user group.
 
-##### organization\_role
+_Example:_
 
-string|null
+```
+Engineering Team
+```
+
+###### organization_role \{#operation-users_api_admin_user_groups_update_user_group_responses_200_application-json_organization_role\}
 
 Organization role assigned to the group.
 
-##### uuid
-
-\*string
+###### uuid \{#operation-users_api_admin_user_groups_update_user_group_responses_200_application-json_uuid\}
 
 User group ID.
 
-#### Playground
-
-Test the endpoints **live**
-
-cURL
-
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-200
-
-    {
-      "description": null,
-      "name": "Engineering Team",
-      "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "description": null,
-      "name": "Engineering Team",
-      "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+### <b>GET</b> /v1/admin/user-groups/\{group\_uuid\}/members \{#operation-users_api_admin_user_groups_get_user_group_members\}
 
 _Get User Group Members_
 
-**GET** /v1/admin/user-groups/{group\_uuid}/members
-
----
-
 Get members of a user group.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/members \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_user_groups_get_user_group_members_security\}
 
-### Parameters
+###### AdminApiKey \{#operation-users_api_admin_user_groups_get_user_group_members_security_adminapikey\}
 
-application/json
+#### Parameters \{#operation-users_api_admin_user_groups_get_user_group_members_parameters\}
 
-##### group\_uuid
-
-\*string
+###### group_uuid \{#operation-users_api_admin_user_groups_get_user_group_members_parameters_group_uuid\}
 
 User group ID.
 
-##### page
-
-integer
+###### page \{#operation-users_api_admin_user_groups_get_user_group_members_parameters_page\}
 
 Page number to return.
 
-##### page\_size
-
-integer
+###### page_size \{#operation-users_api_admin_user_groups_get_user_group_members_parameters_page_size\}
 
 Maximum number of results per page.
+
+#### Responses Examples \{#operation-users_api_admin_user_groups_get_user_group_members_responses-examples\}
+
+200
+
+```json
+{
+  "members": [
+    {
+      "email": null,
+      "name": null,
+      "user_uuid": "ipsum eiusmod"
+    }
+  ],
+  "page": "1",
+  "page_size": "25",
+  "total": "12"
+}
+```
+
+#### Responses \{#operation-users_api_admin_user_groups_get_user_group_members_responses\}
 
 200
 
 OK
 
-##### members
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/beta/admin/user-groups#operation-users_api_admin_user_groups_get_user_group_members_responses_200_application-json_members_adminusergroupmemberout)
-<[AdminUserGroupMemberOut](https://docs.mistral.ai/api/endpoint/beta/admin/user-groups#operation-users_api_admin_user_groups_get_user_group_members_responses_200_application-json_members_adminusergroupmemberout)
-\>
+###### members \{#operation-users_api_admin_user_groups_get_user_group_members_responses_200_application-json_members\}
 
 Group members on this page.
 
-##### page
+##### AdminUserGroupMemberOut \{#operation-users_api_admin_user_groups_get_user_group_members_responses_200_application-json_members_adminusergroupmemberout\}
 
-\*integer
+###### email \{#operation-users_api_admin_user_groups_get_user_group_members_responses_200_application-json_members_adminusergroupmemberout_email\}
+
+Email address of the group member.
+
+_Example:_
+
+```
+alice.martin@example.com
+```
+
+###### name \{#operation-users_api_admin_user_groups_get_user_group_members_responses_200_application-json_members_adminusergroupmemberout_name\}
+
+Name of the group member.
+
+_Example:_
+
+```
+Alice Martin
+```
+
+###### user_uuid \{#operation-users_api_admin_user_groups_get_user_group_members_responses_200_application-json_members_adminusergroupmemberout_user_uuid\}
+
+User ID of the group member.
+
+###### page \{#operation-users_api_admin_user_groups_get_user_group_members_responses_200_application-json_page\}
 
 Page number returned.
 
-##### page\_size
+_Example:_
 
-\*integer
+```
+1
+```
+
+###### page_size \{#operation-users_api_admin_user_groups_get_user_group_members_responses_200_application-json_page_size\}
 
 Maximum number of results per page.
 
-##### total
+_Example:_
 
-\*integer
+```
+25
+```
+
+###### total \{#operation-users_api_admin_user_groups_get_user_group_members_responses_200_application-json_total\}
 
 Total number of group members that match the request.
 
-#### Playground
+_Example:_
 
-Test the endpoints **live**
+```
+12
+```
 
-cURL
-
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/members \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/members \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "members": [\
-        {\
-          "email": null,\
-          "name": null,\
-          "user_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ],
-      "page": "1",
-      "page_size": "1000",
-      "total": 56
-    }
-
-    {
-      "members": [\
-        {\
-          "email": null,\
-          "name": null,\
-          "user_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ],
-      "page": "1",
-      "page_size": "1000",
-      "total": 56
-    }
+### <b>POST</b> /v1/admin/user-groups/\{group\_uuid\}/members \{#operation-users_api_admin_user_groups_assign_users_to_group\}
 
 _Assign Users To Group_
 
-**POST** /v1/admin/user-groups/{group\_uuid}/members
-
----
-
 Assign users to a user group.
-
-### Security
-
-application/json
-
-##### AdminApiKey
-
-### Parameters
-
-application/json
-
-##### group\_uuid
-
-\*string
-
-### Request Body
-
-application/json
-
-##### user\_uuids
-
-\*array<string\>
-
-User IDs to add to the group.
-
-#### Playground
-
-Test the endpoints **live**
 
 cURL
 
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/members \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "user_uuids": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ]
-    }'
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/members \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "user_uuids": [
+    "ipsum eiusmod"
+  ]
+}'
+```
 
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/members \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "user_uuids": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ]
-    }'
+#### Security \{#operation-users_api_admin_user_groups_assign_users_to_group_security\}
+
+###### AdminApiKey \{#operation-users_api_admin_user_groups_assign_users_to_group_security_adminapikey\}
+
+#### Parameters \{#operation-users_api_admin_user_groups_assign_users_to_group_parameters\}
+
+###### group_uuid \{#operation-users_api_admin_user_groups_assign_users_to_group_parameters_group_uuid\}
+
+#### Request Example \{#operation-users_api_admin_user_groups_assign_users_to_group_request-examples\}
+
+```json
+{
+  "user_uuids": [
+    "ipsum eiusmod"
+  ]
+}
+```
+
+#### Request Body \{#operation-users_api_admin_user_groups_assign_users_to_group_request\}
+
+###### user_uuids \{#operation-users_api_admin_user_groups_assign_users_to_group_request_user_uuids\}
+
+User IDs to add to the group.
+
+### <b>DELETE</b> /v1/admin/user-groups/\{group\_uuid\}/members \{#operation-users_api_admin_user_groups_remove_users_from_group\}
 
 _Remove Users From Group_
 
-**DELETE** /v1/admin/user-groups/{group\_uuid}/members
-
----
-
 Remove users from a user group.
-
-### Security
-
-application/json
-
-##### AdminApiKey
-
-### Parameters
-
-application/json
-
-##### group\_uuid
-
-\*string
-
-### Request Body
-
-application/json
-
-##### user\_uuids
-
-\*array<string\>
-
-User IDs to add to the group.
-
-#### Playground
-
-Test the endpoints **live**
 
 cURL
 
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/members \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "user_uuids": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ]
-    }'
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/members \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "user_uuids": [
+    "ipsum eiusmod"
+  ]
+}'
+```
 
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/members \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "user_uuids": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ]
-    }'
+#### Security \{#operation-users_api_admin_user_groups_remove_users_from_group_security\}
+
+###### AdminApiKey \{#operation-users_api_admin_user_groups_remove_users_from_group_security_adminapikey\}
+
+#### Parameters \{#operation-users_api_admin_user_groups_remove_users_from_group_parameters\}
+
+###### group_uuid \{#operation-users_api_admin_user_groups_remove_users_from_group_parameters_group_uuid\}
+
+#### Request Example \{#operation-users_api_admin_user_groups_remove_users_from_group_request-examples\}
+
+```json
+{
+  "user_uuids": [
+    "ipsum eiusmod"
+  ]
+}
+```
+
+#### Request Body \{#operation-users_api_admin_user_groups_remove_users_from_group_request\}
+
+###### user_uuids \{#operation-users_api_admin_user_groups_remove_users_from_group_request_user_uuids\}
+
+User IDs to add to the group.
+
+### <b>GET</b> /v1/admin/user-groups/\{group\_uuid\}/workspaces \{#operation-users_admin_user_groups_get_group_workspace_assignments\}
 
 _Get Group Workspace Assignments_
 
-**GET** /v1/admin/user-groups/{group\_uuid}/workspaces
-
----
-
 List workspace assignments for a user group.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/workspaces \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_admin_user_groups_get_group_workspace_assignments_security\}
 
-### Parameters
+###### AdminApiKey \{#operation-users_admin_user_groups_get_group_workspace_assignments_security_adminapikey\}
 
-application/json
+#### Parameters \{#operation-users_admin_user_groups_get_group_workspace_assignments_parameters\}
 
-##### group\_uuid
-
-\*string
+###### group_uuid \{#operation-users_admin_user_groups_get_group_workspace_assignments_parameters_group_uuid\}
 
 User group ID.
 
-##### page
-
-integer
+###### page \{#operation-users_admin_user_groups_get_group_workspace_assignments_parameters_page\}
 
 Page number to return.
 
-##### page\_size
-
-integer
+###### page_size \{#operation-users_admin_user_groups_get_group_workspace_assignments_parameters_page_size\}
 
 Maximum number of results per page.
+
+#### Responses Examples \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses-examples\}
+
+200
+
+```json
+{
+  "items": [
+    {
+      "created": "2025-10-07T20:56:01.974Z",
+      "roles": [
+        {
+          "name": "ipsum eiusmod",
+          "uuid": "consequat do"
+        }
+      ],
+      "workspace_name": "Product Team",
+      "workspace_uuid": "occaecat dolor sit"
+    }
+  ],
+  "page": "1",
+  "page_size": "25",
+  "total": "2"
+}
+```
+
+#### Responses \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses\}
 
 200
 
 OK
 
-##### items
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/beta/admin/user-groups#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items_groupworkspaceassignmentout)
-<[GroupWorkspaceAssignmentOut](https://docs.mistral.ai/api/endpoint/beta/admin/user-groups#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items_groupworkspaceassignmentout)
-\>
+###### items \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items\}
 
 Workspace assignments on this page.
 
-##### page
+##### GroupWorkspaceAssignmentOut \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items_groupworkspaceassignmentout\}
 
-\*integer
+###### created \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items_groupworkspaceassignmentout_created\}
+
+###### role_name \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items_groupworkspaceassignmentout_role_name\}
+
+Deprecated: Workspace assignments now support multiple roles. This field only contains the name of the first entry in `roles`; use `roles` instead.
+
+###### role_uuid \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items_groupworkspaceassignmentout_role_uuid\}
+
+Deprecated: Workspace assignments now support multiple roles. This field only contains the UUID of the first entry in `roles`; use `roles` instead.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### roles \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items_groupworkspaceassignmentout_roles\}
+
+##### WorkspaceRoleRef \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items_groupworkspaceassignmentout_roles_workspaceroleref\}
+
+###### name \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items_groupworkspaceassignmentout_roles_workspaceroleref_name\}
+
+###### uuid \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items_groupworkspaceassignmentout_roles_workspaceroleref_uuid\}
+
+###### workspace_name \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items_groupworkspaceassignmentout_workspace_name\}
+
+Name of the Workspace.
+
+_Example:_
+
+```
+Product Team
+```
+
+###### workspace_uuid \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_items_groupworkspaceassignmentout_workspace_uuid\}
+
+###### page \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_page\}
 
 Page number returned.
 
-##### page\_size
+_Example:_
 
-\*integer
+```
+1
+```
+
+###### page_size \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_page_size\}
 
 Maximum number of results per page.
 
-##### total
+_Example:_
 
-\*integer
+```
+25
+```
+
+###### total \{#operation-users_admin_user_groups_get_group_workspace_assignments_responses_200_application-json_total\}
 
 Total number of Workspace assignments that match the request.
 
-#### Playground
+_Example:_
 
-Test the endpoints **live**
+```
+2
+```
 
-cURL
-
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/workspaces \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/workspaces \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "items": [\
-        {\
-          "created": "2025-10-07T20:56:01.974Z",\
-          "roles": [\
-            {\
-              "name": "My resource",\
-              "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-            }\
-          ],\
-          "workspace_name": "Product Team",\
-          "workspace_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ],
-      "page": "1",
-      "page_size": "1000",
-      "total": 56
-    }
-
-    {
-      "items": [\
-        {\
-          "created": "2025-10-07T20:56:01.974Z",\
-          "roles": [\
-            {\
-              "name": "My resource",\
-              "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-            }\
-          ],\
-          "workspace_name": "Product Team",\
-          "workspace_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ],
-      "page": "1",
-      "page_size": "1000",
-      "total": 56
-    }
+### <b>POST</b> /v1/admin/user-groups/\{group\_uuid\}/workspaces \{#operation-users_api_admin_user_groups_assign_group_to_workspace\}
 
 _Assign Group To Workspace_
 
-**POST** /v1/admin/user-groups/{group\_uuid}/workspaces
-
----
-
 Assign a user group to a workspace.
-
-### Security
-
-application/json
-
-##### AdminApiKey
-
-### Parameters
-
-application/json
-
-##### group\_uuid
-
-\*string
-
-User group ID.
-
-### Request Body
-
-application/json
-
-##### role
-
-"A"|"M"|"d7ea77c5-9260-41d0-ab26-52b5add3ee56"|"48436751-ee56-44bd-8a2d-712233977821"|"375cd0db-3bbe-4b79-80f3-954ccf04f3d1"|"578584f1-4319-4c88-9948-38a5184483b6"|"d79b3027-4eb2-4521-8722-825acfee7d8b"|"252a0825-40b9-4b98-be80-7658956f13e9"|"17aa61c5-1c61-477e-a40a-e52c8ccd74b9"|"348fc8da-f6da-4464-ad3e-af7bc137e221"|"b23cd6e0-91cd-4a8a-9869-b30366bf3966"|"731eb2be-a74f-4070-b797-35bf7009e553"|"ff86d432-7f27-47f8-b02f-b5c102ef6a55"|"0f9acbf6-93b5-42c7-a227-fc7652755f65"|"94ef59cf-56bf-4383-9dd6-1fee77d370af"|"7e69e493-caf6-4671-af60-84951754d9fc"|null
-
-Deprecated single role value. Use 'role\_names' instead.
-
-##### role\_names
-
-array<"billing"|"user"|"contributor"|"dev"|"dev\_contributor"|"mistral\_code\_user"|"cloud\_user"|"workspace\_contributor"|"workspace\_admin"|"observability\_viewer"|"workflow\_executor"|"member"\>|null
-
-Simplified role names to assign. Mutually exclusive with 'roles'.
-
-##### roles
-
-array<"A"|"M"|"d7ea77c5-9260-41d0-ab26-52b5add3ee56"|"48436751-ee56-44bd-8a2d-712233977821"|"375cd0db-3bbe-4b79-80f3-954ccf04f3d1"|"578584f1-4319-4c88-9948-38a5184483b6"|"d79b3027-4eb2-4521-8722-825acfee7d8b"|"252a0825-40b9-4b98-be80-7658956f13e9"|"17aa61c5-1c61-477e-a40a-e52c8ccd74b9"|"348fc8da-f6da-4464-ad3e-af7bc137e221"|"b23cd6e0-91cd-4a8a-9869-b30366bf3966"|"731eb2be-a74f-4070-b797-35bf7009e553"|"ff86d432-7f27-47f8-b02f-b5c102ef6a55"|"0f9acbf6-93b5-42c7-a227-fc7652755f65"|"94ef59cf-56bf-4383-9dd6-1fee77d370af"|"7e69e493-caf6-4671-af60-84951754d9fc"\>|null
-
-Role values to assign. Mutually exclusive with 'role\_names'.
-
-##### workspace\_uuid
-
-\*string
-
-#### Playground
-
-Test the endpoints **live**
 
 cURL
 
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/workspaces \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "workspace_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }'
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/workspaces \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "workspace_uuid": "ipsum eiusmod"
+}'
+```
 
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/workspaces \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "workspace_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }'
+#### Security \{#operation-users_api_admin_user_groups_assign_group_to_workspace_security\}
+
+###### AdminApiKey \{#operation-users_api_admin_user_groups_assign_group_to_workspace_security_adminapikey\}
+
+#### Parameters \{#operation-users_api_admin_user_groups_assign_group_to_workspace_parameters\}
+
+###### group_uuid \{#operation-users_api_admin_user_groups_assign_group_to_workspace_parameters_group_uuid\}
+
+User group ID.
+
+#### Request Example \{#operation-users_api_admin_user_groups_assign_group_to_workspace_request-examples\}
+
+```json
+{
+  "workspace_uuid": "ipsum eiusmod"
+}
+```
+
+#### Request Body \{#operation-users_api_admin_user_groups_assign_group_to_workspace_request\}
+
+###### role \{#operation-users_api_admin_user_groups_assign_group_to_workspace_request_role\}
+
+###### role_names \{#operation-users_api_admin_user_groups_assign_group_to_workspace_request_role_names\}
+
+Simplified role names to assign. Mutually exclusive with 'roles'.
+
+###### roles \{#operation-users_api_admin_user_groups_assign_group_to_workspace_request_roles\}
+
+Role values to assign. Mutually exclusive with 'role_names'.
+
+###### workspace_uuid \{#operation-users_api_admin_user_groups_assign_group_to_workspace_request_workspace_uuid\}
+
+### <b>DELETE</b> /v1/admin/user-groups/\{group\_uuid\}/workspaces/\{workspace\_uuid\} \{#operation-users_admin_user_groups_remove_group_from_workspace\}
 
 _Remove Group From Workspace_
 
-**DELETE** /v1/admin/user-groups/{group\_uuid}/workspaces/{workspace\_uuid}
-
----
-
 Remove a user group from a workspace.
-
-### Security
-
-application/json
-
-##### AdminApiKey
-
-### Parameters
-
-application/json
-
-##### group\_uuid
-
-\*string
-
-User group ID.
-
-##### workspace\_uuid
-
-\*string
-
-Workspace ID.
-
-#### Playground
-
-Test the endpoints **live**
 
 cURL
 
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/workspaces/{workspace_uuid} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/workspaces/{workspace_uuid} \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
 
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/workspaces/{workspace_uuid} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+#### Security \{#operation-users_admin_user_groups_remove_group_from_workspace_security\}
+
+###### AdminApiKey \{#operation-users_admin_user_groups_remove_group_from_workspace_security_adminapikey\}
+
+#### Parameters \{#operation-users_admin_user_groups_remove_group_from_workspace_parameters\}
+
+###### group_uuid \{#operation-users_admin_user_groups_remove_group_from_workspace_parameters_group_uuid\}
+
+User group ID.
+
+###### workspace_uuid \{#operation-users_admin_user_groups_remove_group_from_workspace_parameters_workspace_uuid\}
+
+Workspace ID.
+
+### <b>PATCH</b> /v1/admin/user-groups/\{group\_uuid\}/workspaces/\{workspace\_uuid\} \{#operation-users_admin_user_groups_update_group_workspace_assignment\}
 
 _Update Group Workspace Assignment_
 
-**PATCH** /v1/admin/user-groups/{group\_uuid}/workspaces/{workspace\_uuid}
-
----
-
 Update the workspace role assignment for a user group.
 
-### Security
+Either set the group's roles with `role_names` or `roles`, which replaces all the roles it has on the
+Workspace, or change them with `add_role_names`/`add_roles` and `remove_role_names`/`remove_roles`, which
+keeps its other roles.
 
-application/json
+cURL
 
-##### AdminApiKey
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/workspaces/{workspace_uuid} \
+ -X PATCH \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
 
-### Parameters
+#### Security \{#operation-users_admin_user_groups_update_group_workspace_assignment_security\}
 
-application/json
+###### AdminApiKey \{#operation-users_admin_user_groups_update_group_workspace_assignment_security_adminapikey\}
 
-##### group\_uuid
+#### Parameters \{#operation-users_admin_user_groups_update_group_workspace_assignment_parameters\}
 
-\*string
+###### group_uuid \{#operation-users_admin_user_groups_update_group_workspace_assignment_parameters_group_uuid\}
 
 User group ID.
 
-##### workspace\_uuid
-
-\*string
+###### workspace_uuid \{#operation-users_admin_user_groups_update_group_workspace_assignment_parameters_workspace_uuid\}
 
 Workspace ID.
 
-### Request Body
+#### Request Example \{#operation-users_admin_user_groups_update_group_workspace_assignment_request-examples\}
 
-application/json
+```json
+{}
+```
 
-##### role
+#### Request Body \{#operation-users_admin_user_groups_update_group_workspace_assignment_request\}
 
-"A"|"M"|"d7ea77c5-9260-41d0-ab26-52b5add3ee56"|"48436751-ee56-44bd-8a2d-712233977821"|"375cd0db-3bbe-4b79-80f3-954ccf04f3d1"|"578584f1-4319-4c88-9948-38a5184483b6"|"d79b3027-4eb2-4521-8722-825acfee7d8b"|"252a0825-40b9-4b98-be80-7658956f13e9"|"17aa61c5-1c61-477e-a40a-e52c8ccd74b9"|"348fc8da-f6da-4464-ad3e-af7bc137e221"|"b23cd6e0-91cd-4a8a-9869-b30366bf3966"|"731eb2be-a74f-4070-b797-35bf7009e553"|"ff86d432-7f27-47f8-b02f-b5c102ef6a55"|"0f9acbf6-93b5-42c7-a227-fc7652755f65"|"94ef59cf-56bf-4383-9dd6-1fee77d370af"|"7e69e493-caf6-4671-af60-84951754d9fc"|null
+Either set the group's roles on the Workspace, or add and remove some of them.
 
-Deprecated single role value. Use 'role\_names' instead.
+###### add_role_names \{#operation-users_admin_user_groups_update_group_workspace_assignment_request_add_role_names\}
 
-##### role\_names
+Simplified role names to add to the existing roles. Mutually exclusive with 'add_roles'.
 
-array<"billing"|"user"|"contributor"|"dev"|"dev\_contributor"|"mistral\_code\_user"|"cloud\_user"|"workspace\_contributor"|"workspace\_admin"|"observability\_viewer"|"workflow\_executor"|"member"\>|null
+###### add_roles \{#operation-users_admin_user_groups_update_group_workspace_assignment_request_add_roles\}
+
+Workspace roles assigned to the member.
+
+###### remove_role_names \{#operation-users_admin_user_groups_update_group_workspace_assignment_request_remove_role_names\}
+
+Simplified role names to remove from the existing roles. Mutually exclusive with 'remove_roles'.
+
+###### remove_roles \{#operation-users_admin_user_groups_update_group_workspace_assignment_request_remove_roles\}
+
+Workspace roles assigned to the member.
+
+###### role \{#operation-users_admin_user_groups_update_group_workspace_assignment_request_role\}
+
+###### role_names \{#operation-users_admin_user_groups_update_group_workspace_assignment_request_role_names\}
 
 Simplified role names to assign. Mutually exclusive with 'roles'.
 
-##### roles
+###### roles \{#operation-users_admin_user_groups_update_group_workspace_assignment_request_roles\}
 
-array<"A"|"M"|"d7ea77c5-9260-41d0-ab26-52b5add3ee56"|"48436751-ee56-44bd-8a2d-712233977821"|"375cd0db-3bbe-4b79-80f3-954ccf04f3d1"|"578584f1-4319-4c88-9948-38a5184483b6"|"d79b3027-4eb2-4521-8722-825acfee7d8b"|"252a0825-40b9-4b98-be80-7658956f13e9"|"17aa61c5-1c61-477e-a40a-e52c8ccd74b9"|"348fc8da-f6da-4464-ad3e-af7bc137e221"|"b23cd6e0-91cd-4a8a-9869-b30366bf3966"|"731eb2be-a74f-4070-b797-35bf7009e553"|"ff86d432-7f27-47f8-b02f-b5c102ef6a55"|"0f9acbf6-93b5-42c7-a227-fc7652755f65"|"94ef59cf-56bf-4383-9dd6-1fee77d370af"|"7e69e493-caf6-4671-af60-84951754d9fc"\>|null
+Role values to assign. Mutually exclusive with 'role_names'.
 
-Role values to assign. Mutually exclusive with 'role\_names'.
-
-#### Playground
-
-Test the endpoints **live**
-
-cURL
-
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/workspaces/{workspace_uuid} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/workspaces/{workspace_uuid} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+### <b>PATCH</b> /v1/admin/user-groups/\{group\_uuid\}/organization-role \{#operation-users_admin_user_groups_update_user_group_organization_role\}
 
 _Update User Group Organization Role_
 
-**PATCH** /v1/admin/user-groups/{group\_uuid}/organization-role
-
----
-
 Update the organization role for a user group.
-
-### Security
-
-application/json
-
-##### AdminApiKey
-
-### Parameters
-
-application/json
-
-##### group\_uuid
-
-\*string
-
-User group ID.
-
-### Request Body
-
-application/json
-
-##### organization\_role
-
-\*"member"|"billing\_manager"|"organization\_admin"|"A"|"M"|"B"|"0d48f530-095c-43fe-8aea-6673bcacabe6"|"c955f4e1-9477-43f0-8349-6fbc629fccc9"|"7bde5959-d676-47d2-b779-35b64323d278"
-
-Organization role to assign to the group: a role name (`member`, `billing_manager`, `organization_admin`) or a role UUID.
-
-#### Playground
-
-Test the endpoints **live**
 
 cURL
 
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/organization-role \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "organization_role": "member"
-    }'
+```curl
+curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/organization-role \
+ -X PATCH \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "organization_role": "member"
+}'
+```
 
-    curl https://api.mistral.ai/v1/admin/user-groups/{group_uuid}/organization-role \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "organization_role": "member"
-    }'
+#### Security \{#operation-users_admin_user_groups_update_user_group_organization_role_security\}
+
+###### AdminApiKey \{#operation-users_admin_user_groups_update_user_group_organization_role_security_adminapikey\}
+
+#### Parameters \{#operation-users_admin_user_groups_update_user_group_organization_role_parameters\}
+
+###### group_uuid \{#operation-users_admin_user_groups_update_user_group_organization_role_parameters_group_uuid\}
+
+User group ID.
+
+#### Request Example \{#operation-users_admin_user_groups_update_user_group_organization_role_request-examples\}
+
+```json
+{
+  "organization_role": "member"
+}
+```
+
+#### Request Body \{#operation-users_admin_user_groups_update_user_group_organization_role_request\}
+
+###### organization_role \{#operation-users_admin_user_groups_update_user_group_organization_role_request_organization_role\}
+
+Organization role to assign to the group: a role name (`member`, `billing_manager`, `organization_admin`) or a role UUID.

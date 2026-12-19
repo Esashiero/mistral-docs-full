@@ -1,16 +1,28 @@
 # Voxtral Mini Transcribe Realtime 3
 
-Voxtral Realtime Transcribe 3 is a realtime transcription model built for agentic use-cases. It achieves state-of-the-art streaming transcription with configurable latency (80 ms to 2,400 ms), built-in end-of-turn detection, context biasing, and speaker diarization, all in a single streaming session over WebSocket.
+Source: /models/voxtral-mini-transcribe-realtime-3-0
 
-- API names: `voxtral-mini-transcribe-realtime-3-0`, `voxtral-mini-transcribe-realtime-3`, `voxtral-mini-transcribe-realtime-latest`
-- Status: Public Preview
-- Type: Premier, Specialist
-- Release date: 2026-10-20
-- Version: 3.0
-- Context length: --
-- Input: audio
-- Output: text
-- Features: transcriptions
-- Speed rating: 4.5/5
-- Performance rating: 4/5
-- Pricing: Input $0.008 /Min
+> A realtime transcription model built for agentic use-cases, delivering high-quality transcriptions at sub-500ms latency across 40+ languages.
+
+## Overview
+
+- **Version:** `v3.0`
+- **Status:** Public Preview
+- **License:** Premier
+- **API model IDs:** `voxtral-mini-transcribe-realtime-3-0`, `voxtral-mini-transcribe-realtime-3`, `voxtral-mini-transcribe-realtime-latest`
+- **Aliases:** `voxtral-mini-transcribe-realtime-3-0`, `voxtral-mini-transcribe-realtime-latest`
+- **Released:** 2026-10-20
+- **Input modalities:** Audio
+- **Output modalities:** Text
+- **Ratings:** Speed: 4.5/4, Performance: 4/4
+- **Links:** [Playground](https://console.mistral.ai/build/audio/realtime)
+
+## Pricing
+
+| Type | USD | EUR | Unit |
+| --- | --- | --- | --- |
+| Input | $0.008 | 0.0068€ | /Min |
+
+## Features
+
+- Transcriptions

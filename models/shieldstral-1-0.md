@@ -1,14 +1,23 @@
-# Shieldstral 1.0
+# Shieldstral
 
-A compact multimodal moderation model for prompt moderation, response moderation, prompt-response pair classification, refusal detection, and safety filtering across text and image inputs. It uses natural-language policy questions and returns a yes or no classification.
+Source: /models/shieldstral-1-0
 
-- Status: Public Preview
-- Type: Labs, Specialist
-- Release date: 2026-08-04
-- Version: 1.0
-- Context length: 32k
-- Parameters: 3.8B total and active
-- Input: text, image
-- Output: text
-- Licenses: Apache 2.0
-- Open weights: [Weights](https://huggingface.co/mistralai/Shieldstral-1.0), 3.8B parameters, Apache 2.0
+> Text and image safety classification against a supplied policy.
+
+## Overview
+
+- **Version:** `v1.0`
+- **Status:** Public Preview
+- **License:** Apache 2.0
+- **Aliases:** `shieldstral-1-0`
+- **Released:** 2026-08-04
+- **Context window:** 32K tokens
+- **Input modalities:** Text, Image
+- **Output modalities:** Text
+- **Links:** [Hugging Face](https://huggingface.co/mistralai/Shieldstral-1.0-3B)
+
+## Weights
+
+| Weights | License | Parameters (B) | Active (B) | Context size |
+| --- | --- | --- | --- | --- |
+| [Weights](https://huggingface.co/mistralai/Shieldstral-1.0) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt) | 3.8 | 3.8 | 32K |

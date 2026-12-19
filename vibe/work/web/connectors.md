@@ -1,13 +1,16 @@
 # Connect tools with Connectors
 
+Source: /vibe/work/web/connectors
+
+> Connect Work to services like Gmail, Google Drive, GitHub, or Notion so it can retrieve, analyze, and act on their data in tasks.
+
 Connectors are **secure bridges** between Work and your external tools and data sources. They let Work retrieve, analyze, and act on data from services like Gmail, Google Drive, GitHub, or Notion as part of a task.
 
 Instead of switching between apps, you ask Work: *"Check my Gmail for unread messages about the quarterly report and summarize them"* or *"Find the latest design document in Google Drive and create a brief I can share with my team."* Work decides which Connector to call, asks for authentication if missing, and requests approval before sensitive actions.
 
-## Available Connectors
+### Available Connectors
 
-<ExplorerTabs>
-<ExplorerTab value="featured" label="Featured" default>
+**Featured**
 
 Featured Connectors use a direct OAuth flow. Click `Connect` on the card and authenticate. Administrators can disable specific Connectors for the whole organization on a case-by-case basis.
 
@@ -26,17 +29,17 @@ Featured Connectors use a direct OAuth flow. Click `Connect` on the card and aut
 | Slack | Search messages, read channels, send messages, and manage canvases in Slack. |
 | Stripe | Access and manage payments, customers, and transactions in Stripe. |
 
-</ExplorerTab>
-<ExplorerTab value="mcp" label="MCP">
+**MCP**
 
 Connect Work to **any service** built on the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). Pick a pre-configured Connector from our directory, or point Work at your own MCP-compatible server. Requires an administrator.
 
 For directory browsing, custom configuration, and security best practices, see our [MCP Connectors guide](/vibe/work/web/connectors/mcp-connectors).
 
-</ExplorerTab>
-</ExplorerTabs>
+> **Info:**
+>
+> Want your service listed in the Mistral Marketplace for all Mistral users? Apply to become an official third-party Connector through the [Mistral Marketplace connector submission form](https://forms.gle/gkqsqruSPxnzTrJh7).
 
-## Connecting a service
+### Connecting a service
 
 To connect a featured Connector:
 
@@ -46,7 +49,7 @@ To connect a featured Connector:
 
 A green `Connected` indicator confirms the connection. You can disconnect at any time from the same page.
 
-## Using Connectors in tasks
+### Using Connectors in tasks
 
 Once connected, Work can use the Connector automatically when relevant. You can also enable a specific Connector for a task:
 
@@ -62,13 +65,13 @@ Typical prompts:
 - *"Create a calendar event for Friday at 2pm with the product team."*
 - *"Check my unread emails from the legal team and draft replies for me to review."*
 
-### Approving actions
+#### Approving actions
 
-When a Connector performs an action on your behalf (sending an email, creating an event, modifying a file), Work asks for your **approval before executing** it. See [Safety and approvals](/vibe/work/web/safety-and-approvals#approvals) for the full approval flow and the three options (`Continue`, `Always allow`, `Decline`).
+When a Connector performs an action on your behalf (sending an email, creating an event, modifying a file), Work asks for your **approval before executing** it. See [Safety and approvals](/vibe/work/web/safety-and-approvals#approving-sensitive-actions) for the full approval flow and the three options (`Continue`, `Always allow`, `Decline`).
 
-You can also pre-authorize specific functions per Connector — see [Per-function Connector permissions](/vibe/work/web/safety-and-approvals#connector-functions).
+You can also pre-authorize specific functions per Connector — see [Per-function Connector permissions](/vibe/work/web/safety-and-approvals#per-function-connector-permissions).
 
-## Data and privacy
+### Data and privacy
 
 Featured Connectors fetch data in real time for your current request. We don't store it on our servers, and disconnecting revokes access immediately.
 

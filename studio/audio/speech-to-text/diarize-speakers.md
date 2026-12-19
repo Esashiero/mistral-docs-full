@@ -1,23 +1,26 @@
 # Diarize speakers
 
+Source: /studio/audio/speech-to-text/diarize-speakers
+
+> Label who speaks in a recorded file or a live session, read the speaker labels, and name known speakers with reference clips.
+
 Diarization labels each part of a transcript with the speaker who said it, in a recorded file or a live session. This page shows how to turn it on in each mode, read the labels, and name known speakers with reference clips.
 
-:::info
-For what speaker labels mean and how to display speakers who talk at the same time, see [Speakers and diarization](/studio/audio/concepts/speakers-and-diarization).
-:::
+> **Info:**
+>
+> For what speaker labels mean and how to display speakers who talk at the same time, see [Speakers and diarization](/studio/audio/concepts/speakers-and-diarization).
 
-<CtaButton href="/api/endpoint/audio/transcriptions#operation-audio_api_v1_transcriptions_post">API reference — POST /v1/audio/transcriptions</CtaButton>
+API reference — POST /v1/audio/transcriptions
 
-## Turn on diarization
+### Turn on diarization
 
 Diarization works offline and in realtime, with the same `diarize` option. Only the way you send it and the way labels come back differ.
 
-### Offline
+#### Offline
 
 To diarize a file, set `diarize` to `true` and `timestamp_granularities` to `segment` in the transcription request. Diarization labels segments, so the request fails without segment timestamps.
 
-<Tabs groupId="code">
-  <TabItem value="curl" label="curl" default>
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/audio/transcriptions \
@@ -28,8 +31,7 @@ curl https://api.mistral.ai/v1/audio/transcriptions \
   -F timestamp_granularities=segment
 ```
 
-  </TabItem>
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 import os
@@ -50,8 +52,7 @@ for segment in transcription.segments:
     print(f"[{segment.start:5.1f}s - {segment.end:5.1f}s] {segment.speaker_id}: {segment.text.strip()}")
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { readFileSync } from "node:fs";
@@ -73,9 +74,6 @@ for (const segment of transcription.segments ?? []) {
   console.log(`[${start}s - ${end}s] ${segment.speakerId}: ${segment.text.trim()}`);
 }
 ```
-
-  </TabItem>
-</Tabs>
 
 The response holds the transcript as a list of segments, each with its speaker:
 
@@ -116,7 +114,7 @@ The response holds the transcript as a list of segments, each with its speaker:
 
 The Python script prints one line per segment:
 
-```text
+```txt
 [  0.0s -   1.6s] speaker_1: Thanks for calling Northwind Support.
 [  1.7s -   2.4s] speaker_1: This is Daniel.
 [  2.6s -   3.5s] speaker_1: How can I help you today?
@@ -125,7 +123,7 @@ The Python script prints one line per segment:
 [ 13.8s -  14.3s] speaker_1: Let me check.
 ```
 
-### Realtime
+#### Realtime
 
 To diarize a live session, set `diarize` to `true` in the `session.update` message, before you send the first audio chunk:
 
@@ -147,13 +145,13 @@ With diarization on, the session sends `transcription.segment` events instead of
 {"type": "transcription.segment", "text": " Daniel.", "start": null, "end": null, "speaker_id": "speaker_2"}
 ```
 
-For a complete realtime client, see the Python script in [Name speakers with reference clips](#speaker-references): it sends the same session configuration, plus reference clips.
+For a complete realtime client, see the Python script in [Name speakers with reference clips](#name-speakers-with-reference-clips): it sends the same session configuration, plus reference clips.
 
-:::note
-The Voice Agents SDK does not send `diarize` or `speaker_references` in its `stt` config. For realtime diarization with speaker references, use a raw WebSocket session. The realtime examples on this page use a WebSocket package directly: `websockets` in Python, which `mistralai[realtime]` installs, and `ws` in TypeScript, which `@mistralai/mistralai` installs.
-:::
+> **Note:**
+>
+> The Voice Agents SDK does not send `diarize` or `speaker_references` in its `stt` config. For realtime diarization with speaker references, use a raw WebSocket session. The realtime examples on this page use a WebSocket package directly: `websockets` in Python, which `mistralai[realtime]` installs, and `ws` in TypeScript, which `@mistralai/mistralai` installs.
 
-## Read speaker labels
+### Read speaker labels
 
 Labels carry the same values in both modes, but arrive in a different place:
 
@@ -167,11 +165,11 @@ Labels carry the same values in both modes, but arrive in a different place:
 
 To show the transcript as turns, start a new turn each time `speaker_id` changes and append the text of the following items to it. Both Python examples on this page print the transcript this way.
 
-:::caution
-Labels only hold within one transcript or session. `speaker_1` in one file and `speaker_1` in the next aren't necessarily the same person. To keep the same name for a person across recordings, use [reference clips](#speaker-references).
-:::
+> **Warning:**
+>
+> Labels only hold within one transcript or session. `speaker_1` in one file and `speaker_1` in the next aren't necessarily the same person. To keep the same name for a person across recordings, use [reference clips](#name-speakers-with-reference-clips).
 
-### Overlapping segments
+#### Overlapping segments
 
 When two people talk at the same time, the transcript has to place both voices on the same stretch of time. Overlapping speech (two speakers talking at the same time) is not supported in this version.
 
@@ -181,7 +179,7 @@ If your application draws segments on a timeline, or shows them as a chat thread
 - Show two active speakers at once, for example on separate tracks of a timeline, instead of cutting one segment short.
 - Merge consecutive segments of the same speaker into turns only when they don't overlap with another speaker.
 
-## Name speakers with reference clips
+### Name speakers with reference clips
 
 When you know who speaks, send a short clip of each person's voice under a name. Segments from that voice then carry the name in `speaker_id` instead of a generic label. Reference clips follow these rules:
 
@@ -195,10 +193,9 @@ When you know who speaks, send a short clip of each person's voice under a name.
 | Diarization | Required: set `diarize` to `true` in the same request or session |
 | Modes | Offline and realtime |
 
-The closer the acoustic and speaking conditions of the reference clip are to the audio being transcribed, the better the match. For more guidance on choosing good reference clips, see [Naming speakers with reference clips](/studio/audio/concepts/speakers-and-diarization#naming-speakers).
+The closer the acoustic and speaking conditions of the reference clip are to the audio being transcribed, the better the match. For more guidance on choosing good reference clips, see [Naming speakers with reference clips](/studio/audio/concepts/speakers-and-diarization#naming-speakers-with-reference-clips).
 
-<Tabs groupId="mode">
-  <TabItem value="realtime" label="Realtime" default>
+**Realtime**
 
 Add `speaker_references` to the `session.update` message, next to `diarize`:
 
@@ -218,8 +215,7 @@ Add `speaker_references` to the `session.update` message, next to `diarize`:
 
 The following script streams a recorded call at real-time pace and prints a new line each time the speaker changes:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
@@ -285,8 +281,7 @@ async def main():
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { readFileSync } from "node:fs";
@@ -362,33 +357,26 @@ ws.on("message", (message) => {
 });
 ```
 
-  </TabItem>
-</Tabs>
-
-```text
+```txt
 agent: Thanks for calling Northwind Support. This is Daniel. How can I help you today?
 customer: Hi, Daniel. I ordered two Quilera headsets last week. Order four, 417. And the tracking page still says pending.
 agent: Let me check. I can see order 4417. It left our Rotterdam warehouse yesterday, but the tracking was not updated.
 customer: Okay. Can you send me the new tracking link? And I also need an invoice for my company, Alder Creek Design.
 ```
 
-  </TabItem>
-  <TabItem value="offline" label="Offline">
+**Offline**
 
-  </TabItem>
-</Tabs>
-
-## Diarization and turn detection
+### Diarization and turn detection
 
 A realtime session can label speakers or detect turns, not both. If one `session.update` sets `diarize` to `true` and includes `turn_detection`, the session sends an error event. Turn detection only exists in realtime, so offline requests aren't affected.
 
-:::tip
-To answer users live and keep a speaker-labeled record, run the live session with turn detection, keep the audio, and diarize the recording offline afterwards.
-:::
+> **Tip:**
+>
+> To answer users live and keep a speaker-labeled record, run the live session with turn detection, keep the audio, and diarize the recording offline afterwards.
 
-For which feature fits your application, see [Turn detection and diarization](/studio/audio/concepts/turns#turns-and-diarization). For the turn detection settings, see [Turn detection](/studio/audio/speech-to-text/turn-detection).
+For which feature fits your application, see [Turn detection and diarization](/studio/audio/concepts/turns#turn-detection-and-diarization). For the turn detection settings, see [Turn detection](/studio/audio/speech-to-text/turn-detection).
 
-## Errors
+### Errors
 
 Offline requests return an HTTP error. Realtime sessions send an event of type `error`, with the message in `error.message`. These errors are specific to diarization:
 
@@ -400,13 +388,4 @@ Offline requests return an HTTP error. Realtime sessions send an event of type `
 | The request is rejected with a `400` error: "At most 8 speaker references are supported, got \{n\}". | Both | More than 8 reference clips, or a clip shorter than 3 s or longer than 15 s | Trim or remove clips. |
 |  | Offline | The model doesn't accept reference clips | Use a model that supports them. |
 
-For other transcription errors, see [Troubleshooting](/studio/audio/speech-to-text/troubleshooting).
-
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/concepts/speakers-and-diarization" title="Speakers and diarization" />
-  <LinkCard href="/studio/audio/speech-to-text/transcribe-in-realtime" title="Realtime transcription" />
-  <LinkCard href="/studio/audio/speech-to-text/bias-context-and-vocabulary" title="Improve name accuracy" />
-  <LinkCard href="/studio/audio/speech-to-text/troubleshooting" title="Troubleshooting" />
-</UsefullLinkContainer>
+### Going further

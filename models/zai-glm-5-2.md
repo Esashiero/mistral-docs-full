@@ -1,22 +1,41 @@
-# Z.ai GLM 5.2
+# GLM 5.2
 
-A third-party open weight text model from Z.ai, hosted by Mistral for long-context coding and agentic workflows. The model is served without Mistral modifications.
+Source: /models/zai-glm-5-2
 
-- API names: `zai-glm-5-2`, `glm-5-2`
-- Status: Deprecated
-- Type: Open, Generalist
-- Release date: 2026-08-06
-- Version: 5.2
-- Context length: 1M
-- Output token limit: 128k
-- Input: text
-- Output: reasoning, text
-- Features: chat-completions, function-calling, structured-outputs, predicted-outputs, prefix, batching
-- Speed rating: 5/5
-- Performance rating: 5/5
-- Pricing: Input $1.4 /M Tokens; Cached input $0.14 /M Tokens; Output $4.4 /M Tokens
-- Licenses: MIT
-- Open weights: [Z.ai GLM 5.2](https://huggingface.co/zai-org/GLM-5.2), 753B parameters, 40B active, MIT
-- Deprecation date: 2026-09-29
-- Retirement date: 2026-10-31
-- Replacement: [Z.ai GLM 5.3](/models/zai-glm-5-3)
+> Third-party model specializing in long-context agentic workflows and coding.
+
+> **Important:** This model is deprecated (2026-09-29). Use [GLM 5.3](/llms/models/zai-glm-5-3/llms.txt) for new integrations.
+
+## Overview
+
+- **Version:** `v5.2`
+- **Status:** Deprecated
+- **License:** [Open](https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE)
+- **Tags:** third-party
+- **API model IDs:** `zai-glm-5-2`, `glm-5-2`
+- **Aliases:** `zai-glm-5-2`, `glm-5-2`
+- **Released:** 2026-08-06
+- **Deprecated:** 2026-09-29
+- **Retired:** 2026-10-31
+- **Replacement:** [GLM 5.3](/llms/models/zai-glm-5-3/llms.txt)
+- **Context window:** 1M tokens
+- **Max output tokens:** 128K tokens
+- **Input modalities:** Text
+- **Output modalities:** Reasoning, Text
+- **Ratings:** Speed: 5/4, Performance: 5/5
+- **Links:** [Blog](https://z.ai/blog/glm-5.2)
+
+## Features
+
+- Chat Completions
+- Function Calling
+- Structured Outputs
+- Predicted Outputs
+- Prefix
+- Batching
+
+## Weights
+
+| Weights | License | Parameters (B) | Active (B) | Context size |
+| --- | --- | --- | --- | --- |
+| [Z.ai GLM 5.2](https://huggingface.co/zai-org/GLM-5.2) | [MIT](https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE) | 753 | 40 | 1M |

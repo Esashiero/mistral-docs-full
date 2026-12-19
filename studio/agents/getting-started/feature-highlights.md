@@ -1,11 +1,12 @@
 # Feature highlights
 
-Each card shows one feature in a few lines of Python, with the output of a real run.
+Source: /studio/agents/getting-started/feature-highlights
 
-To run the examples, [install the SDK](/studio/agents/getting-started/quickstart#install) and paste each one into `main()` of the file below. Its tools return fixed text.
+> What Managed Agents does, each feature in a few lines of Python.
 
-<details>
-<summary>main.py</summary>
+To run the examples, [install the SDK](/studio/agents/getting-started/quickstart#manual-installation) and paste each one into `main()` of the file below. Its tools return fixed text.
+
+**main.py**
 
 ```python title="main.py"
 import asyncio
@@ -43,12 +44,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-</details>
-
-<HighlightGrid>
-<HighlightCard art="approvals">
-
-### Approve tool calls
+#### Approve tool calls
 
 With `permission_mode="ask"`, every tool call needs an approval. Your code can give it, or leave the call for a person to approve.
 
@@ -77,7 +73,9 @@ if isinstance(state, agents.Completed):
 await session.cancel()
 ```
 
-```output
+Output:
+
+```txt
 Done! Here's a summary:
 - **Status check:** Order **1042** was **delivered**, amount **49 EUR**.
 - **Refund:** Order **1042** has been **refunded** ✅
@@ -85,10 +83,7 @@ Done! Here's a summary:
 
 The loop runs until the turn ends: `turn.result(after=state)` waits for the turn again, from where it stopped. See [Approvals](/studio/agents/learn/agent/approvals) and [Step through a session](/studio/agents/learn/runs/run-stepper).
 
-</HighlightCard>
-<HighlightCard art="steer">
-
-### Steer a turn while it runs
+#### Steer a turn while it runs
 
 Send a message to the agent while it works, to change what it does. `on_event=` shows the turn's events as they come.
 
@@ -110,7 +105,9 @@ print()
 await session.cancel()
 ```
 
-```output
+Output:
+
+```txt
 user: List this week's orders, then count them.
 user: Only the orders from France.
 calling client.list_orders {'country': 'France'}
@@ -125,12 +122,9 @@ This week's orders from France:
 **Total: 5 orders**
 ```
 
-The steer joins the running turn. Here it arrives before the first tool call, so the agent lists only the orders from France. See [Build a session app](/studio/agents/learn/runs/channel#steer-while-following) and [Follow a turn while you wait](/studio/agents/learn/sessions/events#on-event).
+The steer joins the running turn. Here it arrives before the first tool call, so the agent lists only the orders from France. See [Build a session app](/studio/agents/learn/runs/channel#steer-a-turn-while-you-follow-it) and [Follow a turn while you wait](/studio/agents/learn/sessions/events#follow-a-turn-while-you-wait).
 
-</HighlightCard>
-<HighlightCard art="typed-result">
-
-### Get a typed result in one call
+#### Get a typed result in one call
 
 `run` sends one message and waits for the answer. Pass a Pydantic model as `output_type` to get the answer as an object of that model.
 
@@ -146,21 +140,20 @@ if isinstance(state, agents.Completed):
     print(state.output)
 ```
 
-```output
+Output:
+
+```txt
 order_id='1042' delivered=True price_eur=49
 ```
 
-See [One call](/studio/agents/learn/runs/agent-run) and [Structured output](/studio/agents/learn/agent/structured-output).
+See [Run an agent in one call](/studio/agents/learn/runs/agent-run) and [Structured output](/studio/agents/learn/agent/structured-output).
 
-</HighlightCard>
-<HighlightCard art="conversation">
-
-### Interact with an agent
+#### Interact with an agent
 
 A session keeps everything the agent has done, so each message builds on the work before it. It can hold a quick exchange, work that runs for hours, or a follow-up the next day.
 
 ```python
-# payment-reviewer and review_policy come from the suspicious payment review example
+# needs payment-reviewer deployed; it and review_policy come from the suspicious payment review example
 agent = agents.Agent.load_from(agent_name="payment-reviewer")
 session = await agent.start_session(on_approval=review_policy)
 await session.run("Summarise alert 4711: who paid whom, and why it was flagged.")
@@ -174,27 +167,26 @@ if isinstance(state, agents.Completed):
     print(state.text)
 ```
 
-```output
+Output:
+
+```txt
 €9,800 is above every payment of the last 12 months: the largest was €1,150.
 ```
 
-See [Sessions](/studio/agents/learn/sessions/sessions).
+See [Sessions](/studio/agents/learn/sessions).
 
-</HighlightCard>
-<HighlightCard art="deploy">
+#### Deploy with Studio (Mistral-managed)
 
-### Deploy to Mistral
-
-In a project made by `agents init`, with the `main.py` above (its agent is `support-agent`): chat with the agent in your terminal, then push and deploy it. The deploy builds the commit you pushed to GitHub, in the repository that [Deploy your agent](/studio/agents/getting-started/deploy-it#1-push-the-project) sets up:
+Chat with `support-agent`, the agent of the `main.py` above, in your terminal. Then push and deploy it. `mistral agents deploy` builds the commit you pushed, in the GitHub repository that [Deploy your agent](/studio/agents/getting-started/deploy-it#n1-push-the-project) sets up:
 
 ```bash
-uv run --env-file .env agents chat
+mistral agents chat
 git add --all && git commit -m "Support agent"
 git push
-uv run --env-file .env agents deploy
+mistral agents deploy
 ```
 
-The figure adds `environment=agents.MistralSandbox()` to the agent in `main.py`: then each session gets its own container on Mistral, deleted when the session closes. Without it, the agent has no sandbox (`NoSandbox`, the default).
+To run each session in its own container on Mistral, add `environment=agents.MistralSandbox()` to the agent before you deploy. The container is deleted when the session closes. By default an agent has no sandbox ([`NoSandbox`](/studio/agents/reference/sandboxes#nosandbox)). `MistralSandbox` needs the `cloud_user` workspace role: see [Mistral sandbox](/studio/agents/learn/environment/mistral-sandbox#requirements).
 
 Your app loads the deployed agent by its name, then runs it like a local one:
 
@@ -205,21 +197,20 @@ if isinstance(state, agents.Completed):
     print(state.text)
 ```
 
-```output
+Output:
+
+```txt
 Yes, order 1042 was delivered.
 ```
 
-See [Deploy your agent](/studio/agents/getting-started/deploy-it) and [Deploy](/studio/agents/learn/where-it-runs/deploy).
+See [Deploy your agent](/studio/agents/getting-started/deploy-it) and [Mistral-managed: `mistral agents deploy`](/studio/agents/learn/where-it-runs/deploy).
 
-</HighlightCard>
-<HighlightCard art="attach">
+#### Run in the background
 
-### Run in the background
-
-Once you deploy with Studio, self-hosted or Mistral-managed, execution is durable and runs in the background. Your app can exit and get the result later. This example uses the agent from [Deploy to Mistral](#deploy-to-mistral). The figure shows the same calls with the coding agent of [Private repository cleanup agent](/studio/agents/examples/private-repository-cleanup-agent), which works for minutes in its own sandbox.
+Once you deploy with Studio (self-hosted or Mistral-managed), execution is durable and runs in the background. Your app can exit and get the result later.
 
 ```python
-agent = agents.Agent.load_from(agent_name="support-agent")
+agent = agents.Agent.load_from(agent_name="support-agent")  # deployed with Studio above
 session = await agent.start_session()
 turn = await session.send_message("List this week's orders, then count them.")
 session_id, turn_id = session.id, turn.id  # store them, then exit
@@ -233,16 +224,12 @@ if isinstance(state, agents.Completed):
 await session.cancel()
 ```
 
-```output
+Output:
+
+```txt
 There are 5 orders this week.
 ```
 
-See [Find a session again](/studio/agents/learn/sessions/sessions#handles) and [Open a session by its id](/studio/agents/learn/where-it-runs/session-lifecycle#open-a-session-by-id).
+See [Find a session again](/studio/agents/learn/sessions#find-a-session-again) and [Open a session by its id](/studio/agents/learn/where-it-runs/session-lifecycle#open-a-session-by-its-id).
 
-</HighlightCard>
-</HighlightGrid>
-
-## Next steps
-
-- [Quickstart](/studio/agents/getting-started/quickstart): install the SDK, then build and chat with a first agent, step by step.
-- [Deploy your agent](/studio/agents/getting-started/deploy-it): run it on Mistral and call it from your app.
+### Next

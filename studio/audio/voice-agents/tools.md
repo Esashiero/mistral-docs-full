@@ -1,10 +1,14 @@
 # Tools
 
+Source: /studio/audio/voice-agents/tools
+
+> Give the agent web search, document libraries, connectors, and your own client-side functions — with fillers.
+
 Tools let an agent act during a conversation: search the web, query your document libraries, call your workspace connectors, or run your own functions. Pass them to `init()`, or save them on an [agent](/studio/audio/voice-agents/agents). Server-side tools run on Mistral's side. Client-side tools run your own handler in your code, and send the result back to the model.
 
-## Server-side tools
+### Server-side tools
 
-Server-side tools are the [built-in agent tools](/studio/agents/agent-tools) and your [workspace connectors](/studio/connectors/overview). Connectors that need authentication must already be authenticated in your workspace: the agent then uses them on your behalf.
+Server-side tools are the [built-in agent tools](/studio/agents/agent-tools) and your [workspace connectors](/studio/connectors). Connectors that need authentication must already be authenticated in your workspace: the agent then uses them on your behalf.
 
 | Tool | What it does | Dictionary form |
 | --- | --- | --- |
@@ -12,8 +16,7 @@ Server-side tools are the [built-in agent tools](/studio/agents/agent-tools) and
 | `DocumentLibraryTool` | Queries your document libraries | `{"type": "document_library", "library_ids": ["id1", ...]}` |
 | `ConnectorTool` | Calls a workspace connector | `{"type": "connector", "connector_id": "my-connector"}` |
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 from mistralai.client.models import WebSearchTool
@@ -25,8 +28,7 @@ tools = [
 ]
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import type { Tool } from "@mistralai/mistralai/extra/voice-agents";
@@ -38,17 +40,13 @@ const tools: Tool[] = [
 ];
 ```
 
-  </TabItem>
-</Tabs>
-
-## Client-side tools
+### Client-side tools
 
 Client-side tools expose your own functions to the agent. The SDK sends the declaration (name, description, and parameters) so the model knows the tool exists. When the model calls it, the SDK runs your handler in your code and returns the result to the model, which continues the conversation. Use them for data or actions that only your app has: the current state of the interface, the user's location, or an authenticated call to your backend.
 
 In Python, the `@function_tool` decorator builds the parameter schema from the type hints and the description from the docstring. In TypeScript, `functionTool` takes a [zod](https://zod.dev) schema, and the handler's argument type comes from it.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 from mistralai.extra.voice_agents import function_tool
@@ -65,8 +63,7 @@ session = await client.audio.sessions.init(
 )
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { functionTool } from "@mistralai/mistralai/extra/voice-agents";
@@ -86,9 +83,6 @@ const session = await client.audio.sessions.init({
 });
 ```
 
-  </TabItem>
-</Tabs>
-
 In Python, pass `name` and `description` to override the defaults:
 
 ```python
@@ -98,20 +92,19 @@ async def get_weather(city: str) -> dict: ...
 
 The handler can be synchronous or asynchronous, and can return a value for the model to use.
 
-:::note
-Handlers run on the same event loop that streams the audio. Make any handler that does I/O asynchronous, so the conversation doesn't stall. In the browser, client tools work slightly differently: see [Client-side tools in the browser](/studio/audio/voice-agents/browser#client-side-tools).
-:::
+> **Note:**
+>
+> Handlers run on the same event loop that streams the audio. Make any handler that does I/O asynchronous, so the conversation doesn't stall. In the browser, client tools work slightly differently: see [Client-side tools in the browser](/studio/audio/voice-agents/browser#client-side-tools).
 
-### Save client tools on an agent
+#### Save client tools on an agent
 
 You can store client tools on a [saved agent](/studio/audio/voice-agents/agents) by passing the same tool object to `audio.agents.create`. Only the declaration is saved: the handler is code in your app and is never stored. When you start a session from that agent, pass the tool to `init()` again to attach the handler. The SDK matches it by name.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 # Persist the declaration on the agent
-agent = await client.audio.agents.create(
+agent = await client.audio.agents.create_async(
     name="Weather bot",
     configuration={
         "llm": {"model": "mistral-small-latest"},
@@ -124,8 +117,7 @@ agent = await client.audio.agents.create(
 session = await client.audio.sessions.init(agent_id=agent.id, tools=[get_weather])
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 // Persist the declaration on the agent
@@ -142,40 +134,31 @@ const agent = await client.audio.agents.create({
 const session = await client.audio.sessions.init({ agentId: agent.id, tools: [getWeather] });
 ```
 
-  </TabItem>
-</Tabs>
-
-### Unhandled tools
+#### Unhandled tools
 
 A saved agent can declare a client tool that the current app doesn't implement. When the model calls it, the SDK emits an `unhandled_tool` event and reports the call as failed to the agent, so the conversation doesn't hang.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 session.on("unhandled_tool", lambda e: print(f"no handler for {e.name}"))
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 session.on("unhandled_tool", (e) => console.log(`no handler for ${e.name}`));
 ```
 
-  </TabItem>
-</Tabs>
+> **Warning:**
+>
+> Client tools only work where your code runs. If you launch the same agent from a surface that can't register handlers, such as a phone call or a test in the dashboard, its client tools fail when the model calls them. Use server-side tools for anything that must work everywhere.
 
-:::warning
-Client tools only work where your code runs. If you launch the same agent from a surface that can't register handlers, such as a phone call or a test in the dashboard, its client tools fail when the model calls them. Use server-side tools for anything that must work everywhere.
-:::
-
-## Fillers
+### Fillers
 
 A tool call can take a moment, and silence feels awkward in a conversation. Attach a filler to any tool, server-side or client-side: the agent plays a short clip when the call starts and stops it as soon as the result arrives. The clip is text, spoken in the agent's voice. The SDK prepares fillers when the session connects, so the first call isn't delayed. A tool without a filler stays silent. The user can talk over a filler, like any other speech from the agent. Fillers pair well with the `tool_call_started` and `tool_call_ended` [session events](/studio/audio/voice-agents/sessions#events).
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 from mistralai.client.models import WebSearchTool
@@ -191,8 +174,7 @@ def check_order(order_id: str) -> dict:
     return lookup(order_id)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { functionTool, type Tool } from "@mistralai/mistralai/extra/voice-agents";
@@ -213,13 +195,4 @@ const checkOrder = functionTool({
 });
 ```
 
-  </TabItem>
-</Tabs>
-
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/voice-agents/agents" title="Create and manage agents" />
-  <LinkCard href="/studio/audio/voice-agents/sessions" title="Manage agent sessions" />
-  <LinkCard href="/studio/audio/voice-agents/browser" title="Browser (TypeScript) guide" />
-</UsefullLinkContainer>
+### Going further

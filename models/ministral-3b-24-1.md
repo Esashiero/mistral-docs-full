@@ -1,19 +1,33 @@
 # Ministral 3B
 
-World’s best edge model.
+Source: /models/ministral-3b-24-1
 
-- API names: `ministral-3b-2410`
-- Status: Deprecated
-- Type: Premier, Generalist
-- Release date: 2024-10-09
-- Version: 24.1
-- Context length: 128k
-- Input: text
-- Output: text
-- Features: structured-outputs, function-calling, document-qna, prefix, chat-completions, batching
-- Speed rating: 4/5
-- Performance rating: 1/5
-- Pricing: Input $0.04 /M Tokens; Output $0.04 /M Tokens
-- Deprecation date: 2025-12-02
-- Retirement date: 2025-12-31
-- Replacement: [Ministral 3 3B](/models/ministral-3-3b-25-12)
+> World’s best edge model.
+
+> **Important:** This model is deprecated (2025-12-02). Use [Ministral 3 (3B)](/llms/models/ministral-3-3b-25-12/llms.txt) for new integrations.
+
+## Overview
+
+- **Version:** `v24.1`
+- **Status:** Deprecated
+- **License:** Premier
+- **API model IDs:** `ministral-3b-2410`
+- **Aliases:** `ministral-3b-2410`
+- **Released:** 2024-10-09
+- **Deprecated:** 2025-12-02
+- **Retired:** 2025-12-31
+- **Replacement:** [Ministral 3 (3B)](/llms/models/ministral-3-3b-25-12/llms.txt)
+- **Context window:** 128K tokens
+- **Input modalities:** Text
+- **Output modalities:** Text
+- **Ratings:** Speed: 4/4, Performance: 1/4
+- **Links:** [Blog](https://mistral.ai/news/ministraux)
+
+## Features
+
+- Structured Outputs
+- Function Calling
+- Document QnA
+- Prefix
+- Chat Completions
+- Batching

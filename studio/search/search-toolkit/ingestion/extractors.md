@@ -1,26 +1,34 @@
 # Document extractors
 
+Source: /studio/search/search-toolkit/ingestion/extractors
+
+> Extract content from File objects into Document objects for processing.
+
 Document extractors turn a `File` into a `Document` that the rest of the pipeline processes. Each file type needs its own extraction logic: PDFs can go through OCR, while spreadsheets need tabular extraction.
 
 Built-in extractors (except `LegacyOfficeExtractor`, which re-creates the file after conversion) stamp `file.source_id` onto the produced `Document` and its chunks, and the document ID is computed deterministically from it. See the [Document model](/studio/search/search-toolkit/concepts/document-model) for details.
 
-## Available document extractors
+### Available document extractors
 
 | Extractor | File types |
 |-----------|-----------|
 | **[Mistral OCR Extractor](#mistral-ocr-extractor)** | PDF, DOCX, PPTX, ODT, EPUB, images (PNG, JPEG, GIF, WebP) |
 | **[PyMuPDF Extractor](#pymupdf-extractor)** | PDF, EPUB (and DOCX, PPTX, DOC, PPT, HWP, HWPX with Pro) |
 | **[Smart PDF Extractor](#smart-pdf-extractor)** | PDF |
+| **[Smart PowerPoint Extractor](#smart-powerpoint-extractor)** | PPTX, PPT |
+| **[PPTX XML Extractor](#pptx-xml-extractor)** | PPTX |
 | **[Mistral Audio Transcription Extractor](#mistral-audio-transcription-extractor)** | MP3, WAV, M4A, FLAC, OGG |
 | **[Plain Text Extractor](#plain-text-extractor)** | TXT, MD, CSV, JS, PY (and other text/code files) |
 | **[HTML Extractor](#html-extractor)** | HTML, HTM |
 | **[Spreadsheet Extractor](#spreadsheet-extractor)** | XLS, XLSX, XLSM, XLSB, ODS, ODF |
+| **[Structured Spreadsheet Extractor](#structured-spreadsheet-extractor)** | XLSX, XLSM, XLTX, XLS, XLSB, ODS |
 | **[Email Extractor](#email-extractor)** | EML, MSG |
+| **[Email With Attachments Extractor](#email-with-attachments-extractor)** | EML, MSG, with their attachments |
 | **[Numbers Extractor](#numbers-extractor)** | NUMBERS |
 | **[Legacy Office Extractor](#legacy-office-extractor)** | DOC, PPT, HWP, HWPX |
 | **[Custom Extractors](#creating-custom-extractors)** | Any source |
 
-## Mistral OCR extractor
+### Mistral OCR extractor
 
 `MistralOCRExtractor` uses the Mistral OCR API to extract structured text and images from PDF, DOCX, PPTX, ODT, and EPUB files, and from images. We recommend it for scanned and image-heavy documents.
 
@@ -54,7 +62,7 @@ document = await extractor.extract(file)
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `client` | `Mistral \| None` | `None` | Mistral client. When `None`, the extractor builds one from `MISTRAL_API_KEY` (and the optional `MISTRAL_API_URL`) |
+| `client` | `Mistral \| None` | `None` | Mistral client. When `None`, the extractor builds one from `MISTRAL_SA_TOKEN_PATH` (a service-account token file, read again for every request) or else `MISTRAL_API_KEY`, and the optional `MISTRAL_API_URL` |
 | `model_name` | `str` | `"mistral-ocr-latest"` | OCR model name |
 | `timeout_seconds` | `int` | `900` | Request timeout in seconds |
 | `strip_page_markdown` | `bool` | `True` | Strip leading/trailing whitespace from page markdown |
@@ -65,9 +73,11 @@ document = await extractor.extract(file)
 | `pages_split_size` | `int \| None` | `None` | Number of pages per split when file exceeds `max_file_size_bytes` |
 | `pages_group_size` | `int \| None` | `None` | Number of pages per API request |
 | `http_headers` | `Mapping[str, str] \| None` | `None` | Custom HTTP headers forwarded to the OCR API |
-| `image_limit` | `int \| None` | `None` | Maximum number of images to extract |
+| `image_limit` | `int \| None` | `None` | Maximum number of images to extract, sent with each OCR request |
 | `pages` | `Sequence[int] \| None` | `None` | Specific pages to extract (0-based page indexes) |
-| `embed_tables` | `bool \| None` | `None` | Inline markdown tables in the page content instead of `[tbl-0.md](tbl-0.md)` placeholders. Treated as `False` when unset, and forced to `True` with `use_bounding_blocks` |
+| `embed_tables` | `bool \| None` | `None` | Inline markdown tables in the page content instead of `[tbl-0.md](tbl-0.md)` placeholders. When unset, `True` with `use_bounding_blocks` and `False` otherwise. Setting it to `False` with `use_bounding_blocks` raises `ValueError` |
+| `use_bounding_blocks` | `bool` | `False` | Extract typed blocks from each page, one chunk per block. Requires a model that supports bounding blocks; other models raise `ValueError` |
+| `compute_confidence_score_per_chunk` | `bool` | `False` | Request word confidence scores and add `average_confidence_score` and `minimum_confidence_score` to each chunk's metadata |
 
 **Features**:
 
@@ -76,9 +86,10 @@ document = await extractor.extract(file)
 - Image reference tracking and optional base64 encoding
 - Configurable page extraction (specific pages or page ranges)
 - Optional inline markdown tables (`embed_tables`)
-- Large file handling with automatic splitting
+- Optional confidence scores (`compute_confidence_score_per_chunk`). The scores cover the whole page, or the whole block with `use_bounding_blocks`. A text splitter copies them unchanged to every chunk it splits from that page or block: they aren't recomputed for each smaller chunk's text.
+- Large file handling with automatic splitting. Each part keeps only the fonts and images its own pages use. When a single page can't fit within `max_file_size_bytes`, the extractor raises `UnsplittablePdfError` (from `mistralai.search.toolkit.ingestion.errors`). The error isn't retryable, and it subclasses `RuntimeError`.
 
-## PyMuPDF extractor
+### PyMuPDF extractor
 
 `PyMuPDFExtractor` extracts text and metadata from a document's native text layer in-process via the PyMuPDF (`fitz`) C library. It needs no API call or network round trip, and has no per-page billing: the only cost is local CPU. Use it for PDFs and other files that already carry an extractable text layer.
 
@@ -101,7 +112,7 @@ from mistralai.search.toolkit.ingestion.extractors import PyMuPDFExtractor
 
 extractor = PyMuPDFExtractor(
     pymupdf_pro_license_key=os.environ.get("PYMUPDF_PRO_LICENSE_KEY"),  # Optional
-    content_type="application/pdf",               # Optional; inferred from the file otherwise
+    content_type="application/pdf",               # Optional; defaults to the file's mimetype metadata
 )
 document = await extractor.extract(file)
 ```
@@ -111,10 +122,10 @@ document = await extractor.extract(file)
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `pymupdf_pro_license_key` | `str \| None` | `None` | PyMuPDF Pro license key. Unlocks DOCX, PPTX, DOC, PPT, HWP, and HWPX. |
-| `content_type` | `str \| None` | `None` | MIME type hint passed to PyMuPDF as the file type. Leave unset to let PyMuPDF infer it. |
+| `content_type` | `str \| None` | `None` | MIME type hint passed to PyMuPDF as the file type. When unset, the extractor uses the file's `mimetype` metadata, so one instance can serve several file types. Without either, PyMuPDF infers the type. |
 | `extract_tables` | `bool` | `False` | Render detected tables as markdown. Adds a table-detection pass for each page, which is slower than plain extraction. |
 
-## Smart PDF extractor
+### Smart PDF extractor
 
 `SmartPDFExtractor` routes each PDF between local extraction and OCR based on the quality of its text layer. Most Office-exported PDFs carry a native text layer and do not need the expensive OCR route; scanned documents do. `SmartPDFExtractor` decides per document which delegate to use.
 
@@ -190,11 +201,102 @@ document = await extractor.extract(file, context=context)
 
 `force_route` accepts `PdfRoute.PYMUPDF` ("pymupdf"), `PdfRoute.OCR` ("ocr"), or `None` to assess the document.
 
-:::warning
-`SmartPDFExtractor` measures how much text a PDF yields, not whether that text is legible. A PDF whose text layer is CID-encoded with no `ToUnicode` map, or is positioned glyph by glyph with no space characters, passes any character-count threshold and is indexed as unreadable text. The extractor doesn't detect this case.
-:::
+> **Warning:**
+>
+> `SmartPDFExtractor` measures how much text a PDF yields, not whether that text is legible. A PDF whose text layer is CID-encoded with no `ToUnicode` map, or is positioned glyph by glyph with no space characters, passes any character-count threshold and is indexed as unreadable text. The extractor doesn't detect this case.
 
-## Mistral audio transcription extractor
+### Smart PowerPoint extractor
+
+`SmartPowerPointExtractor` routes each PowerPoint between local extraction and OCR, like the [Smart PDF extractor](#smart-pdf-extractor) does for PDFs. A `.pptx` goes through `PptxXmlExtractor`, which parses the slide XML locally with no API call. If the mean extractable characters per slide falls below `min_chars_per_page`, or local extraction fails, the file goes to the OCR delegate.
+
+`.pptx` and `.ppt` only: any other input is rejected.
+
+**Installation**: Core library (no extra required). Handling `.ppt` locally needs the PyMuPDF extra and a PyMuPDF Pro license.
+
+#### Example
+
+```python
+import os
+
+from mistralai.client import Mistral
+from mistralai.search.toolkit.ingestion.extractors import (
+    MistralOCRExtractor,
+    SmartPowerPointExtractor,
+)
+
+extractor = SmartPowerPointExtractor(
+    ocr_extractor=MistralOCRExtractor(
+        client=Mistral(api_key=os.environ["MISTRAL_API_KEY"]),
+    ),
+    min_chars_per_page=200.0,  # Default; below this, route to OCR
+)
+document = await extractor.extract(file)
+```
+
+#### Parameters (keyword-only)
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `ocr_extractor` | `DocumentExtractor` | *(required)* | OCR delegate, used when local extraction fails, the text layer is too thin, or local bytes are unavailable. Any `DocumentExtractor` is accepted. |
+| `xml_extractor` | `PptxXmlExtractor \| None` | `None` | Local `.pptx` extractor. When `None`, one is built from the two `include_image_*` flags. |
+| `include_image_annotation` | `bool` | `False` | Passed to the built-in `PptxXmlExtractor`. Ignored when you pass `xml_extractor`, and doesn't affect the OCR delegate. |
+| `include_image_base64` | `bool` | `False` | Passed to the built-in `PptxXmlExtractor`. Ignored when you pass `xml_extractor`, and doesn't affect the OCR delegate. |
+| `min_chars_per_page` | `float` | `200.0` | Mean characters per slide at or above which the local result is accepted. |
+| `pymupdf_extractor` | `DocumentExtractor \| None` | `None` | Local extractor for legacy `.ppt`, for example `PyMuPDFExtractor` with a PyMuPDF Pro license key. |
+| `bytes_loader` | `Callable[[File], bytes \| Awaitable[bytes]] \| None` | `None` | Resolves the file's bytes when `file.raw` is empty. Without it, such files route to OCR. |
+
+#### Routing
+
+- `.pptx`: local XML extraction, falling back to OCR when it fails or the text layer is below `min_chars_per_page`.
+- `.ppt`: `pymupdf_extractor` when provided (with the same text-layer check), otherwise OCR. The Mistral OCR API doesn't accept binary `.ppt`, so with `MistralOCRExtractor` as the only route the extractor raises `UnsupportedContentError`. Provide `pymupdf_extractor`, or an OCR delegate that supports the format.
+
+**Forcing a route**: Subclass `IngestContext` and add a `smart_powerpoint_options` field:
+
+```python
+from mistralai.search.toolkit.context import IngestContext
+from mistralai.search.toolkit.ingestion.extractors.smart_powerpoint import (
+    PowerPointRoute,
+    SmartPowerPointExtractorRuntimeOptions,
+)
+
+class SmartPowerPointContext(IngestContext):
+    smart_powerpoint_options: SmartPowerPointExtractorRuntimeOptions
+
+context = SmartPowerPointContext(
+    smart_powerpoint_options=SmartPowerPointExtractorRuntimeOptions(force_route=PowerPointRoute.XML),
+)
+document = await extractor.extract(file, context=context)
+```
+
+`force_route` accepts `PowerPointRoute.XML` ("xml"), `PowerPointRoute.PYMUPDF` ("pymupdf"), `PowerPointRoute.OCR` ("ocr"), or `None` to assess the document. A forced `xml` or `pymupdf` route raises instead of falling back to OCR.
+
+Both routes produce markdown with a `#` heading per slide, so pair the extractor with the [Markdown text splitter](/studio/search/search-toolkit/ingestion/splitters#markdown-text-splitter).
+
+### PPTX XML extractor
+
+`PptxXmlExtractor` parses a `.pptx` file's XML directly, with no API call. It produces one chunk per slide: the slide title as a `#` heading, then the body text and tables. Images are referenced as `![image-id](image-id)`.
+
+**Installation**: Core library (no extra required)
+
+#### Example
+
+```python
+from mistralai.search.toolkit.ingestion.extractors import PptxXmlExtractor
+
+extractor = PptxXmlExtractor(min_body_chars=20)  # Drop near-empty slides
+document = await extractor.extract(file)
+```
+
+#### Parameters (keyword-only)
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `include_image_annotation` | `bool` | `False` | Emit an `IMAGE_ANNOTATION` chunk for each image. Its content is the image filename: no description is generated. |
+| `include_image_base64` | `bool` | `False` | Store the base64 image bytes in the annotation chunk's `image_base64` metadata. Requires `include_image_annotation`. |
+| `min_body_chars` | `int` | `0` | Drop slides whose body has fewer non-placeholder characters than this. `0` keeps every slide. |
+| `placeholder_texts` | `frozenset[str] \| None` | `None` | Template phrases excluded from the body character count. `None` uses a built-in list of common template placeholders. |
+
+### Mistral audio transcription extractor
 
 `MistralAudioTranscriptionExtractor` uses the Mistral audio transcription API to transcribe audio files into text. It supports speaker diarization and timestamp granularities.
 
@@ -226,7 +328,7 @@ document = await extractor.extract(file)
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `client` | `Mistral \| None` | `None` | Mistral client. When `None`, the extractor builds one from `MISTRAL_API_KEY` (and the optional `MISTRAL_API_URL`) |
+| `client` | `Mistral \| None` | `None` | Mistral client. When `None`, the extractor builds one from `MISTRAL_SA_TOKEN_PATH` (a service-account token file, read again for every request) or else `MISTRAL_API_KEY`, and the optional `MISTRAL_API_URL` |
 | `model_name` | `str` | `"voxtral-mini-latest"` | Transcription model name |
 | `language` | `str \| None` | `None` | Target language hint for transcription |
 | `diarize` | `bool` | `False` | Enable speaker diarization |
@@ -243,7 +345,7 @@ document = await extractor.extract(file)
 - Support for raw file uploads and remote URL sources
 - Customizable timeout for long audio files
 
-## Plain text extractor
+### Plain text extractor
 
 `PlainTextExtractor` reads plain-text documents, such as TXT, MD, CSV, and source code files.
 
@@ -279,7 +381,7 @@ document = await extractor.extract(file)
 - The entire file content is preserved in `document.content`
 - Text is decoded with `encoding`, without auto-detection. Use `decode_errors="replace"` to tolerate invalid bytes. RTF files are converted to plain text.
 
-## HTML extractor
+### HTML extractor
 
 `HTMLExtractor` parses HTML and HTM files, converting them to clean markdown for downstream chunking and retrieval. It strips boilerplate elements (navigation, footers, scripts) by default.
 
@@ -370,7 +472,7 @@ document = await extractor.extract(file)
 - Boilerplate removal (navigation, footers, and ads)
 - Custom converter support for alternative HTML-to-markdown implementations
 
-## Spreadsheet extractor
+### Spreadsheet extractor
 
 `SpreadsheetExtractor` reads spreadsheet documents (XLSX, XLS, ODS) and yields one CSV block for each sheet.
 
@@ -408,7 +510,101 @@ document = await extractor.extract(file)
 - Formula cells yield their cached values
 - Headers are inferred from first row
 
-## Email extractor
+### Structured spreadsheet extractor
+
+`StructuredSpreadsheetExtractor` reads spreadsheet documents (XLSX, XLSM, XLTX, XLS, XLSB, ODS) and yields one Markdown table chunk for each non-empty sheet, plus a workbook outline chunk. Unlike `SpreadsheetExtractor`, which writes one CSV block per sheet, it keeps the structure of each sheet. The chunk content holds the rendered cell values only. Formulas, cross-sheet references, emphasis, merged ranges, and column types are in the chunk metadata.
+
+#### Installation
+
+```bash
+uv add "mistralai-search-toolkit[extractor-spreadsheet]"
+```
+
+Without this extra, the constructor raises `ImportError`.
+
+#### Example
+
+```python
+from mistralai.search.toolkit.ingestion.extractors import StructuredSpreadsheetExtractor
+
+extractor = StructuredSpreadsheetExtractor(
+    row_limit=1000,            # Max data rows per sheet (default: None)
+    col_limit=50,              # Max columns per sheet (default: None)
+    include_sheet_name=True,   # Prepend a "## Sheet: <name>" heading (default)
+    first_row_is_header=True,  # Use the first row as the table header (default)
+    include_outline=True,      # Prepend a workbook outline chunk (default)
+)
+document = await extractor.extract(file)
+```
+
+Each non-empty sheet becomes one chunk whose content is a Markdown table:
+
+```markdown
+## Sheet: Budget
+
+| Quarter | Revenue | Notes |
+| --- | --- | --- |
+| Q1 | 1200 | on track |
+| Q2 | 1350 |  |
+```
+
+#### Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `row_limit` | `int \| None` | `None` | Maximum data rows to extract per sheet, not counting the header row |
+| `col_limit` | `int \| None` | `None` | Maximum columns to extract per sheet |
+| `include_sheet_name` | `bool` | `True` | Prepend a `## Sheet: <name>` heading to each table |
+| `first_row_is_header` | `bool` | `True` | Use the first row as the table header. When `False`, columns are named `A`, `B`, `C`, and so on |
+| `include_outline` | `bool` | `True` | Prepend a workbook outline chunk that describes every sheet |
+| `max_cells` | `int` | `1000000` | Maximum cells stored per sheet. Rows past this budget aren't stored, and the outline marks the sheet as capped. Must be at least `1` |
+| `populate_content` | `bool` | `True` | Populate the document `content` field |
+
+#### Workbook outline
+
+With `include_outline`, the first chunk is a `ChunkType.SUMMARY` chunk with one line per sheet: name, visibility, columns, data row count, formula count, and the other sheets its formulas reference. The outline describes each full sheet, regardless of `row_limit` and `col_limit`.
+
+```markdown
+## Workbook outline
+
+- Budget (visible): columns [Quarter, Revenue, Notes]; rows 2; formulas 1; references [Rates]
+- Rates (visible): columns [Region, Rate]; rows 3; formulas 0
+```
+
+#### Sheet chunk metadata
+
+Each sheet chunk carries a `StructuredSpreadsheetChunkMetadata` with:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `sheet_name` | `str` | Name of the sheet |
+| `visible` | `bool` | Whether the sheet is visible in the workbook |
+| `columns` | `list[str]` | Header names of the extracted table |
+| `column_types` | `list[str]` | Inferred type of each column: `boolean`, `integer`, `number`, `string`, `datetime`, `date`, `duration`, `mixed`, or `empty` |
+| `row_count` | `int` | Number of data rows in the extracted table, not counting the header row |
+| `formulas` | `dict[str, str]` | Raw formula of each cell, keyed by cell reference (for example, `B2`), including the leading `=` (or `of:=` for ODS) |
+| `references` | `list[str]` | Sorted cells and ranges that the sheet's formulas use, qualified with their sheet (for example, `Rates!B2`) |
+| `emphasis` | `dict` | Emphasized cells: `fill` maps a fill color to its cells, and `bold` and `bordered` list cells |
+| `merged_ranges` | `list[str]` | Merged cell ranges of the sheet (for example, `A1:B2`) |
+| `formulas_available` | `bool` | Whether the format carries formulas (`False` for XLS and XLSB) |
+| `styles_available` | `bool` | Whether the format carries cell styles (`False` for XLSB) |
+
+The document metadata carries `sheet_names`, which lists every sheet including empty ones, and `sheet_dependencies`, which maps each sheet to the other sheets its formulas reference.
+
+#### Formats
+
+The extractor picks the reader from the file's MIME type, then its extension, then its content:
+
+| Format | Extensions | Formulas | Styles |
+|--------|-----------|----------|--------|
+| XLSX, XLSM, XLTX | `.xlsx`, `.xlsm`, `.xltx` | Yes | Yes |
+| ODS | `.ods` | Yes | Yes |
+| XLS | `.xls` | No | Yes |
+| XLSB | `.xlsb` | No | No |
+
+To turn the extracted metadata into natural-language summaries, add the [Spreadsheet summary enricher](/studio/search/search-toolkit/ingestion/enrichers#spreadsheet-summary-enricher) to the pipeline.
+
+### Email extractor
 
 Extract email files (`.eml` and `.msg`) into a single markdown-backed document with subject, sender, recipients, date, and body. HTML bodies are converted to markdown when available.
 
@@ -451,7 +647,50 @@ for att in attachments:
     ...
 ```
 
-## Numbers extractor
+### Email with attachments extractor
+
+`EmailWithAttachmentsExtractor` wraps an `EmailExtractor` and appends the text of each attachment to the email document, under an `## Attachments` heading. Each attachment is routed by file type to the `Pipeline` you map to its protocol, and only that pipeline's extractor runs. The result is an `EmailDocument` with a single chunk.
+
+#### Installation
+
+```bash
+uv add "mistralai-search-toolkit[extractor-email]"
+```
+
+#### Example
+
+```python
+from mistralai.search.toolkit.ingestion.extractors import (
+    EmailExtractor,
+    EmailWithAttachmentsExtractor,
+)
+
+extractor = EmailWithAttachmentsExtractor(
+    base_email_extractor=EmailExtractor(),
+    attachment_pipelines={
+        "ocr": ocr_pipeline,
+        "plain_text": text_pipeline,
+    },
+)
+document = await extractor.extract(file)
+```
+
+The protocol keys are the ones `RoutedPipeline` uses (see [Ingestion](/studio/search/search-toolkit/ingestion)).
+
+**Parameters** (keyword-only):
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `base_email_extractor` | `EmailExtractor` | *(required)* | Extracts the email itself |
+| `attachment_pipelines` | `Mapping[str, Pipeline]` | *(required)* | Protocol name to the pipeline whose extractor handles attachments of that type |
+| `mime_registry` | `MimeRegistry` | `DEFAULT_MIME_REGISTRY` | Maps attachment MIME types to protocols |
+| `max_attachment_bytes` | `int` | `20_000_000` | Attachments larger than this are skipped |
+| `max_recursion_depth` | `int` | `2` | How deep attached `.eml` and `.msg` files are expanded |
+| `max_attachment_count` | `int` | `100` | Total attachments rendered, shared across all nesting levels |
+
+An attachment that can't be processed never fails the email. One with no pipeline for its type gets a "Skipped unsupported attachment type" note, a failed extraction gets a "Failed to extract attachment" note, and attachments over the count cap are summarized in one note.
+
+### Numbers extractor
 
 `NumbersExtractor` reads Apple Numbers documents (`.numbers`) and yields one CSV block for each table or sheet.
 
@@ -476,7 +715,7 @@ document = await extractor.extract(file)
 
 To iterate over CSV strings without building a full `Document`, use `extractor.iter_csv_pages(blob, options=NumbersOptions(...))`.
 
-## Legacy Office extractor
+### Legacy Office extractor
 
 Extract legacy Office formats (`.doc`, `.ppt`, `.hwp`, `.hwpx`) by converting them to PDF with PyMuPDF Pro, then running Mistral OCR. This extractor doesn't handle `.xls`. Use `SpreadsheetExtractor` for that.
 
@@ -511,7 +750,7 @@ document = await extractor.extract(file)
 - Converts legacy document to PDF in memory, then delegates to `MistralOCRExtractor`
 - OCR options (for example, `http_headers` and `image_limit`) are set on the OCR extractor you pass in. Any `DocumentExtractor` works as the delegate.
 
-## Creating custom extractors
+### Creating custom extractors
 
 Implement the `DocumentExtractor` protocol:
 

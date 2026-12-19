@@ -1,19 +1,33 @@
 # Devstral Medium 1.0
 
-An enterprise grade text model, that excels at using tools to explore codebases, editing multiple files and power software engineering agents.
+Source: /models/devstral-medium-1-0-25-07
 
-- API names: `devstral-medium-2507`
-- Status: Deprecated
-- Type: Premier, Specialist
-- Release date: 2025-07-10
-- Version: 25.07
-- Context length: 128k
-- Input: text
-- Output: text
-- Features: structured-outputs, function-calling, document-qna, prefix, chat-completions, batching
-- Speed rating: 3/5
-- Performance rating: 4/5
-- Pricing: Input $0.4 /M Tokens; Output $2 /M Tokens
-- Deprecation date: 2026-02-27
-- Retirement date: 2026-05-31
-- Replacement: [Mistral Medium 3.5](/models/mistral-medium-3-5-26-04)
+> An enterprise grade text model, that excels at using tools to explore codebases, editing multiple files and power software engineering agents.
+
+> **Important:** This model is deprecated (2026-02-27). Use [Mistral Medium 3.5](/llms/models/mistral-medium-3-5-26-04/llms.txt) for new integrations.
+
+## Overview
+
+- **Version:** `v25.07`
+- **Status:** Deprecated
+- **License:** Premier
+- **API model IDs:** `devstral-medium-2507`
+- **Aliases:** `devstral-medium-2507`
+- **Released:** 2025-07-10
+- **Deprecated:** 2026-02-27
+- **Retired:** 2026-05-31
+- **Replacement:** [Mistral Medium 3.5](/llms/models/mistral-medium-3-5-26-04/llms.txt)
+- **Context window:** 128K tokens
+- **Input modalities:** Text
+- **Output modalities:** Text
+- **Ratings:** Speed: 3/4, Performance: 4/4
+- **Links:** [Playground](https://console.mistral.ai/build/playground) · [Blog](https://mistral.ai/news/devstral-2507)
+
+## Features
+
+- Structured Outputs
+- Function Calling
+- Document QnA
+- Prefix
+- Chat Completions
+- Batching

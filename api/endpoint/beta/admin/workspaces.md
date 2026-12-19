@@ -1,725 +1,1094 @@
-# Beta Admin Workspaces Endpoints
+# Beta Admin Workspaces
+
+Source: /api/endpoint/beta/admin/workspaces
+
+> (beta) Admin API - manage workspaces. Requires an admin API key.
+
+## Beta Admin Workspaces Endpoints
 
 (beta) Admin API - manage workspaces. Requires an admin API key.
 
-### Examples
-
-Real world code examples
+### <b>GET</b> /v1/admin/workspaces \{#operation-users_api_admin_workspaces_get_workspaces\}
 
 _Get Workspaces_
 
-**GET** /v1/admin/workspaces
-
----
-
 List Workspaces in the Organization.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/workspaces \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_workspaces_get_workspaces_security\}
 
-### Parameters
+###### AdminApiKey \{#operation-users_api_admin_workspaces_get_workspaces_security_adminapikey\}
 
-application/json
+#### Parameters \{#operation-users_api_admin_workspaces_get_workspaces_parameters\}
 
-##### is\_archived
-
-boolean
-
-Whether to include archived Workspaces.
-
-##### page
-
-integer
+###### page \{#operation-users_api_admin_workspaces_get_workspaces_parameters_page\}
 
 Page number to return.
 
-##### page\_size
-
-integer
+###### page_size \{#operation-users_api_admin_workspaces_get_workspaces_parameters_page_size\}
 
 Maximum number of results per page.
 
-##### search
+###### is_archived \{#operation-users_api_admin_workspaces_get_workspaces_parameters_is_archived\}
 
-string|null
+Whether to include archived Workspaces.
+
+###### search \{#operation-users_api_admin_workspaces_get_workspaces_parameters_search\}
 
 Search term to filter Workspaces by name.
 
+#### Responses Examples \{#operation-users_api_admin_workspaces_get_workspaces_responses-examples\}
+
+200
+
+```json
+{
+  "items": [
+    {
+      "description": null,
+      "icon": null,
+      "is_default": false,
+      "name": "Product Team",
+      "uuid": "consequat do"
+    }
+  ],
+  "page": "1",
+  "page_size": "25",
+  "total": "3"
+}
+```
+
+#### Responses \{#operation-users_api_admin_workspaces_get_workspaces_responses\}
+
 200
 
 OK
 
-##### items
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/beta/admin/workspaces#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout)
-<[WorkspaceOUT](https://docs.mistral.ai/api/endpoint/beta/admin/workspaces#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout)
-\>
+###### items \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items\}
 
 Workspaces on this page.
 
-##### object
+##### WorkspaceOUT \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout\}
 
-"list"
+###### description \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout_description\}
 
-_Default Value:_ `"list"`
+Workspace description.
+
+_Example:_
+
+```
+Workspace for product and design teams
+```
+
+###### groups_count \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout_groups_count\}
+
+Number of groups assigned to the Workspace.
+
+_Example:_
+
+```
+3
+```
+
+###### icon \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout_icon\}
+
+Workspace icon.
+
+_Example:_
+
+```
+★
+```
+
+###### is_default \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout_is_default\}
+
+Whether this is the default Workspace for the Organization.
+
+###### members_count \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout_members_count\}
+
+Number of members in the Workspace.
+
+###### name \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout_name\}
+
+Workspace name.
+
+_Example:_
+
+```
+Product Team
+```
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### spend_limit \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout_spend_limit\}
+
+Workspace spending limit.
+
+##### WorkspaceSpendLimitOUT \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout_spend_limit_workspacespendlimitout\}
+
+Workspace spending limit.
+
+###### currency \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout_spend_limit_workspacespendlimitout_currency\}
+
+Currency used for the Workspace spending limit.
+
+_Example:_
+
+```
+USD
+```
+
+###### no_monthly_limit \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout_spend_limit_workspacespendlimitout_no_monthly_limit\}
+
+Whether the Workspace has no monthly spending limit.
+
+###### value \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout_spend_limit_workspacespendlimitout_value\}
+
+Monthly spending limit for the Workspace.
+
+###### uuid \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_items_workspaceout_uuid\}
+
+Workspace ID.
+
+###### object \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_object\}
 
 Type of paginated API object.
 
-##### page
+_Default Value:_ `"list"`
 
-\*integer
+###### page \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_page\}
 
 Page number returned.
 
-##### page\_size
+_Example:_
 
-\*integer
+```
+1
+```
+
+###### page_size \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_page_size\}
 
 Maximum number of results per page.
 
-##### total
+_Example:_
 
-\*integer
+```
+25
+```
+
+###### total \{#operation-users_api_admin_workspaces_get_workspaces_responses_200_application-json_total\}
 
 Total number of Workspaces that match the request.
 
-#### Playground
+_Example:_
 
-Test the endpoints **live**
+```
+3
+```
 
-cURL
-
-    curl https://api.mistral.ai/v1/admin/workspaces \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/admin/workspaces \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "items": [\
-        {\
-          "description": null,\
-          "icon": null,\
-          "is_default": false,\
-          "name": "Product Team",\
-          "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ],
-      "page": "1",
-      "page_size": "1000",
-      "total": 56
-    }
-
-    {
-      "items": [\
-        {\
-          "description": null,\
-          "icon": null,\
-          "is_default": false,\
-          "name": "Product Team",\
-          "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ],
-      "page": "1",
-      "page_size": "1000",
-      "total": 56
-    }
+### <b>POST</b> /v1/admin/workspaces \{#operation-users_api_admin_workspaces_create_workspace\}
 
 _Create Workspace_
 
-**POST** /v1/admin/workspaces
-
----
-
 Create a Workspace.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/workspaces \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "admin_user_id": "ipsum eiusmod",
+  "name": "Product Team"
+}'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_workspaces_create_workspace_security\}
 
-### Request Body
+###### AdminApiKey \{#operation-users_api_admin_workspaces_create_workspace_security_adminapikey\}
 
-application/json
+#### Request Example \{#operation-users_api_admin_workspaces_create_workspace_request-examples\}
 
-##### add\_all\_org\_members
+```json
+{
+  "admin_user_id": "ipsum eiusmod",
+  "name": "Product Team"
+}
+```
 
-boolean
+#### Request Body \{#operation-users_api_admin_workspaces_create_workspace_request\}
 
-_Default Value:_ `false`
+###### add_all_org_members \{#operation-users_api_admin_workspaces_create_workspace_request_add_all_org_members\}
 
 Whether to add all Organization members to the Workspace.
 
-##### admin\_user\_id
+_Default Value:_ `false`
 
-\*string
+###### admin_user_id \{#operation-users_api_admin_workspaces_create_workspace_request_admin_user_id\}
 
 User ID to grant the Workspace Admin role to.
 
-##### description
-
-string
-
-_Default Value:_ `""`
+###### description \{#operation-users_api_admin_workspaces_create_workspace_request_description\}
 
 Workspace description.
 
-##### icon
+_Example:_
 
-string
+```
+Workspace for product and design teams
+```
 
 _Default Value:_ `""`
 
+###### icon \{#operation-users_api_admin_workspaces_create_workspace_request_icon\}
+
 Workspace icon.
 
-##### name
+_Example:_
 
-\*string
+```
+★
+```
+
+_Default Value:_ `""`
+
+###### name \{#operation-users_api_admin_workspaces_create_workspace_request_name\}
 
 Workspace name.
+
+_Example:_
+
+```
+Product Team
+```
+
+#### Responses Examples \{#operation-users_api_admin_workspaces_create_workspace_responses-examples\}
+
+200
+
+```json
+{
+  "description": null,
+  "icon": null,
+  "is_default": false,
+  "name": "Product Team",
+  "raw_role": "48436751-ee56-44bd-8a2d-712233977821",
+  "raw_roles": [
+    "48436751-ee56-44bd-8a2d-712233977821"
+  ],
+  "role": "consequat do",
+  "uuid": "reprehenderit ut dolore"
+}
+```
+
+#### Responses \{#operation-users_api_admin_workspaces_create_workspace_responses\}
 
 200
 
 OK
 
-##### description
-
-\*string|null
+###### description \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_description\}
 
 Workspace description.
 
-##### groups\_count
+_Example:_
 
-integer|null
+```
+Workspace for product and design teams
+```
+
+###### groups_count \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_groups_count\}
 
 Number of groups assigned to the Workspace.
 
-##### icon
+_Example:_
 
-\*string|null
+```
+3
+```
+
+###### icon \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_icon\}
 
 Workspace icon.
 
-##### is\_default
+_Example:_
 
-\*boolean
+```
+★
+```
+
+###### is_default \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_is_default\}
 
 Whether this is the default Workspace for the Organization.
 
-##### members\_count
-
-integer|null
+###### members_count \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_members_count\}
 
 Number of members in the Workspace.
 
-##### name
-
-\*string
+###### name \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_name\}
 
 Workspace name.
 
-##### raw\_role
+_Example:_
 
-\*"A"|"M"|"d7ea77c5-9260-41d0-ab26-52b5add3ee56"|"48436751-ee56-44bd-8a2d-712233977821"|"375cd0db-3bbe-4b79-80f3-954ccf04f3d1"|"578584f1-4319-4c88-9948-38a5184483b6"|"d79b3027-4eb2-4521-8722-825acfee7d8b"|"252a0825-40b9-4b98-be80-7658956f13e9"|"17aa61c5-1c61-477e-a40a-e52c8ccd74b9"|"348fc8da-f6da-4464-ad3e-af7bc137e221"|"b23cd6e0-91cd-4a8a-9869-b30366bf3966"|"731eb2be-a74f-4070-b797-35bf7009e553"|"ff86d432-7f27-47f8-b02f-b5c102ef6a55"|"0f9acbf6-93b5-42c7-a227-fc7652755f65"|"94ef59cf-56bf-4383-9dd6-1fee77d370af"|"7e69e493-caf6-4671-af60-84951754d9fc"|"0d48f530-095c-43fe-8aea-6673bcacabe6"|"c955f4e1-9477-43f0-8349-6fbc629fccc9"|"7bde5959-d676-47d2-b779-35b64323d278"
+```
+Product Team
+```
 
-Deprecated single role for the Workspace. Use 'raw\_roles' instead.
+###### raw_role \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_raw_role\}
 
-##### raw\_roles
+Deprecated first role of 'raw_roles'. Use 'raw_roles' instead.
 
-\*array<"A"|"M"|"d7ea77c5-9260-41d0-ab26-52b5add3ee56"|"48436751-ee56-44bd-8a2d-712233977821"|"375cd0db-3bbe-4b79-80f3-954ccf04f3d1"|"578584f1-4319-4c88-9948-38a5184483b6"|"d79b3027-4eb2-4521-8722-825acfee7d8b"|"252a0825-40b9-4b98-be80-7658956f13e9"|"17aa61c5-1c61-477e-a40a-e52c8ccd74b9"|"348fc8da-f6da-4464-ad3e-af7bc137e221"|"b23cd6e0-91cd-4a8a-9869-b30366bf3966"|"731eb2be-a74f-4070-b797-35bf7009e553"|"ff86d432-7f27-47f8-b02f-b5c102ef6a55"|"0f9acbf6-93b5-42c7-a227-fc7652755f65"|"94ef59cf-56bf-4383-9dd6-1fee77d370af"|"7e69e493-caf6-4671-af60-84951754d9fc"|"0d48f530-095c-43fe-8aea-6673bcacabe6"|"c955f4e1-9477-43f0-8349-6fbc629fccc9"|"7bde5959-d676-47d2-b779-35b64323d278"\>
+###### raw_roles \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_raw_roles\}
 
 Roles granted for the Workspace.
 
-##### spend\_limit
+###### role \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_role\}
 
-[WorkspaceSpendLimitOUT](https://docs.mistral.ai/api/endpoint/beta/admin/workspaces#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_spend_limit_workspacespendlimitout)
-|null
+Deprecated name of the first role of 'raw_roles'. Use 'raw_roles' instead.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### spend_limit \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_spend_limit\}
 
 Workspace spending limit.
 
-##### uuid
+##### WorkspaceSpendLimitOUT \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_spend_limit_workspacespendlimitout\}
 
-\*string
+Workspace spending limit.
+
+###### currency \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_spend_limit_workspacespendlimitout_currency\}
+
+Currency used for the Workspace spending limit.
+
+_Example:_
+
+```
+USD
+```
+
+###### no_monthly_limit \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_spend_limit_workspacespendlimitout_no_monthly_limit\}
+
+Whether the Workspace has no monthly spending limit.
+
+###### value \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_spend_limit_workspacespendlimitout_value\}
+
+Monthly spending limit for the Workspace.
+
+###### uuid \{#operation-users_api_admin_workspaces_create_workspace_responses_200_application-json_uuid\}
 
 Workspace ID.
 
-#### Playground
+### <b>DELETE</b> /v1/admin/workspaces/\{workspace\_uuid\} \{#operation-users_api_admin_workspaces_delete_workspaces\}
 
-Test the endpoints **live**
-
-cURL
-
-    curl https://api.mistral.ai/v1/admin/workspaces \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "admin_user_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "Product Team"
-    }'
-
-    curl https://api.mistral.ai/v1/admin/workspaces \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "admin_user_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "Product Team"
-    }'
-
-200
-
-    {
-      "description": null,
-      "icon": null,
-      "is_default": false,
-      "name": "Product Team",
-      "raw_role": "A",
-      "raw_roles": [\
-        "A"\
-      ],
-      "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "description": null,
-      "icon": null,
-      "is_default": false,
-      "name": "Product Team",
-      "raw_role": "A",
-      "raw_roles": [\
-        "A"\
-      ],
-      "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-_Delete Workspaces_
-
-**DELETE** /v1/admin/workspaces/{workspace\_uuid}
-
----
+_Delete Workspace_
 
 Archive a Workspace.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid} \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_workspaces_delete_workspaces_security\}
 
-### Parameters
+###### AdminApiKey \{#operation-users_api_admin_workspaces_delete_workspaces_security_adminapikey\}
 
-application/json
+#### Parameters \{#operation-users_api_admin_workspaces_delete_workspaces_parameters\}
 
-##### workspace\_uuid
-
-\*string
+###### workspace_uuid \{#operation-users_api_admin_workspaces_delete_workspaces_parameters_workspace_uuid\}
 
 Workspace ID.
 
-#### Playground
+### <b>PATCH</b> /v1/admin/workspaces/\{workspace\_uuid\} \{#operation-users_api_admin_workspaces_update_workspaces\}
 
-Test the endpoints **live**
-
-cURL
-
-    curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-    curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-_Update Workspaces_
-
-**PATCH** /v1/admin/workspaces/{workspace\_uuid}
-
----
+_Update Workspace_
 
 Update a Workspace.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid} \
+ -X PATCH \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_workspaces_update_workspaces_security\}
 
-### Parameters
+###### AdminApiKey \{#operation-users_api_admin_workspaces_update_workspaces_security_adminapikey\}
 
-application/json
+#### Parameters \{#operation-users_api_admin_workspaces_update_workspaces_parameters\}
 
-##### workspace\_uuid
-
-\*string
+###### workspace_uuid \{#operation-users_api_admin_workspaces_update_workspaces_parameters_workspace_uuid\}
 
 Workspace ID.
 
-### Request Body
+#### Request Example \{#operation-users_api_admin_workspaces_update_workspaces_request-examples\}
 
-application/json
+```json
+{}
+```
 
-##### description
+#### Request Body \{#operation-users_api_admin_workspaces_update_workspaces_request\}
 
-string|null
+###### description \{#operation-users_api_admin_workspaces_update_workspaces_request_description\}
 
 Updated Workspace description.
 
-##### icon
+_Example:_
 
-string|null
+```
+Workspace for product and design teams
+```
+
+###### icon \{#operation-users_api_admin_workspaces_update_workspaces_request_icon\}
 
 Updated Workspace icon.
 
-##### name
+_Example:_
 
-string|null
+```
+★
+```
+
+###### name \{#operation-users_api_admin_workspaces_update_workspaces_request_name\}
 
 Updated Workspace name.
 
+_Example:_
+
+```
+Product Team
+```
+
+#### Responses Examples \{#operation-users_api_admin_workspaces_update_workspaces_responses-examples\}
+
+200
+
+```json
+{
+  "description": null,
+  "icon": null,
+  "is_default": false,
+  "name": "Product Team",
+  "uuid": "consequat do"
+}
+```
+
+#### Responses \{#operation-users_api_admin_workspaces_update_workspaces_responses\}
+
 200
 
 OK
 
-##### description
-
-\*string|null
+###### description \{#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_description\}
 
 Workspace description.
 
-##### groups\_count
+_Example:_
 
-integer|null
+```
+Workspace for product and design teams
+```
+
+###### groups_count \{#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_groups_count\}
 
 Number of groups assigned to the Workspace.
 
-##### icon
+_Example:_
 
-\*string|null
+```
+3
+```
+
+###### icon \{#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_icon\}
 
 Workspace icon.
 
-##### is\_default
+_Example:_
 
-\*boolean
+```
+★
+```
+
+###### is_default \{#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_is_default\}
 
 Whether this is the default Workspace for the Organization.
 
-##### members\_count
-
-integer|null
+###### members_count \{#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_members_count\}
 
 Number of members in the Workspace.
 
-##### name
-
-\*string
+###### name \{#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_name\}
 
 Workspace name.
 
-##### spend\_limit
+_Example:_
 
-[WorkspaceSpendLimitOUT](https://docs.mistral.ai/api/endpoint/beta/admin/workspaces#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_spend_limit_workspacespendlimitout)
-|null
+```
+Product Team
+```
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### spend_limit \{#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_spend_limit\}
 
 Workspace spending limit.
 
-##### uuid
+##### WorkspaceSpendLimitOUT \{#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_spend_limit_workspacespendlimitout\}
 
-\*string
+Workspace spending limit.
+
+###### currency \{#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_spend_limit_workspacespendlimitout_currency\}
+
+Currency used for the Workspace spending limit.
+
+_Example:_
+
+```
+USD
+```
+
+###### no_monthly_limit \{#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_spend_limit_workspacespendlimitout_no_monthly_limit\}
+
+Whether the Workspace has no monthly spending limit.
+
+###### value \{#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_spend_limit_workspacespendlimitout_value\}
+
+Monthly spending limit for the Workspace.
+
+###### uuid \{#operation-users_api_admin_workspaces_update_workspaces_responses_200_application-json_uuid\}
 
 Workspace ID.
 
-#### Playground
+### <b>GET</b> /v1/admin/workspaces/\{workspace\_uuid\}/users \{#operation-users_api_admin_workspaces_list_workspace_users\}
 
-Test the endpoints **live**
+_List Workspace Users_
+
+List the members of a Workspace, direct or through a group, with their roles.
 
 cURL
 
-    curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+```curl
+curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid}/users \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-    curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+#### Security \{#operation-users_api_admin_workspaces_list_workspace_users_security\}
 
-200
+###### AdminApiKey \{#operation-users_api_admin_workspaces_list_workspace_users_security_adminapikey\}
 
-    {
-      "description": null,
-      "icon": null,
-      "is_default": false,
-      "name": "Product Team",
-      "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+#### Parameters \{#operation-users_api_admin_workspaces_list_workspace_users_parameters\}
 
-    {
-      "description": null,
-      "icon": null,
-      "is_default": false,
-      "name": "Product Team",
-      "uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-_Add Users Workspaces_
-
-**POST** /v1/admin/workspaces/{workspace\_uuid}/add-users
-
----
-
-Add members to a Workspace.
-
-### Security
-
-application/json
-
-##### AdminApiKey
-
-### Parameters
-
-application/json
-
-##### workspace\_uuid
-
-\*string
+###### workspace_uuid \{#operation-users_api_admin_workspaces_list_workspace_users_parameters_workspace_uuid\}
 
 Workspace ID.
 
-### Request Body
+###### page \{#operation-users_api_admin_workspaces_list_workspace_users_parameters_page\}
 
-application/json
+Page number to return.
 
-##### members
+###### page_size \{#operation-users_api_admin_workspaces_list_workspace_users_parameters_page_size\}
 
-[array](https://docs.mistral.ai/api/endpoint/beta/admin/workspaces#operation-users_api_admin_workspaces_add_users_workspaces_request_members_adminworkspacemembersinglein)
-<[AdminWorkspaceMemberSingleIN](https://docs.mistral.ai/api/endpoint/beta/admin/workspaces#operation-users_api_admin_workspaces_add_users_workspaces_request_members_adminworkspacemembersinglein)
-\>|null
+Maximum number of results per page.
 
-Workspace members to add or update.
+###### include_inactive \{#operation-users_api_admin_workspaces_list_workspace_users_parameters_include_inactive\}
+
+Whether to include deactivated and blocked members.
+
+#### Responses Examples \{#operation-users_api_admin_workspaces_list_workspace_users_responses-examples\}
+
+200
+
+```json
+{
+  "items": [
+    {
+      "direct_member": "true",
+      "email": null,
+      "externally_managed": "false",
+      "group_grants": [
+        {
+          "group_id": "ipsum eiusmod",
+          "group_name": "Engineering",
+          "roles": [
+            "user"
+          ]
+        }
+      ],
+      "name": null,
+      "roles": [
+        "user"
+      ],
+      "status": "active",
+      "user_id": "reprehenderit ut dolore"
+    }
+  ],
+  "page": "1",
+  "page_size": "25",
+  "total": "42"
+}
+```
+
+#### Responses \{#operation-users_api_admin_workspaces_list_workspace_users_responses\}
 
 200
 
 OK
 
-##### added\_members\_count
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*integer
+###### items \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items\}
 
-Number of users added to the Workspace.
+Members of the Workspace on this page, direct or through a group.
 
-#### Playground
+##### AdminWorkspaceMemberOUT \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout\}
 
-Test the endpoints **live**
+###### direct_member \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout_direct_member\}
 
-cURL
+Whether the user is a direct member of the Workspace. Members who only belong to it through a group are managed by changing the group.
 
-    curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid}/add-users \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+_Example:_
 
-    curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid}/add-users \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+```
+true
+```
 
-200
+###### email \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout_email\}
 
-    {
-      "added_members_count": 87
-    }
+Email address of the Workspace member.
 
-    {
-      "added_members_count": 87
-    }
+_Example:_
+
+```
+alice.martin@example.com
+```
+
+###### externally_managed \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout_externally_managed\}
+
+Whether the member is managed by an external identity provider, through SSO or SCIM.
+
+_Example:_
+
+```
+false
+```
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### group_grants \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout_group_grants\}
+
+Groups assigned to the Workspace that grant the member roles, with the roles each one grants.
+
+##### AdminWorkspaceGroupGrantOUT \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout_group_grants_adminworkspacegroupgrantout\}
+
+###### group_id \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout_group_grants_adminworkspacegroupgrantout_group_id\}
+
+ID of the group assigned to the Workspace.
+
+###### group_name \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout_group_grants_adminworkspacegroupgrantout_group_name\}
+
+Name of the group assigned to the Workspace.
+
+_Example:_
+
+```
+Engineering
+```
+
+###### roles \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout_group_grants_adminworkspacegroupgrantout_roles\}
+
+Names of the Workspace roles the group assignment grants.
+
+###### name \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout_name\}
+
+Name of the Workspace member.
+
+_Example:_
+
+```
+Alice Martin
+```
+
+###### roles \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout_roles\}
+
+Names of the Workspace roles assigned directly to the member.
+
+###### status \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout_status\}
+
+###### user_id \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_items_adminworkspacememberout_user_id\}
+
+User ID of the Workspace member.
+
+###### page \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_page\}
+
+Page number returned.
+
+_Example:_
+
+```
+1
+```
+
+###### page_size \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_page_size\}
+
+Maximum number of results per page.
+
+_Example:_
+
+```
+25
+```
+
+###### total \{#operation-users_api_admin_workspaces_list_workspace_users_responses_200_application-json_total\}
+
+Total number of members of the Workspace.
+
+_Example:_
+
+```
+42
+```
+
+### <b>PATCH</b> /v1/admin/workspaces/\{workspace\_uuid\}/users \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces\}
 
 _Add Or Update Users Workspaces_
 
-**PATCH** /v1/admin/workspaces/{workspace\_uuid}/users
-
----
-
 Add or update Workspace members.
 
-### Security
+For each member, either set its roles with `roles` or `role_names`, which replaces all the roles it has in
+the Workspace, or change them with `add_roles`/`add_role_names` and `remove_roles`/`remove_role_names`,
+which keeps its other roles. Users who are not yet members are added with the given roles.
 
-application/json
+cURL
 
-##### AdminApiKey
+```curl
+curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid}/users \
+ -X PATCH \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
 
-### Parameters
+#### Security \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_security\}
 
-application/json
+###### AdminApiKey \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_security_adminapikey\}
 
-##### workspace\_uuid
+#### Parameters \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_parameters\}
 
-\*string
+###### workspace_uuid \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_parameters_workspace_uuid\}
 
 Workspace ID.
 
-### Request Body
+#### Request Example \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request-examples\}
 
-application/json
+```json
+{}
+```
 
-##### members
+#### Request Body \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request\}
 
-[array](https://docs.mistral.ai/api/endpoint/beta/admin/workspaces#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members_adminworkspacemembersinglein)
-<[AdminWorkspaceMemberSingleIN](https://docs.mistral.ai/api/endpoint/beta/admin/workspaces#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members_adminworkspacemembersinglein)
-\>|null
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-Workspace members to add or update.
+###### members \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members\}
+
+Workspace members to add or update. 'roles' or 'role_names' replace the member's roles; 'add_*' and 'remove_*' change them without touching the others.
+
+##### AdminWorkspaceMemberUpsertSingleIN \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members_adminworkspacememberupsertsinglein\}
+
+Workspace member to add or update, either by setting its roles or by adding and removing some.
+
+###### add_role_names \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members_adminworkspacememberupsertsinglein_add_role_names\}
+
+Simplified role names to add to the existing roles. Mutually exclusive with 'add_roles'.
+
+###### add_roles \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members_adminworkspacememberupsertsinglein_add_roles\}
+
+Workspace roles assigned to the member.
+
+###### remove_role_names \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members_adminworkspacememberupsertsinglein_remove_role_names\}
+
+Simplified role names to remove from the existing roles. Mutually exclusive with 'remove_roles'.
+
+###### remove_roles \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members_adminworkspacememberupsertsinglein_remove_roles\}
+
+Workspace roles assigned to the member.
+
+###### role \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members_adminworkspacememberupsertsinglein_role\}
+
+Deprecated legacy single role value, kept for backward compatibility. Mutually exclusive with 'role_name'.
+
+###### role_name \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members_adminworkspacememberupsertsinglein_role_name\}
+
+Deprecated single role name, kept for backward compatibility. Mutually exclusive with 'role'.
+
+###### role_names \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members_adminworkspacememberupsertsinglein_role_names\}
+
+Simplified role names to assign. Mutually exclusive with 'roles'.
+
+###### roles \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members_adminworkspacememberupsertsinglein_roles\}
+
+Role values to assign. Mutually exclusive with 'role_names'.
+
+###### user_uuid \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_request_members_adminworkspacememberupsertsinglein_user_uuid\}
+
+User ID of the Workspace member.
+
+#### Responses Examples \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_responses-examples\}
+
+200
+
+```json
+{
+  "added_members_count": "1",
+  "updated_members_count": "0"
+}
+```
+
+#### Responses \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_responses\}
 
 200
 
 OK
 
-##### added\_members\_count
-
-\*integer
+###### added_members_count \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_responses_200_application-json_added_members_count\}
 
 Number of users added to the Workspace.
 
-##### updated\_members\_count
+_Example:_
 
-\*integer
+```
+1
+```
+
+###### updated_members_count \{#operation-users_api_admin_workspaces_add_or_update_users_workspaces_responses_200_application-json_updated_members_count\}
 
 Number of Workspace members updated.
 
-#### Playground
+_Example:_
 
-Test the endpoints **live**
+```
+0
+```
+
+### <b>POST</b> /v1/admin/workspaces/\{workspace\_uuid\}/add-users \{#operation-users_api_admin_workspaces_add_users_workspaces\}
+
+_Add Users Workspaces_
+
+Add members to a Workspace.
 
 cURL
 
-    curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid}/users \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+```curl
+curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid}/add-users \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
 
-    curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid}/users \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+#### Security \{#operation-users_api_admin_workspaces_add_users_workspaces_security\}
 
-200
+###### AdminApiKey \{#operation-users_api_admin_workspaces_add_users_workspaces_security_adminapikey\}
 
-    {
-      "added_members_count": 87,
-      "updated_members_count": 14
-    }
+#### Parameters \{#operation-users_api_admin_workspaces_add_users_workspaces_parameters\}
 
-    {
-      "added_members_count": 87,
-      "updated_members_count": 14
-    }
-
-_Remove Users Workspaces_
-
-**DELETE** /v1/admin/workspaces/{workspace\_uuid}/remove-users
-
----
-
-Remove members from a Workspace.
-
-### Security
-
-application/json
-
-##### AdminApiKey
-
-### Parameters
-
-application/json
-
-##### workspace\_uuid
-
-\*string
+###### workspace_uuid \{#operation-users_api_admin_workspaces_add_users_workspaces_parameters_workspace_uuid\}
 
 Workspace ID.
 
-### Request Body
+#### Request Example \{#operation-users_api_admin_workspaces_add_users_workspaces_request-examples\}
 
-application/json
+```json
+{}
+```
 
-##### members
+#### Request Body \{#operation-users_api_admin_workspaces_add_users_workspaces_request\}
 
-\*[array](https://docs.mistral.ai/api/endpoint/beta/admin/workspaces#operation-users_api_admin_workspaces_remove_users_workspaces_request_members_baseworkspacememberin)
-<[BaseWorkspaceMemberIN](https://docs.mistral.ai/api/endpoint/beta/admin/workspaces#operation-users_api_admin_workspaces_remove_users_workspaces_request_members_baseworkspacememberin)
-\>
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-Workspace members to remove.
+###### members \{#operation-users_api_admin_workspaces_add_users_workspaces_request_members\}
+
+Workspace members to add or update.
+
+##### AdminWorkspaceMemberSingleIN \{#operation-users_api_admin_workspaces_add_users_workspaces_request_members_adminworkspacemembersinglein\}
+
+###### role \{#operation-users_api_admin_workspaces_add_users_workspaces_request_members_adminworkspacemembersinglein_role\}
+
+Deprecated legacy single role value, kept for backward compatibility. Mutually exclusive with 'role_name'.
+
+###### role_name \{#operation-users_api_admin_workspaces_add_users_workspaces_request_members_adminworkspacemembersinglein_role_name\}
+
+Deprecated single role name, kept for backward compatibility. Mutually exclusive with 'role'.
+
+###### role_names \{#operation-users_api_admin_workspaces_add_users_workspaces_request_members_adminworkspacemembersinglein_role_names\}
+
+Simplified role names to assign. Mutually exclusive with 'roles'.
+
+###### roles \{#operation-users_api_admin_workspaces_add_users_workspaces_request_members_adminworkspacemembersinglein_roles\}
+
+Role values to assign. Mutually exclusive with 'role_names'.
+
+###### user_uuid \{#operation-users_api_admin_workspaces_add_users_workspaces_request_members_adminworkspacemembersinglein_user_uuid\}
+
+User ID of the Workspace member.
+
+#### Responses Examples \{#operation-users_api_admin_workspaces_add_users_workspaces_responses-examples\}
+
+200
+
+```json
+{
+  "added_members_count": "1"
+}
+```
+
+#### Responses \{#operation-users_api_admin_workspaces_add_users_workspaces_responses\}
 
 200
 
 OK
 
-##### deleted\_members\_count
+###### added_members_count \{#operation-users_api_admin_workspaces_add_users_workspaces_responses_200_application-json_added_members_count\}
 
-\*integer
+Number of users added to the Workspace.
 
-Number of Workspace members removed.
+_Example:_
 
-##### not\_deleted\_members
+```
+1
+```
 
-array<string\>|null
+### <b>DELETE</b> /v1/admin/workspaces/\{workspace\_uuid\}/remove-users \{#operation-users_api_admin_workspaces_remove_users_workspaces\}
 
-Users that could not be removed.
+_Remove Users Workspaces_
 
-#### Playground
-
-Test the endpoints **live**
+Remove members from a Workspace.
 
 cURL
 
-    curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid}/remove-users \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "members": [\
-        {\
-          "user_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ]
-    }'
+```curl
+curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid}/remove-users \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "members": [
+    {
+      "user_uuid": "ipsum eiusmod"
+    }
+  ]
+}'
+```
 
-    curl https://api.mistral.ai/v1/admin/workspaces/{workspace_uuid}/remove-users \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "members": [\
-        {\
-          "user_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ]
-    }'
+#### Security \{#operation-users_api_admin_workspaces_remove_users_workspaces_security\}
+
+###### AdminApiKey \{#operation-users_api_admin_workspaces_remove_users_workspaces_security_adminapikey\}
+
+#### Parameters \{#operation-users_api_admin_workspaces_remove_users_workspaces_parameters\}
+
+###### workspace_uuid \{#operation-users_api_admin_workspaces_remove_users_workspaces_parameters_workspace_uuid\}
+
+Workspace ID.
+
+#### Request Example \{#operation-users_api_admin_workspaces_remove_users_workspaces_request-examples\}
+
+```json
+{
+  "members": [
+    {
+      "user_uuid": "ipsum eiusmod"
+    }
+  ]
+}
+```
+
+#### Request Body \{#operation-users_api_admin_workspaces_remove_users_workspaces_request\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### members \{#operation-users_api_admin_workspaces_remove_users_workspaces_request_members\}
+
+Workspace members to remove.
+
+##### BaseWorkspaceMemberIN \{#operation-users_api_admin_workspaces_remove_users_workspaces_request_members_baseworkspacememberin\}
+
+###### user_uuid \{#operation-users_api_admin_workspaces_remove_users_workspaces_request_members_baseworkspacememberin_user_uuid\}
+
+User ID of the Workspace member.
+
+#### Responses Examples \{#operation-users_api_admin_workspaces_remove_users_workspaces_responses-examples\}
 
 200
 
-    {
-      "deleted_members_count": 87
-    }
+```json
+{
+  "deleted_members_count": "1"
+}
+```
 
-    {
-      "deleted_members_count": 87
-    }
+#### Responses \{#operation-users_api_admin_workspaces_remove_users_workspaces_responses\}
+
+200
+
+OK
+
+###### deleted_members_count \{#operation-users_api_admin_workspaces_remove_users_workspaces_responses_200_application-json_deleted_members_count\}
+
+Number of Workspace members removed.
+
+_Example:_
+
+```
+1
+```
+
+###### not_deleted_members \{#operation-users_api_admin_workspaces_remove_users_workspaces_responses_200_application-json_not_deleted_members\}
+
+Users that could not be removed.

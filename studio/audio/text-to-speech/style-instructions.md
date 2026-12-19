@@ -1,25 +1,28 @@
-:::caution
-Style instructions are not available at launch. The `instruction` parameter is not supported on the current Voxtral TTS 3 checkpoint. This page documents the intended behavior for when the feature is enabled in a future release.
-:::
----
-
-
 # Style instructions
+
+Source: /studio/audio/text-to-speech/style-instructions
+
+> Steer the delivery of the whole speech output with a short free-form instruction.
+
+> **Warning:**
+>
+> Style instructions are not available at launch. The `instruction` parameter is not supported on the current Voxtral TTS 3 checkpoint. This page documents the intended behavior for when the feature is enabled in a future release.
+
+---
 
 A style instruction describes, in your own words, how to say the whole input, such as a calm and slow delivery. Use it to set one delivery for the whole output; to change the emotion or the pace of part of the text, use [emotion and pace tags](/studio/audio/text-to-speech/emotion-tags).
 
-:::info
-For how instructions compare with the other ways to direct a voice, see [Voices](/studio/audio/concepts/voices#choose-and-direct).
-:::
+> **Info:**
+>
+> For how instructions compare with the other ways to direct a voice, see [Voices](/studio/audio/concepts/voices#choose-a-voice-then-direct-it).
 
-<CtaButton href="/api/endpoint/audio/speech#operation-speech_v1_audio_speech_post">API reference — POST /v1/audio/speech</CtaButton>
+API reference — POST /v1/audio/speech
 
-## Give a delivery instruction
+### Give a delivery instruction
 
 Add `instruction` to the speech request, next to `input` and the voice. The value is a short sentence in plain language:
 
-<Tabs groupId="code">
-  <TabItem value="curl" label="curl" default>
+**curl**
 
 ```bash
 curl -s https://api.mistral.ai/v1/audio/speech \
@@ -34,8 +37,7 @@ curl -s https://api.mistral.ai/v1/audio/speech \
   }' | jq -r '.audio_data' | base64 --decode > calm.wav
 ```
 
-  </TabItem>
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 import base64
@@ -63,8 +65,7 @@ output.write_bytes(base64.b64decode(response.json()["audio_data"]))
 print(f"Saved {output.resolve()}")
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { writeFileSync } from "node:fs";
@@ -94,16 +95,11 @@ writeFileSync(output, Buffer.from(audio_data, "base64"));
 console.log(`Saved ${output}`);
 ```
 
-  </TabItem>
-</Tabs>
-
-:::note
-
-:::
+> **Note:**
 
 Style instructions are not available at launch. It changes how the voice speaks, not what it says or which voice speaks: keep choosing the voice with `voice_id`.
 
-## Instructions, tags, and expressiveness
+### Instructions, tags, and expressiveness
 
 Three request settings shape the delivery, at different levels:
 
@@ -115,7 +111,7 @@ Three request settings shape the delivery, at different levels:
 
 Style instructions are not available at launch.
 
-## Limits and errors
+### Limits and errors
 
 These errors come from the `instruction` field:
 
@@ -126,13 +122,4 @@ These errors come from the `instruction` field:
 | Style instructions are not available at launch. | The instruction is over the length limit. It isn't shortened for you. | Shorten the instruction. |
 | Style instructions are not available at launch. | The model doesn't support style instructions. | Use a model that supports them. |
 
-For other speech generation errors, see [Troubleshooting](/studio/audio/text-to-speech/troubleshooting).
-
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/text-to-speech/emotion-tags" title="Emotion and pace tags" />
-  <LinkCard href="/studio/audio/concepts/voices" title="Voices (concept)" />
-  <LinkCard href="/studio/audio/text-to-speech/voices" title="Voices" />
-  <LinkCard href="/studio/audio/text-to-speech/troubleshooting" title="Troubleshooting" />
-</UsefullLinkContainer>
+### Going further

@@ -1,11 +1,15 @@
 # Build a used car finder with the Agents SDK
 
-Build a pipeline that finds the five used cars that will cost you the least over the time you keep
+Source: /studio/agents/examples/used-car-finder
+
+> Rank used cars by what they cost to own, and have an agent vet every listing before you see it.
+
+Build a pipeline that finds the five used cars that cost you the least over the time you keep
 them, within a budget and a driving distance. An agent reads every listing page before it reaches
 you. Each run writes a Markdown shortlist you can scan in a minute: link, price, km, distance, cost of
 ownership, a short abstract, warnings, and the questions to ask the seller.
 
-**Demonstrates:** [one call](/studio/agents/learn/runs/agent-run) per listing (no tools: code fetches
+**Demonstrates:** [running an agent in one call](/studio/agents/learn/runs/agent-run) per listing (no tools: code fetches
 the page),
 [structured output](/studio/agents/learn/agent/structured-output),
 [a timeout](/studio/agents/learn/sessions/turns#wait-with-a-timeout) that stops the wait, not the turn, and
@@ -14,12 +18,12 @@ the page),
 **Run**, from the example's folder with `MISTRAL_API_KEY` set:
 `uv run python -m car_finder.main --no-record`
 
-```text
+```txt
 criteria.json → AutoScout24 search → filters → cost of ownership → ranked
    → for each car, cheapest first: open the page → listing-reviewer agent → shortlist
 ```
 
-## Split the work between code and the agent
+### Split the work between code and the agent
 
 Give the agent only the part code can't do: reading a listing page and judging it. Keep everything
 you can check in code:
@@ -98,7 +102,7 @@ Each outcome is a value. A run that does not answer within 300 s comes back `Run
 stopped the wait, not the turn, so the code interrupts the turn before it tries again. An answer
 that is not a valid `Review` comes back as `Completed(output=InvalidOutput(...))`.
 
-## The used car finder's code
+### The used car finder's code
 
 The example is a project with its own `pyproject.toml`:
 
@@ -110,7 +114,7 @@ The example is a project with its own `pyproject.toml`:
 | `car_finder/main.py` | The pipeline, the listing-reviewer agent and its checks, the report |
 | `tests/` | The cost of ownership, and the reviewer's checks with a scripted model |
 
-## Run it
+### Run it
 
 From the example's folder:
 
@@ -126,22 +130,22 @@ are recorded in `state/shown.json` and skipped next time; pass `--no-record` whi
 The run logs each listing it opens and the reviewer's verdict. Each line shows the verdict, the
 cost to own the car over the period (not the price), and the listing's title:
 
-```output
+```txt
 [...]
 [22:19:03] 45 candidates, 0 skipped as already shown
 [22:19:06]   PASS   1,451 € Toyota Yaris Collection Yaris Hybride 100h         No disqualifying statements found in the page text.
 [22:19:08]   PASS   1,551 € Citroën C1 C1 VTi 68 Airscape Feel                 No disqualifying statements found in the page text.
 [22:19:11]   PASS   1,715 € Hyundai i10 INITIA                                 No disqualifying statements found in the page text.
-[22:19:13]   PASS   1,725 € Peugeot 108 Style                                  No red flags (damage, accident, no papers, export/parts, scam) found in the page text. Pri
+[22:19:13]   PASS   1,725 € Peugeot 108 Style                                  No red flags (damage, accident, no papers, export/parts, scam) found in the page text. …
 [22:19:19]   FAIL   1,733 € Hyundai i10 EDITION MONDIAL 2019 - APPLE CARPLAY A Mandatory extra fees (frais obligatoires) are explicitly mentioned in the listing.
-[22:19:21]   PASS   1,739 € Kia Picanto 1.2 essence MPi 84 ch BVM5 GT Line     No red flags (damage, accident, no papers, export/parts, scam) or discrepancies in price/k
+[22:19:21]   PASS   1,739 € Kia Picanto 1.2 essence MPi 84 ch BVM5 GT Line     No red flags (damage, accident, no papers, export/parts, scam) or discrepancies in …
 [...]
 ```
 
 The reviewer's quote for the FAIL was found on the page, so the code kept the FAIL; the car does not
 reach the shortlist.
 
-## Test it
+### Test it
 
 The tests need no API key and no network. A scripted model replaces the reviewer's, so the test
 checks the code around it: an unquoted FAIL becomes a question for the seller, and a quoted one
@@ -196,7 +200,7 @@ async def test_a_quoted_fail_stays_a_fail(monkeypatch: pytest.MonkeyPatch) -> No
 uv run pytest
 ```
 
-## Rank by cost of ownership
+### Rank by cost of ownership
 
 Count only what differs between two cars. Costs every car shares, like registration and insurance,
 change nothing in the ranking:
@@ -213,11 +217,11 @@ The filters decide which engines and gearboxes qualify before any of this runs. 
 shows why: its 1.0 VTi is a Toyota engine with a timing chain, its 1.2 PureTech has a belt running in
 oil. Both are called "108" in the listing title; the power in horsepower tells them apart.
 
-## Adapt it
+### Adapt it
 
 Change `criteria.json`:
 
-- **`buyer`**: your postcode, how far you will drive, the budget, how many years and km per year.
+- **`buyer`**: your postcode, how far you drive, the budget, how many years and km per year.
 - **`models`**: what you consider reliable, the power range that identifies the right engine, the
   words that rule a listing out, the minimum year, the maximum km and the jobs to budget for. Models
   that are the same car, like the Aygo, C1 and 108, share one `market_group`: one depreciation fit,
@@ -226,7 +230,7 @@ Change `criteria.json`:
 The defaults target petrol city cars under 10,000 € around Aix-en-Provence. They are a starting
 point, not sourced research: review them before trusting the ranking.
 
-## Limits
+### Limits
 
 - AutoScout24 only. Leboncoin and La Centrale block automated requests, and ParuVendu shows a
   captcha after a few dozen.

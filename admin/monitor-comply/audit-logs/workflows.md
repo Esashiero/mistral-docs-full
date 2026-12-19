@@ -1,21 +1,25 @@
 # Workflows audit logs
 
-Workflows audit logs record what people, API keys, and service accounts do with your [workflows](/studio/workflows/overview), and how each task execution ends. They answer questions like "who canceled this task?", "who changed this schedule?", and "how did this task end?".
+Source: /admin/monitor-comply/audit-logs/workflows
 
-## Before you begin
+> Which audit log events Workflows records for executions, schedules, workers, and hardened deployments, how to read them, and why one action can record two entries.
 
-- Your Organization is on an Enterprise plan. See [Audit logs](/admin/monitor-comply/audit-logs/overview).
-- You can open the audit logs in the <AppLink href="https://admin.mistral.ai/audit-logs" path={["Admin Panel", "Administration", "Audit Logs"]} />, or you have an [Admin API key](/admin/admin-api/authentication) to use the API.
+Workflows audit logs record what people, API keys, and service accounts do with your [workflows](/studio/workflows), and how each task execution ends. They answer questions like "who canceled this task?", "who changed this schedule?", and "how did this task end?".
 
-## What gets recorded
+### Before you begin
 
-We record two kinds of entries. Action entries are written the moment a request succeeds. Outcome entries follow a minute or two after an task ends.
+- Your Organization is on an Enterprise plan. See [Audit logs](/admin/monitor-comply/audit-logs).
+- You can open the audit logs in the [Admin Panel › Administration › Audit Logs](https://admin.mistral.ai/audit-logs), or you have an [Admin API key](/admin/admin-api/authentication) to use the API.
 
-An action log entry's `created_at` value records the time the request was made. 
+### What gets recorded
+
+We record two kinds of entries. Action entries are written the moment a request succeeds. Outcome entries follow a minute or two after a task ends.
+
+An action log entry's `created_at` value records the time the request was made.
 
 Every task execution produces an outcome log entry when the task starts and when it completes.  The `created_at` value for these log entries capture the start or the end of the task execution.
 
-### Identify the actor
+#### Identify the actor
 
 | `actor_type` | Meaning | `actor_metadata` |
 |---|---|---|
@@ -24,9 +28,9 @@ Every task execution produces an outcome log entry when the task starts and when
 | `SERVICE_ACCOUNT` | A service account. | `service_account_id`, and `api_key_id` when it used a key |
 | `OTHER` | Our platform recording server actions. | None |
 
-## Read a log entry
+### Read a log entry
 
-An log entry records who performed an action, what action was taken, and which resources were impacted. This example shows the start of an scheduled action. It has been shortened for readability.
+A log entry records who performed an action, what action was taken, and which resources were impacted. This example shows the start of a scheduled action. It has been shortened for readability.
 
 ```json
 {
@@ -57,7 +61,7 @@ An log entry records who performed an action, what action was taken, and which r
 
 Note that the Admin Panel can display a name in place of an ID.
 
-### Reading log entries for cancelled tasks
+#### Reading log entries for cancelled tasks
 
 Canceling or terminating a task execution through the API records two entries with the same event type:
 
@@ -68,9 +72,9 @@ Canceling or terminating a task execution through the API records two entries wi
 
 The second entry describes the outcome. A cancellation is a request, so the execution can still end as `completed` or `failed`. Its `initiator_identity` names the client that sent the request. For an API request, the client is the Workflows service. To identify the person, use the first entry.
 
-### Understanding successful execution requests
+#### Understanding successful execution requests
 
-The log entries listed below identify successful execution requests. The actor is the person that made the request. 
+The log entries listed below identify successful execution requests. The actor is the person that made the request.
 
 | Event type | Recorded when | Extra event metadata |
 |---|---|---|
@@ -82,7 +86,7 @@ The log entries listed below identify successful execution requests. The actor i
 
 A batch cancel or terminate records one entry for each successful execution.
 
-### Understanding execution results
+#### Understanding execution results
 
 We record the log entries listed below for every task execution.  Regardless of the trigger, whether a request, a schedule, a parent workflow, or a Temporal client, the log entry is captured.
 
@@ -108,7 +112,7 @@ The closing entries always have the actor `OTHER` with no metadata. `input_size_
 
 Retries, resets, and continue-as-new runs don't record a new `started` entry. A run that continues as new doesn't record a closing entry.
 
-### Schedules
+#### Schedules
 
 These entries have the target type `SCHEDULE`, with the `schedule_id` as target metadata. The actor is whoever made the change.
 
@@ -125,7 +129,7 @@ These entries have the target type `SCHEDULE`, with the `schedule_id` as target 
 
 A schedule can also be deleted by something other than a direct request. `reason` is `workflow_archived` when archiving its workflow removes it, and `removed_from_worker` when a worker registers without it.
 
-### Archive and unarchive
+#### Archive and unarchive
 
 | Event type | Recorded when |
 |---|---|
@@ -134,7 +138,7 @@ A schedule can also be deleted by something other than a direct request. `reason
 
 Archiving a workflow terminates its running executions and deletes its schedules, so one archive records several entries: the workflow, each terminated execution, and each deleted schedule.
 
-### Workers and deployments
+#### Workers and deployments
 
 These entries have the target type `DEPLOYMENT`.
 
@@ -146,10 +150,11 @@ These entries have the target type `DEPLOYMENT`.
 
 Rotating a credential records the revoke first, then the grant. Starting, stopping, or restarting a hardened [managed deployment](/studio/deployments/managed/workflows) can record these entries too, because we rotate the worker's credential. The actor is whoever made the change.
 
+If an entry has no `deployment_id`, the deployment couldn't be found by its name at the time. Use `deployment_name` instead.
 
-## Find what you need
+### Find what you need
 
-In the Admin Panel, use the **Event**, **Actor**, and **Target** filters. See [Search and filter](/admin/monitor-comply/audit-logs/overview#search-and-filter).
+In the Admin Panel, use the **Event**, **Actor**, and **Target** filters. See [Search and filter](/admin/monitor-comply/audit-logs#search-and-filter).
 
 Every execution records at least a start and an end, so busy workflows produce many entries. To see only what people did, and hide the entries we record on our own, filter on the actor types `HUMAN`, `API_KEY`, and `SERVICE_ACCOUNT`. With the Admin API, pass one `actor_type` parameter per type:
 
@@ -160,20 +165,7 @@ curl 'https://api.mistral.ai/v1/admin/audit-logs?actor_type=HUMAN&actor_type=API
 
 To see how executions ended, pass `event_type=workflow.execution.completed`, `event_type=workflow.execution.failed`, `event_type=workflow.execution.canceled`, and `event_type=workflow.execution.terminated` instead. The [Admin API reference](/api/endpoint/beta/admin/audit-logs) lists the other filters, such as `before` and `after`.
 
-## Troubleshooting
-
-| Problem | Cause | Solution |
-|---|---|---|
-| No Workflows events appear. | Your Organization isn't on an Enterprise plan, or Workflows audit logs aren't enabled for it yet. | Check your plan, then contact your Mistral account team. |
-| Entries for actions appear, but not for starts and ends of executions. | Those entries are written one to two minutes after the fact. | Wait a few minutes and refresh. If they're still missing, contact support with an `execution_id`. |
-| A cancel recorded two entries. | One records the request, the other the outcome. | See [One cancel can record two entries](#one-cancel-can-record-two-entries). |
-| An entry has the actor `OTHER` with no user. | We record execution ends, scheduled starts, and child workflow starts on our own. | Use `trigger_type` and `schedule_id` to find the cause. For a cancel, look at the earlier entry for the same execution. |
-| The actor is an API key, not the user who owns it. | A request made with an API key is attributed to the key. | Look up the key's owner with the `api_key_id`. |
-| Resetting an execution recorded no reset entry. | A reset has no entry of its own. | Look for a `workflow.execution.terminated` entry for the previous run, which has a `reason`. |
-| `deployment_id` is missing. | We couldn't find the deployment by its name at the time. | Use `deployment_name`. |
-| Executions that ran before audit logs were enabled have no entries. | Entries aren't recorded retroactively. | None. |
-
-## What isn't recorded
+### What isn't recorded
 
 - Reads, such as listing or opening workflows, executions, or schedules.
 - What happens inside an execution: activities, retries, and the steps of your workflow code.
@@ -181,8 +173,4 @@ To see how executions ended, pass `event_type=workflow.execution.completed`, `ev
 - Messages in a Vibe session. Its start and its end are recorded.
 - Starting, stopping, and deleting a managed deployment. See [Managed deployments audit logs](/admin/monitor-comply/audit-logs/managed-deployments).
 
-## Next steps
-
-- [Audit logs reference](/admin/monitor-comply/audit-logs/reference): every field, filter, and event type.
-- [Managed deployments audit logs](/admin/monitor-comply/audit-logs/managed-deployments): the entries for the deployment that runs your workers.
-- [Hardened deployments](/studio/deployments/self-hosted/hardened-workflows): restrict which credentials can register workers.
+### Next steps

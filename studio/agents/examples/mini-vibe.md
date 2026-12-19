@@ -1,34 +1,30 @@
 # Mini Vibe: a coding agent in your terminal and your browser
 
+Source: /studio/agents/examples/mini-vibe
+
+> A minimal Mistral Vibe. Type a task in your repository, approve its commands from the terminal or a browser tab, and steer it while it works.
+
 Mini Vibe is a coding agent in about 350 lines of Python, after Mistral Vibe in the terminal and Vibe Code in
 the browser. Run it in your repository and type a task: the agent reads the code, edits files and
 runs commands. Edits apply at once, except to git's settings, and `git diff` shows them; any
 command outside a short read-only list asks first. The same session is open in a browser tab, which shows the work as it streams and
 answers approvals too. While the agent works, type a line to steer it, or press Ctrl-C to stop it.
 
-<CastPlayer
-  src="/img/agents-sdk/mini-vibe.cast"
-  title="A terminal recording of Mini Vibe fixing an issue in more-itertools: it reads the code, edits it, runs the tests, and sums up the fix"
-  idleTimeLimit={2}
-  speed={1.5}
-  poster={5}
-/>
-
 The recording: Mini Vibe fixes [more-itertools issue #1336](https://github.com/more-itertools/more-itertools/issues/1336),
 where `replace()` yields `None` for an empty iterable when `window_size > 1`. The browser tab answers
 the second command, a line typed mid-run steers the agent to the fix `locate()` already uses, and `a`
 allows every later command.
 
-**Demonstrates:** a [permission policy](/studio/agents/learn/agent/approvals#permission-policy) that runs
+**Demonstrates:** a [permission policy](/studio/agents/learn/agent/approvals#which-calls-ask-the-permission-policy) that runs
 read-only commands and asks before any other, a [host sandbox](/studio/agents/learn/environment/local-sandboxes#local-host-sandbox)
-in your checkout, two views [following one session's events](/studio/agents/learn/sessions/events#iter-events),
+in your checkout, two views [following one session's events](/studio/agents/learn/sessions/events#replay-and-watch-events),
 [answering an approval](/studio/agents/learn/agent/approvals#answer-by-id) from either view, and
-[steering the running turn](/studio/agents/learn/sessions/turns#busy).
+[steering the running turn](/studio/agents/learn/sessions/turns#when-a-turn-already-runs).
 
 **Run**, from the repository you want to work on, with `MISTRAL_API_KEY` set and `MINI_VIBE` naming
 the example's folder: `ALLOW_DANGEROUS_LOCAL_HOST=1 uv run --project "$MINI_VIBE" python "$MINI_VIBE/mini_vibe.py"`
 
-## Allow edits, ask before commands
+### Allow edits, ask before commands
 
 The agent works in your checkout through `DangerousLocalSandbox(workspace=os.getcwd())`: its shell
 and file tools run on your machine, with no container. The policy decides which calls wait for you:
@@ -113,7 +109,7 @@ The program needs `ALLOW_DANGEROUS_LOCAL_HOST=1`, and building the sandbox print
 the agent's commands run as you, with your files and your network. Run it in a checkout you can
 reset.
 
-## One session, two views
+### One session, two views
 
 The terminal and the browser tab each read `session.iter_events()` on their own. Neither drives the
 turn: whoever sends a message starts it, and both views see every event. The terminal prints each
@@ -152,7 +148,7 @@ async def show(self) -> None:
 ```
 
 The web view sends the same events to the page as server-sent events, each with its `id`. A tab that
-reloads sends back the last `id` it got, and the stream goes on from there, with nothing shown twice:
+reloads sends back the last `id` it got, and the stream continues from there, with nothing shown twice:
 
 ```python title="web.py"
 async def events(request: Request) -> StreamingResponse:
@@ -168,7 +164,7 @@ async def events(request: Request) -> StreamingResponse:
     return StreamingResponse(stream(), media_type="text/event-stream")
 ```
 
-## Answer from either view
+### Answer from either view
 
 An approval waits until one view answers it, by its id and its turn's id. When both answer, the
 first answer counts. The second gets `AlreadySettled`, or `Answered` with the first view's answer,
@@ -178,7 +174,7 @@ which differs from its own when the two views disagreed. The other view then get
 ```python title="mini_vibe.py"
 async def answer(self, approval: agents.OpenApproval, decision: agents.AllowApproval | agents.DenyApproval) -> None:
     match await self.session.turn(approval.turn_id).answer(approval.id, decision):
-        case agents.Answered(answer=applied) if applied != decision:
+        case agents.Answered(answer=applied) if applied is not None and applied != decision:
             self.out(f"  {DIM}the web view answered first{RESET}")
         case agents.AlreadySettled():
             self.out(f"  {DIM}the web view answered first{RESET}")
@@ -190,7 +186,7 @@ async def answer(request: Request) -> JSONResponse:
     body = await request.json()
     decision = agents.AllowApproval() if body["allow"] else agents.DenyApproval()
     match await session.turn(body["turn"]).answer(body["id"], decision):
-        case agents.Answered(answer=applied) if applied != decision:
+        case agents.Answered(answer=applied) if applied is not None and applied != decision:
             return JSONResponse({"result": "the terminal answered first"})
         case agents.AlreadySettled():
             return JSONResponse({"result": "the terminal answered first"})
@@ -220,7 +216,7 @@ def from_the_page(request: Request) -> None:
         raise HTTPException(403, "only the web view's own page can send this")
 ```
 
-## Steer or stop the running turn
+### Steer or stop the running turn
 
 A line typed while the agent works does not wait for the turn's end. `send_message()` starts a turn
 when none runs, and otherwise adds the line to the running turn, which reads it at its next step.
@@ -243,7 +239,7 @@ async def stop(self) -> None:
 
 The web view's form and **Stop** button call the same two methods.
 
-## Serve the web view in the session's loop
+### Serve the web view in the session's loop
 
 A session started in your process is reachable only from the event loop that started it. So the web
 server runs as a task in that loop, next to the terminal, rather than in a thread:
@@ -272,7 +268,7 @@ async def main() -> None:
 `web.server` returns a `uvicorn.Server` whose `capture_signals` does nothing, so Ctrl-C reaches the
 terminal's handler and stops the turn, not the web view.
 
-## Mini Vibe's code
+### Mini Vibe's code
 
 The example is a project with its own `pyproject.toml`:
 
@@ -283,7 +279,7 @@ The example is a project with its own `pyproject.toml`:
 | `page.html` | The browser page, which draws the events and posts the answers |
 | `test_mini_vibe.py` | The permission policy's test: which commands run and which ask, with a scripted model |
 
-## Run it
+### Run it
 
 Install the example once, from its folder:
 
@@ -302,20 +298,20 @@ ALLOW_DANGEROUS_LOCAL_HOST=1 uv run --project "$MINI_VIBE" python "$MINI_VIBE/mi
 Open the web view link the terminal prints, `http://127.0.0.1:8765/?token=…`, to follow the session in a browser. Type `y`, `n` or `a` to answer a
 question in the terminal, or click **Allow** or **Deny** in the tab. Ctrl-D quits.
 
-## Output
+### Output
 
 In the run above, the browser tab showed each call as one line, and the command waiting for an
 answer:
 
-<Image url={'/img/agents-sdk/mini-vibe-web-approval.png'} alt="The web view of the session: the agent's messages, its tool calls, and a card asking to allow a sed command, with Allow and Deny buttons" />
+![The web view of the session: the agent's messages, its tool calls, and a card asking to allow a sed command, with Allow and Deny buttons](/images/agents-sdk/mini-vibe-web-approval.png)
 
 At the end of the turn, the tab showed the agent's summary:
 
-<Image url={'/img/agents-sdk/mini-vibe-web-end.png'} alt="The web view at the end of the turn: the agent's summary of the root cause, the change, the added test, and 741 tests passing" />
+![The web view at the end of the turn: the agent's summary of the root cause, the change, the added test, and 741 tests passing](/images/agents-sdk/mini-vibe-web-end.png)
 
 The change it made in the repository, from `git diff`:
 
-```output title="git diff"
+```diff title="git diff"
 diff --git a/more_itertools/more.py b/more_itertools/more.py
 index 91d546e..093199f 100755
 --- a/more_itertools/more.py
@@ -353,9 +349,9 @@ index a0c4f1f..971ed97 100644
          pred = lambda *args: True
 ```
 
-## Adapt it
+### Adapt it
 
 - **Run the commands in a container** instead of on your machine: give the Agent a
-  [`LocalDockerSandbox`](/studio/agents/learn/environment/local-sandboxes#local-docker-sandbox).
-- **Ask before edits too**: change the first rule's `decision` to `"ask"`.
+  [`LocalDockerSandbox`](/studio/agents/reference/sandboxes#localdockersandbox).
+- **Ask before edits too**: change the `decision` of the `file_system.write_file` / `file_system.edit` rule to `"ask"`.
 - **Allow more commands without asking**, such as your test runner: add them to `READ_ONLY`.

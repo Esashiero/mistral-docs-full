@@ -5,19 +5,48 @@ Builds a per-page markdown mirror from the site's own LLM exports:
 
   https://docs.mistral.ai/llms-full.txt   every page, canonical source markdown
   https://docs.mistral.ai/llms.txt        index of the same pages
-  https://docs.mistral.ai/sitemap.xml     URL inventory (incl. pages absent from llms.txt)
-  https://docs.mistral.ai/openapi.yaml    source of the /api/* reference pages
+  https://docs.mistral.ai/sitemap.xml     URL inventory (for coverage checks)
+  https://docs.mistral.ai/openapi.yaml    source of the /api reference
 
-  ./update.sh                # refresh root files, re-split, prune stale pages
-  ./update.sh --no-fetch     # re-split the local llms-full.txt only
+  ./update.sh            # refresh exports, re-split, prune stale, report coverage
+  ./update.sh --no-fetch # re-split the local llms-full.txt only
 
-Pages that exist in the sitemap but not in llms-full.txt (the /api reference and
-the cookbook listings) are not covered here; see fetch-api.sh for those.
+llms-full.txt format (since 2026-12):
+
+    # Page Title
+
+    Source: /relative/path
+
+    > one-line description
+
+    ...body...
+
+    ---
+
+    # Next Page Title
+
+Every page is emitted as <path>.md with its title and description intact.
+
+Since 2026-12 the export also carries the whole /api reference, so no scraping
+step is needed: llms-full.txt is the single source of truth.
+
+Known exclusions (reported, never mirrored):
+
+  /                        landing page, no canonical markdown
+  /robots                  machine-facing
+  /resources/cookbooks/**  notebook listings, absent from llms-full.txt
+  /fr/**                   French duplicates
 """
-import json, os, re, subprocess, sys, datetime
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
 
 SITE = "https://docs.mistral.ai"
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/120 Safari/537.36")
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 ROOT_FILES = {
@@ -27,8 +56,8 @@ ROOT_FILES = {
     "openapi.yaml": SITE + "/openapi.yaml",
 }
 
-# section -> human label, in the order llms.txt lists them
-SECTIONS = ["Getting Started", "Admin", "Studio", "Vibe", "Inference", "Models", "Resources"]
+# never mirrored: machine-facing or unreachable content
+SKIP = {"/robots", "/fr"}
 
 
 def fetch_root():
@@ -39,92 +68,93 @@ def fetch_root():
         print(f"fetched {url} -> {name} ({os.path.getsize(out)} bytes)")
 
 
-def page_path(url):
-    """https://docs.mistral.ai/admin/x.md -> admin/x.md"""
-    p = url.split(SITE, 1)[1]
-    if not p.endswith(".md"):
-        p += ".md"
-    return p.lstrip("/")
+def page_path(src):
+    """/admin/admin-api -> admin/admin-api.md ; / -> index.md"""
+    p = src.strip("/")
+    return "index.md" if not p else p + ".md"
 
 
 def split():
-    """llms-full.txt is:  [Label]\\nSource: <url>\\n\\n# Title\\n\\nbody"""
-    text = open(os.path.join(ROOT, "llms-full.txt"), encoding="utf-8").read()
-    lines = text.split("\n")
-    pages, cur = {}, None
-    for i, line in enumerate(lines):
-        m = re.match(r"^Source: (https://docs\.mistral\.ai/\S+)$", line)
-        if m:
-            # the line above the Source line is the page label in brackets
-            cur = {"url": m.group(1), "start": i + 1}
-            if i > 0 and re.match(r"^\[[^\]]*\]$", lines[i - 1]):
-                pages.setdefault("_labels", {})[m.group(1)] = lines[i - 1][1:-1]
-            pages[m.group(1)] = cur
-        elif cur is not None:
-            pass
-    # bodies run until the next page's label line (or EOF)
-    urls = [u for u in pages if u != "_labels"]
-    out = {}
-    for idx, url in enumerate(urls):
-        start = pages[url]["start"] + 1  # skip blank line after Source
-        if idx + 1 < len(urls):
-            end = pages[urls[idx + 1]]["start"] - 1  # the next page's Source line
-        else:
-            end = len(lines)
-        # the next page's [Label] line sits just above its Source line: strip it
-        while end > start and lines[end - 1].strip() == "":
-            end -= 1
-        if end > start and re.match(r"^\[[^\]]*\]$", lines[end - 1]):
-            end -= 1
-        while end > start and lines[end - 1].strip() == "":
-            end -= 1
-        body = "\n".join(lines[start:end]).strip("\n")
-        out[url] = body + "\n"
-    return out, pages.get("_labels", {})
+    """Return {src_path: markdown_body} parsed from the new llms-full.txt."""
+    lines = open(os.path.join(ROOT, "llms-full.txt"), encoding="utf-8").read().split("\n")
+
+    # every Source line, paired with the heading that titles it
+    anchors = []
+    for i, ln in enumerate(lines):
+        if not ln.startswith("Source: "):
+            continue
+        src = ln[len("Source: "):].strip()
+        title = None
+        for j in range(i - 1, -1, -1):
+            if lines[j].startswith("# "):
+                title = j
+                break
+        if title is None:
+            continue
+        anchors.append((title, src))
+
+    anchors.sort()
+    pages = {}
+    for n, (title, src) in enumerate(anchors):
+        if src in SKIP:
+            continue
+        end = anchors[n + 1][0] if n + 1 < len(anchors) else len(lines)
+        body = "\n".join(lines[title:end]).strip("\n")
+        # drop the trailing horizontal-rule separator between pages
+        body = re.sub(r"\n+---\s*$", "", body)
+        if src in pages:                      # keep the first occurrence
+            continue
+        pages[src] = body + "\n"
+    return pages
 
 
-def write_pages(bodies):
+def write_pages(pages):
     m = {}
-    for url, body in bodies.items():
-        rel = page_path(url)
+    for src, body in pages.items():
+        rel = page_path(src)
         dest = os.path.join(ROOT, rel)
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        os.makedirs(os.path.dirname(dest) or ROOT, exist_ok=True)
         with open(dest, "w", encoding="utf-8") as f:
             f.write(body)
-        m[url.split(SITE, 1)[1].removesuffix(".md")] = rel
-    return m
-
-
-def scan_html(m):
-    """Pages scraped by fetch-html.sh (/api reference + HTML-only docs) are listed in
-    html-map.json; merge them so they land in map.json and survive pruning."""
-    p = os.path.join(ROOT, "html-map.json")
-    if os.path.exists(p):
-        m.update(json.load(open(p)))
+        m[src] = rel
     return m
 
 
 def prune(m):
-    """Delete mirror .md files that no longer correspond to a live page."""
+    """Delete .md files that no longer correspond to a live page."""
     keep = {os.path.join(ROOT, v) for v in m.values()}
     removed = []
     for dp, _, fs in os.walk(ROOT):
         if "/.git" in dp:
             continue
         for fn in fs:
-            if not fn.endswith(".md") or fn in ("README.md",):
+            if not fn.endswith(".md") or fn == "README.md":
                 continue
             p = os.path.join(dp, fn)
-            if os.path.relpath(p, ROOT) in ("README.md",):
-                continue
             if p not in keep:
                 os.remove(p)
                 removed.append(os.path.relpath(p, ROOT))
-    # drop empty dirs
     for dp, _, _ in sorted(os.walk(ROOT), key=lambda t: -len(t[0])):
         if dp != ROOT and not os.listdir(dp):
             os.rmdir(dp)
     return removed
+
+
+def sitemap_paths():
+    """EN paths from the sitemap. Strips the <loc> tags — findall returns them."""
+    xml = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+    urls = re.findall(r"<loc>(https://docs\.mistral\.ai[^<]*)</loc>", xml)
+    out = set()
+    for u in urls:
+        p = u[len(SITE):] or "/"
+        if p.startswith("/fr/") or p == "/fr":
+            continue
+        out.add(p.rstrip("/") or "/")
+    # sitemap still lists 2024 release notes under the old singular path;
+    # those URLs 404 and the live pages are mirrored at /resources/release-notes/
+    out = {re.sub(r"^/resources/release-note/", "/resources/release-notes/", p)
+           for p in out}
+    return out
 
 
 def title_of(rel):
@@ -133,41 +163,77 @@ def title_of(rel):
     return m.group(1).strip() if m else os.path.splitext(os.path.basename(rel))[0]
 
 
-def readme(m, labels):
+def readme(m):
     by_sec = {}
-    for url, rel in m.items():
-        top = url.strip("/").split("/")[0]
-        by_sec.setdefault(top, []).append((url, rel))
+    for src, rel in m.items():
+        top = src.strip("/").split("/")[0] or "(root)"
+        by_sec.setdefault(top, []).append((src, rel))
     today = datetime.date.today().isoformat()
     L = ["# Mistral AI — docs mirror (canonical markdown)", "",
          f"Source: <{SITE}> · Pages: {len(m)} · Updated: {today}", "",
-         "Built from the site's own LLM exports (`llms-full.txt`), so the markdown is the",
-         "published source, not an HTML re-render. One file per page, path mirrors the URL.", "",
+         "Built from the site's own `llms-full.txt` export, so the markdown is the",
+         "published source rather than an HTML re-render. One file per page, path",
+         "mirrors the URL.", "",
          "Update with `./update.sh`.", "",
-         "`openapi.yaml` is the source the `/api/*` reference pages are generated from.", "",
+         "Not mirrored: `/` (landing page), `/robots`, `/fr/**` and the",
+         "`/resources/cookbooks/**` notebook listings, none of which appear in",
+         "`llms-full.txt`.", "",
          "## Sections", ""]
     for sec in sorted(by_sec, key=lambda s: (-len(by_sec[s]), s)):
         L.append(f"- **{sec}/** — {len(by_sec[sec])} pages")
     for sec in sorted(by_sec):
         L += ["", f"## {sec}/ ({len(by_sec[sec])})", ""]
-        for url, rel in sorted(by_sec[sec]):
-            L.append(f"- [{title_of(rel)}]({rel}) — `{url}`")
+        for src, rel in sorted(by_sec[sec]):
+            L.append(f"- [{title_of(rel)}]({rel}) — `{src}`")
     open(os.path.join(ROOT, "README.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+
+
+def excluded(p):
+    return (p == "/" or p == "/robots"
+            or p == "/resources/cookbooks"
+            or p.startswith("/resources/cookbooks/")
+            or p.startswith("/fr/"))
+
+
+def coverage(m):
+    live = sitemap_paths()
+    have = set(m)
+    missing = sorted(live - have)
+    excluded_n = [p for p in missing if excluded(p)]
+    unexpected = [p for p in missing if not excluded(p)]
+    extra = sorted(have - live)
+    print(f"coverage: {len(have & live)}/{len(live)} live pages  "
+          f"(mirror has {len(have)})")
+    if excluded_n:
+        from collections import Counter
+        c = Counter("cookbooks" if p.startswith("/resources/cookbooks")
+                    else ("root page" if p == "/" else p.strip("/"))
+                    for p in excluded_n)
+        print(f"  excluded by design ({len(excluded_n)}): "
+              + ", ".join(f"{k}={v}" for k, v in c.most_common()))
+    if unexpected:
+        print(f"  NOT MIRRORED ({len(unexpected)}): "
+              + ", ".join(unexpected[:20]))
+    if extra:
+        print(f"  in mirror but not sitemap ({len(extra)}): "
+              + ", ".join(extra[:10]))
+    return unexpected
 
 
 def main():
     if "--no-fetch" not in sys.argv:
         fetch_root()
-    bodies, labels = split()
-    if len(bodies) < 100:
-        sys.exit(f"refusing to write: only {len(bodies)} pages parsed from llms-full.txt")
-    m = scan_html(write_pages(bodies))
+    pages = split()
+    if len(pages) < 100:
+        sys.exit(f"refusing to write: only {len(pages)} pages parsed from llms-full.txt")
+    m = write_pages(pages)
     removed = prune(m)
     json.dump(dict(sorted(m.items())), open(os.path.join(ROOT, "map.json"), "w"), indent=2)
-    readme(m, labels)
+    readme(m)
     print(f"pages: {len(m)}  pruned: {len(removed)}")
     for r in removed:
         print("  -", r)
+    coverage(m)
 
 
 if __name__ == "__main__":

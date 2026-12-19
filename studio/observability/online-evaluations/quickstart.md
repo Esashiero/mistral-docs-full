@@ -1,5 +1,9 @@
 # Quickstart: score your first span with online evaluations
 
+Source: /studio/observability/online-evaluations/quickstart
+
+> Score your first span end to end with curl.
+
 In this quickstart, you create a sentiment judge, attach it to chat spans, send one span, and read back its score.
 
 Before you begin, you need:
@@ -13,7 +17,7 @@ export MISTRAL_API_KEY=<your-api-key>
 export MISTRAL_BASE_URL=https://api.mistral.ai
 ```
 
-## 1. Create a scorer
+### 1. Create a scorer
 
 ```bash
 curl -s -X POST "$MISTRAL_BASE_URL/v1/observability/scorers" \
@@ -36,7 +40,7 @@ The response contains the generated scorer `slug` (for example `sentiment-judge-
 export SCORER_SLUG=<slug from the response>
 ```
 
-## 2. Create a live eval
+### 2. Create a live eval
 
 Select chat spans and map the `conversation` variable to the formatted transcript of each span:
 
@@ -62,7 +66,7 @@ export CONFIG_SLUG=<pipeline_configs[0].slug from the response>
 export PIPELINE_ID=<id from the response>
 ```
 
-## 3. Send a span
+### 3. Send a span
 
 This judge reads the conversation, so create the operation with `include_content=True` to record the messages on the span:
 
@@ -94,7 +98,7 @@ with observability.operation(
 observability.shutdown()  # flushes pending telemetry before exit
 ```
 
-## 4. Read the score
+### 4. Read the score
 
 The score is available a few seconds after the span is sent.
 
@@ -128,7 +132,7 @@ The response has more fields than shown here. See [The result record](/studio/ob
 
 The same result shows on the live eval's page under **Evaluate → Evaluations → Live** in AI Studio, and on the span in the trace view.
 
-## Clean up
+### Clean up
 
 ```bash
 curl -s -X DELETE "$MISTRAL_BASE_URL/v1/observability/pipelines/$PIPELINE_ID" \
@@ -137,7 +141,7 @@ curl -s -X DELETE "$MISTRAL_BASE_URL/v1/observability/pipelines/$PIPELINE_ID" \
 
 Scorers have no delete endpoint. Leaving the scorer in place costs nothing once no live eval uses it.
 
-## If no result appears
+### If no result appears
 
 | Check | Why |
 |---|---|

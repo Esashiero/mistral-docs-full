@@ -1,5 +1,9 @@
 # Building blocks
 
+Source: /studio/observability/evaluations/workflows-plugin/building-blocks
+
+> Call the individual steps of evaluation.run() yourself when your workflow manages its own fan-out.
+
 When your workflow already manages its own fan-out, for example with custom child workflow orchestration, call the steps of `evaluation.run()` yourself instead. You keep full control over execution and still get the results in Studio.
 
 The building blocks map to what `evaluation.run()` does internally:
@@ -10,7 +14,7 @@ setup()  →  upload_inputs()  →  [your fan-out]  →  score()  →  upload()
 
 `evaluation.run()` uploads each record from its own child workflow. With the building blocks, you own the fan-out, so you choose how many records each `upload()` call sends.
 
-## Example
+### Example
 
 ```python
 from mistralai.workflows.plugins.evaluations import evaluation
@@ -52,7 +56,7 @@ await evaluation.upload(
 )
 ```
 
-## evaluation.setup()
+### evaluation.setup()
 
 Creates the run in Studio. Returns a dict with `run_id`, `run_url`, `evaluator_name_to_id`, and `run_evaluator_name_to_id`.
 
@@ -69,7 +73,7 @@ Creates the run in Studio. Returns a dict with `run_id`, `run_url`, `evaluator_n
 | `system` | `System \| None` | `None` | System config recorded on the run |
 | `num_generations` | `int` | `1` | Generations per record, up to 100. Each record you upload must carry this many generations, or Studio treats it as incomplete. |
 
-## evaluation.upload_inputs()
+### evaluation.upload_inputs()
 
 Uploads the input records. Returns the list of input record IDs.
 
@@ -78,7 +82,7 @@ Uploads the input records. Returns the list of input record IDs.
 | `run_id` | `str` | Run ID from `setup()` |
 | `dataset` | `Sequence[Mapping[str, Any]]` | The input records |
 
-## evaluation.score()
+### evaluation.score()
 
 Scores the outputs, one per record. Returns a list of score dicts, one per record. Every scorer must be decorated with `@evaluation.scorer`.
 
@@ -88,7 +92,7 @@ Scores the outputs, one per record. Returns a list of score dicts, one per recor
 | `outputs` | `list[Any]` | The task outputs, one per record |
 | `evaluators` | `list[Evaluator]` | The evaluators to run |
 
-## evaluation.upload()
+### evaluation.upload()
 
 Uploads the outputs and scores to Studio.
 

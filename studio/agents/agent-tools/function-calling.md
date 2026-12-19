@@ -1,25 +1,29 @@
 # Function Calling
 
+Source: /studio/agents/agent-tools/function-calling
+
+> Define a function with a JSON schema, give it to an agent, and return the function result to the conversation.
+
 The core of an agent relies on its tool usage capabilities, enabling it to use and call tools and workflows depending on the task it must accomplish.
 
 Built into our API, we provide [built-in tools](/studio/agents/agent-tools#built-in-tools) such as `websearch`, `code_interpreter`, `image_generation` and `document_library`. However, you can also use standard function tool calling by defining a JSON schema for your function.
 
-You can also register MCP servers as [Connectors](/studio/connectors/overview) to use external tools in conversations and Agents.
+You can also register MCP servers as [Connectors](/studio/connectors) to use external tools in conversations and Agents.
 
 For more information regarding function calling, we recommend to visit our [function calling docs](/inference/conversations/function-calling).
 
-## Creating an Agent
+### Creating an Agent
 
 To use function calling, we can either create an Agent or use the Conversations API directly without.
 Below we will show you how to create an Agent with function calling and use it.
 
-### Define the Function
+#### Define the Function
 
 We need to define our function that we want our model to call when needed, in this case, the function is a dummy for demonstration purposes.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-```py
+**python**
+
+```python
 from typing import Dict
 
 def get_european_central_bank_interest_rate(date: str) -> Dict[str, str]:
@@ -41,10 +45,11 @@ def get_european_central_bank_interest_rate(date: str) -> Dict[str, str]:
         "interest_rate": interest_rate
     }
 ```
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+
+**typescript**
+
 ```typescript
-async function getEuropeanentralBankInterestRate(date: str){
+async function getEuropeanCentralBankInterestRate(date: string){
     /*
     Retrieve the real interest rate of the European Central Bank for a given date.
 
@@ -64,13 +69,12 @@ async function getEuropeanentralBankInterestRate(date: str){
     }
 }
 ```
-  </TabItem>
-</Tabs>
 
-Once defined, we provide a Shema corresponding to the same function.
-<Tabs groupId="code">
-  <TabItem value="python" label="python">
-```py
+Once defined, we provide a Schema corresponding to the same function.
+
+**python**
+
+```python
 ecb_interest_rate_agent = client.beta.agents.create(
     model="mistral-medium-latest",
     description="Can find the current interest rate of the European central bank",
@@ -98,8 +102,8 @@ ecb_interest_rate_agent = client.beta.agents.create(
 )
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
+
 ```typescript
 let ecbInterestRateAgent = await client.beta.agents.create({
     model:"mistral-medium-latest",
@@ -127,8 +131,9 @@ let ecbInterestRateAgent = await client.beta.agents.create({
     ],
 });
 ```
-  </TabItem>
-  <TabItem value="curl" label="curl">
+
+**curl**
+
 ```bash
 curl --location "https://api.mistral.ai/v1/agents" \
      --header 'Content-Type: application/json' \
@@ -160,8 +165,9 @@ curl --location "https://api.mistral.ai/v1/agents" \
  }'
 
 ```
-  </TabItem>
-  <TabItem value="output" label="output">
+
+**Output**
+
 ```json
 {
   "model": "mistral-medium-latest",
@@ -209,33 +215,33 @@ curl --location "https://api.mistral.ai/v1/agents" \
   "object": "agent"
 }
 ```
-  </TabItem>
-</Tabs>
 
 The output of the agent creation is the agent object, which contains the agent ID, which we will use to start a conversation.
 
-## Using an Agent
+### Using an Agent
 
 Then, to use it, we start a conversation or continue a previously existing one.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-```py
+**python**
+
+```python
 response = client.beta.conversations.start(
     agent_id=ecb_interest_rate_agent.id,
-    inputs=[{"role": "user", "content": "Whats the current 2025 real interest rate?"}]
+    inputs=[{"role": "user", "content": "What is the current 2025 real interest rate?"}]
 )
 ```
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+
+**typescript**
+
 ```typescript
 let response = await client.beta.conversations.start({
     agentId: (await ecbInterestRateAgent).id,
-    inputs:[{role: "user", content: "Whats the current 2025 real interest rate?"}]
+    inputs:[{role: "user", content: "What is the current 2025 real interest rate?"}]
 });
 ```
-  </TabItem>
-  <TabItem value="curl" label="curl">
+
+**curl**
+
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations" \
      --header 'Content-Type: application/json' \
@@ -245,7 +251,7 @@ curl --location "https://api.mistral.ai/v1/conversations" \
      "inputs": [
          {
              "role": "user",
-             "content": "Whats the current 2025 real interest rate?",
+             "content": "What is the current 2025 real interest rate?",
              "object": "entry",
              "type": "message.input"
          }
@@ -254,8 +260,9 @@ curl --location "https://api.mistral.ai/v1/conversations" \
      "agent_id": "<agent_id>"
  }'
 ```
-  </TabItem>
-  <TabItem value="output" label="output">
+
+**Output**
+
 ```json
 {
   "conversation_id": "conv_06835a34f58773bd8000f46c0d11e42c",
@@ -282,18 +289,16 @@ curl --location "https://api.mistral.ai/v1/conversations" \
 }
 
 ```
-  </TabItem>
-</Tabs>
 
-### Return the Function Result
+#### Return the Function Result
 
 The model will output either an answer, or a function call, we need to detect and return the result of the expected function.
 
-<Tabs>
-  <TabItem value="python" label="python">
-    <Tabs groupId="sdk-version">
-        <TabItem value="v1" label="V1">
-```py
+**python**
+
+**V1**
+
+```python
 from mistralai import FunctionResultEntry
 import json
 
@@ -319,10 +324,11 @@ else:
     # In case the model did not call our function
     print(response.outputs[-1])
 ```
-        </TabItem>
-        <TabItem value="v2" label="V2" default>
-```py
-from mistralai.client import FunctionResultEntry
+
+**V2**
+
+```python
+from mistralai.client.models import FunctionResultEntry
 import json
 
 if response.outputs[-1].type == "function.call" and response.outputs[-1].name == "get_european_central_bank_interest_rate":
@@ -347,10 +353,9 @@ else:
     # In case the model did not call our function
     print(response.outputs[-1])
 ```
-        </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+
+**typescript**
+
 ```typescript
 import type { FunctionResultEntry, MessageOutputEntry } from "@mistralai/mistralai/models/components/index.js";
 
@@ -384,8 +389,9 @@ if (output.type === "function.call" && output.name === "getEuropeanCentralBankIn
     console.log(output);
 }
 ```
-  </TabItem>
-  <TabItem value="curl" label="curl">
+
+**curl**
+
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations/<conv_id>" \
      --header 'Content-Type: application/json' \
@@ -405,8 +411,9 @@ curl --location "https://api.mistral.ai/v1/conversations/<conv_id>" \
      "handoff_execution": "server"
  }'
 ```
-  </TabItem>
-  <TabItem value="output" label="output">
+
+**Output**
+
 ```json
 {
   "content": "The current interest rate as of June 6, 2024, is 2.5%. This information is relevant for understanding the economic conditions in 2025.",
@@ -420,5 +427,3 @@ curl --location "https://api.mistral.ai/v1/conversations/<conv_id>" \
   "role": "assistant"
 }
 ```
-  </TabItem>
-</Tabs>

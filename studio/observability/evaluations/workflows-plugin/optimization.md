@@ -1,10 +1,14 @@
 # Optimize prompts and parameters in a workflow
 
+Source: /studio/observability/evaluations/workflows-plugin/optimization
+
+> Run evaluation.optimize() inside a workflow to search over tunable slots and return the best configuration.
+
 `evaluation.optimize()` runs the [optimizer](/studio/observability/evaluations/optimization) inside a workflow. It searches over the `Tunable` slots of a `TunableSystem`, runs each candidate as a tracked evaluation run, and returns the best configuration with the full trajectory.
 
 The API mirrors the SDK's `client.evaluation.optimize()`: same `TunableSystem`, same `SimpleOptimizer` and `GEPA` algorithms, same result shape. Read the [SDK guide](/studio/observability/evaluations/optimization) first for the mental model, the algorithms, and how directions, weights, and goals drive the objective. This page covers what changes in a workflow: your task and scorers run as activities, and so do the mutation and per-candidate scoring.
 
-## A full optimization workflow
+### A full optimization workflow
 
 Call `evaluation.optimize()` from a `@workflow.entrypoint`. The task and scorers are regular `@evaluation.task` and `@evaluation.scorer` functions that read every slot from `ctx.system.params`:
 
@@ -78,7 +82,7 @@ class OptimizeSummaryPrompt:
 
 Swap `GEPA(...)` for `SimpleOptimizer(iterations=4, patience=2)` to use the greedy baseline. The rest of the call is identical.
 
-## Launch the workflow and read the result
+### Launch the workflow and read the result
 
 An optimization can run longer than the synchronous wait window, so start the execution without waiting and poll for completion. The workflow returns the `OptimizeResult` as a dict: validate it back to use its fields and `show()`:
 
@@ -111,7 +115,7 @@ if result.winner is not None:
 
 The result has the same fields and verdicts (`success`, `best_attempt`, `no_change`) as in the SDK. See [Reading the result](/studio/observability/evaluations/optimization#reading-the-result).
 
-## The optimization in Studio
+### The optimization in Studio
 
 The plugin records the search in Studio as an optimization:
 
@@ -123,17 +127,53 @@ The optimization URL is logged when the optimization is created and when it fini
 
 `name` and `description` are optional. When you omit them, they're generated from `steer`. When the search finds a winner or a best attempt, Studio also shows a short summary of what changed between the baseline and the winning parameters, and why.
 
-## Failed records
+### Local mode
+
+From plugin **0.9.7**, `optimize(local=True)` saves nothing in Studio: neither the optimization nor its candidate runs. The per-case scores the optimizer reads come from the workflow's memory, and `optimization_url` is `None`. To keep each candidate's predictions, pass a callback:
+
+```python
+from mistralai.workflows.plugins.evaluations.types import EvaluationCallback, RunEnd
+
+class SaveTestRuns(EvaluationCallback):
+    async def on_run_end(self, run: RunEnd) -> None:
+        if run.trial is not None and run.trial.observation_type == "test":
+            rows = [{"input": r.input_record, "output": r.generations[0].output} for r in run.records]
+            await save_predictions(rows)  # an @activity: callbacks run in the workflow
+
+result = await evaluation.optimize(..., local=True, callbacks=SaveTestRuns())
+```
+
+Refer to [Callbacks](/studio/observability/evaluations/workflows-plugin#callbacks) for what callbacks receive in a workflow.
+
+### Failed records
 
 Before scoring a candidate, `optimize()` runs its failed records once more, like the SDK's `optimize()`, so a transient error no longer drags the candidate's score down. What still fails is shown to the mutator next to the candidate's scores. The gates are unchanged. A retry that would not fit in the workflow history is skipped, with a warning. This needs plugin **0.7.0+**.
 
-## Limits
+### Limits
 
-- **No local mode.** Scoring each candidate reads its run back from Studio, so `local=True` raises a `ValueError`. Use the SDK's `client.evaluation.optimize(local=True)` to iterate locally.
+- **Local mode needs plugin 0.9.7+.** Before plugin 0.9.7, `local=True` raised a `ValueError`. Refer to [Local mode](#local-mode).
 - **Run evaluators don't drive selection.** `run_evaluators` are recorded on each candidate's run, but only the per-record `evaluators` define the objective and the gates.
-- **Inline datasets only.** `dataset` takes a list of records.
+- **Invalid calls fail at once.** From plugin 0.9.0, an invalid call fails the workflow at once, with the error's message: too few records for `GEPA`, no `Tunable` slot, and so on. Before plugin 0.9.0, the execution stayed running until its caller timed out.
 
-## Custom mutators
+#### Datasets
+
+`dataset` takes a list of records or, from plugin **0.9.0**, a Studio dataset selected with `Dataset(id=...)` or `Dataset(slug=...)`, as in `evaluation.run()`. Unlike `run()`, `optimize()` loads the dataset's records into the workflow, since the optimizer splits and samples them, so the dataset must stay under 1.5 MB. A larger dataset fails the workflow at once with a clear error.
+
+```python
+from mistralai.workflows.plugins.evaluations.types import Dataset
+
+result = await evaluation.optimize(
+    system=system,
+    dataset=Dataset(slug="summaries-golden-set"),
+    task=summarize,
+    evaluators=evaluators,
+    algo=GEPA(),
+)
+```
+
+Before plugin 0.9.0, `optimize()` took a list of records only.
+
+### Custom mutators
 
 By default, the optimizer proposes candidates with a reflective LLM mutator that runs as an activity. To replace it, pass your own mutator to the algorithm's `mutator` argument, as an `@evaluation.mutator` activity:
 

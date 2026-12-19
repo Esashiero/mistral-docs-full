@@ -1,5 +1,9 @@
 # PR reviewer as a GitHub Action: a typed review, and the PR's tests without secrets
 
+Source: /studio/agents/examples/pr-reviewer
+
+> A GitHub Action reviews each pull request with an agent and posts the review. Reads run, a push is denied, and the PR's tests run in a separate workflow, without secrets.
+
 A GitHub Action reviews each pull request with an agent and posts the review as a PR comment. The
 agent reads the diff and the files it changes, and the results of the PR's tests. Running the tests
 runs the PR's code, so the workflow keeps that code away from the agent's secrets:
@@ -18,7 +22,7 @@ runs the PR's code, so the workflow keeps that code away from the agent's secret
 **Demonstrates:** [structured output](/studio/agents/learn/agent/structured-output),
 [approvals](/studio/agents/learn/agent/approvals) answered by a policy,
 [a timeout](/studio/agents/learn/sessions/turns#wait-with-a-timeout), and
-[cancelling a session](/studio/agents/learn/runs/channel#put-it-together).
+[cancelling a session](/studio/agents/learn/where-it-runs/session-lifecycle#end-a-session).
 
 **Run**: in your repository, on your default branch, save the code blocks titled `pr_reviewer.py`,
 in order, as `.github/scripts/pr_reviewer.py`, and the two workflows in `.github/workflows/`. Add
@@ -39,7 +43,7 @@ python -m unittest tests.test_more > test-results.txt 2>&1
 BASE=4aeb433 python path/to/pr_reviewer.py
 ```
 
-## The workflows
+### The workflows
 
 The tests run on each pull request, in a workflow that has no secrets:
 
@@ -135,7 +139,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install "mistralai-agents==1.1.0"
+      - run: pip install "mistralai-agents>=1.2.1,<1.3"
       - run: python .github/scripts/pr_reviewer.py
         env:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
@@ -161,7 +165,7 @@ The PR's author writes the diff and the test output that the agent reads, so the
 the review says. The job posts a comment, never an approval. Each push to a pull request runs the
 tests and a new review, which calls the model with your key and posts a new comment.
 
-## The agent and its tools
+### The agent and its tools
 
 `read_file` reads the PR's head with `git show`. `test_results` reads the tests' output.
 `push_fix` stands for a tool CI must not run: the policy denies it.
@@ -227,7 +231,7 @@ reviewer = agents.Agent(
 `output_type=Review` asks the model for a `Review`. `permission_mode="ask"` sends every tool call
 to the approval handler; the default, `"auto"`, asks nothing.
 
-## The policy
+### The policy
 
 The job answers each approval itself, from the tool's annotations and whether the test results are there:
 
@@ -246,7 +250,7 @@ def ci_policy(
 
 `KeepCallbackOpen()` answers nothing: the approval stays open, and the turn comes back `Blocked`.
 
-## Review one pull request
+### Review one pull request
 
 `review_pr` runs the review as one turn and turns every outcome into the text the job posts:
 
@@ -296,18 +300,18 @@ if __name__ == "__main__":
 
 `session.cancel()` runs in every case, so the job leaves no session waiting.
 
-## Output
+### Output
 
 On more-itertools pull request 1342, without test results, the agent asks for them and the run
 stops:
 
-```output
+```txt
 Stopped: Allow tools.client.test_results? No test results: write them to test-results.txt.
 ```
 
 With the test results written as in the commands above, the program prints its review. One run:
 
-```output
+```txt
 Verdict: approve
 - The changes to `chunked_even` in `more_itertools/more.py` correctly handle edge cases for `n < 0` and `n == 0`. The added validation ensures that a `ValueError` is raised for negative `n`, and an empty iterator is returned for `n == 0`.
 - The corresponding tests in `tests/test_more.py` (e.g., `test_zero_chunk_size` and `test_negative_chunk_size`) properly validate these edge cases, including ensuring the source iterator remains unconsumed when `n == 0` or `n < 0`.
@@ -316,7 +320,7 @@ Verdict: approve
 
 A run can differ: one of four runs on this pull request requested changes with a wrong finding.
 
-## Test it
+### Test it
 
 The tests run with a scripted model, so they need no API key. They check the policy's answers:
 a read is allowed and a push is denied, and the file stays unchanged; an answer that is not a review
@@ -425,8 +429,4 @@ async def test_with_test_results_the_agent_reads_them(monkeypatch: pytest.Monkey
 
 Run them beside `pr_reviewer.py` with `pytest -o asyncio_mode=auto test_pr_reviewer.py`.
 
-## Next steps
-
-- [Structured output](/studio/agents/learn/agent/structured-output): `output_type=` and `InvalidOutput`.
-- [Approvals](/studio/agents/learn/agent/approvals): policies, `KeepCallbackOpen()`, and answering by id.
-- [Wait with a timeout](/studio/agents/learn/sessions/turns#wait-with-a-timeout): what `timeout=` stops, and what it does not.
+### Next

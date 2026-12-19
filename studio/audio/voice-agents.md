@@ -1,0 +1,111 @@
+# Voice agents
+
+Source: /studio/audio/voice-agents
+
+> Real-time bidirectional voice conversations through the Voice Agents SDK: microphone capture, STT, LLM, TTS, and playback handled by the SDK.
+
+Voice agents hold real-time, two-way voice conversations. The Voice Agents SDK runs the whole pipeline for you: it captures the user's voice, transcribes it, generates an answer with a model, speaks the answer, and plays it back. You write the application around it: what the agent knows, which tools it can call, and what happens when a call ends. Users can interrupt the agent mid-sentence, and the agent can search the web, query your document libraries, call your workspace connectors, or run your own functions.
+
+### How it works
+
+Every turn of the conversation goes through the same stages. The models run at Mistral, and your application captures and plays the audio.
+
+**One turn of the pipeline**
+
+Read from the microphone to the speaker: the top lane runs in your application, the bottom lane at Mistral. Dashed boxes only run when the model calls a tool.
+
+<object
+  data="/images/voice_agent_pipeline.svg"
+  type="image/svg+xml"
+  aria-label="The pipeline of one turn: the microphone in your application, then transcription, the model, and speech at Mistral, then the speaker in your application. The model can call client-side tools in your application and server-side tools at Mistral."
+  className="w-full max-w-full h-auto"
+>
+  ![The pipeline of one turn: the microphone in your application, then transcription, the model, and speech at Mistral, then the speaker in your
+  application. The model can call client-side tools in your application and server-side tools at Mistral.](/images/voice_agent_pipeline.svg)
+</object>
+
+Each stage has one job:
+
+| Stage | What it does | Learn more |
+| --- | --- | --- |
+| Transcription | Turns the user's speech into text as they talk, and detects when they've finished their turn. | [Turns and turn-taking](/studio/audio/concepts/turns) |
+| Model | Reads the conversation and writes the answer. When it needs data or an action, it calls a tool: server-side tools run at Mistral, client-side tools run your own functions in your application. | [Tools](/studio/audio/voice-agents/tools) |
+| Speech | Speaks the answer in the agent's voice. | [Voices](/studio/audio/concepts/voices) |
+
+The stages form a chain, so each one adds to the time the user waits for a reply: see [Latency](/studio/audio/concepts/latency#voice-agents).  The user can also talk over the agent while it speaks, see [Interruptions in voice agents](/studio/audio/concepts/turns#interruptions-in-voice-agents).
+
+On a phone line, the caller's phone takes the place of the microphone and the speaker, and no code of yours runs in the call: client-side tools fail there, so use server-side tools for anything a phone agent needs.
+
+#### Hear an example call
+
+In this call, a caller asks a voice agent to book an appointment from a referral letter written in French. The agent calls two tools: one to read the letter, and one to book the slot.
+
+The transcript of the call, with the tool calls between the turns:
+
+```txt
+Caller: Hi, my doctor gave me a referral letter in French. Can you book it for me?
+Agent:  Sure. What's the reference number?
+Caller: 4402... sorry, 4420 1187.
+        [tool call] get_referral(ref="4420 1187")
+        [result]    Merci de recevoir ce patient pour un avis dermatologique. Traitement en cours : crème à l'hydrocortisone. Dr Martin, Clinique du Parc.
+Agent:  It says, "Merci de recevoir ce patient pour un avis dermatologique." Your doctor is asking a dermatologist, Dr Martin, to see you. The next slot is Tuesday at 5:45 pm. Shall I book it?
+Caller: Yes, please.
+        [tool call] book_appointment(slot="Nov 3 17:45")
+        [result]    confirmed
+Agent:  Done. Bring the letter, your carte Vitale, and I'll text you the details in English.
+```
+
+`get_referral` and `book_appointment` are tools of this example, not built-in tools. To give your agent its own tools, see [Tools](/studio/audio/voice-agents/tools).
+
+### Agents and sessions
+
+The agent is what you configure, and the session is one conversation that runs it. They don't last as long and don't hold the same things:
+
+| | Agent | Session |
+| --- | --- | --- |
+| What it is | A saved, versioned configuration | One live conversation |
+| Lasts | Until you delete it | From the moment it connects until your application closes it or a fatal error ends it |
+| Holds | How the agent behaves: instructions, models, voice, tool declarations, welcome message, and whether the user can interrupt | What's specific to this conversation: the audio interface, the handlers of your client-side tools, and any option you override |
+| How many | One per use, such as a support line | One per conversation, started from a saved agent or from a configuration you pass when you connect |
+| To change it | Create a new version | Override agent options when you connect, for this session only |
+
+#### When to save an agent
+
+A session can run without a saved agent: you pass the whole configuration when you connect, which is the quickest way to try things. Save it as an agent once the configuration should outlive one script:
+
+- **Reuse it everywhere.** Sessions from the SDK, from a browser, and from a phone line start from the same agent and behave the same way.
+- **Change it safely.** Each change creates a new version. Sessions start from the latest version by default, and you can pin one to keep a known configuration in production while you try the next. See [Versions](/studio/audio/voice-agents/agents#versions).
+- **Attach phone numbers and webhooks.**
+
+When a session starts from a saved agent, the options you pass override the saved ones for that session only, and the agent doesn't change. See [Inline or saved configuration](/studio/audio/voice-agents/configuration#inline-or-saved-configuration).
+
+#### How a session unfolds
+
+A session goes through three phases, and your application follows each one through session events:
+
+| Phase | What happens | What your application gets |
+| --- | --- | --- |
+| Start | Your application opens the session, or your server does for a browser page. The agent can greet the user with its welcome message. | A connection event |
+| Conversation | The user and the agent take turns: the agent listens, thinks, speaks, and calls tools when it needs them. | Transcripts, changes of agent state, and tool calls |
+| End | Your application closes the session, or a fatal error ends it. | A disconnection event, with the reason when it isn't a normal close |
+
+Session events reach the code that runs the session, while the conversation goes on: use them to update your interface. [Webhooks](/studio/audio/voice-agents/webhooks) reach your backend when a call starts, ends, or fails: use them as the record of each call, for example to store the transcript. For the event list, see [Manage agent sessions](/studio/audio/voice-agents/sessions#events). For the agent states and interruptions, see [Turns and turn-taking](/studio/audio/concepts/turns#interruptions-in-voice-agents).
+
+The SDK builds on LiveKit for the real-time audio transport, and adds the Python and TypeScript bindings and the bridge to Mistral models. You don't need to know LiveKit to use it.
+
+### Choose your path
+
+| You want | Build with | What to know |
+| --- | --- | --- |
+| An agent that runs on your machine or server | The SDK in Python or Node.js | The SDK manages the whole pipeline and uses the machine's microphone and speakers. Start with the [quickstart](/studio/audio/voice-agents/quickstarts). |
+| Voice in a web app | The SDK in the browser (TypeScript) | Your server creates the session so the API key never reaches the browser, then the page connects with the credentials it returns. See the [Browser guide](/studio/audio/voice-agents/browser). |
+| An agent that answers phone calls | Telephony (SIP) | Available to enterprise customers at launch, through your account team. See [Telephony](/studio/audio/voice-agents/telephony). |
+| Full control over every stage | Your own pipeline: [realtime transcription](/studio/audio/speech-to-text/transcribe-in-realtime), a chat model, and [streamed speech](/studio/audio/text-to-speech/stream-speech) | You own the transport, the latency, and turn handling. |
+
+Use the SDK when you want capture, transcription, the model, speech, and playback handled end to end. Build your own pipeline when you need to control each stage separately, for example to change how turns are detected or where audio is processed.
+
+### Tools
+
+You choose the model for each stage per agent or per session, see [Agent configuration](/studio/audio/voice-agents/configuration). Tools let the agent act during the conversation: built-in web search, document libraries, and workspace connectors run on Mistral's side, and your own functions run in your code. A short spoken filler covers the wait while a tool runs, see [Tools](/studio/audio/voice-agents/tools). For production, signed [webhooks](/studio/audio/voice-agents/webhooks) notify your backend when a call starts, ends, or fails.
+
+### Get started

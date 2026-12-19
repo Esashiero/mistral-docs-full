@@ -1,247 +1,288 @@
-# Embeddings Endpoints
+# Embeddings
+
+Source: /api/endpoint/embeddings
+
+> Embeddings API.
+
+## Embeddings Endpoints
 
 Embeddings API.
 
-### Examples
-
-Real world code examples
+### <b>POST</b> /v1/embeddings \{#operation-embeddings_v1_embeddings_post\}
 
 _Embeddings_
 
-**POST** /v1/embeddings
-
----
-
 Embeddings
 
-### Request Body
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### encoding\_format
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-"float"|"base64"
+async function run() {
+  const result = await mistral.embeddings.create({
+    model: "mistral-embed",
+    inputs: [
+      "Embed this sentence.",
+      "As well as this one.",
+    ],
+  });
 
-##### input
+  console.log(result);
+}
 
-\*string|array<string\>
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.embeddings.create(model="mistral-embed", inputs=[
+        "Embed this sentence.",
+        "As well as this one.",
+    ])
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/embeddings \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "input": "ipsum eiusmod",
+  "model": "mistral-embed"
+}'
+```
+
+#### Request Example \{#operation-embeddings_v1_embeddings_post_request-examples\}
+
+```json
+{
+  "input": "ipsum eiusmod",
+  "model": "mistral-embed"
+}
+```
+
+#### Request Body \{#operation-embeddings_v1_embeddings_post_request\}
+
+###### encoding_format \{#operation-embeddings_v1_embeddings_post_request_encoding_format\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### input \{#operation-embeddings_v1_embeddings_post_request_input\}
 
 Text to embed.
 
-##### metadata
+##### ImageURLChunk \{#operation-embeddings_v1_embeddings_post_request_input_imageurlchunk\}
 
-map<any\>|null
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
 
-##### model
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*string
+###### image_url \{#operation-embeddings_v1_embeddings_post_request_input_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-embeddings_v1_embeddings_post_request_input_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-embeddings_v1_embeddings_post_request_input_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-embeddings_v1_embeddings_post_request_input_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-embeddings_v1_embeddings_post_request_input_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### AudioChunk \{#operation-embeddings_v1_embeddings_post_request_input_audiochunk\}
+
+###### input_audio \{#operation-embeddings_v1_embeddings_post_request_input_audiochunk_input_audio\}
+
+###### type \{#operation-embeddings_v1_embeddings_post_request_input_audiochunk_type\}
+
+_Default Value:_ `"input_audio"`
+
+###### metadata \{#operation-embeddings_v1_embeddings_post_request_metadata\}
+
+###### model \{#operation-embeddings_v1_embeddings_post_request_model\}
 
 ID of the model to use.
 
-##### output\_dimension
+_Example:_
 
-integer|null
+```
+mistral-embed
+```
+
+###### output_dimension \{#operation-embeddings_v1_embeddings_post_request_output_dimension\}
 
 The dimension of the output embeddings when feature available. If not provided, a default output dimension will be used.
 
-##### output\_dtype
+###### output_dtype \{#operation-embeddings_v1_embeddings_post_request_output_dtype\}
 
-"float"|"int8"|"uint8"|"binary"|"ubinary"
+#### Responses Examples \{#operation-embeddings_v1_embeddings_post_responses-examples\}
+
+200
+
+```json
+{
+  "data": [
+    {
+      "embedding": [
+        -0.016632080078125,
+        0.0701904296875,
+        0.03143310546875,
+        0.01309967041015625,
+        0.0202789306640625
+      ],
+      "index": 0,
+      "object": "embedding"
+    },
+    {
+      "embedding": [
+        -0.0230560302734375,
+        0.039337158203125,
+        0.0521240234375,
+        -0.0184783935546875,
+        0.034271240234375
+      ],
+      "index": 1,
+      "object": "embedding"
+    }
+  ],
+  "model": "mistral-embed",
+  "object": "list",
+  "usage": {
+    "prompt_tokens": 15,
+    "completion_tokens": 0,
+    "total_tokens": 15,
+    "prompt_audio_seconds": null
+  }
+}
+```
+
+#### Responses \{#operation-embeddings_v1_embeddings_post_responses\}
 
 200
 
 Successful Response
 
-##### data
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/embeddings#operation-embeddings_v1_embeddings_post_responses_200_application-json_data_embeddingresponsedata)
-<[EmbeddingResponseData](https://docs.mistral.ai/api/endpoint/embeddings#operation-embeddings_v1_embeddings_post_responses_200_application-json_data_embeddingresponsedata)
-\>
+###### data \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_data\}
 
-##### id
+##### EmbeddingResponseData \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_data_embeddingresponsedata\}
 
-\*string
+###### embedding \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_data_embeddingresponsedata_embedding\}
 
-##### model
+###### index \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_data_embeddingresponsedata_index\}
 
-\*string
+_Example:_
 
-##### object
+```
+0
+```
 
-\*string
+###### object \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_data_embeddingresponsedata_object\}
 
-##### usage
+_Example:_
 
-\*[UsageInfo](https://docs.mistral.ai/api/endpoint/embeddings#operation-embeddings_v1_embeddings_post_responses_200_application-json_usage_usageinfo)
+```
+embedding
+```
 
-#### Playground
+###### id \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_id\}
 
-Test the endpoints **live**
+_Example:_
 
-TypeScript
+```
+cmpl-e5cc70bb28c444948073e77776eb30ef
+```
 
-Python
+###### model \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_model\}
 
-cURL
+_Example:_
 
-    import { Mistral } from "@mistralai/mistralai";
+```
+mistral-small-latest
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### object \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_object\}
 
-    async function run() {
-      const result = await mistral.embeddings.create({
-        model: "mistral-embed",
-        inputs: [\
-          "Embed this sentence.",\
-          "As well as this one.",\
-        ],
-      });
+_Example:_
 
-      console.log(result);
-    }
+```
+chat.completion
+```
 
-    run();
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### usage \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_usage\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+##### UsageInfo \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_usage_usageinfo\}
 
-    async function run() {
-      const result = await mistral.embeddings.create({
-        model: "mistral-embed",
-        inputs: [\
-          "Embed this sentence.",\
-          "As well as this one.",\
-        ],
-      });
+###### completion_tokens \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_usage_usageinfo_completion_tokens\}
 
-      console.log(result);
-    }
+_Default Value:_ `0`
 
-    run();
+###### prompt_audio_seconds \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_usage_usageinfo_prompt_audio_seconds\}
 
-V2V1
+###### prompt_tokens \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_usage_usageinfo_prompt_tokens\}
 
-    from mistralai.client import Mistral
-    import os
+_Default Value:_ `0`
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-        res = mistral.embeddings.create(model="mistral-embed", inputs=[\
-            "Embed this sentence.",\
-            "As well as this one.",\
-        ])
+###### prompt_tokens_details \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_usage_usageinfo_prompt_tokens_details\}
 
-        # Handle response
-        print(res)
+Token usage details for the prompt.
 
-    from mistralai.client import Mistral
-    import os
+##### PromptTokensDetails \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_usage_usageinfo_prompt_tokens_details_prompttokensdetails\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+Token usage details for the prompt.
 
-        res = mistral.embeddings.create(model="mistral-embed", inputs=[\
-            "Embed this sentence.",\
-            "As well as this one.",\
-        ])
+###### audio_tokens \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_usage_usageinfo_prompt_tokens_details_prompttokensdetails_audio_tokens\}
 
-        # Handle response
-        print(res)
+_Default Value:_ `0`
 
-    curl https://api.mistral.ai/v1/embeddings \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "input": "Your value",
-      "model": "mistral-embed"
-    }'
+###### cached_tokens \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_usage_usageinfo_prompt_tokens_details_prompttokensdetails_cached_tokens\}
 
-    curl https://api.mistral.ai/v1/embeddings \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "input": "Your value",
-      "model": "mistral-embed"
-    }'
+_Default Value:_ `0`
 
-200
+###### service_tier \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_usage_usageinfo_service_tier\}
 
-    {
-      "data": [\
-        {\
-          "embedding": [\
-            -0.016632080078125,\
-            0.0701904296875,\
-            0.03143310546875,\
-            0.01309967041015625,\
-            0.0202789306640625\
-          ],\
-          "index": 0,\
-          "object": "embedding"\
-        },\
-        {\
-          "embedding": [\
-            -0.0230560302734375,\
-            0.039337158203125,\
-            0.0521240234375,\
-            -0.0184783935546875,\
-            0.034271240234375\
-          ],\
-          "index": 1,\
-          "object": "embedding"\
-        }\
-      ],
-      "model": "mistral-embed",
-      "object": "list",
-      "usage": {
-        "prompt_tokens": 15,
-        "completion_tokens": 0,
-        "total_tokens": 15,
-        "prompt_audio_seconds": null
-      }
-    }
+The service tier at which the request was processed: standard or priority.
 
-    {
-      "data": [\
-        {\
-          "embedding": [\
-            -0.016632080078125,\
-            0.0701904296875,\
-            0.03143310546875,\
-            0.01309967041015625,\
-            0.0202789306640625\
-          ],\
-          "index": 0,\
-          "object": "embedding"\
-        },\
-        {\
-          "embedding": [\
-            -0.0230560302734375,\
-            0.039337158203125,\
-            0.0521240234375,\
-            -0.0184783935546875,\
-            0.034271240234375\
-          ],\
-          "index": 1,\
-          "object": "embedding"\
-        }\
-      ],
-      "model": "mistral-embed",
-      "object": "list",
-      "usage": {
-        "prompt_tokens": 15,
-        "completion_tokens": 0,
-        "total_tokens": 15,
-        "prompt_audio_seconds": null
-      }
-    }
+###### total_tokens \{#operation-embeddings_v1_embeddings_post_responses_200_application-json_usage_usageinfo_total_tokens\}
+
+_Default Value:_ `0`

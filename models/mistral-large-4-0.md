@@ -1,19 +1,44 @@
 # Mistral Large 4
 
-Mistral Large 4 is a state-of-the-art, open-weight, general-purpose multimodal model with a granular Mixture-of-Experts architecture. It features 52B active parameters and 1.05T total parameters, and a 1.6B vision encoder.
+Source: /models/mistral-large-4-0
 
-- API names: `mistral-large-4`, `mistral-large-4-0`, `mistral-large-latest`
-- Status: GA
-- Type: Open, Generalist
-- Release date: 2026-11-05
-- Version: 26.10
-- Context length: 1M
-- Parameters: 1.05T
-- Input: text, image
-- Output: reasoning, text
-- Features: structured-outputs, function-calling, document-qna, prefix, chat-completions, batching, agents-conversations, connectors
-- Speed rating: 5/5
-- Performance rating: 4/5
-- Pricing: Input $0.7 /M Tokens; Cached input $0.07 /M Tokens; Output $2.1 /M Tokens
-- Licenses: Mistral Ecosystem Open Weight License
-- Open weights: [Weights](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B), 1.05T parameters, 52B active, Mistral Ecosystem Open Weight License
+> Open-weight hybrid instruct-and-reasoning MoE with multimodal input; unifies instruction, reasoning, and agentic capabilities in a single model, state-of-the-art among open weights on cybersecurity, finance, and manufacturing, natively fluent in 160+ languages.
+
+## Overview
+
+- **Version:** `v26.10`
+- **Status:** GA
+- **License:** Mistral Ecosystem Open-Weight
+- **API model IDs:** `mistral-large-4`, `mistral-large-4-0`, `mistral-large-latest`
+- **Aliases:** `mistral-large-4-0`, `mistral-large`
+- **Released:** 2026-10-05
+- **Context window:** 1M tokens
+- **Input modalities:** Text, Image
+- **Output modalities:** Reasoning, Text
+- **Ratings:** Speed: 2/4, Performance: 3/4
+- **Links:** [Playground](https://console.mistral.ai/build/playground) · [Blog](https://mistral.ai/news/mistral-large-4/)
+
+## Pricing
+
+| Type | USD | EUR | Unit |
+| --- | --- | --- | --- |
+| Input | $0.7 | 0.595€ | /M Tokens |
+| Cached input | $0.07 | 0.0595€ | /M Tokens |
+| Output | $2.1 | 1.785€ | /M Tokens |
+
+## Features
+
+- Structured Outputs
+- Function Calling
+- Document QnA
+- Prefix
+- Chat Completions
+- Batching
+- Agents & Conversations
+- Built-In Tools (Connectors)
+
+## Weights
+
+| Weights | License | Parameters (B) | Active (B) | Vision encoder (B) | Context size |
+| --- | --- | --- | --- | --- | --- |
+| [Weights](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) | [Mistral Ecosystem Open Weight License](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE) | 1050 | 52 | 1.6 | 1M |

@@ -1,17 +1,20 @@
 # Signals
 
+Source: /studio/workflows/interacting-with-workflows/signals
+
+> Send asynchronous messages with payloads to a running workflow, and handle them with signal handlers and input validation.
+
 Signals allow external systems to send messages to running workflows asynchronously.
 
-## Key characteristics
+### Key characteristics
 
 Signals use asynchronous communication and can be sent at any time during workflow execution. Workflows must explicitly handle signals, and signals can carry payload data.
 
-## Listening for signals
+### Listening for signals
 
 The workflow below listens for `add_notification` signals indefinitely. Each time a signal arrives, it appends the message to an internal list and processes it. The `wait_condition` call suspends execution until new notifications are available, avoiding busy-waiting.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import mistralai.workflows as workflows
@@ -35,15 +38,11 @@ class NotificationWorkflow:
             self.notifications.clear()
 ```
 
-  </TabItem>
-</Tabs>
-
-## Input validation
+### Input validation
 
 Signal handlers declare their expected parameters explicitly, and the SDK enforces this contract on every incoming payload. Signals validate incoming payloads against their declared parameters. Incoming data is checked against the expected types, and any extra fields not declared in the handler signature are rejected. Validation failures return HTTP 422 (Unprocessable Entity) with a descriptive error message.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 @workflows.workflow.signal(name="add_notification")
@@ -53,13 +52,9 @@ async def add_notification(self, message: str, priority: int = 1) -> None:
     ...
 ```
 
-  </TabItem>
-</Tabs>
-
 For complex input structures, use Pydantic models. The SDK will automatically deserialize the incoming payload into the model and validate each field:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import pydantic
@@ -73,15 +68,11 @@ async def update_profile(self, profile: UserProfile) -> None:
     self._profile = profile
 ```
 
-  </TabItem>
-</Tabs>
-
-## Sending a signal
+### Sending a signal
 
 Once your workflow is running and listening for signals, you can send one from the outside using the SDK or the API.
 
-<Tabs>
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 from mistralai.client import Mistral
@@ -95,8 +86,7 @@ client.workflows.executions.signal_workflow_execution(
 )
 ```
 
-  </TabItem>
-  <TabItem value="api" label="curl">
+**curl**
 
 ```bash
 curl -X POST https://api.mistral.ai/v1/workflows/executions/{execution_id}/signals \
@@ -105,10 +95,9 @@ curl -X POST https://api.mistral.ai/v1/workflows/executions/{execution_id}/signa
   -d '{"name": "add_notification", "input": {"message": "Deployment complete", "priority": 2}}'
 ```
 
-  </TabItem>
-</Tabs>
+To signal running workflows from Slack, GitHub, or Linear events, refer to [Signaling workflows with triggers](/studio/workflows/building-workflows/signaling-with-triggers).
 
-## Comparison
+### Comparison
 
 | Feature | Communication Type | Modifies State | Returns Value | Can Execute Activities |
 | ------- | ------------------ | -------------- | ------------- | ---------------------- |

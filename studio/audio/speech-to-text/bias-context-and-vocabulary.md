@@ -1,19 +1,22 @@
 # Context bias: keyphrases and free-form text
 
+Source: /studio/audio/speech-to-text/bias-context-and-vocabulary
+
+> Fix jargon, product names, and domain terms with keyphrases and free-form text.
+
 Context biasing steers transcription toward the names, terms, and acronyms you expect, so they come out spelled the way you write them. You send it as a list of entries, each one a keyphrase or free-form text that gives context about the recording, in file and realtime transcription alike.
 
-:::info
-For why names come out wrong and when each kind of context fits, see [Custom vocabulary](/studio/audio/concepts/custom-vocabulary).
-:::
+> **Info:**
+>
+> For why names come out wrong and when each kind of context fits, see [Custom vocabulary](/studio/audio/concepts/custom-vocabulary).
 
-<CtaButton href="/api/endpoint/audio/transcriptions#operation-audio_api_v1_transcriptions_post">API reference — POST /v1/audio/transcriptions</CtaButton>
+API reference — POST /v1/audio/transcriptions
 
-## Bias with keyphrases
+### Bias with keyphrases
 
 To fix specific terms, send each one as an entry of `context_bias`. An entry can hold several words, such as a company name.
 
-<Tabs groupId="code">
-  <TabItem value="curl" label="curl" default>
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/audio/transcriptions \
@@ -26,8 +29,7 @@ curl https://api.mistral.ai/v1/audio/transcriptions \
   -F context_bias=Rotterdam
 ```
 
-  </TabItem>
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 import os
@@ -48,8 +50,7 @@ print("Without bias:", transcribe())
 print("With bias:   ", transcribe(["Northwind", "Quillara", "Alder Creek Design", "Rotterdam"]))
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { readFile } from "node:fs/promises";
@@ -71,17 +72,14 @@ console.log("Without bias:", await transcribe());
 console.log("With bias:   ", await transcribe(["Northwind", "Quillara", "Alder Creek Design", "Rotterdam"]));
 ```
 
-  </TabItem>
-</Tabs>
-
 The example transcribes the same call twice, without and with context. The product name and the company name change:
 
-```text
+```txt
 Without bias: Thanks for calling Northwind Support. [...] I ordered two Quilliera headsets last week. [...] I also need an invoice for my company, Older Creek Design. [...]
 With bias:    Thanks for calling Northwind Support. [...] I ordered two Quillara headsets last week, [...] I also need an invoice for my company, Alder Creek Design. [...]
 ```
 
-## Add free-form text
+### Add free-form text
 
 An entry can also be a sentence or a paragraph that provides additional context to the recording. Send it the same way as a keyphrase. The model uses this text to improve its transcription.
 
@@ -95,15 +93,15 @@ curl https://api.mistral.ai/v1/audio/transcriptions \
   -F "context_bias=Which Quillara headset model did you order, and to which Northwind warehouse was it shipped?"
 ```
 
-:::caution
-Free-form text gives the model context for the words it transcribes. It isn't an instruction: don't use it to ask for things about the audio, such as transcribing background sounds or formatting the text of one speaker.
-:::
+> **Warning:**
+>
+> Free-form text gives the model context for the words it transcribes. It isn't an instruction: don't use it to ask for things about the audio, such as transcribing background sounds or formatting the text of one speaker.
 
-:::tip
-List every term that must come out right as its own keyphrase, and add free-form text to the same list when you have it. In realtime sessions, free-form text alone might not fix a term that a keyphrase fixes.
-:::
+> **Tip:**
+>
+> List every term that must come out right as its own keyphrase, and add free-form text to the same list when you have it. In realtime sessions, free-form text alone might not fix a term that a keyphrase fixes.
 
-## Use it in realtime sessions
+### Use it in realtime sessions
 
 In a realtime session, send `context_bias` as a JSON array of strings in `session.update`, before the first audio chunk.
 
@@ -119,11 +117,11 @@ In a realtime session, send `context_bias` as a JSON array of strings in `sessio
 
 The context applies to the whole session. After the first audio chunk, the session rejects any change to its fields with an `error` event.
 
-:::info
-The Python SDK sends `context_bias`, `language`, and `turn_detection` in the `stt` config of `client.audio.sessions.init()`. See the [Voice Agents SDK configuration](/studio/audio/voice-agents/configuration#agent). [Realtime transcription](/studio/audio/speech-to-text/transcribe-in-realtime) has a complete script. In voice agents, set `context_bias` in the speech-to-text options: see [Agent options](/studio/audio/voice-agents/configuration#agent-options).
-:::
+> **Info:**
+>
+> The Python SDK sends `context_bias`, `language`, and `turn_detection` in the `stt` config of `client.audio.sessions.init()`. See the [Voice Agents SDK configuration](/studio/audio/voice-agents/configuration#agent-options). [Realtime transcription](/studio/audio/speech-to-text/transcribe-in-realtime) has a complete script. In voice agents, set `context_bias` in the speech-to-text options: see [Agent options](/studio/audio/voice-agents/configuration#agent-options).
 
-## Entry format
+### Entry format
 
 Both modes take the same entries, sent in a different way:
 
@@ -136,7 +134,7 @@ Both modes take the same entries, sent in a different way:
 | Scope | The request | The whole session, set before the first audio chunk |
 | Models | `voxtral-mini-transcribe-3`, `voxtral-small-transcribe-3` | `voxtral-mini-transcribe-realtime-3` |
 
-## Limits and errors
+### Limits and errors
 
 Context has no budget of its own: its entries count toward the model's context window, together with the audio. A long recording leaves less room for context, so keep the list to the terms and the text that matter.
 
@@ -147,11 +145,4 @@ When the audio and the context together go over the window, the request fails an
 | The audio and the context exceed the context window | File transcription | A `400` error of type `invalid_request_prompt_too_long`, whose message gives the size of the request and the maximum |
 | `session.update` sent after the first audio chunk | Realtime session | An `error` event: `Session fields cannot be changed after audio has started.` |
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/concepts/custom-vocabulary" title="Custom vocabulary" />
-  <LinkCard href="/studio/audio/speech-to-text/transcribe-files" title="File transcription" />
-  <LinkCard href="/studio/audio/specs-and-limits/languages" title="Languages" />
-  <LinkCard href="/studio/audio/speech-to-text/troubleshooting" title="Troubleshooting" />
-</UsefullLinkContainer>
+### Going further

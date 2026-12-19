@@ -1,14 +1,18 @@
 # One approval policy for every subagent
 
+Source: /studio/agents/examples/cookbooks/subagent-approvals
+
+> A lead agent starts a tester and a docs writer; one approval policy on the lead's session answers for all of them.
+
 A lead agent ships a feature: it starts a tester and a docs writer, waits for both, and reports.
 Their tools ask for approval. You do not want a handler per child: one policy, set on the lead's
 session, should answer for the whole tree.
 
 The children run as subagents, in sessions of their own. Their approvals go to the lead session's
-handler while a call on that session waits: here, first the call that drives the session, then a bot
-that answers for a session it does not drive.
+handler while a call on that session waits. That call can come from the client that drives the
+session, or from a bot that answers for a session it does not drive.
 
-**Demonstrates:** [subagents](/studio/agents/learn/multiagent/subagents),
+**Demonstrates:** [subagents](/studio/agents/learn/multiagent),
 [approvals](/studio/agents/learn/agent/approvals) answered for a session tree,
 [following a session's events](/studio/agents/learn/sessions/events),
 [a timeout](/studio/agents/learn/sessions/turns#wait-with-a-timeout).
@@ -16,7 +20,7 @@ that answers for a session it does not drive.
 **Run**: put the code blocks in one file, `subagent_approvals.py`, and run `python subagent_approvals.py`
 ([setup](/studio/agents/examples#run-an-example)).
 
-## The lead and its children
+### The lead and its children
 
 ```python title="subagent_approvals.py"
 import asyncio
@@ -25,19 +29,16 @@ from mistralai import agents
 
 PUBLISHED: list[str] = []
 
-
 @agents.tool
 def run_tests(feature: str) -> str:
     """Run the test suite of a feature."""
     return f"{feature}: 128 passed"
-
 
 @agents.tool
 def publish_docs(feature: str, text: str) -> str:
     """Publish the docs of a feature."""
     PUBLISHED.append(feature)
     return f"published the docs of {feature}"
-
 
 lead = agents.Agent(
     model="mistral-large-4",
@@ -71,7 +72,7 @@ clears it. `agents.Builtins(subagents=False)` keeps the children from starting c
 own. The children run
 under the lead's `permission_mode`, so their tools ask too.
 
-## One approval policy for every subagent
+### The policy
 
 ```python title="subagent_approvals.py"
 def ci_policy(
@@ -92,9 +93,10 @@ child's approval.
 
 `ship` sets the policy on the session, and the call waits while it answers the children's
 approvals. The children can still run after the lead's turn ends; `session.subagents()` finds them.
-`session.cancel()` in `finally` ends the session and its children. Until then, the policy answers
-every approval of every child of the session, even after the lead's turn ends, so keep it narrow: an
-allow-all policy would also approve a dangerous tool that a child calls later.
+`session.cancel()` in `finally` ends the session and its children. Before that, any later call that
+waits on this session, such as a second `session.run`, answers with the same policy, also for a child
+left from an earlier turn. So keep the policy narrow: an allow-all policy would also approve a
+dangerous tool that such a child calls.
 
 ```python title="subagent_approvals.py"
 async def ship(lead: agents.Agent) -> agents.TurnState:
@@ -108,7 +110,7 @@ async def ship(lead: agents.Agent) -> agents.TurnState:
         await session.cancel()
 ```
 
-## A bot that answers for another client's session
+### A bot that answers for another client's session
 
 Another client starts a turn with no handler. A review bot follows the session and, for each turn,
 waits on it with the policy, so it answers the whole tree while it waits:
@@ -146,14 +148,13 @@ async def main() -> None:
         await session.cancel()
     print(f"docs published: {PUBLISHED}")
 
-
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-## Output
+### Output
 
-```output
+```txt
   child session 01a1a86c-248e-7d92-b441-da4dee21de2b
   child session 01a1a86c-2469-78c6-9b81-deb5ee01159a
 ship: Completed: Feature X shipped: the tester ran its suite (128 tests passed) and the docs writer published two lines of docs for it.
@@ -167,8 +168,4 @@ docs published: ['Feature X', 'Y']
 client that sent "Ship feature Y" had no handler: the bot answered the approvals that opened on
 it, the children's tools ran (`docs published` lists both features), and the turn completed.
 
-## Next steps
-
-- [Subagents](/studio/agents/learn/multiagent/subagents): children, their sessions, and
-  `session.subagents()`.
-- [Approvals](/studio/agents/learn/agent/approvals): which handler answers which approval.
+### Next

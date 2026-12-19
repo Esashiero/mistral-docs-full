@@ -1,15 +1,18 @@
 # Use prompts in chat completions
 
-[Prompts](/studio/prompts-and-skills/overview) store, version, and share prompt templates centrally in Studio. A chat completion request doesn't reference a stored prompt directly: you fetch the prompt through the [Prompts API](/api/endpoint/beta/prompts), then pass its content as a message. This guide shows how to use a stored prompt as the system message in a chat completion.
+Source: /studio/prompts-and-skills/use-prompts-in-chat-completions
 
-## Use a stored prompt
+> Fetch a stored prompt by ID, name, version, or alias, and pass it as the system message of a chat completion.
+
+[Prompts](/studio/prompts-and-skills) store, version, and share prompt templates centrally in Studio. A chat completion request doesn't reference a stored prompt directly: you fetch the prompt through the [Prompts API](/api/endpoint/beta/prompts), then pass its content as a message. This guide shows how to use a stored prompt as the system message in a chat completion.
+
+### Use a stored prompt
 
 Fetch the prompt by its ID, or by its name with the `prompt:` prefix, such as `prompt:coding-assistant`. Then pass its content as the system message.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-      <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 # Not available in the V1 SDK (mistralai 1.x).
@@ -17,8 +20,7 @@ Fetch the prompt by its ID, or by its name with the `prompt:` prefix, such as `p
 # Migration guide: https://docs.mistral.ai/resources/migration-guides
 ```
 
-      </TabItem>
-      <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -39,10 +41,7 @@ response = client.chat.complete(
 print(response.choices[0].message.content)
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from '@mistralai/mistralai';
@@ -62,25 +61,21 @@ const response = await client.chat.complete({
 console.log(response.choices[0]?.message?.content);
 ```
 
-  </TabItem>
-</Tabs>
-
-## Template variables
+### Template variables
 
 Prompts can contain `{{variable}}` placeholders, listed in the prompt's `definition.variables`. Replace them before passing the content to the completion.
 
 For example, take a prompt stored as follows:
 
-```text
+```txt
 You are a coding assistant. You specialize in {{language}}.
 ```
 
 Replace `{{language}}` before you pass the content:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-      <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 # Not available in the V1 SDK (mistralai 1.x).
@@ -88,35 +83,27 @@ Replace `{{language}}` before you pass the content:
 # Migration guide: https://docs.mistral.ai/resources/migration-guides
 ```
 
-      </TabItem>
-      <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 prompt = client.beta.prompts.get(prompt_id="prompt:coding-assistant")
 system_content = prompt.definition.content.replace("{{language}}", "Python")
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const prompt = await client.beta.prompts.get({ promptId: 'prompt:coding-assistant' });
 const systemContent = (prompt.definition?.content ?? '').replace('{{language}}', 'Python');
 ```
 
-  </TabItem>
-</Tabs>
-
-## Pin a version
+### Pin a version
 
 Without a version or an alias, `get` returns the latest version of the prompt. To keep production behavior from changing each time someone saves a new version, pin a version number or an alias.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-      <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 # Not available in the V1 SDK (mistralai 1.x).
@@ -124,8 +111,7 @@ Without a version or an alias, `get` returns the latest version of the prompt. T
 # Migration guide: https://docs.mistral.ai/resources/migration-guides
 ```
 
-      </TabItem>
-      <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 # Pin by version number
@@ -135,10 +121,7 @@ pinned = client.beta.prompts.get(prompt_id="prompt:coding-assistant", version=3)
 production = client.beta.prompts.get(prompt_id="prompt:coding-assistant", alias="production")
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 // Pin by version number
@@ -148,9 +131,6 @@ const pinned = await client.beta.prompts.get({ promptId: 'prompt:coding-assistan
 const production = await client.beta.prompts.get({ promptId: 'prompt:coding-assistant', alias: 'production' });
 ```
 
-  </TabItem>
-</Tabs>
-
-:::tip
-Use named aliases, such as `production` or `staging`, to decouple your code from version numbers. You can update which version an alias points to from Studio without changing your application. For more information, see [Versions and aliases](/studio/prompts-and-skills/versions-and-aliases).
-:::
+> **Tip:**
+>
+> Use named aliases, such as `production` or `staging`, to decouple your code from version numbers. You can update which version an alias points to from Studio without changing your application. For more information, see [Versions and aliases](/studio/prompts-and-skills/versions-and-aliases).

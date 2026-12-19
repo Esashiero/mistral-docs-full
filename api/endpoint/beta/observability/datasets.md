@@ -1,2404 +1,1883 @@
-# Beta Observability Datasets Endpoints
+# Beta Observability Datasets
+
+Source: /api/endpoint/beta/observability/datasets
+
+> (beta) Observability API - datasets.
+
+## Beta Observability Datasets Endpoints
 
 (beta) Observability API - datasets.
 
-### Examples
-
-Real world code examples
+### <b>GET</b> /v1/observability/datasets \{#operation-get_datasets_v1_observability_datasets_get\}
 
 _List existing datasets_
 
-**GET** /v1/observability/datasets
-
----
-
 List existing datasets
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### page\_size
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-integer
+async function run() {
+  const result = await mistral.beta.observability.datasets.list({});
 
-##### page
+  console.log(result);
+}
 
-integer
+run();
 
-##### q
+```
 
-string|null
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.list(page_size=50, page=1)
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/datasets \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_datasets_v1_observability_datasets_get_parameters\}
+
+###### page_size \{#operation-get_datasets_v1_observability_datasets_get_parameters_page_size\}
+
+###### page \{#operation-get_datasets_v1_observability_datasets_get_parameters_page\}
+
+###### q \{#operation-get_datasets_v1_observability_datasets_get_parameters_q\}
+
+#### Responses Examples \{#operation-get_datasets_v1_observability_datasets_get_responses-examples\}
+
+200
+
+```json
+{
+  "datasets": {
+    "count": 87
+  }
+}
+```
+
+#### Responses \{#operation-get_datasets_v1_observability_datasets_get_responses\}
 
 200
 
 Successful Response
 
-##### datasets
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[PaginatedResultDatasetPreview](https://docs.mistral.ai/api/endpoint/beta/observability/datasets#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview)
+###### datasets \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets\}
 
-#### Playground
+##### PaginatedResultDatasetPreview \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview\}
 
-Test the endpoints **live**
+###### count \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_count\}
 
-TypeScript
+###### next \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_next\}
 
-Python
+###### previous \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_previous\}
 
-cURL
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### results \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+##### DatasetPreview \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results_datasetpreview\}
 
-    async function run() {
-      const result = await mistral.beta.observability.datasets.list({});
+###### created_at \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results_datasetpreview_created_at\}
 
-      console.log(result);
-    }
+###### deleted_at \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results_datasetpreview_deleted_at\}
 
-    run();
+###### description \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results_datasetpreview_description\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### id \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results_datasetpreview_id\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### metadata \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results_datasetpreview_metadata\}
 
-    async function run() {
-      const result = await mistral.beta.observability.datasets.list({});
+###### name \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results_datasetpreview_name\}
 
-      console.log(result);
-    }
+###### owner_id \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results_datasetpreview_owner_id\}
 
-    run();
+###### owner_type \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results_datasetpreview_owner_type\}
 
-V2
+Whether owner_id names a user or a service account; null when there is no owner.
 
-    from mistralai.client import Mistral
-    import os
+###### slug \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results_datasetpreview_slug\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### updated_at \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results_datasetpreview_updated_at\}
 
-        res = mistral.beta.observability.datasets.list(page_size=50, page=1)
+###### workspace_id \{#operation-get_datasets_v1_observability_datasets_get_responses_200_application-json_datasets_paginatedresultdatasetpreview_results_datasetpreview_workspace_id\}
 
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.list(page_size=50, page=1)
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/datasets \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/observability/datasets \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "datasets": {
-        "count": 87
-      }
-    }
-
-    {
-      "datasets": {
-        "count": 87
-      }
-    }
+### <b>POST</b> /v1/observability/datasets \{#operation-create_dataset_v1_observability_datasets_post\}
 
 _Create a new empty dataset_
 
-**POST** /v1/observability/datasets
-
----
-
 Create a new empty dataset
 
-### Request Body
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### description
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.datasets.create({
+    name: "<value>",
+    description: "citizen whoever sustenance necessary vibrant openly",
+  });
 
-##### name
+  console.log(result);
+}
 
-\*string
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.create(name="<value>", description="citizen whoever sustenance necessary vibrant openly")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/datasets \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "description": "ipsum eiusmod",
+  "name": "consequat do"
+}'
+```
+
+#### Request Example \{#operation-create_dataset_v1_observability_datasets_post_request-examples\}
+
+```json
+{
+  "description": "ipsum eiusmod",
+  "name": "consequat do"
+}
+```
+
+#### Request Body \{#operation-create_dataset_v1_observability_datasets_post_request\}
+
+###### description \{#operation-create_dataset_v1_observability_datasets_post_request_description\}
+
+###### metadata \{#operation-create_dataset_v1_observability_datasets_post_request_metadata\}
+
+###### name \{#operation-create_dataset_v1_observability_datasets_post_request_name\}
+
+#### Responses Examples \{#operation-create_dataset_v1_observability_datasets_post_responses-examples\}
+
+201
+
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "deleted_at": null,
+  "description": "ipsum eiusmod",
+  "id": "consequat do",
+  "name": "reprehenderit ut dolore",
+  "owner_id": "occaecat dolor sit",
+  "slug": "nostrud",
+  "updated_at": "2025-10-07T20:56:01.974Z",
+  "workspace_id": "aute aliqua aute commodo"
+}
+```
+
+#### Server-Side Events \{#operation-create_dataset_v1_observability_datasets_post_responses\}
 
 201
 
 Successful Response
 
-##### created\_at
+###### created_at \{#operation-create_dataset_v1_observability_datasets_post_responses_201_application-json_created_at\}
 
-\*date-time
+###### deleted_at \{#operation-create_dataset_v1_observability_datasets_post_responses_201_application-json_deleted_at\}
 
-##### deleted\_at
+###### description \{#operation-create_dataset_v1_observability_datasets_post_responses_201_application-json_description\}
 
-\*date-time|null
+###### id \{#operation-create_dataset_v1_observability_datasets_post_responses_201_application-json_id\}
 
-##### description
+###### metadata \{#operation-create_dataset_v1_observability_datasets_post_responses_201_application-json_metadata\}
 
-\*string
+###### name \{#operation-create_dataset_v1_observability_datasets_post_responses_201_application-json_name\}
 
-##### id
+###### owner_id \{#operation-create_dataset_v1_observability_datasets_post_responses_201_application-json_owner_id\}
 
-\*string
+###### owner_type \{#operation-create_dataset_v1_observability_datasets_post_responses_201_application-json_owner_type\}
 
-##### name
+Whether owner_id names a user or a service account; null when there is no owner.
 
-\*string
+###### slug \{#operation-create_dataset_v1_observability_datasets_post_responses_201_application-json_slug\}
 
-##### owner\_id
+###### updated_at \{#operation-create_dataset_v1_observability_datasets_post_responses_201_application-json_updated_at\}
 
-\*string
+###### workspace_id \{#operation-create_dataset_v1_observability_datasets_post_responses_201_application-json_workspace_id\}
 
-##### slug
-
-\*string
-
-##### updated\_at
-
-\*date-time
-
-##### workspace\_id
-
-\*string
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.create({
-        name: "<value>",
-        description: "citizen whoever sustenance necessary vibrant openly",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.create({
-        name: "<value>",
-        description: "citizen whoever sustenance necessary vibrant openly",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.create(name="<value>", description="citizen whoever sustenance necessary vibrant openly")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.create(name="<value>", description="citizen whoever sustenance necessary vibrant openly")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/datasets \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "description": "My Dataset description",
-      "name": "My Dataset"
-    }'
-
-    curl https://api.mistral.ai/v1/observability/datasets \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "description": "My Dataset description",
-      "name": "My Dataset"
-    }'
-
-201
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "deleted_at": null,
-      "description": "My resource description.",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "owner_id": "9c0ab39f-0cd0-46cd-bd30-8bf2d50be5ce",
-      "slug": "nostrud",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "deleted_at": null,
-      "description": "My resource description.",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "owner_id": "9c0ab39f-0cd0-46cd-bd30-8bf2d50be5ce",
-      "slug": "nostrud",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+### <b>GET</b> /v1/observability/datasets/\{dataset\_id\} \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get\}
 
 _Get dataset by ID or slug_
 
-**GET** /v1/observability/datasets/{dataset\_id}
-
----
-
 Get dataset by ID or slug
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### dataset\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.datasets.fetch({
+    datasetId: "036fa362-e080-4fa5-beff-a334a70efb58",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.fetch(dataset_id="036fa362-e080-4fa5-beff-a334a70efb58")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/datasets/{dataset_id} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_parameters\}
+
+###### dataset_id \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_parameters_dataset_id\}
 
 Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
+
+#### Responses Examples \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses-examples\}
+
+200
+
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "deleted_at": null,
+  "description": "ipsum eiusmod",
+  "id": "consequat do",
+  "name": "reprehenderit ut dolore",
+  "owner_id": "occaecat dolor sit",
+  "slug": "nostrud",
+  "updated_at": "2025-10-07T20:56:01.974Z",
+  "workspace_id": "aute aliqua aute commodo"
+}
+```
+
+#### Responses \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses\}
 
 200
 
 Successful Response
 
-##### created\_at
+###### created_at \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses_200_application-json_created_at\}
 
-\*date-time
+###### deleted_at \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses_200_application-json_deleted_at\}
 
-##### deleted\_at
+###### description \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses_200_application-json_description\}
 
-\*date-time|null
+###### id \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses_200_application-json_id\}
 
-##### description
+###### metadata \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses_200_application-json_metadata\}
 
-\*string
+###### name \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses_200_application-json_name\}
 
-##### id
+###### owner_id \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses_200_application-json_owner_id\}
 
-\*string
+###### owner_type \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses_200_application-json_owner_type\}
 
-##### name
+Whether owner_id names a user or a service account; null when there is no owner.
 
-\*string
+###### slug \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses_200_application-json_slug\}
 
-##### owner\_id
+###### updated_at \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses_200_application-json_updated_at\}
 
-\*string
+###### workspace_id \{#operation-get_dataset_by_id_v1_observability_datasets_dataset_id_get_responses_200_application-json_workspace_id\}
 
-##### slug
-
-\*string
-
-##### updated\_at
-
-\*date-time
-
-##### workspace\_id
-
-\*string
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.fetch({
-        datasetId: "036fa362-e080-4fa5-beff-a334a70efb58",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.fetch({
-        datasetId: "036fa362-e080-4fa5-beff-a334a70efb58",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.fetch(dataset_id="036fa362-e080-4fa5-beff-a334a70efb58")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.fetch(dataset_id="036fa362-e080-4fa5-beff-a334a70efb58")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "deleted_at": null,
-      "description": "My resource description.",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "owner_id": "9c0ab39f-0cd0-46cd-bd30-8bf2d50be5ce",
-      "slug": "nostrud",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "deleted_at": null,
-      "description": "My resource description.",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "owner_id": "9c0ab39f-0cd0-46cd-bd30-8bf2d50be5ce",
-      "slug": "nostrud",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+### <b>DELETE</b> /v1/observability/datasets/\{dataset\_id\} \{#operation-delete_dataset_v1_observability_datasets_dataset_id_delete\}
 
 _Delete a dataset_
 
-**DELETE** /v1/observability/datasets/{dataset\_id}
-
----
-
 Delete a dataset
-
-### Parameters
-
-application/json
-
-##### dataset\_id
-
-\*string
-
-Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
-
-#### Playground
-
-Test the endpoints **live**
 
 TypeScript
 
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  await mistral.beta.observability.datasets.delete({
+    datasetId: "baf961a3-bb8e-4085-89ef-de9c5d8c4e77",
+  });
+
+}
+
+run();
+
+```
+
 Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    mistral.beta.observability.datasets.delete(dataset_id="baf961a3-bb8e-4085-89ef-de9c5d8c4e77")
+
+    # Use the SDK ...
+
+```
 
 cURL
 
-    import { Mistral } from "@mistralai/mistralai";
+```curl
+curl https://api.mistral.ai/v1/observability/datasets/{dataset_id} \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+#### Parameters \{#operation-delete_dataset_v1_observability_datasets_dataset_id_delete_parameters\}
 
-    async function run() {
-      await mistral.beta.observability.datasets.delete({
-        datasetId: "baf961a3-bb8e-4085-89ef-de9c5d8c4e77",
-      });
+###### dataset_id \{#operation-delete_dataset_v1_observability_datasets_dataset_id_delete_parameters_dataset_id\}
 
-    }
+Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
 
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      await mistral.beta.observability.datasets.delete({
-        datasetId: "baf961a3-bb8e-4085-89ef-de9c5d8c4e77",
-      });
-
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        mistral.beta.observability.datasets.delete(dataset_id="baf961a3-bb8e-4085-89ef-de9c5d8c4e77")
-
-        # Use the SDK ...
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        mistral.beta.observability.datasets.delete(dataset_id="baf961a3-bb8e-4085-89ef-de9c5d8c4e77")
-
-        # Use the SDK ...
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+### <b>PATCH</b> /v1/observability/datasets/\{dataset\_id\} \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch\}
 
 _Patch dataset_
 
-**PATCH** /v1/observability/datasets/{dataset\_id}
-
----
-
 Patch dataset
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### dataset\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.datasets.update({
+    datasetId: "95be9afc-fc05-44a6-af9f-2362de1224f9",
+    updateDatasetRequest: {},
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.update(dataset_id="95be9afc-fc05-44a6-af9f-2362de1224f9")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/datasets/{dataset_id} \
+ -X PATCH \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
+
+#### Parameters \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_parameters\}
+
+###### dataset_id \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_parameters_dataset_id\}
 
 Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
 
-### Request Body
+#### Request Example \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_request-examples\}
 
-application/json
+```json
+{}
+```
 
-##### description
+#### Request Body \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_request\}
 
-string|null
+###### description \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_request_description\}
 
-##### name
+###### metadata \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_request_metadata\}
 
-string|null
+###### name \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_request_name\}
+
+#### Responses Examples \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses-examples\}
+
+200
+
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "deleted_at": null,
+  "description": "ipsum eiusmod",
+  "id": "consequat do",
+  "name": "reprehenderit ut dolore",
+  "owner_id": "occaecat dolor sit",
+  "slug": "nostrud",
+  "updated_at": "2025-10-07T20:56:01.974Z",
+  "workspace_id": "aute aliqua aute commodo"
+}
+```
+
+#### Responses \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses\}
 
 200
 
 Successful Response
 
-##### created\_at
+###### created_at \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses_200_application-json_created_at\}
 
-\*date-time
+###### deleted_at \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses_200_application-json_deleted_at\}
 
-##### deleted\_at
+###### description \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses_200_application-json_description\}
 
-\*date-time|null
+###### id \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses_200_application-json_id\}
 
-##### description
+###### metadata \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses_200_application-json_metadata\}
 
-\*string
+###### name \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses_200_application-json_name\}
 
-##### id
+###### owner_id \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses_200_application-json_owner_id\}
 
-\*string
+###### owner_type \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses_200_application-json_owner_type\}
 
-##### name
+Whether owner_id names a user or a service account; null when there is no owner.
 
-\*string
+###### slug \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses_200_application-json_slug\}
 
-##### owner\_id
+###### updated_at \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses_200_application-json_updated_at\}
 
-\*string
+###### workspace_id \{#operation-update_dataset_v1_observability_datasets_dataset_id_patch_responses_200_application-json_workspace_id\}
 
-##### slug
-
-\*string
-
-##### updated\_at
-
-\*date-time
-
-##### workspace\_id
-
-\*string
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.update({
-        datasetId: "95be9afc-fc05-44a6-af9f-2362de1224f9",
-        updateDatasetRequest: {},
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.update({
-        datasetId: "95be9afc-fc05-44a6-af9f-2362de1224f9",
-        updateDatasetRequest: {},
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.update(dataset_id="95be9afc-fc05-44a6-af9f-2362de1224f9")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.update(dataset_id="95be9afc-fc05-44a6-af9f-2362de1224f9")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-200
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "deleted_at": null,
-      "description": "My resource description.",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "owner_id": "9c0ab39f-0cd0-46cd-bd30-8bf2d50be5ce",
-      "slug": "nostrud",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "deleted_at": null,
-      "description": "My resource description.",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "My resource",
-      "owner_id": "9c0ab39f-0cd0-46cd-bd30-8bf2d50be5ce",
-      "slug": "nostrud",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+### <b>GET</b> /v1/observability/datasets/\{dataset\_id\}/records \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get\}
 
 _List existing records in the dataset_
 
-**GET** /v1/observability/datasets/{dataset\_id}/records
-
----
-
 List existing records in the dataset
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### dataset\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.datasets.listRecords({
+    datasetId: "444d2a88-e636-4bc0-ab6c-919bedaed112",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.list_records(dataset_id="444d2a88-e636-4bc0-ab6c-919bedaed112", page_size=50, page=1)
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/records \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_parameters\}
+
+###### dataset_id \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_parameters_dataset_id\}
 
 Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
 
-##### page\_size
+###### split \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_parameters_split\}
 
-integer
+Only the records of this split: those whose label at `split_path` equals it, as text.
 
-##### page
+###### split_path \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_parameters_split_path\}
 
-integer
+Where the split label is read in each record: `payload` or `properties`, then the nested keys, separated by dots. Only used with `split`.
+
+###### page_size \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_parameters_page_size\}
+
+###### page \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_parameters_page\}
+
+#### Responses Examples \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses-examples\}
+
+200
+
+```json
+{
+  "records": {
+    "count": 87
+  }
+}
+```
+
+#### Responses \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses\}
 
 200
 
 Successful Response
 
-##### records
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[PaginatedResultDatasetRecord](https://docs.mistral.ai/api/endpoint/beta/observability/datasets#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord)
+###### records \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records\}
 
-#### Playground
+##### PaginatedResultDatasetRecord \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord\}
 
-Test the endpoints **live**
+###### count \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_count\}
 
-TypeScript
+###### next \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_next\}
 
-Python
+###### previous \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_previous\}
 
-cURL
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### results \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_results\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+##### DatasetRecord \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_results_datasetrecord\}
 
-    async function run() {
-      const result = await mistral.beta.observability.datasets.listRecords({
-        datasetId: "444d2a88-e636-4bc0-ab6c-919bedaed112",
-      });
+###### created_at \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_results_datasetrecord_created_at\}
 
-      console.log(result);
-    }
+###### dataset_id \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_results_datasetrecord_dataset_id\}
 
-    run();
+###### deleted_at \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_results_datasetrecord_deleted_at\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### id \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_results_datasetrecord_id\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### payload \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_results_datasetrecord_payload\}
 
-    async function run() {
-      const result = await mistral.beta.observability.datasets.listRecords({
-        datasetId: "444d2a88-e636-4bc0-ab6c-919bedaed112",
-      });
+Caller-authored input object stored on a dataset record.
 
-      console.log(result);
-    }
+###### properties \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_results_datasetrecord_properties\}
 
-    run();
+###### source \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_results_datasetrecord_source\}
 
-V2
+###### updated_at \{#operation-get_dataset_records_v1_observability_datasets_dataset_id_records_get_responses_200_application-json_records_paginatedresultdatasetrecord_results_datasetrecord_updated_at\}
 
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.list_records(dataset_id="444d2a88-e636-4bc0-ab6c-919bedaed112", page_size=50, page=1)
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.list_records(dataset_id="444d2a88-e636-4bc0-ab6c-919bedaed112", page_size=50, page=1)
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/records \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/records \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "records": {
-        "count": 87
-      }
-    }
-
-    {
-      "records": {
-        "count": 87
-      }
-    }
+### <b>POST</b> /v1/observability/datasets/\{dataset\_id\}/records \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post\}
 
 _Add a record to the dataset_
 
-**POST** /v1/observability/datasets/{dataset\_id}/records
-
----
-
 Add a record to the dataset
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### dataset\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.datasets.createRecord({
+    datasetId: "4c54ed13-1459-44e1-8696-1a6df06f7177",
+    createDatasetRecordRequest: {
+      payload: {
+        "messages": [
+          {
+            "key": "<value>",
+          },
+          {
+            "key": "<value>",
+            "key1": "<value>",
+          },
+        ],
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.create_record(dataset_id="4c54ed13-1459-44e1-8696-1a6df06f7177", payload={
+        "messages": [
+            {
+                "key": "<value>",
+            },
+            {
+                "key": "<value>",
+                "key1": "<value>",
+            },
+        ],
+    }, source="DIRECT_INPUT")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/records \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "payload": [
+    null
+  ]
+}'
+```
+
+#### Parameters \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_parameters\}
+
+###### dataset_id \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_parameters_dataset_id\}
 
 Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
 
-### Request Body
+#### Request Example \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_request-examples\}
 
-application/json
+```json
+{
+  "payload": [
+    null
+  ]
+}
+```
 
-##### payload
+#### Request Body \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_request\}
 
-\*map<any\>
+###### payload \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_request_payload\}
 
 Caller-authored input object stored on a dataset record.
 
-##### properties
+###### properties \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_request_properties\}
 
-map<any\>
-
-##### source
-
-"DIRECT\_INPUT"|"TELEMETRY\_SPAN"
-
-_Default Value:_ `"DIRECT_INPUT"`
+###### source \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_request_source\}
 
 Caller-declared channel that initiated record creation. This value does not certify that the payload is an unmodified copy of its source.
 
+_Default Value:_ `"DIRECT_INPUT"`
+
+#### Responses Examples \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_responses-examples\}
+
+201
+
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "dataset_id": "ipsum eiusmod",
+  "deleted_at": null,
+  "id": "consequat do",
+  "payload": [
+    null
+  ],
+  "properties": [
+    null
+  ],
+  "source": "EXPLORER",
+  "updated_at": "2025-10-07T20:56:01.974Z"
+}
+```
+
+#### Server-Side Events \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_responses\}
+
 201
 
 Successful Response
 
-##### created\_at
+###### created_at \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_responses_201_application-json_created_at\}
 
-\*date-time
+###### dataset_id \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_responses_201_application-json_dataset_id\}
 
-##### dataset\_id
+###### deleted_at \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_responses_201_application-json_deleted_at\}
 
-\*string
+###### id \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_responses_201_application-json_id\}
 
-##### deleted\_at
-
-\*date-time|null
-
-##### id
-
-\*string
-
-##### payload
-
-\*map<any\>
+###### payload \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_responses_201_application-json_payload\}
 
 Caller-authored input object stored on a dataset record.
 
-##### properties
+###### properties \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_responses_201_application-json_properties\}
 
-\*map<any\>
+###### source \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_responses_201_application-json_source\}
 
-##### source
+###### updated_at \{#operation-create_dataset_record_v1_observability_datasets_dataset_id_records_post_responses_201_application-json_updated_at\}
 
-\*"EXPLORER"|"UPLOADED\_FILE"|"DIRECT\_INPUT"|"PLAYGROUND"|"TELEMETRY\_SPAN"
+### <b>POST</b> /v1/observability/datasets/\{dataset\_id\}/records/bulk \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post\}
 
-##### updated\_at
+_Add several records to the dataset_
 
-\*date-time
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
+Creates 1 to 100 records in one transaction: if one record is invalid, none is created. Records are returned in the request order.
 
 cURL
 
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.createRecord({
-        datasetId: "4c54ed13-1459-44e1-8696-1a6df06f7177",
-        createDatasetRecordRequest: {
-          payload: {
-            "messages": [\
-              {\
-                "key": "<value>",\
-              },\
-              {\
-                "key": "<value>",\
-                "key1": "<value>",\
-              },\
-            ],
-          },
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.createRecord({
-        datasetId: "4c54ed13-1459-44e1-8696-1a6df06f7177",
-        createDatasetRecordRequest: {
-          payload: {
-            "messages": [\
-              {\
-                "key": "<value>",\
-              },\
-              {\
-                "key": "<value>",\
-                "key1": "<value>",\
-              },\
-            ],
-          },
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.create_record(dataset_id="4c54ed13-1459-44e1-8696-1a6df06f7177", payload={
-            "messages": [\
-                {\
-                    "key": "<value>",\
-                },\
-                {\
-                    "key": "<value>",\
-                    "key1": "<value>",\
-                },\
-            ],
-        }, source="DIRECT_INPUT")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.create_record(dataset_id="4c54ed13-1459-44e1-8696-1a6df06f7177", payload={
-            "messages": [\
-                {\
-                    "key": "<value>",\
-                },\
-                {\
-                    "key": "<value>",\
-                    "key1": "<value>",\
-                },\
-            ],
-        }, source="DIRECT_INPUT")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/records \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "payload": [\
-        null\
+```curl
+curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/records/bulk \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "records": [
+    {
+      "payload": [
+        null
       ]
-    }'
+    }
+  ]
+}'
+```
 
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/records \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "payload": [\
-        null\
+#### Parameters \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_parameters\}
+
+###### dataset_id \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_parameters_dataset_id\}
+
+Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
+
+#### Request Example \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_request-examples\}
+
+```json
+{
+  "records": [
+    {
+      "payload": [
+        null
       ]
-    }'
+    }
+  ]
+}
+```
+
+#### Request Body \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_request\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"},{"title":"Min Items: 1","variant":"warning"},{"title":"Max Items: 100","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### records \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_request_records\}
+
+Records to add. They are created together: if one is invalid, none is created.
+
+##### CreateDatasetRecordsItem \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_request_records_createdatasetrecordsitem\}
+
+###### id \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_request_records_createdatasetrecordsitem_id\}
+
+Optional client-generated record ID, to retry safely: a record with this ID that already exists in the dataset is returned as is instead of being created again.
+
+###### payload \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_request_records_createdatasetrecordsitem_payload\}
+
+Caller-authored input object stored on a dataset record.
+
+###### properties \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_request_records_createdatasetrecordsitem_properties\}
+
+###### source \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_request_records_createdatasetrecordsitem_source\}
+
+Caller-declared channel that initiated record creation. This value does not certify that the payload is an unmodified copy of its source.
+
+_Default Value:_ `"DIRECT_INPUT"`
+
+#### Responses Examples \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_responses-examples\}
 
 201
 
+```json
+{
+  "records": [
     {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
+      "created_at": "2025-10-07T20:56:01.974Z",
+      "dataset_id": "ipsum eiusmod",
       "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "payload": [\
-        null\
+      "id": "consequat do",
+      "payload": [
+        null
       ],
-      "properties": [\
-        null\
+      "properties": [
+        null
       ],
       "source": "EXPLORER",
-      "updated_at": "2025-12-17T10:41:03.469341Z"
+      "updated_at": "2025-10-07T20:56:01.974Z"
     }
+  ]
+}
+```
 
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "payload": [\
-        null\
-      ],
-      "properties": [\
-        null\
-      ],
-      "source": "EXPLORER",
-      "updated_at": "2025-12-17T10:41:03.469341Z"
-    }
+#### Server-Side Events \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_responses\}
+
+201
+
+Successful Response
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### records \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_responses_201_application-json_records\}
+
+##### DatasetRecord \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_responses_201_application-json_records_datasetrecord\}
+
+###### created_at \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_responses_201_application-json_records_datasetrecord_created_at\}
+
+###### dataset_id \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_responses_201_application-json_records_datasetrecord_dataset_id\}
+
+###### deleted_at \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_responses_201_application-json_records_datasetrecord_deleted_at\}
+
+###### id \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_responses_201_application-json_records_datasetrecord_id\}
+
+###### payload \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_responses_201_application-json_records_datasetrecord_payload\}
+
+Caller-authored input object stored on a dataset record.
+
+###### properties \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_responses_201_application-json_records_datasetrecord_properties\}
+
+###### source \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_responses_201_application-json_records_datasetrecord_source\}
+
+###### updated_at \{#operation-create_dataset_records_v1_observability_datasets_dataset_id_records_bulk_post_responses_201_application-json_records_datasetrecord_updated_at\}
+
+### <b>POST</b> /v1/observability/datasets/\{dataset\_id\}/imports/from-file \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post\}
 
 _Populate the dataset with records from an uploaded file_
 
-**POST** /v1/observability/datasets/{dataset\_id}/imports/from-file
-
----
-
 Populate the dataset with records from an uploaded file
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### dataset\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.datasets.importFromFile({
+    datasetId: "1c96c925-cc58-4529-863d-9fe66a6f1924",
+    importDatasetFromFileRequest: {
+      fileId: "<id>",
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.import_from_file(dataset_id="1c96c925-cc58-4529-863d-9fe66a6f1924", file_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/imports/from-file \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "file_id": "ipsum eiusmod"
+}'
+```
+
+#### Parameters \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_parameters\}
+
+###### dataset_id \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_parameters_dataset_id\}
 
 Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
 
-### Request Body
+#### Request Example \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_request-examples\}
 
-application/json
+```json
+{
+  "file_id": "ipsum eiusmod"
+}
+```
 
-##### file\_id
+#### Request Body \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_request\}
 
-\*string
+###### file_id \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_request_file_id\}
+
+#### Responses Examples \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses-examples\}
+
+202
+
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "creator_id": "ipsum eiusmod",
+  "dataset_id": "consequat do",
+  "deleted_at": null,
+  "id": "reprehenderit ut dolore",
+  "status": "RUNNING",
+  "updated_at": "2025-10-07T20:56:01.974Z",
+  "workspace_id": "occaecat dolor sit"
+}
+```
+
+#### Server-Side Events \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses\}
 
 202
 
 Successful Response
 
-##### created\_at
+###### created_at \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_created_at\}
 
-\*date-time
+###### creator_id \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_creator_id\}
 
-##### creator\_id
+###### creator_type \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_creator_type\}
 
-\*string
+Whether owner_id names a user or a service account; null when there is no owner.
 
-##### dataset\_id
+###### dataset_id \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_dataset_id\}
 
-\*string
+###### deleted_at \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_deleted_at\}
 
-##### deleted\_at
+###### id \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_id\}
 
-\*date-time|null
+###### message \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_message\}
 
-##### id
+###### progress \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_progress\}
 
-\*string
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### message
-
-string|null
-
-##### progress
-
-integer|null
-
-##### result
-
-[DatasetImportResult](https://docs.mistral.ai/api/endpoint/beta/observability/datasets#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_result_datasetimportresult)
-|null
+###### result \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_result\}
 
 Source-agnostic counts for a completed dataset import.
 
-##### status
-
-\*"RUNNING"|"COMPLETED"|"FAILED"|"CANCELED"|"TERMINATED"|"CONTINUED\_AS\_NEW"|"TIMED\_OUT"|"UNKNOWN"
-
-##### updated\_at
-
-\*date-time
-
-##### workspace\_id
-
-\*string
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.importFromFile({
-        datasetId: "1c96c925-cc58-4529-863d-9fe66a6f1924",
-        importDatasetFromFileRequest: {
-          fileId: "<id>",
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.importFromFile({
-        datasetId: "1c96c925-cc58-4529-863d-9fe66a6f1924",
-        importDatasetFromFileRequest: {
-          fileId: "<id>",
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.import_from_file(dataset_id="1c96c925-cc58-4529-863d-9fe66a6f1924", file_id="<id>")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.import_from_file(dataset_id="1c96c925-cc58-4529-863d-9fe66a6f1924", file_id="<id>")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/imports/from-file \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "file_id": "7f8e9d0c-1b2a-3c4d-5e6f-7a8b9c0d1e2f"
-    }'
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/imports/from-file \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "file_id": "7f8e9d0c-1b2a-3c4d-5e6f-7a8b9c0d1e2f"
-    }'
-
-202
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "creator_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "status": "RUNNING",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "creator_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "status": "RUNNING",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-_Populate the dataset with records from playground conversations_
-
-**POST** /v1/observability/datasets/{dataset\_id}/imports/from-playground
-
----
-
-Populate the dataset with records from playground conversations
-
-### Parameters
-
-application/json
-
-##### dataset\_id
-
-\*string
-
-Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
-
-### Request Body
-
-application/json
-
-##### conversation\_ids
-
-\*array<string\>
-
-202
-
-Successful Response
-
-##### created\_at
-
-\*date-time
-
-##### creator\_id
-
-\*string
-
-##### dataset\_id
-
-\*string
-
-##### deleted\_at
-
-\*date-time|null
-
-##### id
-
-\*string
-
-##### message
-
-string|null
-
-##### progress
-
-integer|null
-
-##### result
-
-[DatasetImportResult](https://docs.mistral.ai/api/endpoint/beta/observability/datasets#operation-post_dataset_records_from_playground_v1_observability_datasets_dataset_id_imports_from_playground_post_responses_202_application-json_result_datasetimportresult)
-|null
+##### DatasetImportResult \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_result_datasetimportresult\}
 
 Source-agnostic counts for a completed dataset import.
 
-##### status
+###### imported_record_count \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_result_datasetimportresult_imported_record_count\}
 
-\*"RUNNING"|"COMPLETED"|"FAILED"|"CANCELED"|"TERMINATED"|"CONTINUED\_AS\_NEW"|"TIMED\_OUT"|"UNKNOWN"
+###### requested_record_count \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_result_datasetimportresult_requested_record_count\}
 
-##### updated\_at
+###### skipped_record_count \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_result_datasetimportresult_skipped_record_count\}
 
-\*date-time
+###### status \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_status\}
 
-##### workspace\_id
+###### updated_at \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_updated_at\}
 
-\*string
+###### workspace_id \{#operation-post_dataset_records_from_file_v1_observability_datasets_dataset_id_imports_from_file_post_responses_202_application-json_workspace_id\}
 
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.importFromPlayground({
-        datasetId: "5cb42584-5fcf-4837-997a-6a67c5e6900d",
-        importDatasetFromPlaygroundRequest: {
-          conversationIds: [],
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.importFromPlayground({
-        datasetId: "5cb42584-5fcf-4837-997a-6a67c5e6900d",
-        importDatasetFromPlaygroundRequest: {
-          conversationIds: [],
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.import_from_playground(dataset_id="5cb42584-5fcf-4837-997a-6a67c5e6900d", conversation_ids=[])
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.import_from_playground(dataset_id="5cb42584-5fcf-4837-997a-6a67c5e6900d", conversation_ids=[])
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/imports/from-playground \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "conversation_ids": [\
-        "9d8c7b6a-5e4f-3210-fedc-ba9876543210"\
-      ]
-    }'
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/imports/from-playground \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "conversation_ids": [\
-        "9d8c7b6a-5e4f-3210-fedc-ba9876543210"\
-      ]
-    }'
-
-202
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "creator_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "status": "RUNNING",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "creator_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "status": "RUNNING",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+### <b>POST</b> /v1/observability/datasets/\{dataset\_id\}/imports/from-spans \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post\}
 
 _Populate the dataset with records mapped from telemetry spans_
 
-**POST** /v1/observability/datasets/{dataset\_id}/imports/from-spans
-
----
-
 Starts an asynchronous import of the requested telemetry spans. References not returned by the tenant-scoped telemetry query are skipped without distinguishing absence from access restrictions.
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### dataset\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.datasets.importFromSpans({
+    datasetId: "<id>",
+    importDatasetFromSpansRequest: {
+      spanReferences: [
+        {
+          traceId: "<id>",
+          spanId: "<id>",
+        },
+      ],
+      mappingContract: {
+        version: 1,
+        mappings: [
+          {
+            targetField: "<value>",
+            sourceField: {
+              namespace: "span_attributes",
+              key: "<key>",
+            },
+          },
+        ],
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.import_from_spans(dataset_id="fd9efcfd-d8a6-4c7b-82cb-b2f9bde2b4bf", span_references=[
+        {
+            "trace_id": "<id>",
+            "span_id": "<id>",
+        },
+    ], mapping_contract={
+        "version": 1,
+        "mappings": [
+            {
+                "target_field": "<value>",
+                "source_field": {
+                    "namespace": "span_attributes",
+                    "key": "<key>",
+                },
+            },
+        ],
+    })
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/imports/from-spans \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "mapping_contract": {
+    "mappings": [
+      {
+        "source_field": {
+          "key": "ipsum eiusmod",
+          "namespace": "span_attributes"
+        },
+        "target_field": "consequat do"
+      }
+    ],
+    "version": 87
+  },
+  "span_references": [
+    {
+      "span_id": "reprehenderit ut dolore",
+      "trace_id": "occaecat dolor sit"
+    }
+  ]
+}'
+```
+
+#### Parameters \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_parameters\}
+
+###### dataset_id \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_parameters_dataset_id\}
 
 Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
 
-### Request Body
+#### Request Example \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request-examples\}
 
-application/json
+```json
+{
+  "mapping_contract": {
+    "mappings": [
+      {
+        "source_field": {
+          "key": "ipsum eiusmod",
+          "namespace": "span_attributes"
+        },
+        "target_field": "consequat do"
+      }
+    ],
+    "version": 87
+  },
+  "span_references": [
+    {
+      "span_id": "reprehenderit ut dolore",
+      "trace_id": "occaecat dolor sit"
+    }
+  ]
+}
+```
 
-##### mapping\_contract
+#### Request Body \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request\}
 
-\*[SpanDatasetMappingContract](https://docs.mistral.ai/api/endpoint/beta/observability/datasets#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_mapping_contract_spandatasetmappingcontract)
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### mapping_contract \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_mapping_contract\}
 
 Mapping rules applied independently to every requested telemetry span.
 
-Version 1 mappings are optional per span: a missing, null, blank-string, or empty-array source omits the target key. JSON object and array strings become structured values; scalar-looking and malformed JSON strings remain strings.
+Version 1 mappings are optional per span: a missing, null, blank-string, or empty-array
+source omits the target key. JSON object and array strings become structured values;
+scalar-looking and malformed JSON strings remain strings.
 
-##### span\_references
+##### SpanDatasetMappingContract \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_mapping_contract_spandatasetmappingcontract\}
 
-\*[array](https://docs.mistral.ai/api/endpoint/beta/observability/datasets#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_span_references_telemetryspanreference)
-<[TelemetrySpanReference](https://docs.mistral.ai/api/endpoint/beta/observability/datasets#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_span_references_telemetryspanreference)
-\>
+Mapping rules applied independently to every requested telemetry span.
+
+Version 1 mappings are optional per span: a missing, null, blank-string, or empty-array
+source omits the target key. JSON object and array strings become structured values;
+scalar-looking and malformed JSON strings remain strings.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### mappings \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_mapping_contract_spandatasetmappingcontract_mappings\}
+
+##### SpanDatasetMapping \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_mapping_contract_spandatasetmappingcontract_mappings_spandatasetmapping\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### source_field \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_mapping_contract_spandatasetmappingcontract_mappings_spandatasetmapping_source_field\}
+
+##### SpanDatasetSourceReference \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_mapping_contract_spandatasetmappingcontract_mappings_spandatasetmapping_source_field_spandatasetsourcereference\}
+
+###### key \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_mapping_contract_spandatasetmappingcontract_mappings_spandatasetmapping_source_field_spandatasetsourcereference_key\}
+
+Literal attribute dictionary key; dots do not denote a nested path.
+
+###### namespace \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_mapping_contract_spandatasetmappingcontract_mappings_spandatasetmapping_source_field_spandatasetsourcereference_namespace\}
+
+Attribute maps that may supply dataset payload values.
+
+###### target_field \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_mapping_contract_spandatasetmappingcontract_mappings_spandatasetmapping_target_field\}
+
+Literal top-level key to create in the dataset record payload.
+
+###### version \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_mapping_contract_spandatasetmappingcontract_version\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"},{"title":"Min Items: 1","variant":"warning"},{"title":"Max Items: 500","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### span_references \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_span_references\}
 
 Spans to attempt to import; unavailable references are skipped, and trace and span IDs are attached as record properties automatically.
 
+##### TelemetrySpanReference \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_span_references_telemetryspanreference\}
+
+Immutable provenance used to identify a telemetry span.
+
+###### span_id \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_span_references_telemetryspanreference_span_id\}
+
+###### trace_id \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_request_span_references_telemetryspanreference_trace_id\}
+
+#### Responses Examples \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses-examples\}
+
+202
+
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "creator_id": "ipsum eiusmod",
+  "dataset_id": "consequat do",
+  "deleted_at": null,
+  "id": "reprehenderit ut dolore",
+  "status": "RUNNING",
+  "updated_at": "2025-10-07T20:56:01.974Z",
+  "workspace_id": "occaecat dolor sit"
+}
+```
+
+#### Server-Side Events \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses\}
+
 202
 
 Successful Response
 
-##### created\_at
+###### created_at \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_created_at\}
 
-\*date-time
+###### creator_id \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_creator_id\}
 
-##### creator\_id
+###### creator_type \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_creator_type\}
 
-\*string
+Whether owner_id names a user or a service account; null when there is no owner.
 
-##### dataset\_id
+###### dataset_id \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_dataset_id\}
 
-\*string
+###### deleted_at \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_deleted_at\}
 
-##### deleted\_at
+###### id \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_id\}
 
-\*date-time|null
+###### message \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_message\}
 
-##### id
+###### progress \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_progress\}
 
-\*string
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### message
-
-string|null
-
-##### progress
-
-integer|null
-
-##### result
-
-[DatasetImportResult](https://docs.mistral.ai/api/endpoint/beta/observability/datasets#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_result_datasetimportresult)
-|null
+###### result \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_result\}
 
 Source-agnostic counts for a completed dataset import.
 
-##### status
+##### DatasetImportResult \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_result_datasetimportresult\}
 
-\*"RUNNING"|"COMPLETED"|"FAILED"|"CANCELED"|"TERMINATED"|"CONTINUED\_AS\_NEW"|"TIMED\_OUT"|"UNKNOWN"
+Source-agnostic counts for a completed dataset import.
 
-##### updated\_at
+###### imported_record_count \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_result_datasetimportresult_imported_record_count\}
 
-\*date-time
+###### requested_record_count \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_result_datasetimportresult_requested_record_count\}
 
-##### workspace\_id
+###### skipped_record_count \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_result_datasetimportresult_skipped_record_count\}
 
-\*string
+###### status \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_status\}
 
-#### Playground
+###### updated_at \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_updated_at\}
 
-Test the endpoints **live**
+###### workspace_id \{#operation-post_dataset_records_from_spans_v1_observability_datasets_dataset_id_imports_from_spans_post_responses_202_application-json_workspace_id\}
 
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.importFromSpans({
-        datasetId: "<id>",
-        importDatasetFromSpansRequest: {
-          spanReferences: [\
-            {\
-              traceId: "<id>",\
-              spanId: "<id>",\
-            },\
-          ],
-          mappingContract: {
-            version: 1,
-            mappings: [\
-              {\
-                targetField: "<value>",\
-                sourceField: {\
-                  namespace: "span_attributes",\
-                  key: "<key>",\
-                },\
-              },\
-            ],
-          },
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.importFromSpans({
-        datasetId: "<id>",
-        importDatasetFromSpansRequest: {
-          spanReferences: [\
-            {\
-              traceId: "<id>",\
-              spanId: "<id>",\
-            },\
-          ],
-          mappingContract: {
-            version: 1,
-            mappings: [\
-              {\
-                targetField: "<value>",\
-                sourceField: {\
-                  namespace: "span_attributes",\
-                  key: "<key>",\
-                },\
-              },\
-            ],
-          },
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.import_from_spans(dataset_id="fd9efcfd-d8a6-4c7b-82cb-b2f9bde2b4bf", span_references=[\
-            {\
-                "trace_id": "<id>",\
-                "span_id": "<id>",\
-            },\
-        ], mapping_contract={
-            "version": 1,
-            "mappings": [\
-                {\
-                    "target_field": "<value>",\
-                    "source_field": {\
-                        "namespace": "span_attributes",\
-                        "key": "<key>",\
-                    },\
-                },\
-            ],
-        })
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.import_from_spans(dataset_id="fd9efcfd-d8a6-4c7b-82cb-b2f9bde2b4bf", span_references=[\
-            {\
-                "trace_id": "<id>",\
-                "span_id": "<id>",\
-            },\
-        ], mapping_contract={
-            "version": 1,
-            "mappings": [\
-                {\
-                    "target_field": "<value>",\
-                    "source_field": {\
-                        "namespace": "span_attributes",\
-                        "key": "<key>",\
-                    },\
-                },\
-            ],
-        })
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/imports/from-spans \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "mapping_contract": {
-        "mappings": [\
-          {\
-            "source_field": {\
-              "key": "ipsum eiusmod",\
-              "namespace": "span_attributes"\
-            },\
-            "target_field": "consequat do"\
-          }\
-        ],
-        "version": 87
-      },
-      "span_references": [\
-        {\
-          "span_id": "reprehenderit ut dolore",\
-          "trace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ]
-    }'
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/imports/from-spans \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "mapping_contract": {
-        "mappings": [\
-          {\
-            "source_field": {\
-              "key": "ipsum eiusmod",\
-              "namespace": "span_attributes"\
-            },\
-            "target_field": "consequat do"\
-          }\
-        ],
-        "version": 87
-      },
-      "span_references": [\
-        {\
-          "span_id": "reprehenderit ut dolore",\
-          "trace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-        }\
-      ]
-    }'
-
-202
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "creator_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "status": "RUNNING",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "creator_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "status": "RUNNING",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+### <b>POST</b> /v1/observability/datasets/\{dataset\_id\}/imports/from-dataset \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post\}
 
 _Populate the dataset with records from another dataset_
 
-**POST** /v1/observability/datasets/{dataset\_id}/imports/from-dataset
-
----
-
 Populate the dataset with records from another dataset
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### dataset\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.datasets.importFromDatasetRecords({
+    datasetId: "ada96a08-d724-4e5c-9111-aaf1bdb7d588",
+    importDatasetFromDatasetRequest: {
+      datasetRecordIds: [
+        "58fe798a-537b-4c61-9efc-d1d96d5d264a",
+        "cfa1d197-deda-456e-906b-dd84dccfcd17",
+      ],
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.import_from_dataset_records(dataset_id="ada96a08-d724-4e5c-9111-aaf1bdb7d588", dataset_record_ids=[
+        "58fe798a-537b-4c61-9efc-d1d96d5d264a",
+        "cfa1d197-deda-456e-906b-dd84dccfcd17",
+    ])
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/imports/from-dataset \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "dataset_record_ids": [
+    "ipsum eiusmod"
+  ]
+}'
+```
+
+#### Parameters \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_parameters\}
+
+###### dataset_id \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_parameters_dataset_id\}
 
 Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
 
-### Request Body
+#### Request Example \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_request-examples\}
 
-application/json
+```json
+{
+  "dataset_record_ids": [
+    "ipsum eiusmod"
+  ]
+}
+```
 
-##### dataset\_record\_ids
+#### Request Body \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_request\}
 
-\*array<string\>
+###### dataset_record_ids \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_request_dataset_record_ids\}
+
+#### Responses Examples \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses-examples\}
+
+202
+
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "creator_id": "ipsum eiusmod",
+  "dataset_id": "consequat do",
+  "deleted_at": null,
+  "id": "reprehenderit ut dolore",
+  "status": "RUNNING",
+  "updated_at": "2025-10-07T20:56:01.974Z",
+  "workspace_id": "occaecat dolor sit"
+}
+```
+
+#### Server-Side Events \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses\}
 
 202
 
 Successful Response
 
-##### created\_at
+###### created_at \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_created_at\}
 
-\*date-time
+###### creator_id \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_creator_id\}
 
-##### creator\_id
+###### creator_type \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_creator_type\}
 
-\*string
+Whether owner_id names a user or a service account; null when there is no owner.
 
-##### dataset\_id
+###### dataset_id \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_dataset_id\}
 
-\*string
+###### deleted_at \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_deleted_at\}
 
-##### deleted\_at
+###### id \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_id\}
 
-\*date-time|null
+###### message \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_message\}
 
-##### id
+###### progress \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_progress\}
 
-\*string
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### message
-
-string|null
-
-##### progress
-
-integer|null
-
-##### result
-
-[DatasetImportResult](https://docs.mistral.ai/api/endpoint/beta/observability/datasets#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_result_datasetimportresult)
-|null
+###### result \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_result\}
 
 Source-agnostic counts for a completed dataset import.
 
-##### status
+##### DatasetImportResult \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_result_datasetimportresult\}
 
-\*"RUNNING"|"COMPLETED"|"FAILED"|"CANCELED"|"TERMINATED"|"CONTINUED\_AS\_NEW"|"TIMED\_OUT"|"UNKNOWN"
+Source-agnostic counts for a completed dataset import.
 
-##### updated\_at
+###### imported_record_count \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_result_datasetimportresult_imported_record_count\}
 
-\*date-time
+###### requested_record_count \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_result_datasetimportresult_requested_record_count\}
 
-##### workspace\_id
+###### skipped_record_count \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_result_datasetimportresult_skipped_record_count\}
 
-\*string
+###### status \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_status\}
 
-#### Playground
+###### updated_at \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_updated_at\}
 
-Test the endpoints **live**
+###### workspace_id \{#operation-post_dataset_records_from_dataset_v1_observability_datasets_dataset_id_imports_from_dataset_post_responses_202_application-json_workspace_id\}
 
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.importFromDatasetRecords({
-        datasetId: "ada96a08-d724-4e5c-9111-aaf1bdb7d588",
-        importDatasetFromDatasetRequest: {
-          datasetRecordIds: [\
-            "58fe798a-537b-4c61-9efc-d1d96d5d264a",\
-            "cfa1d197-deda-456e-906b-dd84dccfcd17",\
-          ],
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.importFromDatasetRecords({
-        datasetId: "ada96a08-d724-4e5c-9111-aaf1bdb7d588",
-        importDatasetFromDatasetRequest: {
-          datasetRecordIds: [\
-            "58fe798a-537b-4c61-9efc-d1d96d5d264a",\
-            "cfa1d197-deda-456e-906b-dd84dccfcd17",\
-          ],
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.import_from_dataset_records(dataset_id="ada96a08-d724-4e5c-9111-aaf1bdb7d588", dataset_record_ids=[\
-            "58fe798a-537b-4c61-9efc-d1d96d5d264a",\
-            "cfa1d197-deda-456e-906b-dd84dccfcd17",\
-        ])
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.import_from_dataset_records(dataset_id="ada96a08-d724-4e5c-9111-aaf1bdb7d588", dataset_record_ids=[\
-            "58fe798a-537b-4c61-9efc-d1d96d5d264a",\
-            "cfa1d197-deda-456e-906b-dd84dccfcd17",\
-        ])
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/imports/from-dataset \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "dataset_record_ids": [\
-        "c2e8a4f0-1d3b-4a6c-8e9f-0a1b2c3d4e5f"\
-      ]
-    }'
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/imports/from-dataset \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "dataset_record_ids": [\
-        "c2e8a4f0-1d3b-4a6c-8e9f-0a1b2c3d4e5f"\
-      ]
-    }'
-
-202
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "creator_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "status": "RUNNING",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "creator_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "status": "RUNNING",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+### <b>GET</b> /v1/observability/datasets/\{dataset\_id\}/exports/to-jsonl \{#operation-export_dataset_to_jsonl_v1_observability_datasets_dataset_id_exports_to_jsonl_get\}
 
 _Export to the Files API and retrieve presigned URL to download the resulting JSONL file_
 
-**GET** /v1/observability/datasets/{dataset\_id}/exports/to-jsonl
-
----
-
 Export to the Files API and retrieve presigned URL to download the resulting JSONL file
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### dataset\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.datasets.exportToJsonl({
+    datasetId: "d521add6-d909-4a69-a460-cb880d87b773",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.export_to_jsonl(dataset_id="d521add6-d909-4a69-a460-cb880d87b773")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/exports/to-jsonl \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-export_dataset_to_jsonl_v1_observability_datasets_dataset_id_exports_to_jsonl_get_parameters\}
+
+###### dataset_id \{#operation-export_dataset_to_jsonl_v1_observability_datasets_dataset_id_exports_to_jsonl_get_parameters_dataset_id\}
 
 Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
+
+#### Responses Examples \{#operation-export_dataset_to_jsonl_v1_observability_datasets_dataset_id_exports_to_jsonl_get_responses-examples\}
+
+200
+
+```json
+{
+  "file_url": "ipsum eiusmod"
+}
+```
+
+#### Responses \{#operation-export_dataset_to_jsonl_v1_observability_datasets_dataset_id_exports_to_jsonl_get_responses\}
 
 200
 
 Successful Response
 
-##### file\_url
+###### file_url \{#operation-export_dataset_to_jsonl_v1_observability_datasets_dataset_id_exports_to_jsonl_get_responses_200_application-json_file_url\}
 
-\*string
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.exportToJsonl({
-        datasetId: "d521add6-d909-4a69-a460-cb880d87b773",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.exportToJsonl({
-        datasetId: "d521add6-d909-4a69-a460-cb880d87b773",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.export_to_jsonl(dataset_id="d521add6-d909-4a69-a460-cb880d87b773")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.export_to_jsonl(dataset_id="d521add6-d909-4a69-a460-cb880d87b773")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/exports/to-jsonl \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/exports/to-jsonl \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "file_url": "https://example.com/data.jsonl"
-    }
-
-    {
-      "file_url": "https://example.com/data.jsonl"
-    }
+### <b>GET</b> /v1/observability/datasets/\{dataset\_id\}/tasks/\{task\_id\} \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get\}
 
 _Get status of a dataset import task_
 
-**GET** /v1/observability/datasets/{dataset\_id}/tasks/{task\_id}
-
----
-
 Get status of a dataset import task
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### dataset\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.datasets.fetchTask({
+    datasetId: "b64b504e-58a2-4d52-979b-e2634b301235",
+    taskId: "1713cde2-dea1-410d-851e-8cea964ffa14",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.fetch_task(dataset_id="b64b504e-58a2-4d52-979b-e2634b301235", task_id="1713cde2-dea1-410d-851e-8cea964ffa14")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/tasks/{task_id} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_parameters\}
+
+###### dataset_id \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_parameters_dataset_id\}
 
 Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
 
-##### task\_id
+###### task_id \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_parameters_task_id\}
 
-\*string
+#### Responses Examples \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses-examples\}
+
+200
+
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "creator_id": "ipsum eiusmod",
+  "dataset_id": "consequat do",
+  "deleted_at": null,
+  "id": "reprehenderit ut dolore",
+  "status": "RUNNING",
+  "updated_at": "2025-10-07T20:56:01.974Z",
+  "workspace_id": "occaecat dolor sit"
+}
+```
+
+#### Responses \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses\}
 
 200
 
 Successful Response
 
-##### created\_at
+###### created_at \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_created_at\}
 
-\*date-time
+###### creator_id \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_creator_id\}
 
-##### creator\_id
+###### creator_type \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_creator_type\}
 
-\*string
+Whether owner_id names a user or a service account; null when there is no owner.
 
-##### dataset\_id
+###### dataset_id \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_dataset_id\}
 
-\*string
+###### deleted_at \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_deleted_at\}
 
-##### deleted\_at
+###### id \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_id\}
 
-\*date-time|null
+###### message \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_message\}
 
-##### id
+###### progress \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_progress\}
 
-\*string
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### message
-
-string|null
-
-##### progress
-
-integer|null
-
-##### result
-
-[DatasetImportResult](https://docs.mistral.ai/api/endpoint/beta/observability/datasets#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_result_datasetimportresult)
-|null
+###### result \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_result\}
 
 Source-agnostic counts for a completed dataset import.
 
-##### status
+##### DatasetImportResult \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_result_datasetimportresult\}
 
-\*"RUNNING"|"COMPLETED"|"FAILED"|"CANCELED"|"TERMINATED"|"CONTINUED\_AS\_NEW"|"TIMED\_OUT"|"UNKNOWN"
+Source-agnostic counts for a completed dataset import.
 
-##### updated\_at
+###### imported_record_count \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_result_datasetimportresult_imported_record_count\}
 
-\*date-time
+###### requested_record_count \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_result_datasetimportresult_requested_record_count\}
 
-##### workspace\_id
+###### skipped_record_count \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_result_datasetimportresult_skipped_record_count\}
 
-\*string
+###### status \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_status\}
 
-#### Playground
+###### updated_at \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_updated_at\}
 
-Test the endpoints **live**
+###### workspace_id \{#operation-get_dataset_import_task_v1_observability_datasets_dataset_id_tasks_task_id_get_responses_200_application-json_workspace_id\}
 
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.fetchTask({
-        datasetId: "b64b504e-58a2-4d52-979b-e2634b301235",
-        taskId: "1713cde2-dea1-410d-851e-8cea964ffa14",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.observability.datasets.fetchTask({
-        datasetId: "b64b504e-58a2-4d52-979b-e2634b301235",
-        taskId: "1713cde2-dea1-410d-851e-8cea964ffa14",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.fetch_task(dataset_id="b64b504e-58a2-4d52-979b-e2634b301235", task_id="1713cde2-dea1-410d-851e-8cea964ffa14")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.datasets.fetch_task(dataset_id="b64b504e-58a2-4d52-979b-e2634b301235", task_id="1713cde2-dea1-410d-851e-8cea964ffa14")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/tasks/{task_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/tasks/{task_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "creator_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "status": "RUNNING",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "creator_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "dataset_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "deleted_at": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "status": "RUNNING",
-      "updated_at": "2025-12-17T10:41:03.469341Z",
-      "workspace_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+### <b>GET</b> /v1/observability/datasets/\{dataset\_id\}/tasks \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get\}
 
 _List import tasks for the given dataset_
 
-**GET** /v1/observability/datasets/{dataset\_id}/tasks
-
----
-
 List import tasks for the given dataset
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### dataset\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.observability.datasets.listTasks({
+    datasetId: "29903443-7f9c-42a6-9b6b-fc5cbef4191a",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.datasets.list_tasks(dataset_id="29903443-7f9c-42a6-9b6b-fc5cbef4191a", page_size=50, page=1)
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/tasks \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_parameters\}
+
+###### dataset_id \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_parameters_dataset_id\}
 
 Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
 
-##### page\_size
+###### page_size \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_parameters_page_size\}
 
-integer
+###### page \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_parameters_page\}
 
-##### page
+#### Responses Examples \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses-examples\}
 
-integer
+200
+
+```json
+{
+  "tasks": {
+    "count": 87
+  }
+}
+```
+
+#### Responses \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses\}
 
 200
 
 Successful Response
 
-##### tasks
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[PaginatedResultDatasetImportTask](https://docs.mistral.ai/api/endpoint/beta/observability/datasets#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask)
+###### tasks \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks\}
 
-#### Playground
+##### PaginatedResultDatasetImportTask \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask\}
 
-Test the endpoints **live**
+###### count \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_count\}
 
-TypeScript
+###### next \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_next\}
 
-Python
+###### previous \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_previous\}
 
-cURL
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### results \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+##### DatasetImportTask \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask\}
 
-    async function run() {
-      const result = await mistral.beta.observability.datasets.listTasks({
-        datasetId: "29903443-7f9c-42a6-9b6b-fc5cbef4191a",
-      });
+###### created_at \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_created_at\}
 
-      console.log(result);
-    }
+###### creator_id \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_creator_id\}
 
-    run();
+###### creator_type \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_creator_type\}
 
-    import { Mistral } from "@mistralai/mistralai";
+Whether owner_id names a user or a service account; null when there is no owner.
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### dataset_id \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_dataset_id\}
 
-    async function run() {
-      const result = await mistral.beta.observability.datasets.listTasks({
-        datasetId: "29903443-7f9c-42a6-9b6b-fc5cbef4191a",
-      });
+###### deleted_at \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_deleted_at\}
 
-      console.log(result);
-    }
+###### id \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_id\}
 
-    run();
+###### message \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_message\}
 
-V2
+###### progress \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_progress\}
 
-    from mistralai.client import Mistral
-    import os
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### result \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_result\}
 
-        res = mistral.beta.observability.datasets.list_tasks(dataset_id="29903443-7f9c-42a6-9b6b-fc5cbef4191a", page_size=50, page=1)
+Source-agnostic counts for a completed dataset import.
 
-        # Handle response
-        print(res)
+##### DatasetImportResult \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_result_datasetimportresult\}
 
-    from mistralai.client import Mistral
-    import os
+Source-agnostic counts for a completed dataset import.
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### imported_record_count \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_result_datasetimportresult_imported_record_count\}
 
-        res = mistral.beta.observability.datasets.list_tasks(dataset_id="29903443-7f9c-42a6-9b6b-fc5cbef4191a", page_size=50, page=1)
+###### requested_record_count \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_result_datasetimportresult_requested_record_count\}
 
-        # Handle response
-        print(res)
+###### skipped_record_count \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_result_datasetimportresult_skipped_record_count\}
 
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/tasks \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### status \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_status\}
 
-    curl https://api.mistral.ai/v1/observability/datasets/{dataset_id}/tasks \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### updated_at \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_updated_at\}
 
-200
-
-    {
-      "tasks": {
-        "count": 87
-      }
-    }
-
-    {
-      "tasks": {
-        "count": 87
-      }
-    }
+###### workspace_id \{#operation-get_dataset_import_tasks_v1_observability_datasets_dataset_id_tasks_get_responses_200_application-json_tasks_paginatedresultdatasetimporttask_results_datasetimporttask_workspace_id\}

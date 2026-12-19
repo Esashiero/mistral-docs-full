@@ -1,10 +1,14 @@
 # Rescore persisted runs in a workflow
 
+Source: /studio/observability/evaluations/workflows-plugin/rescoring
+
+> Rescore persisted runs from a workflow with evaluation.rescore(), running your scorers as activities.
+
 `evaluation.rescore()` scores the outputs already persisted in Studio **without re-running the task**, with your scorers running as activities. Produce an expensive task execution once, then iterate on your scorers as many times as you need.
 
 The semantics are the same as the SDK's `client.evaluation.rescore()`. See [Rescore persisted runs](/studio/observability/evaluations/advanced-guides/rescoring) for the full model. The persisted run in Studio is the source of truth, not the workflow history.
 
-## Task-only runs
+### Task-only runs
 
 To persist task outputs without scoring them, pass an empty evaluator list. `evaluators` stays required, so the empty list is an explicit opt-in:
 
@@ -20,7 +24,7 @@ result = await evaluation.run(
 
 `run_evaluators` still work with no evaluators: a run evaluator can aggregate outputs, errors, latency, or cost.
 
-## Rescore a run
+### Rescore a run
 
 ```python
 result = await evaluation.rescore(
@@ -37,20 +41,22 @@ result = await evaluation.rescore(
 3. Persists the new scores, then recomputes statistics and goals.
 4. Runs the run evaluators over the updated records.
 
-Scorers and run evaluators must be decorated with `@evaluation.scorer` and `@evaluation.run_scorer`, as in `run()`. Pass at least one evaluator or run evaluator.
+Scorers and run evaluators must be decorated with `@evaluation.scorer` and `@evaluation.run_scorer`, as in `run()`. Pass at least one evaluator or run evaluator. To rescore an evaluator of an [`EvaluatorGroup`](/studio/observability/evaluations/workflows-plugin/decorators#several-evaluators-from-one-scorer), pass the whole group: its evaluators have no scorer of their own.
 
-## Add and replace
+The returned `EvalResult` carries `run_url`, the rescored run's page in Studio, and the goal verdict after the new scores (`passed` and `goal_results`, as for [`run()`](/studio/observability/evaluations/workflows-plugin#read-the-goal-verdict)). They are read from Studio once every score is persisted; if that read fails, the rescore still succeeds and they are left empty (`None` and `{}`). Requires plugin **0.9.5+**.
+
+### Add and replace
 
 `rescore()` only changes the evaluators you pass. An evaluator with a new name is added; an evaluator with an existing name is replaced, definition and scores. Score uploads are idempotent, so activity retries never duplicate scores.
 
 If generation scores change while a persisted run evaluator isn't recomputed in the same call, its name is logged and returned in `result.potentially_stale_run_evaluators`. Pass those run evaluators to `run_evaluators` to recompute them.
 
-## API reference
+### API reference
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `run_id` | `str` | **required** | ID of a persisted run |
-| `evaluators` | `list[Evaluator] \| None` | `None` | Evaluators to add or replace |
+| `evaluators` | `list[Evaluator \| EvaluatorGroup] \| None` | `None` | Evaluators to add or replace |
 | `run_evaluators` | `list[RunEvaluator] \| None` | `None` | Run evaluators to add, replace, or recompute |
 | `max_concurrency` | `int` | `10` | Maximum generations scored at once |
 

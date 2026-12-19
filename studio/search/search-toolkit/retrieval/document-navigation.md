@@ -1,17 +1,21 @@
 # Document navigation
 
+Source: /studio/search/search-toolkit/retrieval/document-navigation
+
+> Read a document in order around a search hit, step through it, or grep it for an exact term. These methods are the building blocks of Agentic Search.
+
 `search` and `retrieve` rank chunks by relevance across the whole index. Document navigation does the opposite: it stays inside one source document and returns its chunks in reading order. Use it to read what comes before and after a hit, to read a section, or to find an exact term in a document that you already know is relevant.
 
 A [Mistral Search Index](/studio/search/search-toolkit/search-index/mistral-search-index) exposes four document navigation methods:
 
 | Method | Returns |
 |--------|---------|
-| **[`get_chunk`](#get-chunk)** | One chunk, from its ID |
+| **[`get_chunk`](#get_chunk)** | One chunk, from its ID |
 | **[`navigate`](#navigate)** | The chunks immediately before or after a position |
 | **[`read`](#read)** | The chunks within a character range |
 | **[`grep`](#grep)** | The chunks of one document that contain an exact phrase or terms |
 
-## Why document navigation matters
+### Why document navigation matters
 
 Retrieval returns chunks, not answers. A chunk is a fragment of a document, cut at a fixed size. The evidence that a question needs is often spread around it:
 
@@ -23,7 +27,7 @@ Searching again with a rephrased query is a poor fix: it ranks the whole index a
 
 [Agentic Search](/studio/search/agentic-search) builds on this approach. An agent runs a loop. It searches the index to find promising sources, then navigates inside them: it opens a hit, reads around it, or greps for a term. It searches again with `exclude_ids` to skip what it has already read, until it has enough evidence. The Agentic Search tools `open`, `navigate`, `read`, and `grep` are built on the methods on this page.
 
-## Positions in a document
+### Positions in a document
 
 These methods locate chunks by their source document and their position in that document. Every chunk in a `SearchResult` carries the following fields:
 
@@ -33,7 +37,7 @@ These methods locate chunks by their source document and their position in that 
 
 All four methods return a list of `SearchResult` objects in reading order (ascending `start_offset`). They don't rank results, so `score` is always `0.0`. They only consider one chunk type, `ChunkType.CONTENT` by default. To read summaries or other chunk types instead, set `content_type`. If you pass an unknown `source_id`, the method raises `SourceNotFoundError`. Reaching the start or the end of a document returns an empty list.
 
-## get_chunk
+### get_chunk
 
 `get_chunk` fetches one chunk by its `id` and returns it with its position, or `None` if no chunk has that ID. Use it when you only have the ID of a hit, for example because an agent passed the ID back in a tool call:
 
@@ -43,7 +47,7 @@ if hit is not None:
     print(hit.chunk.source_id, hit.chunk.start_offset, hit.chunk.end_offset)
 ```
 
-## navigate
+### navigate
 
 `navigate` returns the `top_k` chunks immediately after a position (`NavigationDirection.NEXT`) or immediately before it (`NavigationDirection.PREVIOUS`):
 
@@ -71,7 +75,7 @@ context = "\n".join(r.chunk.content for r in [*before, results[0], *after])
 
 `top_k` defaults to `1`. To continue through the document, call `navigate` again from the last chunk that you received.
 
-## read
+### read
 
 `read` returns the chunks that fall entirely within a character range of a document, up to `top_k` (default `20`). To read from the start or to the end of the document, pass `None` for the corresponding bound:
 
@@ -85,7 +89,7 @@ section = await index.read(source_id, 12_000, 18_000)
 
 `read` doesn't include chunks that cross a bound. To include the chunks at the edges, widen the range or use `navigate`.
 
-## grep
+### grep
 
 `grep` finds the chunks of one document that contain an exact piece of text, without vector or keyword ranking. Use it when you already know the term that you need, such as a clause number, a product name, or an error code. It returns up to `top_k` matches (default `5`), in reading order:
 
@@ -103,7 +107,7 @@ matches = await index.grep(source_id, "notice period days", mode=GrepMode.TERM)
 
 Matching is case-insensitive and works on substrings. For example, `"cat"` matches `"Category"`. A phrase must match the spacing of the text exactly. A blank pattern returns no chunks.
 
-## Example: From a hit to an answer
+### Example: From a hit to an answer
 
 The following function finds the best hit for a question, reads two chunks on each side of it, and greps the same document for a term that the caller needs. It returns the passages in reading order, ready to pass to a model:
 
@@ -114,7 +118,6 @@ from mistralai.search.toolkit.mistral_search_index.retriever import (
     RRFRetriever,
 )
 from mistralai.search.toolkit.search import NavigationDirection
-
 
 async def gather_evidence(index, question: str, term: str) -> list[str]:
     hits = await index.retrieve(
@@ -144,9 +147,4 @@ async def gather_evidence(index, question: str, term: str) -> list[str]:
 
 An agent follows the same steps, one tool call at a time, and decides at each step whether it has enough evidence. To give these steps to an agent as tools, see [Agentic Search](/studio/search/agentic-search).
 
-## See also
-
-- **[Agentic Search](/studio/search/agentic-search)**: the agent loop and the MCP tools built on these methods.
-- **[Retrieval](/studio/search/search-toolkit/retrieval)**: find the hits that navigation starts from.
-- **[Document model](/studio/search/search-toolkit/concepts/document-model)**: how sources, chunks, and offsets relate.
-- **[Navigate, read, and grep](/studio/search/search-index/basic-operations#navigate-read-grep)**: the REST endpoints behind these methods.
+### See also

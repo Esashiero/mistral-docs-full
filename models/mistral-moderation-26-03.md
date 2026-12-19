@@ -1,16 +1,27 @@
 # Mistral Moderation 2
 
-Our latest moderation model with 128k context window and jailbreaking detection. Strong performance on complex multilingual data including long multi-turn conversations.
+Source: /models/mistral-moderation-26-03
 
-- API names: `mistral-moderation-2603`
-- Status: GA
-- Type: Premier, Specialist
-- Release date: 2026-03-01
-- Version: 26.03
-- Context length: 128k
-- Input: text
-- Output: scores
-- Features: moderations, batching
-- Speed rating: 5/5
-- Performance rating: 3.5/5
-- Pricing: Free; $0 /M Tokens
+> A classifier service for text content moderation.
+
+## Overview
+
+- **Version:** `v26.03`
+- **Status:** GA
+- **License:** Premier
+- **API model IDs:** `mistral-moderation-2603`
+- **Aliases:** `mistral-moderation-26-03`, `mistral-moderation-2603`
+- **Released:** 2026-03-01
+- **Context window:** 128K tokens
+- **Input modalities:** Text
+- **Output modalities:** Scores
+- **Ratings:** Speed: 5/4, Performance: 3.5/4
+
+## Pricing
+
+Free.
+
+## Features
+
+- Moderations
+- Batching

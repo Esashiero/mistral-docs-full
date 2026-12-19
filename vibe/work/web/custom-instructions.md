@@ -1,14 +1,18 @@
 # Set custom instructions
 
+Source: /vibe/work/web/custom-instructions
+
+> Define persistent preferences such as your role, domain, and output style that Work applies to every task.
+
 Custom instructions let you define **persistent preferences** that shape how Work responds across every task.
 
-:::note
-Think of them as a brief profile you give the assistant: your role, your domain, your preferred output style. Instead of repeating *"I work in compliance"* or *"use metric units"* at the start of each task, you set it once and Work applies it automatically.
-:::
+> **Note:**
+>
+> Think of them as a brief profile you give the assistant: your role, your domain, your preferred output style. Instead of repeating *"I work in compliance"* or *"use metric units"* at the start of each task, you set it once and Work applies it automatically.
 
 For teams, custom instructions help standardize how your organization interacts with Work, so everyone gets responses tailored to shared conventions, terminology, and formatting requirements.
 
-## Setting up custom instructions
+### Setting up custom instructions
 
 1. In the left sidebar, click `Context` then `Instructions`.
 2. The Custom instructions pop-up opens.
@@ -17,11 +21,11 @@ For teams, custom instructions help standardize how your organization interacts 
 
 Your instructions take effect in all new tasks from that point on. Existing tasks aren't affected.
 
-:::info
-Custom instructions are included in the context Work uses to plan and execute every task, alongside your prompt, attached files, Connectors, Libraries, and Skills.
-:::
+> **Info:**
+>
+> Custom instructions are included in the context Work uses to plan and execute every task, alongside your prompt, attached files, Connectors, Libraries, and Skills.
 
-## Interactions with other features
+### Interactions with other features
 
 Custom instructions apply alongside other context sources, but their priority depends on the feature.
 
@@ -29,7 +33,7 @@ Custom instructions apply alongside other context sources, but their priority de
 - **[Projects](/vibe/work/web/projects)**: Projects can provide context tied to a specific work area. Both apply together for tasks inside a Project.
 - **Tools**: custom instructions shape how Work communicates with you, but they don't change how tools execute. For example, a Connector still queries the same data regardless of your formatting preferences.
 
-## Examples
+### Examples
 
 A good custom instruction is short, specific, and tells Work something it can't infer from your prompts alone.
 
@@ -51,7 +55,7 @@ A good custom instruction is short, specific, and tells Work something it can't 
 - *"Don't include disclaimers or caveats unless I'm asking about medical, legal, or financial advice."*
 - *"When generating code, always include error handling and type annotations."*
 
-## What to avoid
+### What to avoid
 
 Custom instructions work best when they're focused.
 

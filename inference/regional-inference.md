@@ -1,14 +1,18 @@
 # Regional inference
 
-Mistral offers **regional inference** as an optional service through [dedicated API endpoints](#supported-regions). It supports processing inference requests by systems located within a chosen geography: currently the European Union or the United States.
+Source: /inference/regional-inference
+
+> Process inference requests in the European Union or the United States through regional endpoints, configured with the SDK or curl.
+
+Mistral offers **regional inference** as an optional service through [dedicated API endpoints](#what-regions-are-supported). It supports processing inference requests by systems located within a chosen geography: currently the European Union or the United States.
 
 Use regional inference when you have **data location requirements** for inference inputs and outputs, or when your users are concentrated in a region and want **lower latency**.
 
-:::info
-Regional inference is billed at **1.1× standard list pricing** (a 10% upcharge) for input tokens, output tokens, cached reads, and cache writes.
-:::
+> **Info:**
+>
+> Regional inference is billed at **1.1× standard list pricing** (a 10% upcharge) for input tokens, output tokens, cached reads, and cache writes.
 
-## What is regional inference?
+### What is regional inference?
 
 Inference is the execution step where a model processes your input and generates output. On Mistral-hosted endpoints, that execution runs on **GPU infrastructure managed by Mistral**.
 
@@ -20,27 +24,27 @@ Regional inference helps you:
 - Support workloads with specific data location requirements.
 - Reduce latency when most users or systems are close to the selected geography.
 
-:::important
-Regional inference does not provide regional storage for all control-plane data. For example, account configuration, API keys, billing, access management, usage analytics, and other operational metadata may still be handled by Mistral systems outside the selected inference geography.
+> **Note:**
+>
+> Regional inference does not provide regional storage for all control-plane data. For example, account configuration, API keys, billing, access management, usage analytics, and other operational metadata may still be handled by Mistral systems outside the selected inference geography.
+>
+> Additionally, if you do not specify a region, the API uses the global Mistral endpoint. Regional inference does not make the Mistral control plane regional.
 
-Additionally, if you do not specify a region, the API uses the global Mistral endpoint. Regional inference does not make the Mistral control plane regional.
-:::
-
-## What regions are supported?
+### What regions are supported?
 
 Mistral distinguishes three endpoints:
 
 | Endpoint | Region | Regional upcharge | Geography | When to use it |
 |---|---|---|---|---|
-| [`api.mistral.ai`](https://api.mistral.ai) | Global | No | Not region-specific | Use the global endpoint when you do not need a specific inference location. Mistral does not commit to a specific inference location for requests sent to this endpoint. |
-| [`api.eu.mistral.ai`](https://api.eu.mistral.ai) | EU | Yes | Multiple data centers in EU and EFTA countries | Use the EU regional endpoint to support inference processing within the European Union. |
-| [`api.us.mistral.ai`](https://api.us.mistral.ai) | US | Yes | Multiple data centers in the United States | Use the US regional endpoint to support inference processing within the United States. |
+| `api.mistral.ai` | Global | No | Not region-specific | Use the global endpoint when you do not need a specific inference location. Mistral does not commit to a specific inference location for requests sent to this endpoint. |
+| `api.eu.mistral.ai` | EU | Yes | Multiple data centers in EU and EFTA countries | Use the EU regional endpoint to support inference processing within the European Union. |
+| `api.us.mistral.ai` | US | Yes | Multiple data centers in the United States | Use the US regional endpoint to support inference processing within the United States. |
 
-## What is supported by regional inference?
+### What is supported by regional inference?
 
 Use regional endpoints only for workloads whose models, tools, and features are available in the target region. Regional endpoints only serve models hosted in that region.
 
-### Limitations
+#### Limitations
 
 Regional endpoints have feature limitations. If a workload depends on an unsupported feature, the regional processing guarantees for that workload do not apply.
 
@@ -48,18 +52,17 @@ Regional endpoints have feature limitations. If a workload depends on an unsuppo
 - Stateful features, including Agents, Batch, and the Files API, are not available on regional endpoints.
 - Available models vary by region.
 
-:::note
-Before routing traffic to a regional endpoint, check model availability in [Available models](#available-models).
-:::
+> **Note:**
+>
+> Before routing traffic to a regional endpoint, check model availability in [Available models](#available-models).
 
-### Available models
+#### Available models
 
 Regional endpoints only serve models hosted in that region. Use the same model IDs as the global API, but check availability against the regional endpoint before you send production traffic.
 
 To list available models, call `models.list` against the regional base URL or the SDK `server` value for the region.
 
-<Tabs groupId="model-list-code">
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 import os
@@ -72,8 +75,7 @@ for model in models.data:
     print(model.id)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -94,27 +96,22 @@ async function main() {
 main();
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl https://api.eu.mistral.ai/v1/models \
   -H "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-  </TabItem>
-</Tabs>
-
-## How to configure regional inference
+### How to configure regional inference
 
 Select a regional endpoint by configuring the SDK client or by sending requests to the regional base URL directly.
 
-### SDK version 2.70 or later
+#### SDK version 2.70 or later
 
 Use the `server` parameter when initializing the client to specify the region:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 import os
@@ -128,8 +125,7 @@ response = client.chat.complete(
 print(response.choices[0].message.content)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -153,10 +149,7 @@ async function main() {
 main();
 ```
 
-  </TabItem>
-</Tabs>
-
-### Older SDK versions
+#### Older SDK versions
 
 If you use an older SDK, use the `server_url` parameter instead:
 
@@ -169,7 +162,7 @@ list_models_response = client.models.list()
 print(list_models_response)
 ```
 
-### Use curl
+#### Use curl
 
 ```bash
 curl https://api.eu.mistral.ai/v1/chat/completions \
@@ -181,13 +174,13 @@ curl https://api.eu.mistral.ai/v1/chat/completions \
   }'
 ```
 
-### Verify regional processing
+#### Verify regional processing
 
 The regional endpoint you call is the source of truth for the requested processing geography. For auditability, log the endpoint hostname, SDK `server` value, model ID, timestamp, and response request identifier **for each regional request**.
 
 If you route traffic through a proxy, gateway, or observability tool, keep request logs that show the target base URL (`api.eu.mistral.ai` or `api.us.mistral.ai`). These logs help you confirm that the request was sent to the expected regional endpoint.
 
-## Regional inference and zero data retention
+### Regional inference and zero data retention
 
 Regional inference controls where eligible inference requests are processed. Zero data retention controls whether eligible request and response content is retained after processing. These are separate controls, and you may need both depending on your data handling requirements.
 

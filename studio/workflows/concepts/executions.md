@@ -1,13 +1,16 @@
 # Executions
 
+Source: /studio/workflows/concepts/executions
+
+> Start a workflow execution, follow its statuses to a terminal state, read its state, and tell executions apart from runs.
+
 An execution is a single invocation of a workflow. Each execution has a unique `execution_id` (auto-generated or specified by the caller) and progresses through a sequence of statuses as it runs.
 
-## Triggering an execution
+### Triggering an execution
 
 You can start a workflow execution from client code using the Mistral SDK. The `workflow_identifier` must match the `name` you passed to `@workflows.workflow.define()`. If you don't provide an `execution_id`, the platform generates one automatically.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 from mistralai.client import Mistral
@@ -22,8 +25,7 @@ execution = client.workflows.execute_workflow(
 print(execution.model_dump_json(indent=2))
 ```
 
-  </TabItem>
-  <TabItem value="output" label="Output">
+**Output**
 
 ```json
 {
@@ -39,12 +41,9 @@ print(execution.model_dump_json(indent=2))
 }
 ```
 
-  </TabItem>
-</Tabs>
-
 The returned `execution` object contains the `execution_id` and the initial `status` (typically `RUNNING`). You can also trigger executions from [Studio](https://console.mistral.ai/), from [Vibe Work](https://chat.mistral.ai/), or via a schedule.
 
-## Execution statuses
+### Execution statuses
 
 An execution starts as `RUNNING`, may move through transitional states, and ends in one of several terminal states.
 
@@ -61,32 +60,27 @@ An execution starts as `RUNNING`, may move through transitional states, and ends
 
 - `RETRYING_AFTER_ERROR`: failed and scheduled for retry; the execution stays in this state until the retry resolves to a terminal status
 
-## Reading execution state
+### Reading execution state
 
 To inspect an execution after triggering it, fetch it by ID:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 execution = client.workflows.executions.get_workflow_execution(execution_id="my-run-2024-01-15")
 print(execution.status, execution.result)
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -H "Authorization: Bearer $MISTRAL_API_KEY" \
   https://api.mistral.ai/v1/workflows/executions/my-run-2024-01-15
 ```
 
-  </TabItem>
-</Tabs>
-
 For the full event log, use the history endpoint (`GET /v1/workflows/executions/{execution_id}/history`). For live progress as the workflow runs, see [Streaming](/studio/workflows/building-workflows/streaming).
 
-## Executions versus runs
+### Executions versus runs
 
 An **execution** is a workflow invocation with a stable `execution_id` that persists across its entire lifetime. A **run** is a single attempt within that execution. Most of the time, an execution has exactly one run. But if a workflow is reset to a previous point in its history, a new run begins under the same `execution_id`.
 

@@ -1,10 +1,12 @@
 # Build a session app
 
+Source: /studio/agents/learn/runs/channel
+
+> Watch a session from a view, and send it a person's messages, approvals and interrupts.
+
 A session app shows what an agent does and sends a person's commands to its session. Events come from the session, each with an id, in order, so a view can continue from the last one it read. Commands go to the session: a message, an approval answer, a steer or an interrupt. Each command returns once the session accepts it, not when the turn ends. Watching never changes anything: closing a view leaves the work running.
 
-<Channel />
-
-## The example agent
+### The example agent
 
 The app uses an `alert_reviewer` with the tools of [Step through a session](/studio/agents/learn/runs/run-stepper), `lookup_payment` and `open_case`, that answers in one sentence. The agent has `permission_mode="ask"` and the session has no `on_approval=`, so every tool call waits for a click:
 
@@ -26,13 +28,13 @@ alert_reviewer = agents.Agent(
 )
 ```
 
-## Watch the session
+### Watch the session
 
 A view keeps what it shows on a screen: the open approvals as buttons, the messages as lines, how many turns ended, and the `cursor`, the id of the last event it read:
 
 ```python
 class Screen:
-    """What one view shows: the open approvals, the conversation, and where it stopped reading."""
+    """What one view shows: the open approvals, the messages, and where it stopped reading."""
 
     def __init__(self) -> None:
         self.cursor: str | None = None
@@ -70,7 +72,7 @@ async def view(session: agents.Session, screen: Screen) -> None:
 
 `CallbackOpened` carries an open approval, and the view shows a button for it. `CallbackResolved` says an approval is no longer open: a client answered it, this view or another, or its turn ended. The view removes the button. `EntryCompleted` carries each entry of the session's history once it is whole: the view draws the user's and the agent's messages. `TurnEnded` carries the turn's record. The view moves its cursor past every event, the ones it draws and the ones it skips. `iter_events()` follows the session until the session ends.
 
-## Send commands
+### Send commands
 
 A person's click and a person's message are commands. The click answers the approval on the turn that opened it:
 
@@ -78,6 +80,8 @@ A person's click and a person's message are commands. The click answers the appr
 async def click_allow(session: agents.Session, callback: agents.OpenCallback) -> str:
     mine = agents.AllowApproval()
     match await session.turn(callback.turn_id).answer(callback.id, mine):
+        case agents.Answered(answer=None):
+            return "answered; read the turn to see which answer counted"
         case agents.Answered(answer=applied) if applied != mine:
             return "the other view answered first"
         case agents.Answered():
@@ -98,9 +102,9 @@ async def on_steer(turn: agents.Turn, text: str) -> str:
             return "steered"
 ```
 
-The arms cover the three results of `answer()`: `Answered`, `AlreadySettled` and `NotFound`. When two views answer the same approval at the same time, both get `Answered`, and `answer` is the answer that counted: compare it with yours. `AlreadySettled` means the approval is no longer open: someone answered it first, or its turn or session ended. `send_message()` starts a turn when none runs, and adds the message to the running turn otherwise. `turn.steer()` adds a message to that one turn, and returns `TurnConflict` once the turn has ended. [Approvals](/studio/agents/learn/agent/approvals) covers `on_approval=` functions.
+The arms cover the three results of `answer()`: `Answered`, `AlreadySettled` and `NotFound`. When two views answer the same approval at the same time, both get `Answered`, and `answer` is the answer that counted: compare it with yours. It is `None` when the SDK could not read it in time: read the turn to see which counted. `AlreadySettled` means the approval is no longer open: someone answered it first, or its turn or session ended. `send_message()` starts a turn when none runs, and adds the message to the running turn otherwise. `turn.steer()` adds a message to that one turn, and returns `TurnConflict` once the turn has ended. [Approvals](/studio/agents/learn/agent/approvals) covers `on_approval=` functions.
 
-## Run the app
+### Run the app
 
 The person in this script waits for the screen to change, then clicks the first button. The button goes as soon as it is clicked, so the next wait does not find it again. `click_all` clicks until one more turn has ended, so an approval the model asks for later is clicked too:
 
@@ -150,7 +154,7 @@ asyncio.run(main())
 
 It prints:
 
-```output
+```txt
 user: Review alert 4711.
 sent: turn started=True
 [Allow] Allow tools.client.lookup_payment?
@@ -169,13 +173,11 @@ Interrupted
 that turn has ended: send a new message
 ```
 
-The output shows three rules:
-
 - **Approvals reach the view as events.** Each tool call opened an approval, the view showed a button, and the click let the turn continue.
 - **Leaving never stops the work.** `asyncio.sleep(5)` stands for the time the app is closed: the turn ran and ended with no view open. The new view started from the saved cursor, so it read only the question and the reply it missed.
-- **A steer joins a running turn; only `interrupt()` and `cancel()` stop work.** The first steer reached the running turn: its message is in the conversation. The interrupted turn then ended `Interrupted`, and the session takes the next message. A steer on that ended turn returned `TurnConflict`: send a new message instead.
+- **A steer joins a running turn; only `interrupt()` and `cancel()` stop work.** The first steer reached the running turn: its message came back as an event. The interrupted turn then ended `Interrupted`, and the session takes the next message. A steer on that ended turn returned `TurnConflict`: send a new message instead.
 
-## Steer a turn while you follow it
+### Steer a turn while you follow it
 
 A chat app can also show a turn in the call that waits for it: `turn.result(on_event=show)` calls `show` with each of the turn's events as they come. Meanwhile, a separate UI task sends the person's commands: a steer, a click on Allow, a click on Stop. The session has no `on_approval=` function, so the person answers each approval.
 
@@ -250,7 +252,7 @@ asyncio.run(follow_and_steer())
 
 It prints:
 
-```output
+```txt
 user: Review alert 4711.
 [Allow] Allow tools.client.lookup_payment?
 steered
@@ -272,9 +274,9 @@ Interrupted
 
 Send the commands from their own task: `show` runs inside the wait, so a `show` that waits for the person holds back the next events.
 
-## Reopen the view from its cursor
+### Reopen the view from its cursor
 
-A view's cursor is all it needs to continue. Store `screen.cursor` with the session id. A view that opens again, in this process or another one, binds the session by its id and reads from there. It misses no event except a reply's `TextDelta`s, and repeats none:
+A view's cursor is all it needs to continue. Store `screen.cursor` with the session id. A view that opens again, in this process or another one, binds the session by its id and reads from there. It misses no event except a reply's `TextDelta`s and a tool call's `ToolCallArgumentsDelta`s, and repeats none:
 
 ```python
 session = alert_reviewer.session(session_id)  # sends no request
@@ -282,17 +284,6 @@ async for event in session.iter_events(after=stored_cursor):
     ...
 ```
 
-Another process can bind a session this way when you deployed the agent with Studio (self-hosted or Mistral-managed): see [Run modes](/studio/agents/learn/where-it-runs/run-modes). It can also answer an approval by its ids, with `session.turn(turn_id).answer(callback_id, ...)`.
+Another process can bind a session this way when you deployed the agent with Studio (self-hosted or Mistral-managed): see [Run modes](/studio/agents/learn/where-it-runs). It can also answer an approval by its ids, with `session.turn(turn_id).answer(callback_id, ...)`.
 
-## Common issues
-
-- **The turn stays `Blocked`: buttons stay open.** A view answers nothing on its own. Something must call `turn.answer()`: a click, as here, or an `on_approval=` function given to `start_session()`, which answers while a call such as `session.run()` waits for the turn.
-- **No approval ever opens.** The agent's `permission_mode` is `"auto"`, the default, and no `permission_policy` rule asks. Set `permission_mode="ask"`, or add a rule with `decision="ask"`.
-- **The same task watches and drives.** A task that loops on `iter_events()` never returns to send a click. Run the view as its own task, as `main()` does, and send commands from another.
-
-## Next
-
-- [Callbacks](/studio/agents/learn/runs/callbacks): answer client tool calls and sign-ins as well as approvals.
-- [Events](/studio/agents/learn/sessions/events): the event types and cursors.
-- [Run modes](/studio/agents/learn/where-it-runs/run-modes): run the same app against a deployed agent.
-- [API reference: Session and Turn](/studio/agents/reference/session-and-turn): `Session.iter_events`, `Turn.steer`, `Turn.interrupt` and `Turn.answer`.
+### Next

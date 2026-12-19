@@ -1,13 +1,17 @@
 # Quickstart: run a batch job
 
+Source: /inference/quickstarts/run-a-batch-job
+
+> Send a file of requests as one batch job, wait for it, and read the answers, in about 15 minutes.
+
 In this quickstart, you write two chat requests to a file, run them as one batch job, wait for the job to finish, and read the answers. Batch jobs cost less than the same requests sent one by one, and they suit work that doesn't need an answer right away. Writing the scripts takes about 5 minutes; the job itself usually finishes within minutes, but can take longer when the platform is busy. For limits and pricing, see [Batch processing](/inference/batch-processing).
 
-## Before you begin
+### Before you begin
 
 - A Mistral API key. To create one, see [Create your first API key](/getting-started/quickstarts/studio/activate-and-generate-api-key).
 - Python 3.10 or later and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
-## Set up your environment
+### Set up your environment
 
 Create a project, install the Mistral SDK, and export your API key:
 
@@ -17,7 +21,7 @@ uv add mistralai
 export MISTRAL_API_KEY="your-api-key"
 ```
 
-## 1. Create the job
+### 1. Create the job
 
 Create `create_job.py`. It writes one request per line to `requests.jsonl`, uploads the file, and creates the job:
 
@@ -61,7 +65,7 @@ uv run create_job.py
 export JOB_ID="<job-id>"
 ```
 
-## 2. Wait and read the answers
+### 2. Wait and read the answers
 
 Create `read_results.py`. It checks the job every 10 seconds, then downloads the output file and prints one answer per request:
 
@@ -94,11 +98,11 @@ Run it:
 uv run read_results.py
 ```
 
-## You should see
+### You should see
 
 The status while the job runs, then one answer per `custom_id`. The wording varies between runs:
 
-```text
+```txt
 Status: RUNNING, waiting...
 Status: RUNNING, waiting...
 Status: SUCCESS
@@ -108,7 +112,7 @@ q2: Gracias
 
 If the status ends as `FAILED`, check the job's `error_file` in the same way as the output file.
 
-## Clean up
+### Clean up
 
 The input and output files stay in your workspace after the job ends. To delete them, create `clean_up.py`:
 
@@ -131,10 +135,4 @@ Run it:
 uv run clean_up.py
 ```
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/inference/batch-processing" title="Batch processing" />
-  <LinkCard href="/inference/quickstarts/get-structured-output" title="Quickstart: get structured output" />
-  <LinkCard href="/inference/priority-tier" title="Priority Tier" />
-</UsefullLinkContainer>
+### Going further

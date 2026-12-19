@@ -1,28 +1,28 @@
 # Libraries
 
+Source: /studio/search/libraries
+
+> Create Libraries, upload documents, index websites, check processing status, control access, and connect Libraries to agents for RAG.
 
 Libraries are persistent knowledge bases that you can fill with documents and connect to your agents for built-in retrieval-augmented generation (RAG). Upload PDFs, papers, or any document, and your agents can search through them on demand.
 
 This page covers how to create Libraries, upload documents, index web pages, check processing status, and control access. To create a library and get a first grounded answer in about 10 minutes, follow the [Libraries quickstart](/studio/search/libraries/quickstart).
 
-:::tip
-You can also use Libraries created in Vibe: the Library ID is visible in the URL (`https://chat.mistral.ai/libraries/<library_id>`). To let an agent access a Vibe Library, you need to be an Org admin and share it with the Organization. The reverse also works: create a Library via the API and share it with your team in Vibe.
-:::
+> **Tip:**
+>
+> You can also use Libraries created in Vibe: the Library ID is visible in the URL (`https://chat.mistral.ai/libraries/<library_id>`). To let an agent access a Vibe Library, you need to be an Org admin and share it with the Organization. The reverse also works: create a Library via the API and share it with your team in Vibe.
 
-## Creating a Library
+### Creating a Library
 
 Create a new Library by providing a name and an optional description.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 new_library = client.beta.libraries.create(name="Mistral Models", description="A simple library with information about Mistral models.")
 ```
 
- </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const newLibrary = await client.beta.libraries.create({
@@ -30,9 +30,8 @@ const newLibrary = await client.beta.libraries.create({
     description: "A simple library with information about Mistral models."
 });
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/libraries" \
@@ -44,8 +43,9 @@ curl --location "https://api.mistral.ai/v1/libraries" \
       "description": "A simple library with information about Mistral models."
      }'
 ```
-  </TabItem>
-  <TabItem value="output" label="output">
+
+**Output**
+
 ```json
 {
   "id": "0197f425-5e85-7353-b8e7-e8b974b9c613",
@@ -66,15 +66,12 @@ curl --location "https://api.mistral.ai/v1/libraries" \
   "org_sharing_role": null
 }
 ```
-  </TabItem>
-</Tabs>
 
 The response includes metadata like `generated_name` and `generated_description` — these are updated automatically as you add files.
 
 A new Library starts empty. You can list its documents to confirm:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 doc_list = client.beta.libraries.documents.list(library_id=new_library.id).data
@@ -83,9 +80,7 @@ for doc in doc_list:
     print(f"{doc.summary}")
 ```
 
- </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const docList = await client.beta.libraries.documents.list({ libraryId: newLibrary.id });
@@ -94,24 +89,20 @@ for (const doc of docList.data) {
     console.log(`${doc.summary}`);
 }
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/libraries/<library_id>/documents?page_size=100&page=0&sort_by=created_at&sort_order=desc" \
      --header "Accept: application/json" \
      --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
-  </TabItem>
-</Tabs>
 
-### Listing Libraries
+#### Listing Libraries
 
 List all Libraries in your Workspace along with their document counts.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 libraries = client.beta.libraries.list().data
@@ -119,8 +110,7 @@ for library in libraries:
     print(library.name, f"with {library.nb_documents} documents.")
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 let libraries = await client.beta.libraries.list();
@@ -130,16 +120,17 @@ for (const library of libraries.data)
     console.log(`${library.name} with ${library.nbDocuments} documents`);
 }
 ```
-  </TabItem>
-  <TabItem value="curl" label="curl">
+
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/libraries" \
     --header "Accept: application/json" \
     --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
-  </TabItem>
-  <TabItem value="output" label="output">
+
+**Output**
+
 ```
 X's Library with 152 documents.
 My new API library with 1 documents.
@@ -147,17 +138,14 @@ Mistral Documentation with 81 documents.
 Y's PDFs  with 21 documents.
 Papers with 2 documents.
 ```
-  </TabItem>
-</Tabs>
 
-## Uploading documents
+### Uploading documents
 
 Upload a document by providing the Library ID and the file.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-        <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 from mistralai.models import File
@@ -171,8 +159,7 @@ with open(file_path, "rb") as file_content:
     )
 ```
 
-        </TabItem>
-        <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 from mistralai.client.models import File
@@ -186,11 +173,7 @@ with open(file_path, "rb") as file_content:
     )
 ```
 
-        </TabItem>
-    </Tabs>
- </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const filePath = "~/path/to/doc.pdf";
@@ -205,9 +188,8 @@ const uploadedDoc = await client.beta.libraries.documents.upload({
     }
 });
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location --request POST "https://api.mistral.ai/v1/libraries/<library_id>/documents" \
@@ -217,8 +199,9 @@ curl --location --request POST "https://api.mistral.ai/v1/libraries/<library_id>
      --form "file=@mistral7b.pdf;type=application/pdf"
 
 ```
-  </TabItem>
-  <TabItem value="output" label="output">
+
+**Output**
+
 ```json
 {
   "id": "424fdcb8-3c11-478c-a651-9637be8b4fc4",
@@ -240,15 +223,12 @@ curl --location --request POST "https://api.mistral.ai/v1/libraries/<library_id>
   "tokens_processing_summary": null
 }
 ```
-  </TabItem>
-</Tabs>
 
-### Listing documents
+#### Listing documents
 
 List documents in a specific Library:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 if len(libraries) == 0:
@@ -260,9 +240,7 @@ else:
         print(f"{doc.summary}")
 ```
 
- </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 if (libraries.data.length === 0)
@@ -281,24 +259,20 @@ else
   }
 }
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/libraries/<library_id>/documents?page_size=100&page=0&sort_by=created_at&sort_order=desc" \
      --header "Accept: application/json" \
      --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
-  </TabItem>
-</Tabs>
 
-### Document status
+#### Document status
 
 After uploading a document, you can check its processing status.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 # Check status document
@@ -313,9 +287,7 @@ while status.processing_status == "Running":
 print(status)
 ```
 
- </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 // Check status document
@@ -338,22 +310,18 @@ while (docStatus.processingStatus === "Running") {
 console.log(docStatus);
 
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/libraries/<library_id>/documents/<document_id>/status" \
      --header "Accept: application/json" \
      --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
-  </TabItem>
-</Tabs>
 
 The status is `Running` while the document is being processed and `Completed` once it's ready.
 
-<Tabs groupId="status">
-  <TabItem value="running" label="running" default>
+**running**
 
 ```json
 {
@@ -362,8 +330,7 @@ The status is `Running` while the document is being processed and `Completed` on
 }
 ```
 
-  </TabItem>
-  <TabItem value="completed" label="completed">
+**completed**
 
 ```json
 {
@@ -372,24 +339,18 @@ The status is `Running` while the document is being processed and `Completed` on
 }
 ```
 
-  </TabItem>
-</Tabs>
-
-### Getting document info
+#### Getting document info
 
 Retrieve full document metadata once processing is complete.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 # Get document info once processed
 uploaded_doc = client.beta.libraries.documents.get(library_id=new_library.id, document_id=uploaded_doc.id)
 ```
 
- </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 // Get document info once processed
@@ -398,17 +359,16 @@ const processedDoc = await client.beta.libraries.documents.get({
     documentId: uploadedDoc.id
 });
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/libraries/<library_id>/documents/<document_id>" \
      --header "Accept: application/json" \
      --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
-  </TabItem>
-  <TabItem value="output" label="output">
+
+**Output**
 
 ```json
 {
@@ -432,15 +392,11 @@ curl --location "https://api.mistral.ai/v1/libraries/<library_id>/documents/<doc
 }
 ```
 
-  </TabItem>
-</Tabs>
-
-### Getting document content
+#### Getting document content
 
 Extract the text content from any document in a Library.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 extracted_text = client.beta.libraries.documents.text_content(library_id=new_library.id, document_id=uploaded_doc.id)
@@ -448,9 +404,7 @@ extracted_text = client.beta.libraries.documents.text_content(library_id=new_lib
 print(extracted_text)
 ```
 
- </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const extractedText = await client.beta.libraries.documents.textContent({
@@ -459,25 +413,22 @@ const extractedText = await client.beta.libraries.documents.textContent({
 });
 console.log(extractedText);
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/libraries/<library_id>/documents/<document_id>/text_content" \
      --header "Accept: application/json" \
      --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
-  </TabItem>
-</Tabs>
 
-## Indexing a website
+### Indexing a website
 
 You can create a Library directly from a website using the focused web crawler. The crawler fetches text content from the seed URL and follows child links up to a configurable depth.
 
-:::note
-From Mistral Studio, document processing is billed on a pay-as-you-go basis, the same as when you use the Mistral API.
-:::
+> **Note:**
+>
+> From Mistral Studio, document processing is billed on a pay-as-you-go basis, the same as when you use the Mistral API.
 
 To index a website from [Studio](https://console.mistral.ai/libraries):
 
@@ -488,7 +439,7 @@ To index a website from [Studio](https://console.mistral.ai/libraries):
 
 The crawler extracts text content only. Images and charts are not indexed. To include visual content, download the page and upload it as a file instead.
 
-### Advanced indexing settings
+#### Advanced indexing settings
 
 | Setting | Description |
 |---------|-------------|
@@ -498,43 +449,35 @@ The crawler extracts text content only. Images and charts are not indexed. To in
 | **Refresh Schedule** | Automatic re-indexing frequency: None, Hourly, Daily, Weekly, or Monthly. |
 | **Browser-based fetching** | Use a headless browser to render JavaScript-heavy pages before extracting content. Disabled by default. |
 
-## Deleting Libraries and documents
+### Deleting Libraries and documents
 
 Delete Libraries or individual documents as needed.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
-    <Tabs groupId="type">
-      <TabItem value="library" label="library" default>
+**library**
 
 ```python
 deleted_library = client.beta.libraries.delete(library_id=new_library.id)
 ```
 
-      </TabItem>
-      <TabItem value="document" label="document">
+**document**
 
 ```python
 deleted_document = client.beta.libraries.documents.delete(library_id=new_library.id, document_id=uploaded_doc.id)
 ```
 
-      </TabItem>
-    </Tabs>
+**typescript**
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**library**
 
-    <Tabs groupId="type">
-      <TabItem value="library" label="library" default>
 ```typescript
 const deletedLibrary = await client.beta.libraries.delete({
     libraryId: newLibrary.id
 });
 ```
 
-      </TabItem>
-      <TabItem value="document" label="document">
+**document**
 
 ```typescript
 const deletedDocument = await client.beta.libraries.documents.delete({
@@ -543,14 +486,9 @@ const deletedDocument = await client.beta.libraries.documents.delete({
 });
 ```
 
-      </TabItem>
-    </Tabs>
+**curl**
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
-
-    <Tabs groupId="type">
-      <TabItem value="library" label="library" default>
+**library**
 
 ```bash
 curl --location --request DELETE "https://api.mistral.ai/v1/libraries/<library_id>" \
@@ -558,8 +496,7 @@ curl --location --request DELETE "https://api.mistral.ai/v1/libraries/<library_i
      --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-      </TabItem>
-      <TabItem value="document" label="document">
+**document**
 
 ```bash
 curl --location --request DELETE "https://api.mistral.ai/v1/libraries/<library_id>/documents/<document_id>" \
@@ -567,12 +504,7 @@ curl --location --request DELETE "https://api.mistral.ai/v1/libraries/<library_i
      --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-</Tabs>
-
-## Controlling access
+### Controlling access
 
 You can manage who has access to each Library. Access control uses these parameters:
 
@@ -587,43 +519,37 @@ A few rules:
 - You must be the Library owner to delete someone else's access.
 - Viewers can't edit Libraries. Editors can.
 
-<ExplorerTabs id="control_access">
-  <ExplorerTab value="list-all-access" label="List all access">
-    Given a library, list all of the entities that have access and their access level.
+**List all access**
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+Given a library, list all of the entities that have access and their access level.
+
+**python**
 
 ```python
 accesses_list = client.beta.libraries.accesses.list(library_id=new_library.id)
 ```
 
- </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const accessesList = await client.beta.libraries.accesses.list({
     libraryId: newLibrary.id
 });
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/libraries/<library_id>/share" \
      --header "Accept: application/json" \
      --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
-  </TabItem>
-</Tabs>
-  </ExplorerTab>
-  <ExplorerTab value="create-update-access" label="Create or update an access level">
-    Given a library id, you can create or update the access level of an entity.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**Create or update an access level**
+
+Given a library id, you can create or update the access level of an entity.
+
+**python**
 
 ```python
 access = client.beta.libraries.accesses.update_or_create(
@@ -635,9 +561,7 @@ access = client.beta.libraries.accesses.update_or_create(
 )
 ```
 
- </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const access = await client.beta.libraries.accesses.updateOrCreate({
@@ -650,9 +574,8 @@ const access = await client.beta.libraries.accesses.updateOrCreate({
     }
 });
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location --request PUT "https://api.mistral.ai/v1/libraries/<library_id>/share" \
@@ -666,14 +589,12 @@ curl --location --request PUT "https://api.mistral.ai/v1/libraries/<library_id>/
          "share_with_type": "<account_type>"
      }'
 ```
-  </TabItem>
-</Tabs>
-  </ExplorerTab>
-  <ExplorerTab value="delete-access" label="Delete an access level">
-    Given a library id, you can delete the access level of an entity.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**Delete an access level**
+
+Given a library id, you can delete the access level of an entity.
+
+**python**
 
 ```python
 access_deleted = client.beta.libraries.accesses.delete(
@@ -684,9 +605,7 @@ access_deleted = client.beta.libraries.accesses.delete(
 )
 ```
 
- </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const accessDeleted = await client.beta.libraries.accesses.delete({
@@ -698,9 +617,8 @@ const accessDeleted = await client.beta.libraries.accesses.delete({
     }
 });
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location --request DELETE "https://api.mistral.ai/v1/libraries/<library_id>/share" \
@@ -713,28 +631,18 @@ curl --location --request DELETE "https://api.mistral.ai/v1/libraries/<library_i
          "share_with_type": "<account_type>"
      }'
 ```
-  </TabItem>
-</Tabs>
-  </ExplorerTab>
-</ExplorerTabs>
 
-For full API details, see the [Libraries API reference](https://docs.mistral.ai/api/#tag/beta.libraries.documents).
+For full API details, see the [Libraries API reference](/api/endpoint/beta/libraries/documents).
 
-## Connecting Libraries to agents
+### Connecting Libraries to agents
 
 Document Library is a built-in [agent tool](/studio/agents/agent-tools#built-in-tools) that lets agents search through your Libraries. To use it, create an agent with the `document_library` tool and pass the `library_ids` you want it to access.
 
-<Image
-  url={['/img/document_library_connector.png', '/img/document_library_connector_dark.png']}
-  alt="document_library_graph"
-  width="400px"
-  centered
-/>
+![document_library_graph](/images/document_library_connector.png)
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
-```py
+```python
 library_agent = client.beta.agents.create(
     model="mistral-medium-latest",
     name="Document Library Agent",
@@ -747,9 +655,8 @@ library_agent = client.beta.agents.create(
     }
 )
 ```
-  </TabItem>
 
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 let libraryAgent = await client.beta.agents.create({
@@ -769,9 +676,8 @@ let libraryAgent = await client.beta.agents.create({
     }
 });
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/agents" \
@@ -795,8 +701,8 @@ curl --location "https://api.mistral.ai/v1/agents" \
      }
   }'
 ```
-  </TabItem>
-  <TabItem value="output" label="output">
+
+**Output**
 
 ```json
 {
@@ -833,27 +739,23 @@ curl --location "https://api.mistral.ai/v1/agents" \
 }
 
 ```
-  </TabItem>
-</Tabs>
 
 When you create an agent, the response includes an agent ID. Use it to start a conversation.
 
-### Conversations with a Document Library agent
+#### Conversations with a Document Library agent
 
 Once your agent is ready, you can query your Library at any point:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
-```py
+```python
 response = client.beta.conversations.start(
     agent_id=library_agent.id,
     inputs="How does the vision encoder for pixtral 12b work"
 )
 ```
-  </TabItem>
 
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 let conversation = await client.beta.conversations.start({
@@ -861,9 +763,8 @@ let conversation = await client.beta.conversations.start({
     inputs: "How does the vision encoder for pixtral 12b work"
 });
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations" \
@@ -876,8 +777,8 @@ curl --location "https://api.mistral.ai/v1/conversations" \
      "agent_id": "<agent_id>"
   }'
 ```
-  </TabItem>
-  <TabItem value="output" label="output">
+
+**Output**
 
 ```json
 {
@@ -920,10 +821,8 @@ curl --location "https://api.mistral.ai/v1/conversations" \
   "object": "conversation.response"
 }
 ```
-  </TabItem>
-</Tabs>
 
-### Understanding the response
+#### Understanding the response
 
 The response contains two types of entries:
 
@@ -933,12 +832,8 @@ The response contains two types of entries:
 
 The `usage` object shows token counts, including `connector_tokens` consumed by the Library search.
 
-:::tip
-The [web search](/studio/agents/agent-tools/websearch) tool also uses references. For more on citations, see the [citations guide](/inference/conversations/citations).
-:::
+> **Tip:**
+>
+> The [web search](/studio/agents/agent-tools/websearch) tool also uses references. For more on citations, see the [citations guide](/inference/conversations/citations).
 
-## Going further
-
-- [RAG quickstart](/studio/knowledge-rag/rag_quickstart): build a retrieval-augmented generation pipeline from scratch.
-- [Embeddings](/inference/embeddings): generate vector embeddings for custom RAG pipelines.
-- [Agent tools](/studio/agents/agent-tools): explore other built-in tools like web search, Code Interpreter, and image generation.
+### Going further

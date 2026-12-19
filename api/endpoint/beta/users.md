@@ -1,553 +1,677 @@
-# Beta Users Endpoints
+# Beta Users
+
+Source: /api/endpoint/beta/users
+
+> (beta) Users API.
+
+## Beta Users Endpoints
 
 (beta) Users API.
 
-### Examples
-
-Real world code examples
+### <b>GET</b> /v1/users/me \{#operation-users_api_get_identity\}
 
 _Get Identity_
 
-**GET** /v1/users/me
-
----
-
 Get Identity
 
-### Security
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### DashboardUserContextAuth
+const mistral = new Mistral();
 
-##### BearerUserContextAuth
+async function run() {
+  const result = await mistral.beta.users.getIdentity({
+    dashboardUserContextAuth: "MISTRAL_DASHBOARD_USER_CONTEXT_AUTH",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral, models
+import os
+
+with Mistral() as mistral:
+
+    res = mistral.beta.users.get_identity(security=models.UsersAPIGetIdentitySecurity(
+        dashboard_user_context_auth=os.getenv("MISTRAL_DASHBOARD_USER_CONTEXT_AUTH", ""),
+    ))
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/users/me \
+ -X GET \
+ -H 'DashboardUserContextAuth: YOUR_DASHBOARDUSERCONTEXTAUTH_HERE' \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Security \{#operation-users_api_get_identity_security\}
+
+###### DashboardUserContextAuth \{#operation-users_api_get_identity_security_dashboardusercontextauth\}
+
+###### BearerUserContextAuth \{#operation-users_api_get_identity_security_bearerusercontextauth\}
+
+#### Responses Examples \{#operation-users_api_get_identity_responses-examples\}
+
+200
+
+```json
+{
+  "email": null,
+  "first_name": null,
+  "id": "ipsum eiusmod",
+  "last_name": null
+}
+```
+
+#### Responses \{#operation-users_api_get_identity_responses\}
 
 200
 
 OK
 
-##### api\_key
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-[UserIdentityApiKey](https://docs.mistral.ai/api/endpoint/beta/users#operation-users_api_get_identity_responses_200_application-json_api_key_useridentityapikey)
-|null
+###### api_key \{#operation-users_api_get_identity_responses_200_application-json_api_key\}
 
-##### email
+##### UserIdentityApiKey \{#operation-users_api_get_identity_responses_200_application-json_api_key_useridentityapikey\}
 
-\*string|null
+###### id \{#operation-users_api_get_identity_responses_200_application-json_api_key_useridentityapikey_id\}
 
-##### first\_name
+###### name \{#operation-users_api_get_identity_responses_200_application-json_api_key_useridentityapikey_name\}
 
-\*string|null
+###### email \{#operation-users_api_get_identity_responses_200_application-json_email\}
 
-##### id
+###### first_name \{#operation-users_api_get_identity_responses_200_application-json_first_name\}
 
-\*string
+###### id \{#operation-users_api_get_identity_responses_200_application-json_id\}
 
-##### last\_name
+###### last_name \{#operation-users_api_get_identity_responses_200_application-json_last_name\}
 
-\*string|null
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### organization
+###### organization \{#operation-users_api_get_identity_responses_200_application-json_organization\}
 
-[UserIdentityOrganization](https://docs.mistral.ai/api/endpoint/beta/users#operation-users_api_get_identity_responses_200_application-json_organization_useridentityorganization)
-|null
+##### UserIdentityOrganization \{#operation-users_api_get_identity_responses_200_application-json_organization_useridentityorganization\}
 
-##### workspace
+###### id \{#operation-users_api_get_identity_responses_200_application-json_organization_useridentityorganization_id\}
 
-[UserIdentityWorkspace](https://docs.mistral.ai/api/endpoint/beta/users#operation-users_api_get_identity_responses_200_application-json_workspace_useridentityworkspace)
-|null
+###### name \{#operation-users_api_get_identity_responses_200_application-json_organization_useridentityorganization_name\}
 
-#### Playground
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-Test the endpoints **live**
+###### workspace \{#operation-users_api_get_identity_responses_200_application-json_workspace\}
 
-TypeScript
+##### UserIdentityWorkspace \{#operation-users_api_get_identity_responses_200_application-json_workspace_useridentityworkspace\}
 
-Python
+###### id \{#operation-users_api_get_identity_responses_200_application-json_workspace_useridentityworkspace_id\}
 
-cURL
+###### name \{#operation-users_api_get_identity_responses_200_application-json_workspace_useridentityworkspace_name\}
 
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral();
-
-    async function run() {
-      const result = await mistral.beta.users.getIdentity({
-        dashboardUserContextAuth: "MISTRAL_DASHBOARD_USER_CONTEXT_AUTH",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral();
-
-    async function run() {
-      const result = await mistral.beta.users.getIdentity({
-        dashboardUserContextAuth: "MISTRAL_DASHBOARD_USER_CONTEXT_AUTH",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral, models
-    import os
-
-    with Mistral() as mistral:
-
-        res = mistral.beta.users.get_identity(security=models.UsersAPIGetIdentitySecurity(
-            dashboard_user_context_auth=os.getenv("MISTRAL_DASHBOARD_USER_CONTEXT_AUTH", ""),
-        ))
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral, models
-    import os
-
-    with Mistral() as mistral:
-
-        res = mistral.beta.users.get_identity(security=models.UsersAPIGetIdentitySecurity(
-            dashboard_user_context_auth=os.getenv("MISTRAL_DASHBOARD_USER_CONTEXT_AUTH", ""),
-        ))
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/users/me \
-     -X GET \
-     -H 'DashboardUserContextAuth: YOUR_DASHBOARDUSERCONTEXTAUTH_HERE' \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/users/me \
-     -X GET \
-     -H 'DashboardUserContextAuth: YOUR_DASHBOARDUSERCONTEXTAUTH_HERE' \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "email": null,
-      "first_name": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "last_name": null
-    }
-
-    {
-      "email": null,
-      "first_name": null,
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "last_name": null
-    }
+### <b>GET</b> /v1/users/me/organizations \{#operation-users_api_list_organizations\}
 
 _List Organizations_
 
-**GET** /v1/users/me/organizations
-
----
-
 List every organization the authenticated user is a member of.
 
-Identity-only: the caller need not have selected an organization, so this reads only the user and never scopes by the active org.
+Identity-only: the caller need not have selected an organization, so this
+reads only the user and never scopes by the active org.
 
-### Security
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### DashboardUserContextAuth
+const mistral = new Mistral();
 
-##### BearerUserContextAuth
+async function run() {
+  const result = await mistral.beta.users.listOrganizations({
+    dashboardUserContextAuth: "MISTRAL_DASHBOARD_USER_CONTEXT_AUTH",
+  }, {});
 
-### Parameters
+  for await (const page of result) {
+    console.log(page);
+  }
+}
 
-application/json
+run();
 
-##### offset
+```
 
-integer
+Python
+
+```python
+from mistralai.client import Mistral, models
+import os
+
+with Mistral() as mistral:
+
+    res = mistral.beta.users.list_organizations(security=models.UsersAPIListOrganizationsSecurity(
+        dashboard_user_context_auth=os.getenv("MISTRAL_DASHBOARD_USER_CONTEXT_AUTH", ""),
+    ), offset=0, limit=100)
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/users/me/organizations \
+ -X GET \
+ -H 'DashboardUserContextAuth: YOUR_DASHBOARDUSERCONTEXTAUTH_HERE' \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Security \{#operation-users_api_list_organizations_security\}
+
+###### DashboardUserContextAuth \{#operation-users_api_list_organizations_security_dashboardusercontextauth\}
+
+###### BearerUserContextAuth \{#operation-users_api_list_organizations_security_bearerusercontextauth\}
+
+#### Parameters \{#operation-users_api_list_organizations_parameters\}
+
+###### offset \{#operation-users_api_list_organizations_parameters_offset\}
 
 Number of organizations to skip before returning results.
 
-##### limit
-
-integer
+###### limit \{#operation-users_api_list_organizations_parameters_limit\}
 
 Maximum number of organizations to return.
 
+#### Responses Examples \{#operation-users_api_list_organizations_responses-examples\}
+
+200
+
+```json
+{
+  "organizations": [
+    {
+      "id": "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+      "name": "Acme Corp"
+    }
+  ]
+}
+```
+
+#### Responses \{#operation-users_api_list_organizations_responses\}
+
 200
 
 OK
 
-##### organizations
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/beta/users#operation-users_api_list_organizations_responses_200_application-json_organizations_userorganization)
-<[UserOrganization](https://docs.mistral.ai/api/endpoint/beta/users#operation-users_api_list_organizations_responses_200_application-json_organizations_userorganization)
-\>
+###### organizations \{#operation-users_api_list_organizations_responses_200_application-json_organizations\}
 
 The organizations the authenticated user is a member of.
 
-#### Playground
+##### UserOrganization \{#operation-users_api_list_organizations_responses_200_application-json_organizations_userorganization\}
 
-Test the endpoints **live**
+###### id \{#operation-users_api_list_organizations_responses_200_application-json_organizations_userorganization_id\}
 
-TypeScript
+The organization's unique identifier.
 
-Python
+_Example:_
 
-cURL
+```
+1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d
+```
 
-    import { Mistral } from "@mistralai/mistralai";
+###### name \{#operation-users_api_list_organizations_responses_200_application-json_organizations_userorganization_name\}
 
-    const mistral = new Mistral();
+The organization's display name.
 
-    async function run() {
-      const result = await mistral.beta.users.listOrganizations({
-        dashboardUserContextAuth: "MISTRAL_DASHBOARD_USER_CONTEXT_AUTH",
-      }, {});
+_Example:_
 
-      for await (const page of result) {
-        console.log(page);
-      }
-    }
+```
+Acme Corp
+```
 
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral();
-
-    async function run() {
-      const result = await mistral.beta.users.listOrganizations({
-        dashboardUserContextAuth: "MISTRAL_DASHBOARD_USER_CONTEXT_AUTH",
-      }, {});
-
-      for await (const page of result) {
-        console.log(page);
-      }
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral, models
-    import os
-
-    with Mistral() as mistral:
-
-        res = mistral.beta.users.list_organizations(security=models.UsersAPIListOrganizationsSecurity(
-            dashboard_user_context_auth=os.getenv("MISTRAL_DASHBOARD_USER_CONTEXT_AUTH", ""),
-        ), offset=0, limit=100)
-
-        while res is not None:
-            # Handle items
-
-            res = res.next()
-
-    from mistralai.client import Mistral, models
-    import os
-
-    with Mistral() as mistral:
-
-        res = mistral.beta.users.list_organizations(security=models.UsersAPIListOrganizationsSecurity(
-            dashboard_user_context_auth=os.getenv("MISTRAL_DASHBOARD_USER_CONTEXT_AUTH", ""),
-        ), offset=0, limit=100)
-
-        while res is not None:
-            # Handle items
-
-            res = res.next()
-
-    curl https://api.mistral.ai/v1/users/me/organizations \
-     -X GET \
-     -H 'DashboardUserContextAuth: YOUR_DASHBOARDUSERCONTEXTAUTH_HERE' \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/users/me/organizations \
-     -X GET \
-     -H 'DashboardUserContextAuth: YOUR_DASHBOARDUSERCONTEXTAUTH_HERE' \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "organizations": [\
-        {\
-          "id": "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",\
-          "name": "Acme Corp"\
-        }\
-      ]
-    }
-
-    {
-      "organizations": [\
-        {\
-          "id": "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",\
-          "name": "Acme Corp"\
-        }\
-      ]
-    }
+### <b>GET</b> /v1/users/me/workspaces \{#operation-users_api_list_workspaces\}
 
 _List Workspaces_
 
-**GET** /v1/users/me/workspaces
+List every workspace the authenticated user can act in, across all their
+organizations, each tagged with the organization it belongs to.
 
----
+Access is the same rule the auth middleware enforces on a request that
+names a workspace: an organization admin reaches every workspace in that
+organization, anyone else reaches the ones held directly or through a
+group, including grants inherited from an ancestor group.
 
-List every workspace the authenticated user is a member of, across all their organizations, each tagged with the organization it belongs to.
+TypeScript
 
-### Security
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-application/json
+const mistral = new Mistral();
 
-##### DashboardUserContextAuth
+async function run() {
+  const result = await mistral.beta.users.listWorkspaces({
+    dashboardUserContextAuth: "MISTRAL_DASHBOARD_USER_CONTEXT_AUTH",
+  }, {
+    organizationId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+  });
 
-##### BearerUserContextAuth
+  for await (const page of result) {
+    console.log(page);
+  }
+}
 
-### Parameters
+run();
 
-application/json
+```
 
-##### organization\_id
+Python
 
-string|null
+```python
+from mistralai.client import Mistral, models
+import os
+
+with Mistral() as mistral:
+
+    res = mistral.beta.users.list_workspaces(security=models.UsersAPIListWorkspacesSecurity(
+        dashboard_user_context_auth=os.getenv("MISTRAL_DASHBOARD_USER_CONTEXT_AUTH", ""),
+    ), organization_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d", offset=0, limit=100)
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/users/me/workspaces \
+ -X GET \
+ -H 'DashboardUserContextAuth: YOUR_DASHBOARDUSERCONTEXTAUTH_HERE' \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Security \{#operation-users_api_list_workspaces_security\}
+
+###### DashboardUserContextAuth \{#operation-users_api_list_workspaces_security_dashboardusercontextauth\}
+
+###### BearerUserContextAuth \{#operation-users_api_list_workspaces_security_bearerusercontextauth\}
+
+#### Parameters \{#operation-users_api_list_workspaces_parameters\}
+
+###### organization_id \{#operation-users_api_list_workspaces_parameters_organization_id\}
 
 Return only workspaces belonging to this organization.
 
-##### offset
-
-integer
+###### offset \{#operation-users_api_list_workspaces_parameters_offset\}
 
 Number of workspaces to skip before returning results.
 
-##### limit
-
-integer
+###### limit \{#operation-users_api_list_workspaces_parameters_limit\}
 
 Maximum number of workspaces to return.
+
+#### Responses Examples \{#operation-users_api_list_workspaces_responses-examples\}
+
+200
+
+```json
+{
+  "workspaces": [
+    {
+      "id": "7f8e9d0c-1b2a-4c3d-8e9f-0a1b2c3d4e5f",
+      "name": "production",
+      "organization_id": "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d"
+    }
+  ]
+}
+```
+
+#### Responses \{#operation-users_api_list_workspaces_responses\}
 
 200
 
 OK
 
-##### workspaces
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/beta/users#operation-users_api_list_workspaces_responses_200_application-json_workspaces_userworkspace)
-<[UserWorkspace](https://docs.mistral.ai/api/endpoint/beta/users#operation-users_api_list_workspaces_responses_200_application-json_workspaces_userworkspace)
-\>
+###### workspaces \{#operation-users_api_list_workspaces_responses_200_application-json_workspaces\}
 
 The workspaces the authenticated user is a member of, each tagged with the organization it belongs to.
 
-#### Playground
+##### UserWorkspace \{#operation-users_api_list_workspaces_responses_200_application-json_workspaces_userworkspace\}
 
-Test the endpoints **live**
+###### id \{#operation-users_api_list_workspaces_responses_200_application-json_workspaces_userworkspace_id\}
 
-TypeScript
+The workspace's unique identifier.
 
-Python
+_Example:_
 
-cURL
+```
+7f8e9d0c-1b2a-4c3d-8e9f-0a1b2c3d4e5f
+```
 
-    import { Mistral } from "@mistralai/mistralai";
+###### name \{#operation-users_api_list_workspaces_responses_200_application-json_workspaces_userworkspace_name\}
 
-    const mistral = new Mistral();
+The workspace's display name.
 
-    async function run() {
-      const result = await mistral.beta.users.listWorkspaces({
-        dashboardUserContextAuth: "MISTRAL_DASHBOARD_USER_CONTEXT_AUTH",
-      }, {
-        organizationId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
-      });
+_Example:_
 
-      for await (const page of result) {
-        console.log(page);
-      }
-    }
+```
+production
+```
 
-    run();
+###### organization_id \{#operation-users_api_list_workspaces_responses_200_application-json_workspaces_userworkspace_organization_id\}
 
-    import { Mistral } from "@mistralai/mistralai";
+The identifier of the organization this workspace belongs to.
 
-    const mistral = new Mistral();
+_Example:_
 
-    async function run() {
-      const result = await mistral.beta.users.listWorkspaces({
-        dashboardUserContextAuth: "MISTRAL_DASHBOARD_USER_CONTEXT_AUTH",
-      }, {
-        organizationId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
-      });
+```
+1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d
+```
 
-      for await (const page of result) {
-        console.log(page);
-      }
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral, models
-    import os
-
-    with Mistral() as mistral:
-
-        res = mistral.beta.users.list_workspaces(security=models.UsersAPIListWorkspacesSecurity(
-            dashboard_user_context_auth=os.getenv("MISTRAL_DASHBOARD_USER_CONTEXT_AUTH", ""),
-        ), organization_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d", offset=0, limit=100)
-
-        while res is not None:
-            # Handle items
-
-            res = res.next()
-
-    from mistralai.client import Mistral, models
-    import os
-
-    with Mistral() as mistral:
-
-        res = mistral.beta.users.list_workspaces(security=models.UsersAPIListWorkspacesSecurity(
-            dashboard_user_context_auth=os.getenv("MISTRAL_DASHBOARD_USER_CONTEXT_AUTH", ""),
-        ), organization_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d", offset=0, limit=100)
-
-        while res is not None:
-            # Handle items
-
-            res = res.next()
-
-    curl https://api.mistral.ai/v1/users/me/workspaces \
-     -X GET \
-     -H 'DashboardUserContextAuth: YOUR_DASHBOARDUSERCONTEXTAUTH_HERE' \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/users/me/workspaces \
-     -X GET \
-     -H 'DashboardUserContextAuth: YOUR_DASHBOARDUSERCONTEXTAUTH_HERE' \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "workspaces": [\
-        {\
-          "id": "7f8e9d0c-1b2a-4c3d-8e9f-0a1b2c3d4e5f",\
-          "name": "production",\
-          "organization_id": "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d"\
-        }\
-      ]
-    }
-
-    {
-      "workspaces": [\
-        {\
-          "id": "7f8e9d0c-1b2a-4c3d-8e9f-0a1b2c3d4e5f",\
-          "name": "production",\
-          "organization_id": "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d"\
-        }\
-      ]
-    }
+### <b>GET</b> /v1/whoami \{#operation-users_api_whoami\}
 
 _Whoami_
-
-**GET** /v1/whoami
-
----
 
 Return the authenticated caller's identity.
 
 Principal-agnostic: resolves both users and service accounts.
 
-### Security
+Python
 
-application/json
+```python
+from mistralai.client import Mistral, models
+import os
 
-##### DashboardUserOrServiceAccountContextAuth
+with Mistral() as mistral:
 
-##### BearerUserContextAuth
+    res = mistral.beta.users.whoami(security=models.UsersAPIWhoamiSecurity(
+        dashboard_user_or_service_account_context_auth=os.getenv("MISTRAL_DASHBOARD_USER_OR_SERVICE_ACCOUNT_CONTEXT_AUTH", ""),
+    ))
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/whoami \
+ -X GET \
+ -H 'DashboardUserOrServiceAccountContextAuth: YOUR_DASHBOARDUSERORSERVICEACCOUNTCONTEXTAUTH_HERE' \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Security \{#operation-users_api_whoami_security\}
+
+###### DashboardUserOrServiceAccountContextAuth \{#operation-users_api_whoami_security_dashboarduserorserviceaccountcontextauth\}
+
+###### BearerUserContextAuth \{#operation-users_api_whoami_security_bearerusercontextauth\}
+
+#### Responses Examples \{#operation-users_api_whoami_responses-examples\}
+
+200
+
+```json
+{
+  "principal": {
+    "id": "8f14e45f-ceea-4e0a-9b0e-8f7d3c2a1b4e"
+  }
+}
+```
+
+#### Responses \{#operation-users_api_whoami_responses\}
 
 200
 
 OK
 
-##### organization
+###### customer_id \{#operation-users_api_whoami_responses_200_application-json_customer_id\}
 
-[WhoamiOrganization](https://docs.mistral.ai/api/endpoint/beta/users#operation-users_api_whoami_responses_200_application-json_organization_whoamiorganization)
-|null
+The billing customer identifier from the authenticated session. Identifies the billing account, not the organization (organization.id); the IDs are not interchangeable. Null when no customer is selected.
+
+_Examples:_
+
+```
+3b241101-e2bb-4255-8caf-4136c566a962
+```
+
+```
+null
+```
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### organization \{#operation-users_api_whoami_responses_200_application-json_organization\}
 
 Organization identity and context for the authenticated caller.
 
-##### principal
+##### WhoamiOrganization \{#operation-users_api_whoami_responses_200_application-json_organization_whoamiorganization\}
 
-\*[WhoamiUserPrincipal](https://docs.mistral.ai/api/endpoint/beta/users#operation-users_api_whoami_responses_200_application-json_principal_whoamiuserprincipal)
-|[WhoamiServiceAccountPrincipal](https://docs.mistral.ai/api/endpoint/beta/users#operation-users_api_whoami_responses_200_application-json_principal_whoamiserviceaccountprincipal)
+Organization identity and context for the authenticated caller.
+
+###### id \{#operation-users_api_whoami_responses_200_application-json_organization_whoamiorganization_id\}
+
+The organization's unique identifier.
+
+_Example:_
+
+```
+1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d
+```
+
+###### internal \{#operation-users_api_whoami_responses_200_application-json_organization_whoamiorganization_internal\}
+
+Whether this is a Mistral-internal organization.
+
+_Examples:_
+
+```
+false
+```
+
+```
+true
+```
+
+_Default Value:_ `false`
+
+###### kind \{#operation-users_api_whoami_responses_200_application-json_organization_whoamiorganization_kind\}
+
+The organization kind (e.g. 'S' standard, 'C' company internal, 'D' dogfooding).
+
+_Examples:_
+
+```
+S
+```
+
+```
+C
+```
+
+_Default Value:_ `"S"`
+
+###### name \{#operation-users_api_whoami_responses_200_application-json_organization_whoamiorganization_name\}
+
+The organization's display name.
+
+_Example:_
+
+```
+Acme Corp
+```
+
+###### org_tier \{#operation-users_api_whoami_responses_200_application-json_organization_whoamiorganization_org_tier\}
+
+The organization's billing tier (e.g. 'E' for Enterprise). Null when not set.
+
+_Examples:_
+
+```
+E
+```
+
+```
+null
+```
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### principal \{#operation-users_api_whoami_responses_200_application-json_principal\}
 
 The authenticated principal: either a user or a service account.
 
-##### workspace
+##### WhoamiUserPrincipal \{#operation-users_api_whoami_responses_200_application-json_principal_whoamiuserprincipal\}
 
-[UserIdentityWorkspace](https://docs.mistral.ai/api/endpoint/beta/users#operation-users_api_whoami_responses_200_application-json_workspace_useridentityworkspace)
-|null
+Identity of a human user principal.
 
-#### Playground
+Carries user-only fields. The ``principal_type`` discriminator makes this
+variant mutually exclusive with the service-account variant, so a payload can
+never carry both a user id and a service-account id.
 
-Test the endpoints **live**
+###### email \{#operation-users_api_whoami_responses_200_application-json_principal_whoamiuserprincipal_email\}
 
-Python
+The user's email address, when known.
 
-cURL
+_Example:_
 
-V2
+```
+ada@example.com
+```
 
-    from mistralai.client import Mistral, models
-    import os
+###### first_name \{#operation-users_api_whoami_responses_200_application-json_principal_whoamiuserprincipal_first_name\}
 
-    with Mistral() as mistral:
+The user's first name, when known.
 
-        res = mistral.beta.users.whoami(security=models.UsersAPIWhoamiSecurity(
-            dashboard_user_or_service_account_context_auth=os.getenv("MISTRAL_DASHBOARD_USER_OR_SERVICE_ACCOUNT_CONTEXT_AUTH", ""),
-        ))
+_Example:_
 
-        # Handle response
-        print(res)
+```
+Ada
+```
 
-    from mistralai.client import Mistral, models
-    import os
+###### id \{#operation-users_api_whoami_responses_200_application-json_principal_whoamiuserprincipal_id\}
 
-    with Mistral() as mistral:
+The user's unique identifier.
 
-        res = mistral.beta.users.whoami(security=models.UsersAPIWhoamiSecurity(
-            dashboard_user_or_service_account_context_auth=os.getenv("MISTRAL_DASHBOARD_USER_OR_SERVICE_ACCOUNT_CONTEXT_AUTH", ""),
-        ))
+_Example:_
 
-        # Handle response
-        print(res)
+```
+8f14e45f-ceea-4e0a-9b0e-8f7d3c2a1b4e
+```
 
-    curl https://api.mistral.ai/v1/whoami \
-     -X GET \
-     -H 'DashboardUserOrServiceAccountContextAuth: YOUR_DASHBOARDUSERORSERVICEACCOUNTCONTEXTAUTH_HERE' \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### last_name \{#operation-users_api_whoami_responses_200_application-json_principal_whoamiuserprincipal_last_name\}
 
-    curl https://api.mistral.ai/v1/whoami \
-     -X GET \
-     -H 'DashboardUserOrServiceAccountContextAuth: YOUR_DASHBOARDUSERORSERVICEACCOUNTCONTEXTAUTH_HERE' \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+The user's last name, when known.
 
-200
+_Example:_
 
-    {
-      "principal": {
-        "id": "8f14e45f-ceea-4e0a-9b0e-8f7d3c2a1b4e"
-      }
-    }
+```
+Lovelace
+```
 
-    {
-      "principal": {
-        "id": "8f14e45f-ceea-4e0a-9b0e-8f7d3c2a1b4e"
-      }
-    }
+###### principal_type \{#operation-users_api_whoami_responses_200_application-json_principal_whoamiuserprincipal_principal_type\}
+
+Discriminator identifying a human user principal.
+
+_Example:_
+
+```
+user
+```
+
+_Default Value:_ `"user"`
+
+##### WhoamiServiceAccountPrincipal \{#operation-users_api_whoami_responses_200_application-json_principal_whoamiserviceaccountprincipal\}
+
+Identity of a service-account principal.
+
+Carries service-account-only fields. Service accounts have no user profile
+(no email or name of a person); ``name`` is the service account's own display
+name. Resolved independently of the authentication mechanism.
+
+###### name \{#operation-users_api_whoami_responses_200_application-json_principal_whoamiserviceaccountprincipal_name\}
+
+The service account's display name, when known.
+
+_Example:_
+
+```
+ci-deploy-bot
+```
+
+###### principal_type \{#operation-users_api_whoami_responses_200_application-json_principal_whoamiserviceaccountprincipal_principal_type\}
+
+Discriminator identifying a service-account principal.
+
+_Example:_
+
+```
+service_account
+```
+
+_Default Value:_ `"service_account"`
+
+###### service_account_id \{#operation-users_api_whoami_responses_200_application-json_principal_whoamiserviceaccountprincipal_service_account_id\}
+
+The service account's unique identifier.
+
+_Example:_
+
+```
+3b241101-e2bb-4255-8caf-4136c566a962
+```
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### workspace \{#operation-users_api_whoami_responses_200_application-json_workspace\}
+
+##### UserIdentityWorkspace \{#operation-users_api_whoami_responses_200_application-json_workspace_useridentityworkspace\}
+
+###### id \{#operation-users_api_whoami_responses_200_application-json_workspace_useridentityworkspace_id\}
+
+###### name \{#operation-users_api_whoami_responses_200_application-json_workspace_useridentityworkspace_name\}

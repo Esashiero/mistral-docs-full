@@ -1,18 +1,22 @@
 # Connectors and MCP
 
-The agent calls external services through **connectors**, services from Mistral's connector catalog
-that act as the user who runs the session, and through **MCP servers** that you reach with a
-credential you hold. Use a connector when the catalog has the service; use your own MCP server when
-it does not, or when the server takes a static credential, such as an API key.
+Source: /studio/agents/learn/agent/connectors
 
-## Connectors
+> Connect the agent to external services through Mistral connectors or your own MCP servers.
+
+The agent reaches external services in two ways. **Connectors**, from Mistral's catalog, act as the
+user who runs the session. **MCP servers** are servers you reach with a credential you hold. Use a
+connector when the catalog has the service. Use your own MCP server when the catalog doesn't have
+it, or when the server takes a static key.
+
+### Connectors
 
 Add a connector to the agent by name:
 
 ```python
 from mistralai import agents
 
-agent = agents.Agent(model="mistral-large-4", connectors=[agents.connector("github")])
+agent = agents.Agent(model="mistral-large-4", connectors=[agents.connector("github_app")])
 ```
 
 The agent can then call the connector's tools like any other [tool](/studio/agents/learn/agent/tools). The connector
@@ -23,13 +27,7 @@ must be:
 - **connected** by the user who runs the session: the user has followed the connection flow, which
   lets the platform act with their permissions in the third-party service.
 
-If no connector has that name, or a connector fails to load when the session starts, the session
-starts without it. The model is told the connector is unavailable, and you get an `agents.Notice`,
-such as `Connector 'Lienar' is unavailable: no connector has this name. Did you mean 'linear'?`.
-Check its `details["status"]`, not its message: `"unsupported"` means no retry fixes the connector
-in this session, and `"unavailable"` means it may recover.
-
-### Every connector available to the user
+#### Every connector available to the user
 
 `agents.all_connectors()` selects every connector available to the user who runs the session, when
 the session starts:
@@ -41,17 +39,29 @@ agent = agents.Agent(model="mistral-large-4", connectors=[agents.all_connectors(
 ```
 
 Two users of the same agent therefore get their own connectors. Name the connectors you know the
-agent needs, or drop the others with `exclude=`. See
-[`agents.all_connectors`](/studio/agents/reference/connectors-and-mcp#agents.all_connectors) for its
+agent needs, or drop the others with `exclude=`, which takes the names that `agents.connector(...)`
+takes. See [`agents.all_connectors`](/studio/agents/reference/connectors-and-mcp#agents-all_connectors) for its
 options.
 
-### Sign-in
+#### Web search
+
+[`agents.pattern.connector.WebSearch()`](/studio/agents/reference/connectors-and-mcp#pattern-connector-websearch)
+gives the agent web search and page fetching through Mistral's `web_search` connector. It needs no
+sign-in:
+
+```python
+from mistralai import agents
+
+agent = agents.Agent(model="mistral-large-4", connectors=[agents.pattern.connector.WebSearch()])
+```
+
+#### Sign-in
 
 A connector acts as the user who runs the session. When that user has not connected it, the turn
 waits on a **sign-in** until your app answers it: see [Callbacks](/studio/agents/learn/runs/callbacks) and
 [Sign-ins](/studio/agents/reference/approvals#sign-ins).
 
-## Bring your own MCP server
+### Bring your own MCP server
 
 Declare the server yourself in `mcps=` when it takes a static credential that you, the developer,
 hold:
@@ -75,15 +85,17 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-```output
+Output:
+
+```txt
 The facebook/react repository is the open-source codebase for React, Meta's JavaScript library for building declarative, component-based user interfaces, containing the core `react` package along with renderers like `react-dom`, the React Compiler, and the build/test/release tooling for the monorepo.
 ['deepwiki.deepwiki_ask_wiki_question']
 ```
 
 The key of `mcps=` names the server, and `model_access` sets how the model calls its tools, as for
-your own tools; see [Tools](/studio/agents/learn/agent/tools#model-access).
+your own tools; see [Tools](/studio/agents/learn/agent/tools#how-the-model-calls-a-tool).
 
-### Pass a credential
+#### Pass a credential
 
 `auth_header_env_vars` maps a **header name** to the **name of an environment variable** that holds
 the header's complete value:
@@ -103,18 +115,26 @@ agent = agents.Agent(
 ```
 
 You pass the variable's name, never its value. The SDK reads the variable where the agent runs, on
-each request, so the credential never enters the session. A missing variable fails before any
-session starts. With `agents deploy`, bind it to a workspace secret: see
-[Deploy](/studio/agents/learn/where-it-runs/deploy#secrets).
+each request, so the credential never enters the session. Where the variable is unset, or holds a
+value a header cannot carry, the session starts without that server, behind a notice whose reason is
+`credential_unavailable` (see [When a connector or server cannot be used](#when-a-connector-or-server-cannot-be-used)).
+A worker refuses to start instead: `mistral agents serve`, `agents run-worker` and a deployed agent's worker.
+With `mistral agents deploy`, bind the variable to a workspace secret: see [Pass secrets to the deployed agent](/studio/agents/learn/where-it-runs/deploy#pass-secrets-to-the-deployed-agent).
 
-### When a server cannot be used
+### When a connector or server cannot be used
 
-A server that rejects the credential, cannot be reached or never answers does not stop the run. The
+If no connector has that name, or a connector fails to load when the session starts, the session
+starts without it. The model is told the connector is unavailable, and you get an [`agents.Notice`](/studio/agents/reference/events-and-entries#notice),
+such as `Connector 'Lienar' is unavailable: no connector has this name. Did you mean 'linear'?`.
+Check its `details["status"]`, not its message: `"unsupported"` means no retry fixes the connector
+in this session, and `"unavailable"` means it may recover.
+
+An MCP server that rejects the credential, cannot be reached or never answers does not stop the run. The
 session drops that server for the turn, tells the model why, and logs a warning naming the server and the
-cause. The session retries the server before later turns, with backoff after repeated failures.
-The session also gives you an [`agents.Notice`](/studio/agents/learn/sessions/events#event-types) for the server, whose
-`source` is the server's ID (its key in `mcps` unless you set `id=`) and whose `details` carry the
-`reason`. Continuing the example above, in an async function:
+cause. At the start of each later turn, the session tries to list the server again, less often while it stays
+down, without delaying the turn; once the server answers, the session uses it from the next turn. The session
+also gives you an `agents.Notice`
+for the server, whose `source` is the server's ID and whose `details` carry the `reason`. Continuing the MCP example above, in an async function:
 
 ```python
 session = await agent.start_session()
@@ -128,22 +148,44 @@ async for event in session.iter_events():
 await session.cancel()
 ```
 
-```output
-credential_rejected github_copilot tools are unavailable because the server rejected the credential (MCP request failed: HTTP 401 Unauthorized).
+Output:
+
+```txt
+credential_rejected github_copilot tools are unavailable because the server rejected the credential (MCP request failed: HTTP 401 Unauthorized; the server also accepts OAuth sign-in).
 ```
 
-`reason` is one of `credential_rejected` (HTTP 401 or 403), `credential_unavailable`, `unreachable`,
-`timeout`, `invalid_catalog` or `request_failed`. A failure of another kind gives a notice without a
-`reason`.
+[`agents.Notice`](/studio/agents/reference/events-and-entries#notice) lists every `reason`.
 
-## Common issues
+When the server also accepts OAuth sign-in, the notice says so:
 
-| You see | Fix |
-| --- | --- |
-| A notice: `Connector 'Lienar' is unavailable: no connector has this name. Did you mean 'linear'?` | Use the suggested name. |
-| `agent.run()` returns `Blocked` on an `agents.OpenSignIn` callback | Answer the sign-in, or connect the connector on [Mistral Studio](https://console.mistral.ai/build/connectors) and run again. |
-| `MCP sources cannot authenticate: github_copilot needs GITHUB_MCP_TOKEN. ...` | Set the variable where the agent runs: in your shell, or in your deployment's environment. |
+- If you sent a credential, the reason is `credential_rejected` and the message ends with "the
+  server also accepts OAuth sign-in". Most MCP servers say this on every rejected credential, so
+  check the credential first.
+- If you sent none, the reason is `oauth_required`.
 
-## Next
+To sign users in to a server with OAuth, add the server as a custom connector on
+[Mistral Studio](https://console.mistral.ai/build/connectors), then add it to the agent by name with
+`agents.connector(...)`. The connector runs the OAuth sign-in for the user who runs the session.
+
+#### Fail at session start instead
+
+In CI, in tests, or wherever a server that cannot be used is a mistake, set
+`AGENTS_SDK_STRICT_SOURCES=1` where you start sessions. Starting a session then raises
+`agents.SdkError`, which lists the notice of each connector or MCP server the session would start
+without. Printed with its note:
+
+```txt
+AGENTS_SDK_STRICT_SOURCES is on, and Session 37495f97-4614-4df0-9e0b-b1a9299d842d started without these sources:
+- docs_search tools are unavailable because the server could not be reached (MCP request failed: ConnectError).
+Fix them, or turn AGENTS_SDK_STRICT_SOURCES off to start without them.
+Session 37495f97-4614-4df0-9e0b-b1a9299d842d was cancelled.
+```
+
+The error comes once the session has started, on every host, and the SDK has cancelled the session
+by then. A connector the user has not signed in to counts too, so the sign-in does not run. Only the
+agent you start is checked, not its subagents. The setting takes `1`, `true`, `yes` or `on`, and is
+off by default.
+
+### Next
 
 [Skills](/studio/agents/learn/agent/skills): give the agent long instructions that it loads only when it needs them.

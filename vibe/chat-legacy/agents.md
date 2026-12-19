@@ -1,18 +1,22 @@
 # Agents
 
-:::warning
-Agents are a legacy Chat feature. The Chat tab is being removed progressively — Enterprise organizations may still have access during the six-month migration window.
+Source: /vibe/chat-legacy/agents
 
-If you no longer have access, use [Skills](/vibe/work/web/skills) instead: reusable instructions, tools, and knowledge sources that you configure once and reuse across tasks.
-:::
+> Create, use, and share Agents in the legacy Chat tab: reusable assistants with their own instructions, tools, and knowledge sources.
+
+> **Warning:**
+>
+> Agents are a legacy Chat feature. The Chat tab is being removed progressively — Enterprise organizations may still have access during the six-month migration window.
+>
+> If you no longer have access, use [Skills](/vibe/work/web/skills) instead: reusable instructions, tools, and knowledge sources that you configure once and reuse across tasks.
 
 An Agent is a **specialized assistant** you configure once and reuse across conversations. Give it instructions, tools, and knowledge sources, and it handles the rest.
 
-:::tip
-When you catch yourself **repeating the same prompts**, attaching the same files, or enabling the same tools every time you start a conversation, that's a good sign you need an Agent.
-:::
+> **Tip:**
+>
+> When you catch yourself **repeating the same prompts**, attaching the same files, or enabling the same tools every time you start a conversation, that's a good sign you need an Agent.
 
-## Common use cases
+### Common use cases
 
 Agents work best when you need the same instructions, tone, or knowledge applied consistently:
 
@@ -22,7 +26,7 @@ Agents work best when you need the same instructions, tone, or knowledge applied
 - **Technical FAQ**: attach your product documentation as a [Library](/vibe/work/web/libraries) and share the Agent with your team so anyone can get accurate, sourced answers.
 - **Translation with context**: an Agent that translates content while respecting your glossary and brand terminology, attached as a [Library](/vibe/work/web/libraries).
 
-## Creating an Agent
+### Creating an Agent
 
 Creating an Agent is simple and accessible to all users:
 
@@ -34,16 +38,15 @@ Creating an Agent is simple and accessible to all users:
 
 Agents save automatically as you configure them. There's no save button.
 
-:::tip
-Templates cover common patterns like summarizers, translators, and code assistants. Start with one and customize it rather than building from scratch.
-:::
+> **Tip:**
+>
+> Templates cover common patterns like summarizers, translators, and code assistants. Start with one and customize it rather than building from scratch.
 
-## Configuration
+### Configuration
 
 Agent configuration is split into **main settings** and more advanced options. You can always come back and edit these later.
 
-<ExplorerTabs>
-<ExplorerTab value="main-settings" label="Main settings" default>
+**Main settings**
 
 Every Agent starts with four fields.
 
@@ -52,37 +55,24 @@ Every Agent starts with four fields.
 - **Avatar** (optional): choose from presets or generate a custom one.
 - **Instructions**: detailed guidance for the Agent's behavior. This is where you define its role, scope, and output format. Type `/` in the field to reference tools and knowledge sources inline.
 
-</ExplorerTab>
-<ExplorerTab value="guardrails-tone" label="Guardrails and tone">
+**Guardrails and tone**
 
 These settings are optional but can **refine how the Agent communicates**.
 
 - **Guardrails**: set boundaries the Agent should respect. For example, *"Always use metric units"* or *"Don't share pricing information outside the approved rate card."*
 - **Tone and personality**: expand `Tone` to define the Agent's communication style. A customer-facing Agent might need a warm, professional tone, while an internal code review Agent can be more direct.
 
-</ExplorerTab>
-<ExplorerTab value="tools-knowledge" label="Tools and knowledge">
+**Tools and knowledge**
 
 Agents can be enhanced with **pre-configured tools** and your own **knowledge sources**.
 
 **Tools**
 
-- **[Web search](/vibe/work/web/web-search-open-url)**: retrieve current information from the web.
-- **[Code Interpreter](/vibe/chat-legacy/code-interpreter)**: run Python for calculations, data analysis, and charts.
-- **[Canvas](/vibe/work/web/files-and-canvas)**: generate and edit documents, code, spreadsheets, or presentations.
-- **[Image generation](/vibe/work/web/image-generation)**: create images from text descriptions.
-
 **Knowledge**
 
-- **[Libraries](/vibe/work/web/libraries)**: attach one or more Libraries to give the Agent access to your uploaded documents.
-- **[Connectors](/vibe/work/web/connectors)**: attach Connectors to pull data from external services like Google Drive, GitHub, or Notion.
+### Using Agents in Chat
 
-</ExplorerTab>
-</ExplorerTabs>
-
-## Using Agents in Chat
-
-### Starting a conversation with an Agent
+#### Starting a conversation with an Agent
 
 1. Select the **Chat** tab in the sidebar.
 2. Click `+` then select `Agents` or type `/` in the message box.
@@ -90,19 +80,19 @@ Agents can be enhanced with **pre-configured tools** and your own **knowledge so
 3. Search for or select an Agent. Its name appears at the top of the chat box.
 4. Send your message. The Agent responds according to its configuration.
 
-### Switching Agents
+#### Switching Agents
 
 Click the dropdown arrow next to the Agent name, or repeat the process above, and select a different Agent.
 
-:::info
-Only **one Agent can be active at a time** within a conversation.
-:::
+> **Info:**
+>
+> Only **one Agent can be active at a time** within a conversation.
 
-### Returning to the default model
+#### Returning to the default model
 
 Click the cross icon next to the Agent name to remove it. The conversation continues with the default Vibe model. You can also start a new chat, which always begins with the default model.
 
-## Writing effective instructions
+### Writing effective instructions
 
 Good instructions make the difference between a generic chatbot and a reliable team tool. Here are a few principles:
 
@@ -112,15 +102,15 @@ Good instructions make the difference between a generic chatbot and a reliable t
 - **Reference tools inline.** Type `/` in the instructions field to mention specific tools or knowledge sources. This tells the Agent when and how to use them.
 - **Iterate in small steps.** Change one thing, test in the preview panel, repeat. Getting instructions right is an iterative process.
 
-:::info
-For a broader introduction to prompt writing techniques, see our [prompt engineering guide](/inference/prompting).
-:::
+> **Info:**
+>
+> For a broader introduction to prompt writing techniques, see our [prompt engineering guide](/inference/prompting).
 
-## Sharing and permissions
+### Sharing and permissions
 
 By default, a new Agent is **private** (only you can see and use it).
 
-### Sharing with specific people
+#### Sharing with specific people
 
 1. Open the Agent's card on the `Agents` page.
 2. Click the sharing status label (`Private`, `Organization`, or `x people`).
@@ -130,49 +120,41 @@ By default, a new Agent is **private** (only you can see and use it).
 
 Changes save automatically. Close the modal when you're done.
 
-### Sharing with your entire organization
+#### Sharing with your entire organization
 
 In the same sharing modal, toggle `Entire organization` and choose whether everyone gets Collaborator or Viewer access.
 
-:::note
-We don't send notifications when you share an Agent. Let your teammates know so they can start using it.
-:::
+> **Note:**
+>
+> We don't send notifications when you share an Agent. Let your teammates know so they can start using it.
 
-## Managing Agents
+### Managing Agents
 
-### Duplicating an Agent
+#### Duplicating an Agent
 
 Open the three-dots menu (`⠇`) on the Agent card and select `Duplicate my Agent`. This creates a new, independent copy you own. Changes to one won't affect the other.
 
-:::tip
-Duplicating is also the workaround for transferring an Agent to a colleague. Share it as a Collaborator, ask them to duplicate it, then delete the original if needed.
-:::
+> **Tip:**
+>
+> Duplicating is also the workaround for transferring an Agent to a colleague. Share it as a Collaborator, ask them to duplicate it, then delete the original if needed.
 
-### Deleting an Agent
+#### Deleting an Agent
 
 1. Open the three-dots menu (`⠇`) on the Agent card.
 2. Select `Delete` and confirm.
 
-:::caution
-Deleting an Agent is permanent and can't be undone. If the Agent was shared, it becomes unavailable to everyone.
-:::
+> **Warning:**
+>
+> Deleting an Agent is permanent and can't be undone. If the Agent was shared, it becomes unavailable to everyone.
 
-:::note
-Agents are available on all plans. If you change or cancel your subscription, your Agents and their sharing settings are preserved. Some tools or knowledge sources may become unavailable on lower-tier plans.
-:::
+> **Note:**
+>
+> Agents are available on all plans. If you change or cancel your subscription, your Agents and their sharing settings are preserved. Some tools or knowledge sources may become unavailable on lower-tier plans.
 
-## Agents and the API
+### Agents and the API
 
-Agents created in Chat are designed for the chat interface and can't be used programmatically. If you need API access, create Agents through <AppLink href="https://console.mistral.ai/build/agents" app="studio">Agents</AppLink> or the [REST API](https://docs.mistral.ai/api/#tag/beta.agents).
+Agents created in Chat are designed for the chat interface and can't be used programmatically. If you need API access, create Agents through [Studio › Agents](https://console.mistral.ai/build/agents) or the [REST API](/api/endpoint/beta/agents).
 
 Studio Agents can be deployed to Chat and appear in a dedicated section of your Agent list.
 
-## Related features
-
-- **[Skills](/vibe/work/web/skills)**: the Vibe Work successor for reusable, specialized behavior.
-- **[Custom instructions](/vibe/work/web/custom-instructions)**: set persistent behavior rules that apply to all conversations (Agents override these when active).
-- **[Libraries](/vibe/work/web/libraries)**: build knowledge bases from uploaded documents to attach to your Agents.
-- **[Connectors](/vibe/work/web/connectors)**: connect external data sources like Google Drive, GitHub, or Notion.
-- **[Files and Canvas](/vibe/work/web/files-and-canvas)**: create and edit content collaboratively with AI.
-- **[Code Interpreter](/vibe/chat-legacy/code-interpreter)**: run Python for data analysis and visualization.
-- **[Projects](/vibe/work/web/projects)**: organize conversations into scoped work areas.
+### Related features

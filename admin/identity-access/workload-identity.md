@@ -1,24 +1,28 @@
 # Workload identity federation
 
+Source: /admin/identity-access/workload-identity
+
+> Let a workload authenticate as a service account with short-lived tokens signed by your own cluster, instead of a stored secret.
+
 Workload identity federation lets a workload authenticate as a [service account](/admin/identity-access/service-accounts) using a token that its own infrastructure signs and rotates. The platform trusts the issuer, verifies the token, and resolves it to the service account. Nothing long-lived is stored in the workload's environment.
 
-This is the recommended way to authenticate a workflow worker running in your own Kubernetes cluster. For a workload that cannot present an issuer-signed token, give the service account an [API key](/admin/identity-access/service-accounts#add-api-key) instead.
+This is the recommended way to authenticate a workflow worker running in your own Kubernetes cluster. For a workload that cannot present an issuer-signed token, give the service account an [API key](/admin/identity-access/service-accounts#add-an-api-key) instead.
 
-## How setup works
+### How setup works
 
 Setup runs in the following order.
 
-1. An **organization admin** [registers your cluster as a trusted issuer](#register-trusted-issuer), once per external OIDC provider or Kubernetes cluster.
-2. A **workspace admin** [creates the service account](/admin/identity-access/service-accounts#create-service-account) in Mistral.
-3. You [create the matching Kubernetes service account](#set-up-k8s-sa) in your cluster. This is the workload's identity.
-4. The workspace admin [adds a workload identity credential](#add-credential), proving your workload owns that identity.
-5. You [deploy the worker](#deploy-worker) with a projected token so it authenticates automatically.
+1. An **organization admin** [registers your cluster as a trusted issuer](#register-a-trusted-issuer), once per external OIDC provider or Kubernetes cluster.
+2. A **workspace admin** [creates the service account](/admin/identity-access/service-accounts#create-a-service-account) in Mistral.
+3. You [create the matching Kubernetes service account](#set-up-the-kubernetes-service-account) in your cluster. This is the workload's identity.
+4. The workspace admin [adds a workload identity credential](#add-a-workload-identity-credential), proving your workload owns that identity.
+5. You [deploy the worker](#deploy-the-worker) with a projected token so it authenticates automatically.
 
-:::note
-A single trusted issuer can validate tokens for multiple credentials, and a single service account can be authorized by multiple credentials.
-:::
+> **Note:**
+>
+> A single trusted issuer can validate tokens for multiple credentials, and a single service account can be authorized by multiple credentials.
 
-## Key concepts
+### Key concepts
 
 | Concept | What it is | Who manages it |
 | --- | --- | --- |
@@ -27,11 +31,11 @@ A single trusted issuer can validate tokens for multiple credentials, and a sing
 | **Credential** | The link that lets a workload with a given subject authenticate as a service account. | Workspace admin |
 | **Proof of ownership** | A freshly signed token that proves you control the subject before the credential is created. | Workspace admin |
 
-## Register a trusted issuer
+### Register a trusted issuer
 
 An organization admin registers each cluster that will run your workloads. Do this once per cluster.
 
-1. Open <AppLink href="https://admin.mistral.ai" path={["Admin Console", "Organization", "Trusted issuers"]} />.
+1. Open [Admin Console › Organization › Trusted issuers](https://admin.mistral.ai).
 2. Click **Register new trusted issuer**.
 3. Fill in the following fields.
 4. Click **Register**.
@@ -42,11 +46,11 @@ An organization admin registers each cluster that will run your workloads. Do th
 | **Issuer URL** | Yes | The cluster's OIDC issuer URL, the expected `iss` claim on its tokens. |
 | **JWKS URI** | No | Where the platform fetches signing keys. Leave empty to discover it automatically through OIDC. Most clusters need no value here. |
 
-:::warning
-An issuer URL can be registered **once per organization**. Registering the same issuer URL again returns an error.
-:::
+> **Warning:**
+>
+> An issuer URL can be registered **once per organization**. Registering the same issuer URL again returns an error.
 
-## Set up the Kubernetes service account
+### Set up the Kubernetes service account
 
 Create a Kubernetes service account for the workload. This is the identity the workload presents, and it must exist before you add the credential.
 
@@ -59,7 +63,7 @@ metadata:
 # subject -> system:serviceaccount:workflows:example-worker
 ```
 
-## Add a workload identity credential
+### Add a workload identity credential
 
 The credential records which subject can authenticate as the service account. You do not type the subject in: the platform reads it from a token that the trusted issuer signed for that workload, which is what proves you control it.
 
@@ -81,15 +85,15 @@ kubectl create token example-worker -n workflows \
 
 The platform verifies the issuer's signature and matches the audience against the registration. The credential's subject is taken from the verified token, so it always reflects the workload that actually produced the proof.
 
-:::note
-The audience is random and unguessable, and it is used only once, to register the credential. Only someone who can run the workload can mint a token stamped with it. At runtime the worker authenticates with the `api-gateway` audience instead.
-:::
+> **Note:**
+>
+> The audience is random and unguessable, and it is used only once, to register the credential. Only someone who can run the workload can mint a token stamped with it. At runtime the worker authenticates with the `api-gateway` audience instead.
 
-:::warning
-The token you mint is short-lived. Mint it and submit it within its validity window, or the platform rejects it.
-:::
+> **Warning:**
+>
+> The token you mint is short-lived. Mint it and submit it within its validity window, or the platform rejects it.
 
-## Deploy the worker
+### Deploy the worker
 
 Run the worker as the Kubernetes service account you created, and give it a **projected service account token**: a JWT the cluster signs and the kubelet rotates on disk before it expires. At runtime the token uses the `api-gateway` audience.
 
@@ -132,7 +136,7 @@ spec:
                   audience: api-gateway
 ```
 
-## Manage and rotate
+### Manage and rotate
 
 A service account's **Credentials** list shows its workload identity credentials, with the subject, the trusted issuer, and the expiry.
 
@@ -141,11 +145,4 @@ A service account's **Credentials** list shows its workload identity credentials
 
 Rotating a workload identity credential does not change the service account itself, so a [hardened deployment](/studio/deployments/self-hosted/hardened-workflows) that trusts the service account needs no update.
 
-## Related
-
-<UsefullLinkContainer>
-  <LinkCard href="/admin/identity-access/service-accounts" title="Service accounts" />
-  <LinkCard href="/admin/identity-access/roles-permissions" title="Roles and permissions" />
-  <LinkCard href="/studio/deployments/self-hosted/hardened-workflows" title="Hardened deployments" />
-  <LinkCard href="/admin/monitor-comply/audit-logs/reference" title="Audit log reference" />
-</UsefullLinkContainer>
+### Related

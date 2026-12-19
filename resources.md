@@ -1,21 +1,23 @@
-<div className="space-y-14 not-prose">
-  <div className="relative flex flex-col gap-10 md:flex-row items-center justify-center md:justify-between !mt-4 mb-16">
-    <Heading className="max-w-2xl max-md:max-w-xl">
-      <HeadingTitle
-        className="text-balance max-md:text-center"
-        size="h1"
-        as="h1"
-      >
-        Resources
-      </HeadingTitle>
-      <span className="block text-muted-foreground text-lg max-md:text-center">
-        Find SDKs, cookbooks, release notes, migration guides, glossary entries, and support references for building with Mistral.
-      </span>
-    </Heading>
+# Resources
 
-  </div>
+Source: /resources
 
-  <section id="explore" className="flex flex-col gap-6">
-    <ResourcesOverview showHeader={false} />
-  </section>
-</div>
+> Find SDKs, release notes, migration guides, glossaries, security advisories, and other references for building with Mistral.
+
+This section gathers reference material for building with Mistral: SDKs, release notes, security advisories, and troubleshooting pages. Use it alongside the product guides when you implement, debug, or migrate.
+
+## Build
+
+Call the Mistral API from your code and tools, and move existing applications to Mistral.
+
+## Updates
+
+Follow what changes and what needs your action.
+
+## Knowledge base
+
+Find answers and fixes, look up terms, errors, and limits, and monitor your applications.
+
+## Community
+
+Meet the people who support the Mistral community.

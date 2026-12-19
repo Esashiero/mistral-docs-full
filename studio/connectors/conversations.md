@@ -1,28 +1,30 @@
 # Use connectors in conversations
 
-After you [register a connector](/studio/connectors/management) and [connect it](/studio/connectors/management#get-auth-url), you can attach it to a conversation. The model discovers the tools of the connector and calls the ones that match the request.
+Source: /studio/connectors/conversations
+
+> Attach a connector to a conversation, filter its tools, combine it with built-in tools, and add it to an agent.
+
+After you [register a connector](/studio/connectors/management) and [connect it](/studio/connectors/management#connect-a-connector), you can attach it to a conversation. The model discovers the tools of the connector and calls the ones that match the request.
 
 This page shows how to attach a connector, filter its tools, combine it with built-in tools, and add it to an agent so that every conversation with that agent can use it.
 
-:::info
-Connector tools are [MCP server functions](https://modelcontextprotocol.io/docs/learn/architecture#primitives) that the model can call.
-:::
+> **Info:**
+>
+> Connector tools are [MCP server functions](https://modelcontextprotocol.io/docs/learn/architecture#primitives) that the model can call.
 
-## Attach a connector to a conversation
+### Attach a connector to a conversation
 
 To attach a connector, add an entry to the `tools` array with `type: "connector"` and the name or ID of the connector in `connector_id`.
 
-The model can call every tool that the connector exposes. To restrict the list, see [Filter tools](#filtering-tools).
+The model can call every tool that the connector exposes. To restrict the list, see [Filter tools](#filter-tools).
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
 from mistralai.client import Mistral
 
 client = Mistral(api_key="your-api-key")
-
 
 async def main() -> None:
     response = await client.beta.conversations.start_async(
@@ -44,12 +46,10 @@ async def main() -> None:
         if output.type == "message.output":
             print(output.content)
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -83,8 +83,7 @@ async function main(): Promise<void> {
 main();
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/conversations" \
@@ -97,22 +96,17 @@ curl -X POST "https://api.mistral.ai/v1/conversations" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-## Filter tools
+### Filter tools
 
 To choose which tools of a connector the model can call, add a `tool_configuration` object. Set `include` to list the tools to allow, or `exclude` to list the tools to block. Use one or the other, not both.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
 from mistralai.client import Mistral
 
 client = Mistral(api_key="your-api-key")
-
 
 async def main() -> None:
     # Exclude specific tools
@@ -145,12 +139,10 @@ async def main() -> None:
         ],
     )
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -192,8 +184,7 @@ async function main(): Promise<void> {
 main();
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 # Exclude specific tools
@@ -225,30 +216,25 @@ curl -X POST "https://api.mistral.ai/v1/conversations" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
+> **Tip:**
+>
+> To require approval before a tool runs, for example a tool that sends email or changes data, list it in `requires_confirmation` in the `tool_configuration`. For the full flow, see [Human-in-the-loop](/studio/connectors/confirmation).
 
-:::tip
-To require approval before a tool runs, for example a tool that sends email or changes data, list it in `requires_confirmation` in the `tool_configuration`. For the full flow, see [Human-in-the-loop](/studio/connectors/confirmation).
-:::
-
-## Combine connectors with built-in tools
+### Combine connectors with built-in tools
 
 You can pass [built-in tools](/studio/agents/agent-tools), such as `web_search`, `code_interpreter`, `image_generation`, and `document_library`, in the same `tools` array as connectors. The model picks the tool to call based on the request.
 
-:::warning
-`web_search`, `web_search_premium`, and `code_interpreter` work with the [Conversations API](/studio/connectors/conversations) (`/v1/conversations`) and the Agents API. They aren't supported in the Chat Completions API (`/v1/chat/completions`). Built-in tools such as `image_generation` are also supported in the Chat Completions API.
-:::
+> **Warning:**
+>
+> `web_search`, `web_search_premium`, and `code_interpreter` work with the [Conversations API](/studio/connectors/conversations) (`/v1/conversations`) and the Agents API. They aren't supported in the Chat Completions API (`/v1/chat/completions`). Built-in tools such as `image_generation` are also supported in the Chat Completions API.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
 from mistralai.client import Mistral
 
 client = Mistral(api_key="your-api-key")
-
 
 async def main() -> None:
     response = await client.beta.conversations.start_async(
@@ -268,12 +254,10 @@ async def main() -> None:
         if output.type == "message.output":
             print(output.content)
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -305,8 +289,7 @@ async function main(): Promise<void> {
 main();
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/conversations" \
@@ -322,22 +305,17 @@ curl -X POST "https://api.mistral.ai/v1/conversations" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-## Add a connector to an agent
+### Add a connector to an agent
 
 When an agent always needs the same tools, for example a support agent that queries a CRM, add the connector when you create the agent. Every conversation that you start with that agent can then call the tools of the connector, without a `tools` array.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
 from mistralai.client import Mistral
 
 client = Mistral(api_key="your-api-key")
-
 
 async def main() -> None:
     # Create the agent with a connector
@@ -365,12 +343,10 @@ async def main() -> None:
         if output.type == "message.output":
             print(output.content)
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -410,8 +386,7 @@ async function main(): Promise<void> {
 main();
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 # Create agent
@@ -435,9 +410,6 @@ curl -X POST "https://api.mistral.ai/v1/conversations" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-:::warning
-To start a conversation with an agent, pass `agent_id` instead of `model`. You can't pass both.
-:::
+> **Warning:**
+>
+> To start a conversation with an agent, pass `agent_id` instead of `model`. You can't pass both.

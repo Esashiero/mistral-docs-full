@@ -1,5 +1,9 @@
 # User provisioning with the Admin API
 
+Source: /admin/admin-api/user-provisioning
+
+> Bulk-create or invite users, organize them into a user group, and grant the group access to a Workspace with the Admin API.
+
 This guide walks through provisioning users with the Admin API:
 
 1. Create or invite users with an Organization role.
@@ -9,13 +13,15 @@ This guide walks through provisioning users with the Admin API:
 
 It then covers updating users and removing their access.
 
-To provision users and groups automatically from an identity provider instead, see [SCIM provisioning](/admin/identity-access/scim/overview).
+To provision users and groups automatically from an identity provider instead, see [SCIM provisioning](/admin/identity-access/scim).
 
-:::info[Enterprise plans only]
-The Admin API is available only on Enterprise plans, and access isn't self-serve. On other plans, you can't create an Admin API key, and a standard API key doesn't work with admin endpoints. To request access, contact your Mistral account team or [our sales team](https://mistral.ai/contact).
-:::
+> **Info:**
+>
+> **Enterprise plans only**
+>
+> The Admin API is available only on Enterprise plans, and access isn't self-serve. On other plans, you can't create an Admin API key, and a standard API key doesn't work with admin endpoints. To request access, contact your Mistral account team or [our sales team](https://mistral.ai/contact).
 
-## Before you start
+### Before you start
 
 You need an Admin API key created in the Admin Panel. Every request uses the base URL `https://api.mistral.ai/v1/admin` and the `x-api-key` header. See [Admin API authentication](/admin/admin-api/authentication).
 
@@ -26,7 +32,7 @@ Assign roles by name with `role_names`:
 
 List every role and its UUID with `GET /v1/admin/roles`. See [Roles and permissions](/admin/identity-access/roles-permissions) for what each role grants.
 
-## Create users in bulk
+### Create users in bulk
 
 Send an array of users to create them in a single request. Each entry requires `email`, `first_name`, `last_name`, and Organization roles in `role_names`. Optionally assign product seats with `subscription_types` (`CHAT`, `MISTRAL_CODE`).
 
@@ -42,11 +48,11 @@ curl -X POST https://api.mistral.ai/v1/admin/users \
 
 The response maps each email to the created user ID in `email_to_user_id`, and lists rejected addresses in `invalid_emails`. Created users sign in by entering their email and completing the account recovery flow.
 
-:::note
-The singular `role` and `role_name` fields, and legacy values such as `A` and `M`, are deprecated. Use `role_names`.
-:::
+> **Note:**
+>
+> The singular `role` and `role_name` fields, and legacy values such as `A` and `M`, are deprecated. Use `role_names`.
 
-## Invite users by email
+### Invite users by email
 
 Instead of creating users directly, you can email invitations. Recipients accept the invite to join the Organization. Pass several addresses separated by commas to invite several people at once.
 
@@ -71,7 +77,7 @@ curl -X DELETE https://api.mistral.ai/v1/admin/users-invite/<INVITATION_UUID> \
   -H "x-api-key: $ADMIN_API_KEY"
 ```
 
-## Group users
+### Group users
 
 A user group lets you grant access to many users at once. Create the group:
 
@@ -93,7 +99,7 @@ curl -X POST https://api.mistral.ai/v1/admin/user-groups/<GROUP_UUID>/members \
 
 See [User groups](/admin/identity-access/groups) for the concept and [Manage groups and roles](/admin/admin-api/manage-groups-roles) for every group endpoint.
 
-## Create a Workspace
+### Create a Workspace
 
 Create a Workspace. `admin_user_id` is required: this user becomes the Workspace Admin.
 
@@ -111,7 +117,7 @@ curl -X POST https://api.mistral.ai/v1/admin/workspaces \
 
 The response includes the Workspace `uuid`.
 
-## Assign the group to the Workspace
+### Assign the group to the Workspace
 
 Assign the group to the Workspace with one or more Workspace roles. Every group member gets these roles, including users you add to the group later.
 
@@ -131,11 +137,11 @@ curl -X PATCH https://api.mistral.ai/v1/admin/user-groups/<GROUP_UUID>/workspace
   -d '{"role_names": ["user"]}'
 ```
 
-:::note
-`POST /v1/admin/user-groups/provision-workspace` is deprecated. Use the endpoints above.
-:::
+> **Note:**
+>
+> `POST /v1/admin/user-groups/provision-workspace` is deprecated. Use the endpoints above.
 
-## Manage the user lifecycle
+### Manage the user lifecycle
 
 Update a user's Organization roles or product seats. `role_names` is required:
 
@@ -157,11 +163,4 @@ curl -X DELETE https://api.mistral.ai/v1/admin/workspaces/<WORKSPACE_UUID>/remov
   -d '{"members": [{"user_uuid": "<USER_UUID_1>"}, {"user_uuid": "<USER_UUID_2>"}]}'
 ```
 
-## Next steps
-
-<UsefullLinkContainer>
-  <LinkCard href="/admin/admin-api/manage-groups-roles" title="Manage groups and roles" />
-  <LinkCard href="/admin/identity-access/roles-permissions" title="Roles and permissions" />
-  <LinkCard href="/admin/identity-access/groups" title="User groups" />
-  <LinkCard href="/admin/admin-api/usage-metrics" title="Usage metrics" />
-</UsefullLinkContainer>
+### Next steps

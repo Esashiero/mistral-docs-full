@@ -1,17 +1,21 @@
 # Sandbox hooks
 
+Source: /studio/agents/learn/environment/sandbox-hooks
+
+> Seed a sandbox's workspace when it is created, and save what the agent produced when the session closes.
+
 A **sandbox hook** runs your code at two points of a sandbox's life. `on_create` runs once when the
-sandbox is ready, before the agent starts. `on_destroy` runs once when the session closes. Use them
+sandbox is ready, before the agent first uses it. `on_destroy` runs once when the session closes. Use them
 to seed a workspace, or to upload what the agent produced.
 
-The examples use `MistralSandbox`, the sandbox Mistral hosts. Besides [the SDK](/studio/agents/getting-started/quickstart#install),
-they need the `cloud_user` role ([Requirements](/studio/agents/learn/environment/mistral-sandbox#requirements)) and the sandbox
-extra: `uv add "mistralai-agents[koyeb]"`.
+The examples use `MistralSandbox`, the sandbox Mistral hosts. Besides [the SDK](/studio/agents/getting-started/quickstart#manual-installation),
+they need the `cloud_user` role ([Requirements](/studio/agents/learn/environment/mistral-sandbox#requirements)) and the
+`cloud` extra: `uv add "mistralai-agents[cloud]"`.
 
-## Seed the workspace
+### Seed the workspace
 
 Subclass `agents.SandboxHook`, and put an instance in the sandbox's `hooks=`, not the agent's. Both
-points get `ctx`, an [`agents.SandboxCallbackContext`](/studio/agents/reference/hooks-and-contexts#SandboxCallbackContext).
+points get `ctx`, an [`agents.SandboxCallbackContext`](/studio/agents/reference/hooks-and-contexts#sandboxcallbackcontext).
 Its `ctx.sandbox` runs commands with `execute()` and reads files with `read_file()`. Commands run in
 the workspace, so the files you create there are visible to the agent's tools:
 
@@ -37,11 +41,8 @@ agent = agents.Agent(
 ```
 
 Each session of this agent starts with a `NOTES.md` file in its workspace, and copies it out of the
-sandbox when the session closes. A session closes at `await session.cancel()`, at a
-[session limit](/studio/agents/learn/where-it-runs/session-lifecycle#session-limits), or, in your process, once
-an `agent.run()` without `idempotency_key=` ends its turn. Inside an `async with
-agents.local_runtime()` block, it closes when the block exits. See
-[how a session ends](/studio/agents/learn/where-it-runs/session-lifecycle#cancel-a-session).
+sandbox when the session closes: see
+[how a session ends](/studio/agents/learn/where-it-runs/session-lifecycle#end-a-session).
 
 To try a hook on your machine without the `cloud_user` role, pass the same `hooks=` to a
 [local sandbox](/studio/agents/learn/environment/local-sandboxes), such as `agents.LocalDockerSandbox(hooks=[SeedWorkspace()])`,
@@ -53,8 +54,8 @@ When you deploy with Studio (self-hosted or Mistral-managed), the hook runs in c
 
 A failing command does not raise, so check `exit_code`. A slow command, such as a `git clone` on a sandbox
 with [network access](/studio/agents/learn/environment/network), can outlast the sandbox's default time limit (`default_exec_timeout_seconds` on
-[`MistralSandbox`](/studio/agents/reference/sandboxes#MistralSandbox) and
-[`LocalDockerSandbox`](/studio/agents/reference/sandboxes#LocalDockerSandbox)). Give it its own:
+[`MistralSandbox`](/studio/agents/reference/sandboxes#mistralsandbox) and
+[`LocalDockerSandbox`](/studio/agents/reference/sandboxes#localdockersandbox)). Give it its own:
 
 ```python
 await ctx.sandbox.execute("git clone https://github.com/acme/api.git", timeout_seconds=240)
@@ -64,12 +65,12 @@ A sandbox hook keeps no state between its two points: derive what `on_destroy` n
 constructor arguments, or read it back from the workspace.
 
 To set the git identity that commits in the sandbox carry, use the built-in
-`agents.pattern.sandbox_hook.GitIdentity` hook: see [Git identity](/studio/agents/learn/environment/sandbox-setup#git-identity).
+`agents.pattern.sandbox_hook.GitIdentity` hook: see [Git identity](/studio/agents/learn/environment/sandbox-setup#set-a-git-identity).
 `NoSandbox`, the default, never creates a sandbox, so neither point runs.
 
-## Seed it from a session input
+### Seed the workspace from a session input
 
-Both points declare [session inputs](/studio/agents/learn/sessions/sessions#session-inputs) as a tool does, with
+Both points declare [session inputs](/studio/agents/learn/agent/tools#give-a-tool-a-value-per-session) as a tool does, with
 `Annotated[T, agents.Depends()]`. Use an input to seed the workspace with what this session works on:
 
 ```python
@@ -113,15 +114,20 @@ session = await agent.start_session(session_inputs={RepositoryContext.input_id: 
 Quote input values with `shlex.quote()` before you put them in a command: the shell runs whatever the
 string holds. The input is checked before the sandbox is created.
 
-## When a sandbox hook raises
+### When a sandbox hook raises
 
-If `on_create` raises, the sandbox is deleted and the session fails to start. In your process you get
-the hook's exception. On a deployed agent, the session ends as failed, and its message names only the hook
-and the exception type. The deployment's logs hold the full error, so keep credentials out of exception messages.
-`agents serve` shows that log only with `AGENTS_SDK_DEBUG=1`. If `on_destroy` raises, the error is
+If `on_create` raises, the sandbox is deleted. In your process, the session fails to start with the
+hook's exception.
+
+A deployed agent creates a `MistralSandbox` at its first sandbox call, such as its first `bash` command.
+If `on_create` raises then, only that call fails, with error code `sandbox_provisioning_failed`, and the
+next sandbox call creates the sandbox again. A sandbox created when the session starts ends the session
+as failed instead, and its message names only the hook and the exception type. Either way, the
+deployment's logs hold the full error, so keep credentials out of exception messages.
+`mistral agents serve` shows that log only with `AGENTS_SDK_DEBUG=1`. If `on_destroy` raises, the error is
 logged and the other hooks still run.
 
-## Next
+### Next
 
 [Network access](/studio/agents/learn/environment/network): choose what the sandbox can reach.
 

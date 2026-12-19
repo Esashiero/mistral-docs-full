@@ -1,8 +1,12 @@
 # Rescore persisted runs
 
+Source: /studio/observability/evaluations/advanced-guides/rescoring
+
+> Score outputs already persisted in Studio with evaluation.rescore(), without re-running the task.
+
 An expensive task execution should be produced once and scored as many times as you like. `evaluation.rescore()` scores the outputs already persisted in Studio **without re-running the task** — useful when the generations are costly (agent rollouts, long tool chains) but you want to iterate on your scorers.
 
-## Two layers: execution and scoring
+### Two layers: execution and scoring
 
 Think of a persisted run as two layers:
 
@@ -11,7 +15,7 @@ Think of a persisted run as two layers:
 
 `run()` produces both. `rescore()` only touches the scoring layer. (`client.evaluation.beta.update_run()` stays a lightweight patch of the run's name, description, tags, status and metadata: it does not score.)
 
-## Task-only runs
+### Task-only runs
 
 To produce the execution artifact without scoring it, pass an empty evaluator list. `evaluators` stays **required**, so an empty list is an explicit opt-in — omitting it is still an error.
 
@@ -26,7 +30,7 @@ run = await client.evaluation.run(
 
 This executes and persists the task outputs with no scores. `run_evaluators` still work with an empty `evaluators` list — a run evaluator may aggregate outputs, errors, metadata, latency, or cost without depending on generation-level scores.
 
-## Rescoring
+### Rescoring
 
 ```python
 result = await client.evaluation.rescore(
@@ -36,7 +40,14 @@ result = await client.evaluation.rescore(
 )
 ```
 
-`rescore()` returns a `RescoreResult` — an operational receipt, not the run itself. It carries `run_id`, `scored_generation_count`, `run_scores_recomputed`, and `potentially_stale_run_evaluators`. Re-fetch the run (or open the Studio UI) for the updated scores and statistics.
+`rescore()` returns a `RescoreResult`: an operational receipt, not the run itself. It carries `run_id`, `run_url` (the run's page in Studio), `passed` and `goal_results` (the goal verdict after the new scores, as on `EvaluationRun`), `scored_generation_count`, `run_scores_recomputed`, and `potentially_stale_run_evaluators`. Re-fetch the run (or open the Studio UI) for the updated scores and statistics. `run_url`, `passed` and `goal_results` require SDK **0.11.6+**.
+
+```python
+if result.passed is False:
+    print(f"Goals still failing after the rescore: {result.run_url}")
+```
+
+The link and the verdict are read from Studio once every score is persisted. If that read fails, the rescore still succeeds and they are left empty (`None` and `{}`).
 
 `rescore()` uses the persisted run as the source of truth. It:
 
@@ -48,7 +59,7 @@ result = await client.evaluation.rescore(
 
 `rescore()` takes a `run_id` string only (use `run.run_id` if you hold an `EvaluationRun`); the SDK always refreshes the persisted records before scoring.
 
-## Add and replace semantics
+### Add and replace semantics
 
 `rescore()` has **patch semantics** — it changes only the evaluators you supply:
 
@@ -58,7 +69,7 @@ result = await client.evaluation.rescore(
 
 Changing an evaluator between generation-level and run-level is rejected.
 
-## Reading persisted metadata during rescore
+### Reading persisted metadata during rescore
 
 Context-style scorers receive the persisted record and generation metadata via `ScorerContext.record_metadata` and `ScorerContext.generation_metadata`. This lets a task-only run capture durable grading artifacts while the (possibly ephemeral) environment is still alive, and a later `rescore()` grade against them — even after the original sandbox is gone.
 
@@ -88,7 +99,7 @@ result = await client.evaluation.rescore(
 
 `record_metadata` / `generation_metadata` are empty during the initial `run()` (record metadata is derived after scoring) and populated once `rescore()` hydrates the persisted run.
 
-## Potentially stale run-evaluator scores
+### Potentially stale run-evaluator scores
 
 Run-evaluator functions are not persisted and their dependency on generation scores is opaque, so `rescore()` cannot know whether a run evaluator you did **not** recompute is now stale.
 
@@ -114,7 +125,7 @@ with warnings.catch_warnings():
 
 No warning is emitted when only run evaluators are rescored, when no persisted run-evaluator scores exist, or when every persisted run evaluator is supplied.
 
-## API reference
+### API reference
 
 `client.evaluation.rescore(...)` takes the following parameters:
 
@@ -124,7 +135,7 @@ No warning is emitted when only run evaluators are rescored, when no persisted r
 | `evaluators` | `list[Evaluator]` | Generation evaluators to add or replace (default: `[]`). |
 | `run_evaluators` | `list[RunEvaluator]` | Run-level evaluators to add or replace (default: `[]`). |
 | `upload_batch_size` | `int` | Generations per score-upload batch (default: `10`). |
-| `max_concurrency` | `int` | Maximum concurrent scoring (default: `10`). |
+| `max_concurrency` | `int` | Maximum generations scored at once, across records (default: `10`). |
 
 At least one of `evaluators` or `run_evaluators` must be non-empty.
 
@@ -137,6 +148,6 @@ It returns a `RescoreResult`:
 | `run_scores_recomputed` | `list[str]` | Run evaluators that were recomputed. |
 | `potentially_stale_run_evaluators` | `list[str]` | Persisted run evaluators that may now be stale (also raised as `StaleRunEvaluatorWarning`). |
 
-## See also
+### See also
 
 - [Retry failed records](/studio/observability/evaluations/advanced-guides/retry-failed-records) to re-run only the records that failed.

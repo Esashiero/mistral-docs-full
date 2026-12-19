@@ -1,17 +1,20 @@
 # Updates
 
+Source: /studio/workflows/interacting-with-workflows/updates
+
+> Modify a running workflow's state from an external system and get a response back, with update handlers that can run activities.
+
 Updates allow external systems to modify workflow state and receive a response. Unlike signals, updates are synchronous and can return values.
 
-## Key characteristics
+### Key characteristics
 
 Updates use synchronous communication and return a response to the caller. Unlike signals, they can modify workflow state, return values, and execute activities as part of handling the request.
 
-## Handling updates
+### Handling updates
 
 The workflow below exposes an `update_data` handler that runs an activity, updates internal state, and returns a result to the caller — all in a single synchronous call. This makes updates the right choice when the caller needs confirmation that the operation completed.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import mistralai.workflows as workflows
@@ -50,17 +53,13 @@ class DataProcessingWorkflow:
         # Workflow continues running...
 ```
 
-  </TabItem>
-</Tabs>
-
-## Input validation
+### Input validation
 
 Update handlers declare their expected parameters, and the SDK validates the payload before the handler runs. Updates validate incoming payloads against their declared parameters. Incoming data is checked against the expected types, and any extra fields not declared in the handler signature are rejected. Validation failures return HTTP 422 (Unprocessable Entity) with a descriptive error message.
 
 For complex input structures, use Pydantic models. This is especially useful when an update carries several related fields that belong together:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import pydantic
@@ -75,15 +74,11 @@ async def update_config(self, config: ConfigUpdate) -> dict:
     return {"success": True}
 ```
 
-  </TabItem>
-</Tabs>
-
-## Sending an update
+### Sending an update
 
 Once your workflow is running, you can send an update from the outside and receive the handler's return value synchronously.
 
-<Tabs>
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 from mistralai.client import Mistral
@@ -98,8 +93,7 @@ result = client.workflows.executions.update_workflow_execution(
 print(result.model_dump_json(indent=2))
 ```
 
-  </TabItem>
-  <TabItem value="api" label="curl">
+**curl**
 
 ```bash
 curl -X POST https://api.mistral.ai/v1/workflows/executions/{execution_id}/updates \
@@ -108,8 +102,7 @@ curl -X POST https://api.mistral.ai/v1/workflows/executions/{execution_id}/updat
   -d '{"name": "update_data", "input": {"new_value": "hello"}}'
 ```
 
-  </TabItem>
-  <TabItem value="output" label="Output">
+**Output**
 
 ```json
 {
@@ -122,10 +115,7 @@ curl -X POST https://api.mistral.ai/v1/workflows/executions/{execution_id}/updat
 }
 ```
 
-  </TabItem>
-</Tabs>
-
-## Comparison
+### Comparison
 
 | Feature | Communication Type | Modifies State | Returns Value | Can Execute Activities |
 | ------- | ------------------ | -------------- | ------------- | ---------------------- |

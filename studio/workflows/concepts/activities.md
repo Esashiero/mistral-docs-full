@@ -1,5 +1,9 @@
 # Activities
 
+Source: /studio/workflows/concepts/activities
+
+> Understand activities, the async functions that perform I/O and side effects, with retry policies, heartbeats, and limits.
+
 An activity is where the actual work happens: sending an email, calling an external API, running a database query, processing a file, generating a response from an AI model. Anything that interacts with the outside world, performs I/O, or has side effects belongs in an activity, not in the workflow itself.
 
 Activities are ordinary async functions. They have no constraints around determinism: they can call anything, use any library, read from disk, write to a database. The platform treats each activity call as an atomic unit. If an activity fails, it is retried automatically according to a configurable policy. Once it succeeds, its result is recorded in the execution history and the workflow moves on.
@@ -10,10 +14,9 @@ This means activities must be safe to re-execute: a retry after a partial failur
 
 An LLM activity, for example, might return a different completion on retry, yet the activity is still safe to re-execute because its side effect (recording one completion) completes once per successful attempt.
 
-## Defining an activity
+### Defining an activity
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import mistralai.workflows as workflows
@@ -24,13 +27,9 @@ async def fetch_user_data(user_id: str) -> dict:
     return response.json()
 ```
 
-  </TabItem>
-</Tabs>
-
 Activities are called with `await` directly inside workflow code:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 @workflows.workflow.define(name="user_report")
@@ -42,15 +41,11 @@ class UserReportWorkflow:
         return report
 ```
 
-  </TabItem>
-</Tabs>
-
-## Retry policy
+### Retry policy
 
 Configure retries and timeouts on the decorator. Always set `start_to_close_timeout`; without it, an unresponsive activity blocks indefinitely:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 from datetime import timedelta
@@ -66,17 +61,13 @@ async def call_external_api(params: ApiParams) -> ApiResponse:
         return ApiResponse(data=response.json())
 ```
 
-  </TabItem>
-</Tabs>
-
-## Long-running activities: heartbeats
+### Long-running activities: heartbeats
 
 For activities that run for more than a few minutes, use **heartbeats** to signal that the activity is still alive. A heartbeat is a periodic ping the activity sends to the platform; it can also carry progress data so a retry can resume from the last checkpoint instead of starting over.
 
 If the platform stops receiving heartbeats within the configured `heartbeat_timeout`, it considers the worker dead and reschedules the activity on another worker.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 from datetime import timedelta
@@ -96,17 +87,13 @@ async def process_large_file(path: str) -> int:
     return processed
 ```
 
-  </TabItem>
-</Tabs>
-
 See [Building Workflows > Activities > Basics](/studio/workflows/building-workflows/activities/basics) for full configuration options.
 
-## Limitations
+### Limitations
 
 **Use async libraries for I/O.** Blocking calls stall the worker for all concurrent activities:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 # ✅ Async HTTP
@@ -117,7 +104,4 @@ async with httpx.AsyncClient() as client:
 response = requests.post(url, json=data)
 ```
 
-  </TabItem>
-</Tabs>
-
-**2MB input/output limit.** Each activity call is limited to 2MB in and 2MB out. See [Payload offloading](/studio/workflows/building-workflows/payload_offloading) for larger payloads.
+**2MB input/output limit.** Each activity call is limited to 2MB in and 2MB out. See [Payload offloading](/studio/workflows/building-workflows/payload-offloading) for larger payloads.

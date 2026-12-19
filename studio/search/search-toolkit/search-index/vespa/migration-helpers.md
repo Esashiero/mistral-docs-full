@@ -1,5 +1,9 @@
 # Migration helpers reference
 
+Source: /studio/search/search-toolkit/search-index/vespa/migration-helpers
+
+> Reference for the helpers you call in a Vespa migration to configure the application, create schemas, and set indexing and search modes.
+
 Reference for the helpers used inside [migrations](migrations). All helpers are imported from `mistralai.search.toolkit.plugins.vespa.migration` and called from within a migration's `migrate()` method.
 
 ```python
@@ -12,9 +16,9 @@ from mistralai.search.toolkit.plugins.vespa.migration import (
 )
 ```
 
-## Application configuration
+### Application configuration
 
-### `set_app_name`
+#### `set_app_name`
 
 ```python
 def set_app_name(app_name: str) -> None
@@ -22,7 +26,7 @@ def set_app_name(app_name: str) -> None
 
 Set the application name for the migration run. Required in the first migration. Must contain only lowercase letters (`a-z`).
 
-### `set_content_id`
+#### `set_content_id`
 
 ```python
 def set_content_id(content_id: str) -> None
@@ -30,7 +34,7 @@ def set_content_id(content_id: str) -> None
 
 Override the content cluster id used in `services.xml` (defaults to the application name). Use this when the deployed cluster was originally created with a different id. Otherwise, Vespa treats a rename as a remove and recreate operation, destroying all stored documents.
 
-### `allow_schema_removal`
+#### `allow_schema_removal`
 
 ```python
 def allow_schema_removal(until: str) -> None
@@ -38,19 +42,19 @@ def allow_schema_removal(until: str) -> None
 
 Mark a migration as intentionally removing one or more schemas. Vespa rejects schema removals by default to protect data; this writes a `validation-overrides.xml` permitting the removal until `until` (an ISO `"YYYY-MM-DD"` date). Pick a date a week or two past your deploy window.
 
-### `set_distribute_across_groups`
+#### `set_distribute_across_groups`
 
 ```python
 def set_distribute_across_groups(value: bool) -> None
 ```
 
-:::warning
-**Deprecated.** A compatibility hook for Kubernetes autodiscovery. Define groups explicitly in the topology file for new deployments.
-:::
+> **Warning:**
+>
+> **Deprecated.** A compatibility hook for Kubernetes autodiscovery. Define groups explicitly in the topology file for new deployments.
 
-## Creating schemas
+### Creating schemas
 
-### `create_schema`
+#### `create_schema`
 
 ```python
 def create_schema(
@@ -86,31 +90,31 @@ Create a schema with an explicit indexing mode. This is the recommended way to d
 | `content_cluster` | `str` | `"content"` | Vespa content cluster that holds this schema's documents |
 | `yql_filter` | `str \| None` | `None` | Raw YQL predicate ANDed onto every search against this schema (for example, `"acl in (@user_permissions)"`). Each query supplies the `@param` values through the `RetrievalContext`. |
 
-### `create_default_schema`
+#### `create_default_schema`
 
-:::warning
-**Deprecated**. Removed before 1.0.0. The legacy helper for `SINGLE_DOCUMENT` schemas takes `schema_version` and `additional_fields` instead of `indexing_mode` and `fields`. Use `create_schema(..., indexing_mode=...)` instead.
-:::
+> **Warning:**
+>
+> **Deprecated**. Removed before 1.0.0. The legacy helper for `SINGLE_DOCUMENT` schemas takes `schema_version` and `additional_fields` instead of `indexing_mode` and `fields`. Use `create_schema(..., indexing_mode=...)` instead.
 
-## Enums
+### Enums
 
 Both are imported from `mistralai.search.toolkit.plugins.vespa.app.schemas.app`.
 
-### `SearchMode`
+#### `SearchMode`
 
 | Value | Description |
 |---|---|
 | `SearchMode.INDEX` | Traditional indexed search: BM25, ANN/HNSW, two-phase ranking |
 | `SearchMode.STREAMING` | Streaming search: exact nearest neighbor, attribute filtering, single-phase ranking |
 
-### `IndexingMode`
+#### `IndexingMode`
 
 | Value | Description |
 |---|---|
 | `IndexingMode.DOCUMENT_PER_CHUNK` | **Recommended.** One Vespa document per chunk, individually addressable by its deterministic id |
 | `IndexingMode.SINGLE_DOCUMENT` | Legacy: one Vespa document per source, chunks packed as arrays. **Deprecated**. Removed before 1.0.0. |
 
-## Field types
+### Field types
 
 Fields are declared with `FieldDefinition`, imported from `mistralai.search.toolkit.plugins.vespa.app.schemas.app`, and passed to `create_schema(fields=[...])` or `add_field(...)`. Set `multi_dimensional=True` (where supported) to make a field an array.
 
@@ -125,7 +129,7 @@ Fields are declared with `FieldDefinition`, imported from `mistralai.search.tool
 | `BoolField` | Stored boolean, not ranked | No | None |
 | `LanguageField` | Per-document language tag (RFC 3066) | No (filter) | None |
 
-### `EmbeddingField`
+#### `EmbeddingField`
 
 ```python
 FieldDefinition.EmbeddingField(name: str, multi_dimensional: bool = False)
@@ -133,7 +137,7 @@ FieldDefinition.EmbeddingField(name: str, multi_dimensional: bool = False)
 
 Vector embeddings indexed with HNSW. The tensor dimension and distance metric are derived from the schema's `embedding_model`. Set `multi_dimensional=True` for an array of embeddings (e.g. per-chunk).
 
-### `TextField`
+#### `TextField`
 
 ```python
 FieldDefinition.TextField(
@@ -145,7 +149,7 @@ FieldDefinition.TextField(
 
 Tokenized text matched against the user query (BM25). Included in the default fieldset. `summary` controls how the field is rendered in results.
 
-### `StringField`
+#### `StringField`
 
 ```python
 FieldDefinition.StringField(
@@ -160,7 +164,7 @@ FieldDefinition.StringField(
 
 Stored metadata that is **not** matched against the query (use for filters, ids, tags). `fast_search` builds a dedicated attribute index (more memory/CPU, faster lookups); `match` sets an explicit matching scheme; `attribute=False` keeps the value out of in-memory attributes.
 
-### `TimestampField`
+#### `TimestampField`
 
 ```python
 FieldDefinition.TimestampField(name: str, type: Literal["long", "int"] = "long")
@@ -168,7 +172,7 @@ FieldDefinition.TimestampField(name: str, type: Literal["long", "int"] = "long")
 
 Numeric timestamp used for freshness and recency ranking functions.
 
-### `CountField`
+#### `CountField`
 
 ```python
 FieldDefinition.CountField(name: str)
@@ -176,7 +180,7 @@ FieldDefinition.CountField(name: str)
 
 Integer count that generates normalization and boost ranking functions. For an integer you do **not** want to rank on, use `IntField`.
 
-### `IntField`
+#### `IntField`
 
 ```python
 FieldDefinition.IntField(
@@ -188,7 +192,7 @@ FieldDefinition.IntField(
 
 Stored integer not used for ranking or matching.
 
-### `BoolField`
+#### `BoolField`
 
 ```python
 FieldDefinition.BoolField(name: str, fast_search: bool = False)
@@ -196,7 +200,7 @@ FieldDefinition.BoolField(name: str, fast_search: bool = False)
 
 Stored boolean, not used for ranking or matching. Set `fast_search=True` to emit `attribute { fast-search }`, which lets the field be used in query-time filtering (for example an `is_public` flag).
 
-### `LanguageField`
+#### `LanguageField`
 
 ```python
 FieldDefinition.LanguageField(name: str = "language")
@@ -204,11 +208,11 @@ FieldDefinition.LanguageField(name: str = "language")
 
 Sets the document language (an RFC 3066 tag) and creates an index so documents can be filtered by language.
 
-## Evolving schemas
+### Evolving schemas
 
 Add to an existing schema in a later migration. Each raises `ValueError` if the named schema does not exist.
 
-### `add_field`
+#### `add_field`
 
 ```python
 def add_field(schema_name: str, field: FieldDefinition) -> None
@@ -216,7 +220,7 @@ def add_field(schema_name: str, field: FieldDefinition) -> None
 
 Add a single field to an existing schema.
 
-### `add_custom_functions`
+#### `add_custom_functions`
 
 ```python
 def add_custom_functions(schema_name: str, functions: list[FunctionWithInputs]) -> None
@@ -224,7 +228,7 @@ def add_custom_functions(schema_name: str, functions: list[FunctionWithInputs]) 
 
 Add custom ranking functions to an existing schema.
 
-### `add_query_profiles`
+#### `add_query_profiles`
 
 ```python
 def add_query_profiles(query_profiles: list[QueryProfile]) -> None
@@ -232,7 +236,7 @@ def add_query_profiles(query_profiles: list[QueryProfile]) -> None
 
 Add or update query profiles on the application. See [Manage Ranking](query-profiles).
 
-### `add_schema_rank_profiles`
+#### `add_schema_rank_profiles`
 
 ```python
 def add_schema_rank_profiles(schema_name: str, rank_profiles: list[Path]) -> None
@@ -240,7 +244,7 @@ def add_schema_rank_profiles(schema_name: str, rank_profiles: list[Path]) -> Non
 
 Attach custom rank-profile files to a schema.
 
-### `add_schema_model_files`
+#### `add_schema_model_files`
 
 ```python
 def add_schema_model_files(schema_name: str, model_files: list[Path]) -> None
@@ -248,7 +252,7 @@ def add_schema_model_files(schema_name: str, model_files: list[Path]) -> None
 
 Attach ML model files to a schema.
 
-### `add_schema_custom_document_summary`
+#### `add_schema_custom_document_summary`
 
 ```python
 def add_schema_custom_document_summary(schema_name: str, custom_document_summary: DocumentSummary) -> None
@@ -256,7 +260,7 @@ def add_schema_custom_document_summary(schema_name: str, custom_document_summary
 
 Attach a custom document summary to a schema.
 
-## VespaMigration
+### VespaMigration
 
 The base class for every migration. Subclass it and implement `migrate()`, calling the helpers on this page:
 
@@ -264,7 +268,6 @@ The base class for every migration. Subclass it and implement `migrate()`, calli
 from mistralai.search.toolkit.embedding import MistralEmbeddingPreset
 from mistralai.search.toolkit.plugins.vespa.app.schemas.app import IndexingMode, SearchMode
 from mistralai.search.toolkit.plugins.vespa.migration import VespaMigration, create_schema, set_app_name
-
 
 class InitialSchema(VespaMigration):
     def migrate(self) -> None:
@@ -277,7 +280,7 @@ class InitialSchema(VespaMigration):
         )
 ```
 
-## Embedding models
+### Embedding models
 
 `create_schema(embedding_model=...)` takes an `EmbeddingModel` that describes the dimensions, data type, and distance metric of vectors stored in the index. Pass a `MistralEmbeddingPreset` to use its defaults, or pass a `MistralEmbeddingModel` or `CustomEmbeddingModel` directly.
 
@@ -292,8 +295,4 @@ create_schema(
 
 For the `MistralEmbeddingModel` vs `CustomEmbeddingModel` distinction, presets, and how the schema model relates to the embedder on your pipeline, see [Embedding model](/studio/search/search-toolkit/concepts/embedding-model).
 
-## See also
-
-- **[Manage schema](migrations)**: how to create and evolve schemas with these helpers
-- **[Anatomy of a Vespa application](anatomy)**: concepts: schemas, fields, ranking, query profiles
-- **[Manage ranking](query-profiles)**: query profiles and ranking configuration
+### See also

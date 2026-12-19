@@ -1,8 +1,12 @@
 # Quickstart: transcribe an audio file
 
+Source: /studio/audio/speech-to-text/quickstarts/transcribe-a-file
+
+> Turn an audio file into accurate text with a single API call.
+
 This tutorial will show you how to transcribe audio from a file. To transcribe prerecorded audio from other sources, see [File transcription](/studio/audio/speech-to-text/transcribe-files). To transcribe streaming audio in real time, see [the realtime quickstart](/studio/audio/speech-to-text/quickstarts/transcribe-in-realtime).
 
-## Get an API key
+### Get an API key
 
 First, you'll need a Mistral API key. If you don't have one, then go to [Studio](https://console.mistral.ai). Navigate to the [API keys section](https://console.mistral.ai/api-keys) and create a new API key.
 
@@ -12,35 +16,25 @@ Store your API key in the `MISTRAL_API_KEY` environment variable:
 export MISTRAL_API_KEY="your-api-key"
 ```
 
-## Install the SDK
+### Install the SDK
 
 To use Python or TypeScript, install the Mistral SDK. The curl example needs no install.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```bash
 pip install mistralai
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```bash
 npm install @mistralai/mistralai
 ```
 
-  </TabItem>
-</Tabs>
-
-## Transcribe your audio
+### Transcribe your audio
 
 To follow along without a file of your own, download the sample recording, a 3-minute speech in English:
-
-<audio controls>
-  <source src="/audio/obama.mp3" type="audio/mp3"/>
-  Your browser does not support the audio element.
-</audio>
 
 ```bash
 curl -O https://docs.mistral.ai/audio/obama.mp3
@@ -48,8 +42,7 @@ curl -O https://docs.mistral.ai/audio/obama.mp3
 
 Use this code to transcribe speech from an audio file to text. The speech can be in multiple languages.
 
-<Tabs groupId="code">
-  <TabItem value="curl" label="curl" default>
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/audio/transcriptions \
@@ -58,8 +51,7 @@ curl https://api.mistral.ai/v1/audio/transcriptions \
   -F file=@obama.mp3
 ```
 
-  </TabItem>
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 import os
@@ -77,8 +69,7 @@ with open("obama.mp3", "rb") as audio:
 print(transcription.text)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { readFileSync } from "node:fs";
@@ -95,15 +86,11 @@ const transcription = await client.audio.transcriptions.complete({
 console.log(transcription.text);
 ```
 
-  </TabItem>
-</Tabs>
-
-## You should see
+### You should see
 
 The curl example returns the full JSON response, and the SDK examples print its `text` field. The transcript of the sample recording is shortened here with `[...]`:
 
-<Tabs groupId="code">
-  <TabItem value="curl" label="curl" default>
+**curl**
 
 ```json
 {
@@ -126,27 +113,16 @@ The curl example returns the full JSON response, and the SDK examples print its 
 }
 ```
 
-  </TabItem>
-  <TabItem value="python" label="python">
+**python**
 
-```text
+```txt
 This week, I traveled to Chicago to deliver my final farewell address to the nation, following in the tradition of presidents before me. It was an opportunity to say thank you. [...] Thanks, everybody. God bless you, and God bless the United States of America.
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
-```text
+```txt
 This week, I traveled to Chicago to deliver my final farewell address to the nation, following in the tradition of presidents before me. It was an opportunity to say thank you. [...] Thanks, everybody. God bless you, and God bless the United States of America.
 ```
 
-  </TabItem>
-</Tabs>
-
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/speech-to-text/diarize-speakers" title="Separate speakers" />
-  <LinkCard href="/studio/audio/speech-to-text/bias-context-and-vocabulary" title="Improve accuracy on your vocabulary" />
-  <LinkCard href="/studio/audio/speech-to-text/transcribe-files" title="File transcription in depth" />
-</UsefullLinkContainer>
+### Going further

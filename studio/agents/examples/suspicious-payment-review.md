@@ -1,5 +1,9 @@
 # Review a suspicious payment with an agent and an analyst
 
+Source: /studio/agents/examples/suspicious-payment-review
+
+> An agent reviews a transaction monitoring alert, reads what it needs on its own, and waits for an analyst before it opens a case file.
+
 A bank's transaction monitoring raises an alert on a payment. An agent reviews it: it reads the
 alert, the account history, the customer's KYC profile, sanctions lists and adverse media, then
 decides whether the payment is suspicious. If it is, it opens a case file, and an analyst approves
@@ -10,17 +14,15 @@ points: the monitoring process that starts a review, and the analyst's button th
 
 **Demonstrates:** [tools](/studio/agents/learn/agent/tools) with annotations,
 [approvals](/studio/agents/learn/agent/approvals) answered by a policy and by a person,
-[idempotency keys](/studio/agents/learn/sessions/turns), answering a turn from
+[idempotency keys](/studio/agents/learn/sessions#start-a-session), answering a turn from
 [another client](/studio/agents/learn/agent/approvals#answer-by-id),
-[the local runtime](/studio/agents/learn/where-it-runs/local-runtime) and
+[running an agent in your process](/studio/agents/learn/where-it-runs/local-runtime) and
 [testing with a scripted model](/studio/agents/reference/testing).
 
 **Run**: from the example's folder, run `python run_review.py`, or `python run_review.py --deny` for
 an analyst who denies the case file ([setup](/studio/agents/examples#run-an-example)).
 
-## How it works
-
-<PaymentReviewFlow />
+### How it works
 
 Your code answers what it can decide. The reads are safe, so the policy allows them. Messaging the
 customer would tip them off, so the policy denies it. Opening a case file needs a person: the policy
@@ -34,10 +36,10 @@ Mistral API key. In production, each tool calls the bank's real system.
 |---|---|
 | `payment_review.py` | The fake systems, the policy, the agent and the two entry points |
 | `run_review.py` | A run of alert 4711: the review, then the analyst's decision |
-| `ask_about.py` | An analyst's conversation about the alert, in several turns ([section 6](#follow-ups)) |
+| `ask_about.py` | An analyst's questions about the alert, in several turns ([section 6](#n6-ask-follow-ups-about-the-alert)) |
 | `test_payment_review.py` | The tests, with a scripted model |
 
-## 1. Fake the bank's systems
+### 1. Fake the bank's systems
 
 Each system is a tool. A read is marked read-only, so the policy can allow it without a list of
 names:
@@ -66,7 +68,7 @@ def message_customer(account: str, text: str) -> str:
     return "sent"
 ```
 
-## 2. Answer the approvals your code can decide
+### 2. Answer the approvals your code can decide
 
 `open_case` stores a case file. `review_policy` answers each approval the agent asks for:
 
@@ -77,7 +79,6 @@ async def open_case(alert_id: str, summary: str, evidence: list[str]) -> str:
     case_id = f"CASE-{alert_id}"
     CASES[case_id] = {"alert_id": alert_id, "summary": summary, "evidence": evidence}
     return case_id
-
 
 def review_policy(
     ctx: agents.ApprovalCallbackContext, request: agents.ApprovalRequest
@@ -92,7 +93,7 @@ def review_policy(
 The policy keys on the tool, never on the text of its arguments. `request.tool.annotations` and
 `request.tool.id` say which tool asks; your own tools have ids of the form `client.<name>`.
 
-## 3. Define the agent
+### 3. Define the agent
 
 ```python title="payment_review.py"
 payment_reviewer = agents.Agent(
@@ -119,7 +120,7 @@ payment_reviewer = agents.Agent(
 
 `permission_mode="ask"` makes every tool call ask for an approval, so `review_policy` sees each one.
 
-## 4. Write the two entry points
+### 4. Write the two entry points
 
 The monitoring process calls `on_alert` once per alert. Both idempotency keys come from the alert
 id, so an alert delivered twice opens one session and starts one review. The case management app calls
@@ -134,7 +135,6 @@ async def on_alert(alert_id: str) -> agents.TurnState:
     )
     # Blocked when open_case waits: the case management app lists state.callbacks
 
-
 async def on_analyst_button(session_id: str, turn_id: str, callback_id: str, approve: bool) -> agents.TurnState:
     """The case management app, another service: an analyst allows or denies the case file."""
     turn = payment_reviewer.session(session_id, on_approval=review_policy).turn(turn_id)
@@ -147,7 +147,7 @@ async def on_analyst_button(session_id: str, turn_id: str, callback_id: str, app
 answered first, or `NotFound`. `turn.result()` waits until the turn ends or is blocked again, and the session handle's
 `on_approval=review_policy` answers the reads the agent makes after the case file.
 
-## 5. Run a review
+### 5. Run a review
 
 `run_review.py` plays both sides in one program. The analyst's decision comes from the command line:
 
@@ -179,7 +179,7 @@ Studio, [self-hosted](/studio/agents/learn/where-it-runs/serve) or
 
 The program prints (the model's text is shortened):
 
-```output
+```txt
 Waiting for an analyst: Allow tools.client.open_case?
   summary: EUR 9,800.00 transfer (2026-10-29) from account FR76 3000 4000 0312 3456 7890 143 (Mr Le Chonk, Lyon) to new beneficiary Northwind Trading FZE (AE07 0331 2345 6789 0123 456, UAE), reference 'INV 2210 consulting'. [...]
 Review: Completed: [...]
@@ -190,19 +190,19 @@ Case files: ['CASE-4711']
 The agent read all five systems without asking anyone, and waited once: for the case file. With
 `--deny`, the analyst denies it, and the agent ends with its review and no case file:
 
-```output
+```txt
 Waiting for an analyst: Allow tools.client.open_case?
   summary: Alert 4711: 9,800.00 EUR transfer on 2026-10-29 from Mr Le Chonk (FR76 3000 4000 0312 3456 7890 143) to a NEW beneficiary, Northwind Trading FZE (AE07 0331 2345 6789 0123 456, UAE - high-risk country), reference "INV 2210 consulting". [...]
 Review: Completed: The case-file submission was **denied at analyst approval**, so per procedure I will not re-open it. Here is my final review. [...]
 Case files: []
 ```
 
-## 6. Ask follow-ups about the alert
+### 6. Ask follow-ups about the alert
 
 An analyst asks the reviewer about an alert, then asks a follow-up. The second question builds on
-the first answer, so both turns run in one session, which keeps the conversation. The program ends
-the session when it is done: returning from a function does not end it. A session that Mistral
-holds, for an agent started with `agents serve` or `agents deploy`, also ends on its own at its
+the first answer, so both turns run in one session, which keeps the history. The program ends
+the session when it is done: returning from a function does not end it. A session of a deployed
+agent also ends on its own at its
 [idle limit](/studio/agents/learn/where-it-runs/session-lifecycle#session-limits).
 
 Run `python ask_about.py` from the example's folder:
@@ -214,14 +214,12 @@ from payment_review import payment_reviewer, review_policy
 
 from mistralai import agents
 
-
 def show(event: agents.Event) -> None:
     match event:
         case agents.CallbackOpened(callback=callback):
             print(f"  [approval: {callback.title}]")
         case agents.TurnEnded(state=state):
             print(f"  [turn ended: {type(state).__name__}]")
-
 
 async def ask_about(alert_id: str) -> None:
     session = await payment_reviewer.start_session(on_approval=review_policy)
@@ -238,16 +236,15 @@ async def ask_about(alert_id: str) -> None:
     finally:
         await session.cancel()  # returning does not end the session
 
-
 if __name__ == "__main__":
     asyncio.run(ask_about("4711"))
 ```
 
-The first question tells the agent not to open a case yet: this conversation only asks questions.
+The first question tells the agent not to open a case yet: this session only asks questions.
 `review_policy` answers each read the agent makes, and `show` prints the events of the second turn:
 the approval for the read it needed, and the end of the turn. The model's answers are shortened:
 
-```output
+```txt
 Here's the summary of **alert 4711** (no case opened, per your instruction):
 
 ## Who paid whom
@@ -263,13 +260,13 @@ Still holding off on opening a case, as requested.
 ```
 
 The second answer compares the payment with the 12-month history from the same session. The test
-file below checks this conversation with a scripted model.
+file below checks this session with a scripted model.
 
-## 7. Test it without a model
+### 7. Test it without a model
 
 A scripted model replaces the real one, so the tests need no API key and give the same steps each
-time. Each scripted tool call is a line of code in `run_typescript`, as a real model writes it
-([`testing.run_typescript`](/studio/agents/reference/testing#testing.run_typescript) writes that line). The first test runs the same `main` and checks
+time. A real model calls tools from code it writes;
+[`testing.run_typescript`](/studio/agents/reference/testing#testing-run_typescript) scripts one such line. The first test runs the same `main` and checks
 that the review waited for the analyst, and that a denied case file was never written:
 
 ```python title="test_payment_review.py"
@@ -285,13 +282,11 @@ import run_review
 
 from mistralai import agents
 
-
 def use_model(monkeypatch: pytest.MonkeyPatch, model: agents.testing.ScriptedModel) -> None:
     """Give the agent the scripted model, in each module that imported it."""
     agent = payment_review.payment_reviewer.override(model=model)
     for module in (payment_review, run_review, ask_about):
         monkeypatch.setattr(module, "payment_reviewer", agent)
-
 
 @pytest.mark.parametrize("approve", [True, False])
 async def test_the_review_waits_for_the_analyst(
@@ -324,7 +319,6 @@ async def test_the_review_waits_for_the_analyst(
     assert "Waiting for an analyst: " in out
     assert "summary: 9,800 EUR to a beneficiary" in out
 
-
 async def test_the_policy_allows_reads_and_denies_the_customer_message(monkeypatch: pytest.MonkeyPatch) -> None:
     payment_review.MESSAGES.clear()
     model = agents.testing.ScriptedModel(
@@ -344,8 +338,7 @@ async def test_the_policy_allows_reads_and_denies_the_customer_message(monkeypat
     assert [c.name for c in state.tool_calls] == ["client.get_kyc_profile", "client.message_customer"]
     assert payment_review.MESSAGES == []  # the policy denied it, so the tool never ran
 
-
-async def test_the_analysts_conversation_takes_two_turns(
+async def test_the_analysts_questions_take_two_turns(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     model = agents.testing.ScriptedModel(
@@ -373,19 +366,7 @@ installed, run the tests from the example's folder:
 pytest -o asyncio_mode=auto test_payment_review.py
 ```
 
-## Common issues
-
-### The review never waits for the analyst
-
-Check `permission_mode="ask"` on the agent. With the default, `"auto"`, the agent asks for nothing,
-so `open_case` runs at once and no handler is called.
-
-### A read is denied
-
-`review_policy` denies every tool without `read_only_hint=True`, except `open_case`. Mark each
-read-only tool with `READ_ONLY`, or allow it by its id.
-
-## Next steps
+### Next
 
 - [Approvals](/studio/agents/learn/agent/approvals): handlers, `KeepCallbackOpen()`, and answering from another
   client.

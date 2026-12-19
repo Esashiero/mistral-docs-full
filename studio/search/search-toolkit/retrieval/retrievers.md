@@ -1,14 +1,18 @@
 # Retrievers
 
+Source: /studio/search/search-toolkit/retrieval/retrievers
+
+> Describe a vector, keyword, or hybrid query for a Mistral Search Index.
+
 A retriever describes a query: what to match, how to rank it, and how many chunks to return. Pass it to the `retrieve` method of a [Mistral Search Index](/studio/search/search-toolkit/search-index/mistral-search-index), which runs it as is.
 
 Import the retrievers from `mistralai.search.toolkit.mistral_search_index.retriever`:
 
 | Retriever | Use it for |
 |-----------|------------|
-| **[`NearestNeighbourRetriever`](#nearest-neighbour)** | Vector search: chunks whose meaning is closest to the query, even when they use different words. |
-| **[`KeywordRetriever`](#keyword)** | Keyword search: chunks that share terms with the query, such as names, identifiers, or error codes. |
-| **[`RRFRetriever`](#rrf)** | Hybrid search: fuses the rankings of several retrievers into one. |
+| **[`NearestNeighbourRetriever`](#nearestneighbourretriever)** | Vector search: chunks whose meaning is closest to the query, even when they use different words. |
+| **[`KeywordRetriever`](#keywordretriever)** | Keyword search: chunks that share terms with the query, such as names, identifiers, or error codes. |
+| **[`RRFRetriever`](#rrfretriever)** | Hybrid search: fuses the rankings of several retrievers into one. |
 
 Use retrievers when `search` can't express the query that you need, for example in the following cases:
 
@@ -27,7 +31,7 @@ Every retriever takes the following options:
 | `top_k` | `int` | `20` | Number of chunks to return. Capped at `100` on the retriever that you pass to `retrieve`. |
 | `filter` | Filter \| `None` | `None` | Keep only the chunks whose fields match. See [Filters](/studio/search/search-toolkit/retrieval/filters). |
 
-## NearestNeighbourRetriever
+### NearestNeighbourRetriever
 
 `NearestNeighbourRetriever` ranks chunks by the distance between their embedding and the query embedding, using the distance metric of the index's embedding model.
 
@@ -56,7 +60,7 @@ results = await index.retrieve(
 )
 ```
 
-## KeywordRetriever
+### KeywordRetriever
 
 `KeywordRetriever` ranks chunks by how well their text matches the terms of the query. The retriever skips common words, such as "the" or "and".
 
@@ -70,8 +74,8 @@ results = await index.retrieve(
 
 | Option | Type | Default | Purpose |
 |--------|------|---------|---------|
-| `query` | `str` | *(required)* | Query text to match. |
-| `field` | `str \| None` | `None` | Field to match. `None` matches the chunk `content`. Set it to an indexed `text` [custom field](/studio/search/search-toolkit/search-index/mistral-search-index#declaring-a-collection), such as `title`, to match that field instead. |
+| `query` | `str` | *(required)* | Query text to match, at most 20 words. Punctuation separates words as spaces do, so `state-of-the-art` counts as four words. A longer query raises a validation error: shorten it, or use a `NearestNeighbourRetriever`, which has no word limit. |
+| `field` | `str \| None` | `None` | Field to match. `None` matches the chunk `content`. Set it to an indexed `text` [custom field](/studio/search/search-toolkit/search-index/mistral-search-index#declare-a-collection), such as `title`, to match that field instead. |
 | `operator` | `"or" \| "and"` | `"or"` | `"or"` matches chunks that contain any term of the query. `"and"` keeps only chunks that contain every term. |
 
 `"or"` suits natural-language questions, where few chunks contain every word. Use `"and"` for short, precise queries such as product names or error codes:
@@ -82,9 +86,9 @@ results = await index.retrieve(
 )
 ```
 
-## RRFRetriever
+### RRFRetriever
 
-`RRFRetriever` runs its child retrievers and fuses their rankings with reciprocal rank fusion (RRF). For every chunk that a child returns, the child contributes `weight / (rank_constant + rank)`, and the retriever ranks chunks by the sum. Chunks that several children rank highly come first. To get hybrid search, combine a keyword retriever and a vector retriever:
+`RRFRetriever` runs its child retrievers and fuses their rankings with reciprocal rank fusion (RRF). Each child retriever ranks its results starting at 1, with rank 1 for its best result. For every chunk that a child returns, the child contributes `weight / (rank_constant + rank)`. `rank_constant` defaults to `60`. `RRFRetriever` ranks chunks by the sum of these contributions. Chunks that several children rank highly come first. To get hybrid search, combine a keyword retriever and a vector retriever:
 
 ```python
 from mistralai.search.toolkit.mistral_search_index.retriever import (
@@ -108,14 +112,14 @@ results = await index.retrieve(
 
 | Option | Type | Default | Purpose |
 |--------|------|---------|---------|
-| `retrievers` | `list` | *(required)* | One or more child retrievers, each a `KeywordRetriever` or a `NearestNeighbourRetriever`. An `RRFRetriever` can't be a child. |
+| `retrievers` | `list` | *(required)* | One to four child retrievers, each a `KeywordRetriever` or a `NearestNeighbourRetriever`. An `RRFRetriever` can't be a child. |
 | `weights` | `list[float] \| None` | `None` | One positive weight per child, in order. `None` weights every child equally. |
 | `rank_constant` | `int` | `60` | Smoothing constant. Lower values give more weight to the top ranks of each child. |
 | `filter` | Filter \| `None` | `None` | Applies to every child, combined with AND with any filter that the child carries. |
 
 The `top_k` of each child must be at least the `top_k` of the `RRFRetriever`, and can go up to `1000`. Give the children more candidates than you return. That way, a chunk that one child ranks a little lower can still reach the top fused results.
 
-### Weight the children
+#### Weight the children
 
 Only the ratio between weights matters. The following query matches the question against the chunk text and against a custom `title` field, with twice the weight on `title`. It fuses both rankings with vector search:
 
@@ -135,7 +139,7 @@ results = await index.retrieve(
 
 Each `KeywordRetriever` matches one field. To match several fields, add one child per field.
 
-### Tune each child
+#### Tune each child
 
 Each child keeps its own options: its own `top_k`, its own filter, and its own `operator`. In the following query, the keyword search requires every keyword in titles and counts those matches twice. The vector search draws from a larger candidate pool and only considers billing documents:
 
@@ -159,7 +163,7 @@ results = await index.retrieve(
 )
 ```
 
-## Results
+### Results
 
 `retrieve` returns a list of `SearchResult` objects, best match first. A higher `score` means a better match, and its scale depends on the retriever:
 
@@ -171,7 +175,4 @@ results = await index.retrieve(
 
 Scores from different retrievers aren't comparable. Each `chunk` carries the chunk's content, its custom fields, and its identity (`id`, `source_id`, `locator`). Results don't include embeddings.
 
-## See also
-
-- **[Filters](/studio/search/search-toolkit/retrieval/filters)**: narrow the results of any retriever.
-- **[Retrieval](/studio/search/search-toolkit/retrieval)**: an overview of retrieval with a Mistral Search Index.
+### See also

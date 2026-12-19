@@ -1,28 +1,31 @@
 # Workflow scheduling
 
+Source: /studio/workflows/building-workflows/scheduling
+
+> Run workflows on a cron, interval, or calendar schedule, and set overlap, catchup, pause on failure, and jitter policies.
+
 Run workflows on a recurring cron, interval, or calendar schedule. Schedules persist across worker restarts and are managed independently of your worker code.
 
-:::note
-Schedules were previously defined using the `@workflow.define(schedules=[...])` decorator. That approach is deprecated. See [Deprecated: decorator-based schedules](#deprecated-decorator-based-schedules) for details and migration guidance.
-:::
+> **Note:**
+>
+> Workflows SDK v4 removes the `@workflow.define(schedules=[...])` argument. See [Removed: decorator-based schedules](#removed-decorator-based-schedules) and [Migrate from SDK v3 to v4](/studio/workflows/migrate-v3-to-v4) to migrate.
 
-## How it works
+### How it works
 
 Mistral AI Workflows store schedules and fire workflow executions at the scheduled times. Overlap and catchup policies control what happens when runs are missed or overlap with each other. You can create, list, and delete schedules at any time without restarting workers.
 
-## Creating a schedule
+### Creating a schedule
 
 To create a schedule, pass a `workflow_identifier` and a `ScheduleDefinition`. The `workflow_identifier` must match the `name` you passed to `@workflow.define()`.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 from mistralai.client import Mistral, models
 
 client = Mistral()
 
-response = await client.workflows.schedules.schedule_workflow(
+response = await client.workflows.schedules.schedule_workflow_async(
     workflow_identifier="report-workflow",
     deployment_name="production",
     schedule=models.ScheduleDefinition(
@@ -38,8 +41,7 @@ response = await client.workflows.schedules.schedule_workflow(
 print(response.schedule_id)
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
@@ -60,20 +62,17 @@ curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
 `response.schedule_id` is the identifier for the created schedule. Use it to get, update, pause, resume, and delete the schedule — as shown in the [Managing schedules](#managing-schedules) section.
 
 **`workflow_identifier`**: The workflow name from `@workflow.define(name=...)`, or a workflow registration ID.
 
 **`deployment_name`**: Optional. Required if there is more than one named deployment for the workflow. Routes the schedule to a specific named deployment. If omitted, the platform uses the default deployment, but returns an error if the workflow has more than one. See [Deployments](/studio/deployments/self-hosted/workflows) for details.
 
-## Schedule specifications
+### Schedule specifications
 
 To specify a schedule, use a `ScheduleDefinition`. A `ScheduleDefinition` combines `calendars`, `intervals`, and `cron_expressions` in any mix. A run fires when any of the definitions match the current condition. Use `skip` to exclude specific times from the result.
 
-### Calendars
+#### Calendars
 
 Calendars are the recommended way to define schedules. They are Mistral Workflows' native representation, and cron expressions are converted to calendars server-side. Calendars also support ranges and steps that cron cannot express cleanly.
 
@@ -87,8 +86,7 @@ Fields and their ranges: `second` (0 to 59), `minute` (0 to 59), `hour` (0 to 23
 
 The following shows a `ScheduleCalendar` that runs Monday through Friday at 9:30 AM UTC:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 schedule=models.ScheduleDefinition(
@@ -103,8 +101,7 @@ schedule=models.ScheduleDefinition(
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
@@ -126,10 +123,7 @@ curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-### Intervals
+#### Intervals
 
 To fire on a fixed repeating interval, use `intervals`. Intervals are defined with an ISO 8601 duration string for `every` and an optional `offset` to shift the start within each period.
 
@@ -137,8 +131,7 @@ Common duration strings: `PT30M` (30 minutes), `PT1H` (1 hour), `PT4H` (4 hours)
 
 The following example uses `every="PT4H"` and `offset="PT30M"`, to shift each run 30 minutes into the window. It fires at `00:30`, `04:30`, `08:30`, `12:30`, `16:30`, and `20:30` UTC. Without `offset`, runs fire on the boundary, such as `00:00`, `04:00`, and `08:00`.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 schedule=models.ScheduleDefinition(
@@ -152,8 +145,7 @@ schedule=models.ScheduleDefinition(
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
@@ -171,21 +163,17 @@ curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-### Cron expressions
+#### Cron expressions
 
 The `cron_expressions` parameter uses the standard 5-field syntax common in cron jobs: `minute hour day-of-month month day-of-week`. All times are UTC unless you set `time_zone_name`.
 
-:::note
-Cron expressions are converted to calendar specs server-side. Use `calendars` directly when you need ranges, steps, or multiple values that cron syntax cannot express cleanly.
-:::
+> **Note:**
+>
+> Cron expressions are converted to calendar specs server-side. Use `calendars` directly when you need ranges, steps, or multiple values that cron syntax cannot express cleanly.
 
 The following example uses `cron_expressions` to run a workflow Monday through Friday at 9:00 AM UTC:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 schedule=models.ScheduleDefinition(
@@ -194,8 +182,7 @@ schedule=models.ScheduleDefinition(
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
@@ -211,17 +198,13 @@ curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
 `cron_expressions`, `calendars`, and `intervals` are merged. Every active spec fires independently.
 
-### Bounding and skipping
+#### Bounding and skipping
 
 To restrict a schedule to a time window, use `start_at` and `end_at`. To exclude specific calendar times from firing, use `skip` (same `ScheduleCalendar` structure).
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 from datetime import datetime, timezone
@@ -246,8 +229,7 @@ schedule=models.ScheduleDefinition(
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
@@ -276,12 +258,9 @@ curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
+### Schedule policies
 
-## Schedule policies
-
-### Overlap policy
+#### Overlap policy
 
 The overlap policy controls what happens when a new run is due but the previous execution is still running.
 
@@ -296,8 +275,7 @@ To define the policy, pass an `overlap` value from 1–6 based on the following 
 | `5`   | TERMINATE_OTHER | Forcefully terminate the running execution and start the new one.                                                            |
 | `6`   | ALLOW_ALL       | Start all runs concurrently. Use only when runs are fully independent and the system can absorb the parallelism.             |
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 schedule=models.ScheduleDefinition(
@@ -309,13 +287,12 @@ schedule=models.ScheduleDefinition(
         )
     ],
     policy=models.SchedulePolicy(
-        overlap=models.ScheduleOverlapPolicy.BUFFER_ONE,
+        overlap=2,  # BUFFER_ONE
     ),
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
@@ -339,15 +316,11 @@ curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-### Catchup window
+#### Catchup window
 
 To control how far back missed runs are retroactively fired after a platform outage, use `catchup_window_seconds`. Runs scheduled before the window are skipped. Defaults to `31536000` (365 days). Modify this value to make up missed runs based on the requirements of your use case.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 policy=models.SchedulePolicy(
@@ -355,8 +328,7 @@ policy=models.SchedulePolicy(
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
@@ -375,15 +347,11 @@ curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-### Pause on failure
+#### Pause on failure
 
 To automatically pause the schedule when a triggered workflow run fails, set `pause_on_failure=True`. The schedule stays paused until manually resumed using the API.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 policy=models.SchedulePolicy(
@@ -391,8 +359,7 @@ policy=models.SchedulePolicy(
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
@@ -411,17 +378,13 @@ curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-### Jitter
+#### Jitter
 
 `jitter` adds a random delay between `0` and the specified duration to each scheduled run. Use an ISO 8601 duration string. Use this setting to spread load when many schedules would otherwise fire simultaneously, for example, hundreds of hourly schedules all triggering at `:00`. The delay is bounded: it won't push a run past the next scheduled time.
 
 The following example runs every hour, with a jitter window of 5 minutes, meaning runs will be randomly delayed between on the hour and up to 5 minutes past the hour.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 schedule=models.ScheduleDefinition(
@@ -433,8 +396,7 @@ schedule=models.ScheduleDefinition(
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
@@ -451,17 +413,13 @@ curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-### Max executions
+#### Max executions
 
 To stop the schedule automatically after a fixed number of runs, set `max_executions`. Once the limit is reached, no further executions are triggered. `null` (the default) means runs are unlimited and the schedule will continue indefinitely.
 
 The following example runs every Monday for 4 weeks, and then stops:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 schedule=models.ScheduleDefinition(
@@ -471,8 +429,7 @@ schedule=models.ScheduleDefinition(
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
@@ -489,21 +446,17 @@ curl -X POST "https://api.mistral.ai/v1/workflows/schedules" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
+### Managing schedules
 
-## Managing schedules
+> **Note:**
+>
+> For full request and response schemas for all schedule operations, see the [API reference](/api/endpoint/workflows/schedules).
 
-:::note
-For full request and response schemas for all schedule operations, see the [API reference](/api/endpoint/beta/workflows/schedules).
-:::
-
-### Listing schedules
+#### Listing schedules
 
 The following example lists all schedules for all active workflows in the workspace:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 response = client.workflows.schedules.get_schedules()
@@ -511,23 +464,18 @@ for s in response.schedules:
     print(s.schedule_id, s.workflow_name)
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -H "Authorization: Bearer $MISTRAL_API_KEY" \
   "https://api.mistral.ai/v1/workflows/schedules"
 ```
 
-  </TabItem>
-</Tabs>
-
-### Getting a schedule
+#### Getting a schedule
 
 The following example shows getting a schedule by schedule ID. The response returns the complete schedule specification.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 schedule = client.workflows.schedules.get_schedule(
@@ -536,23 +484,18 @@ schedule = client.workflows.schedules.get_schedule(
 print(schedule.paused, schedule.future_executions)
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -H "Authorization: Bearer $MISTRAL_API_KEY" \
   "https://api.mistral.ai/v1/workflows/schedules/your-schedule-id"
 ```
 
-  </TabItem>
-</Tabs>
-
-### Updating a schedule
+#### Updating a schedule
 
 Update a schedule's timing, policy, or input without deleting and recreating it. Only the fields you include are changed. Unset fields keep their existing values.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 client.workflows.schedules.update_schedule(
@@ -568,8 +511,7 @@ client.workflows.schedules.update_schedule(
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X PATCH "https://api.mistral.ai/v1/workflows/schedules/your-schedule-id" \
@@ -587,15 +529,11 @@ curl -X PATCH "https://api.mistral.ai/v1/workflows/schedules/your-schedule-id" \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
-### Pausing and resuming
+#### Pausing and resuming
 
 A paused schedule stops firing runs until explicitly resumed. Both methods accept an optional `note` recorded alongside the pause/resume state.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 # Pause
@@ -611,8 +549,7 @@ client.workflows.schedules.resume_schedule(
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 # Pause
@@ -628,13 +565,9 @@ curl -X POST "https://api.mistral.ai/v1/workflows/schedules/your-schedule-id/res
   -d '{"note": "Maintenance complete"}'
 ```
 
-  </TabItem>
-</Tabs>
+#### Deleting a schedule
 
-### Deleting a schedule
-
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 client.workflows.schedules.unschedule_workflow(
@@ -642,8 +575,7 @@ client.workflows.schedules.unschedule_workflow(
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X DELETE \
@@ -651,25 +583,20 @@ curl -X DELETE \
   "https://api.mistral.ai/v1/workflows/schedules/your-schedule-id"
 ```
 
-  </TabItem>
-</Tabs>
-
-### Triggering a run manually
+#### Triggering a run manually
 
 Fire an immediate run outside the normal schedule. By default, the schedule's own overlap policy applies. If it is set to `SKIP` and a run is already active, the triggered run is dropped. Pass `overlap` to override the policy for this single trigger. Set it to `ALLOW_ALL` to execute immediately regardless of what is currently running.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
-client.workflows.schedules.trigger(
+client.workflows.schedules.trigger_schedule(
     schedule_id="your-schedule-id",
-    overlap=models.ScheduleOverlapPolicy.ALLOW_ALL,
+    overlap=6,  # ALLOW_ALL
 )
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="cURL">
+**cURL**
 
 ```bash
 curl -X POST "https://api.mistral.ai/v1/workflows/schedules/your-schedule-id/trigger" \
@@ -678,53 +605,40 @@ curl -X POST "https://api.mistral.ai/v1/workflows/schedules/your-schedule-id/tri
   -d '{"overlap": 6}'
 ```
 
-  </TabItem>
-</Tabs>
+> **Info:**
+>
+> You can also create, edit, delete, pause, resume, and trigger schedules directly in [AI Studio](https://console.mistral.ai/build/workflows/schedules).
 
-:::info
-You can also create, edit, delete, pause, resume, and trigger schedules directly in [AI Studio](https://console.mistral.ai/build/workflows/schedules).
-:::
+### Removed: decorator-based schedules
 
-## Deprecated: decorator-based schedules
+Workflows SDK v4 removes the `schedules=` argument of `@workflow.define`, deprecated since v3. A v4 worker declares no schedules when it registers. Create schedules with `client.workflows.schedules.schedule_workflow_async()` from outside your worker, for example from a deployment script, or in [AI Studio](https://console.mistral.ai/build/workflows/schedules).
 
-:::warning
-**The `schedules=` argument on `@workflow.define` is deprecated.** Use `client.workflows.schedules.schedule_workflow()` instead.
-
-Two problems make the decorator approach fragile:
-
-1. **Schedule changes require a worker restart.** The worker reads schedule definitions once at startup. Updates to cron expressions or policies are not picked up by a running worker.
-2. **Multi-worker conflicts.** Every worker instance registers its own copy of the in-code schedules. If two workers for the same workflow run different `ScheduleDefinition` configs, the platform sees conflicting registrations and the behavior is undefined.
-
-To migrate, call `client.workflows.schedules.schedule_workflow()` from outside your worker, for example from a deployment script or control plane. Then remove the `schedules=[...]` argument from `@workflow.define`.
-:::
-
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
-import mistralai.workflows as workflows
-from mistralai.workflows.models import ScheduleDefinition, SchedulePolicy, ScheduleOverlapPolicy
-
-schedule = ScheduleDefinition(
-    input={"report_type": "daily"},
-    cron_expressions=["0 9 * * *"],
-    policy=SchedulePolicy(
-        catchup_window_seconds=86400,
-        overlap=ScheduleOverlapPolicy.SKIP,
-    )
+# Workflows SDK v3 (removed in v4)
+@workflows.workflow.define(
+    name="report-workflow",
+    schedules=[ScheduleDefinition(input={"report_type": "daily"}, cron_expressions=["0 9 * * *"])],
 )
+class ReportWorkflow: ...
 
-@workflows.workflow.define(name="report_workflow", schedules=[schedule])
-class ReportWorkflow:
-    @workflows.workflow.entrypoint
-    async def run(self, report_type: str = "daily") -> None:
-        pass
+# Workflows SDK v4
+@workflows.workflow.define(name="report-workflow")
+class ReportWorkflow: ...
+
+# From a deployment script, once a worker has registered the workflow
+await client.workflows.schedules.schedule_workflow_async(
+    workflow_identifier="report-workflow",
+    deployment_name="production",
+    schedule_id="report-workflow-daily",
+    schedule=models.ScheduleDefinition(input={"report_type": "daily"}, cron_expressions=["0 9 * * *"]),
+)
 ```
 
-  </TabItem>
-</Tabs>
+Upgrading a worker to v4 leaves existing schedules running, including those your v3 workers declared: to stop one, delete it in AI Studio or with the schedules API. A v3 worker that registers again still replaces its deployment's declared schedules with the ones it declares, so remove `schedules=` from every v3 deployment of the workflow, or upgrade them all. Self-hosted platforms that predate this behavior delete declared schedules when a v4 worker registers: see [Migrate from SDK v3 to v4](/studio/workflows/migrate-v3-to-v4#schedules-argument-removed) before upgrading.
 
-## Notes
+### Notes
 
 - Cron expressions follow standard 5-field syntax (`minute hour day-of-month month day-of-week`).
 - Schedules use **UTC** by default. Set `time_zone_name` to an IANA timezone name (e.g., `"Europe/Paris"`) to use a local timezone instead.

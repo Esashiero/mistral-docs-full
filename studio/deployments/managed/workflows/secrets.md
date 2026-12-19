@@ -1,18 +1,20 @@
 # Secrets
 
+Source: /studio/deployments/managed/workflows/secrets
+
+> Bind workspace secrets to a managed deployment, available at build and at runtime.
+
 Workers often need credentials, for example a token for an external API. Managed deployments read them from the workspace Secrets Manager: you bind a workspace secret to an environment variable, and the worker reads the value from its environment at boot. Only secrets from the deployment's workspace can be bound.
 
 Bind a workspace secret to your deployment:
 
-<Tabs>
-  <TabItem value="console" label="Console">
+**Console**
 
-1. Create your secrets at <AppLink href="https://console.mistral.ai/secrets" app="studio">Secrets</AppLink>.
-1. Reference them when creating your managed deployment on the <AppLink href="https://console.mistral.ai/workflows/deployments" app="studio">Deployments</AppLink> page: each binding maps one environment variable to one workspace secret. Leave the variable name empty to reuse the secret's name.
-1. Update the referenced secrets of a running deployment on its settings tab: <AppLink href="https://console.mistral.ai/workflows/deployments/<your-deployment-name>?tab=settings" app="studio">Settings</AppLink>.
+1. Create your secrets at [Studio › Secrets](https://console.mistral.ai/secrets).
+1. Reference them when creating your managed deployment on the [Studio › Deployments](https://console.mistral.ai/workflows/deployments) page: each binding maps one environment variable to one workspace secret. Leave the variable name empty to reuse the secret's name.
+1. Update the referenced secrets of a running deployment on its settings tab: `?tab=settings"}>Studio › Settings`.
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl -X PATCH https://api.mistral.ai/v1/workflows/deployments/<your-deployment-name> \
@@ -34,8 +36,7 @@ curl -X PATCH https://api.mistral.ai/v1/workflows/deployments/<your-deployment-n
 
 The `secrets` list redefines the deployment's bindings as a whole: send the complete list, or omit `secrets` to leave the bindings unchanged. Only references of the form `secret:workspace:<NAME>` are supported.
 
-  </TabItem>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 # /// script
@@ -65,14 +66,11 @@ deployment = client.workflows.deployments.update_deployment(
 print(deployment.name)
 ```
 
-  </TabItem>
-</Tabs>
+> **Warning:**
+>
+> Changing a secret's value does not restart the worker. The worker keeps the value it read at boot. To pick up a new value, restart the deployment.
 
-:::warning
-Changing a secret's value does not restart the worker. The worker keeps the value it read at boot. To pick up a new value, restart the deployment.
-:::
-
-## Available at build and at runtime
+### Available at build and at runtime
 
 A binding reaches the worker twice:
 

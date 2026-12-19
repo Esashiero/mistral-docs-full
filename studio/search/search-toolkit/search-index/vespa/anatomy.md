@@ -1,12 +1,16 @@
 # Anatomy of a Vespa application
 
+Source: /studio/search/search-toolkit/search-index/vespa/anatomy
+
+> Understand the parts of a Vespa application: the application package, migrations, schemas, fields, ranking profiles, and query profiles.
+
 This page explains the concepts that make up a Vespa application: the application package, schemas, fields, ranking profiles, and query profiles. To learn how to create and configure these, see [Manage schema](migrations).
 
-## Application package
+### Application package
 
 A Vespa application package is a set of configuration files that tell the cluster how to store and rank documents:
 
-```text
+```txt
 <app-package>/
 ├── schemas/
 │   └── <document_type>.sd        # Schema definitions
@@ -18,7 +22,7 @@ A Vespa application package is a set of configuration files that tell the cluste
 
 You never write these files by hand. They are built in memory from your [migrations](migrations) and uploaded to the Vespa cluster. You can inspect them with `mistral-vespa generate` (see [CLI reference](cli)).
 
-## Migrations: Build the application package
+### Migrations: Build the application package
 
 Migrations are Python files that serve as the **source of truth** for your application package. Instead of manually writing schema definitions and configuration files, you define schemas, fields, and ranking through Python migrations.
 
@@ -38,13 +42,13 @@ Migrations are Python files that serve as the **source of truth** for your appli
 
 This approach lets you version and evolve your schema like any other source code, with full history and the ability to review changes.
 
-## Schemas
+### Schemas
 
 A schema defines a document type. It declares the fields a document contains, how those fields are indexed, and how results are ranked. Each schema produces a `.sd` file and a query profile in the application package.
 
 An application can contain multiple schemas, each representing a different document type (for example, `articles` and `comments`). Names must be unique.
 
-### Search mode
+#### Search mode
 
 Each schema operates in one of two modes:
 
@@ -53,7 +57,7 @@ Each schema operates in one of two modes:
 | `SearchMode.INDEX` | Traditional indexed search: BM25, ANN/HNSW, two-phase ranking |
 | `SearchMode.STREAMING` | Streaming search: exact nearest neighbor, attribute filtering, single-phase ranking |
 
-### Indexing mode
+#### Indexing mode
 
 Each schema also declares an **indexing mode** that controls how documents are laid out in Vespa. It is required on every schema, so the layout is always explicit.
 
@@ -64,7 +68,7 @@ Each schema also declares an **indexing mode** that controls how documents are l
 
 With `DOCUMENT_PER_CHUNK`, `create_schema()` injects the standard chunk fields (content, embedding, identity, metadata) automatically. See the [Document model](/studio/search/search-toolkit/concepts/document-model) for how chunks are identified, [Manage Schema](migrations) for how to set the mode, and the [Migration helpers reference](migration-helpers#creating-schemas) for the full `create_schema()` signature.
 
-## Fields
+### Fields
 
 Fields define what data a document holds and how that data is used for indexing and ranking. The plugin provides these field types:
 
@@ -81,11 +85,11 @@ Fields define what data a document holds and how that data is used for indexing 
 
 Fields can be single-valued or multi-dimensional (arrays). Set `multi_dimensional=True` for an array field, for example a list of tags or section embeddings. See the [Migration helpers reference](migration-helpers#field-types) for every field type's constructor signature.
 
-### Default fieldset
+#### Default fieldset
 
 The plugin generates a default fieldset containing all `TextField` fields. This fieldset defines which fields are searched when using `userQuery()` in YQL. Other field types are excluded.
 
-## Ranking profiles
+### Ranking profiles
 
 The plugin generates four ranking profiles per schema:
 
@@ -96,7 +100,7 @@ The plugin generates four ranking profiles per schema:
 | `weighted-rank1` | Phase 1: linear combination of phase-1 functions with query-time weights |
 | `weighted-rank2` | Phase 1 + 2: adds phase-2 functions on top of `weighted-rank1` |
 
-### Phased ranking
+#### Phased ranking
 
 Vespa ranks documents in phases to balance speed and quality:
 
@@ -106,11 +110,11 @@ Vespa ranks documents in phases to balance speed and quality:
 
 The plugin maps each auto-generated function to the appropriate phase based on field type.
 
-### Weighted profiles
+#### Weighted profiles
 
 The `weighted-rank1` and `weighted-rank2` profiles let you tune ranking at query time by adjusting function weights without modifying the schema.
 
-```text
+```txt
 Phase 1: bm25_title_weight * bm25_title +
          content_embedding_closeness_weight * content_embedding_closeness +
          freshness_created_at_weight * freshness_created_at
@@ -120,9 +124,9 @@ Phase 2: firstPhase +
          log_freshness_created_at_weight * log_freshness_created_at
 ```
 
-All weights start at `0`. Set one or more to a non-zero value to activate ranking.
+Weights start at `0`, except `bm25_content` (`0.2`), and `content_embedding_closeness` and `content_embedding_cosine_similarity_score` (`1.0`), so a schema with the default `content` and `content_embedding` fields ranks hybrid by default. Query-time weights take precedence. To change the defaults of a schema, refer to [Default ranking weights](query-profiles#default-ranking-weights).
 
-## Query profiles
+### Query profiles
 
 The plugin generates one query profile per schema (named via `default_query_profile_name`, defaults to the schema name). It includes:
 
@@ -132,7 +136,4 @@ The plugin generates one query profile per schema (named via `default_query_prof
 
 For more, see [Manage ranking](query-profiles) and the [Vespa documentation on query profiles](https://docs.vespa.ai/en/querying/query-profiles.html).
 
-## See also
-
-- **[Manage schema](migrations)**: how to create schemas, fields, and ranking via migrations
-- **[Manage ranking](query-profiles)**: configure ranking at query time
+### See also

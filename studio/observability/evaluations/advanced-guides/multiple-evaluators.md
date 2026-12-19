@@ -1,8 +1,12 @@
 # Multiple evaluators
 
+Source: /studio/observability/evaluations/advanced-guides/multiple-evaluators
+
+> Pass several evaluators to a single run and get independent statistics for each metric.
+
 A run can hold any number of evaluators — pass them as a list to `evaluators`. The SDK runs each one and computes its statistics independently, so every metric shows up separately in Studio.
 
-## Multiple scorers in one run
+### Multiple scorers in one run
 
 ```python
 import asyncio
@@ -50,9 +54,9 @@ async def main():
 asyncio.run(main())
 ```
 
-## Mix rule-based and LLM judges
+### Mix rule-based and LLM judges
 
-Scorers are functions, so rule-based checks and [LLM judges](/studio/observability/evaluations/evaluators#llm-as-judge) live side by side in the same run:
+Scorers are functions, so rule-based checks and [LLM judges](/studio/observability/evaluations/evaluators#llm-as-judge-scorers) live side by side in the same run:
 
 ```python
 evaluators=[
@@ -62,7 +66,11 @@ evaluators=[
 ]
 ```
 
-## Per-evaluator goals and statistics
+### One judge call for several evaluators
+
+When one LLM judge grades several criteria at once, declare them in an `EvaluatorGroup`: the judge is called once per generation, and each criterion is still its own evaluator. See [Several criteria in one judge call](/studio/observability/evaluations/evaluators#several-criteria-in-one-judge-call).
+
+### Per-evaluator goals and statistics
 
 Each evaluator carries its own configuration — nothing is shared or merged across them:
 

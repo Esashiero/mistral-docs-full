@@ -1,8 +1,12 @@
 # Quickstart: build your first app
 
+Source: /studio/apps/quickstart
+
+> Create, run, and deploy an app with the Mistral CLI.
+
 Create a full-stack app with the `app` preset, run it locally, then deploy it to Studio. You don't need any prior experience with the Mistral CLI.
 
-## 1. Install the tools
+### 1. Install the tools
 
 Install the following tools first:
 
@@ -25,9 +29,9 @@ source ~/.zshrc   # zsh; bash: ~/.bashrc or ~/.bash_profile, fish: ~/.config/fis
 mistral --version
 ```
 
-Apps need Bun. If it's missing, the installer offers to install it. If you decline or run the installer without a terminal, follow the Bun command it prints. To install Bun without a prompt, set `MISTRAL_INSTALL_BUN=1` for the installer. For more information, see [CLI installation](/studio/mistral-cli/overview#install).
+Apps need Bun. If it's missing, the installer offers to install it. If you decline or run the installer without a terminal, follow the Bun command it prints. To install Bun without a prompt, set `MISTRAL_INSTALL_BUN=1` for the installer. For more information, see [CLI installation](/studio/mistral-cli#install).
 
-## 2. Sign in
+### 2. Sign in
 
 ```bash
 mistral login
@@ -36,7 +40,7 @@ mistral context show
 
 `mistral login` signs you in through your browser. `mistral context show` prints the active organization and workspace. To switch, run `mistral context set`. The next steps use this sign-in to run, deploy, and publish the app. Without it, `mistral deploy` can use an API key, as [Deploy with an API key](/studio/apps/deploy#deploy-with-an-api-key) describes.
 
-## 3. Create the app
+### 3. Create the app
 
 ```bash
 mistral init my-app --preset app
@@ -49,11 +53,11 @@ Open the generated `.env` file and set `MISTRAL_API_KEY` to your [API key](/admi
 
 To start from a different set of components, see [Selecting capabilities](/studio/apps/capabilities/selecting-capabilities).
 
-## 4. Run locally
+### 4. Run locally
 
-:::warning
-Start Docker before you run `mistral dev`. Without Docker, the app starts without its database.
-:::
+> **Warning:**
+>
+> Start Docker before you run `mistral dev`. Without Docker, the app starts without its database.
 
 ```bash
 mistral dev
@@ -63,11 +67,11 @@ The CLI starts the database, the API, the worker, and the web app behind a local
 
 Keep the command running while you edit. To stop it, press **Ctrl-C**. For API access and troubleshooting, see [Local development](/studio/apps/local-development).
 
-## 5. Deploy
+### 5. Deploy
 
-:::info
-`mistral deploy` appears after you sign in with `mistral login`. Your organization's plan must include Apps: on the Free plan, or Pro and Team without pay-as-you-go, you can see the deployment commands but can't create apps. See [Plan limits](/studio/deployments/managed/apps#plan-limits).
-:::
+> **Info:**
+>
+> `mistral deploy` appears after you sign in with `mistral login`. Your organization's plan must include Apps: on the Free plan, or Pro and Team without pay-as-you-go, you can see the deployment commands but can't create apps. See [Plan limits](/studio/deployments/managed/apps#plan-limits).
 
 Create an empty repository in your GitHub account or organization. Then add it as the `origin` remote, push the app, and deploy:
 
@@ -85,9 +89,4 @@ When prompted, select your organization and workspace. The CLI prints the destin
 
 The first deployment saves the deployment target in `mistral.json`. Accept the CLI's offer to commit and push it, or commit it yourself before your next deployment. The CLI doesn't upload `.env`: set the values the app needs, such as `MISTRAL_API_KEY`, in the **Secrets** tab of the app in Studio, on each module that needs them. For more information, see [Deploy](/studio/apps/deploy).
 
-## Next steps
-
-- [Publish to Vibe](/studio/apps/publish-to-vibe): make the deployed app available to users.
-- [Available capabilities](/studio/apps/capabilities/available-capabilities): add or remove components.
-- [Local development](/studio/apps/local-development): filter modules, read logs, and work with a coding agent.
-- [Quickstart: send your first trace](/studio/observability/traces/quickstart): send a trace from your code and find it in Studio.
+### Next steps

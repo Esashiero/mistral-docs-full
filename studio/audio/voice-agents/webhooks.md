@@ -1,8 +1,12 @@
 # Webhooks
 
+Source: /studio/audio/voice-agents/webhooks
+
+> Receive signed call lifecycle events — call started, ended, failed — on your endpoint.
+
 Webhooks notify your backend when a call starts, ends, or fails, so you don't have to poll. Use them to update a CRM record, store transcripts in your data warehouse, alert on failures, or track call duration for billing. Webhooks are the server-side record of each call. To react while the conversation runs, use the [session events](/studio/audio/voice-agents/sessions#events) instead.
 
-## How delivery works
+### How delivery works
 
 You register an endpoint URL, and Mistral sends it a signed JSON payload each time an event happens. Every delivery is an HTTP `POST` with `content-type: application/json`, and the same envelope:
 
@@ -16,11 +20,11 @@ You register an endpoint URL, and Mistral sends it a signed JSON payload each ti
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `event` | string | The event type, see [Event types and payloads](#event-types). |
+| `event` | string | The event type, see [Event types and payloads](#event-types-and-payloads). |
 | `created_at` | string | When the event was emitted, as an ISO 8601 UTC timestamp. |
 | `data` | object | The payload of the event. |
 
-## Set up an endpoint and a subscription
+### Set up an endpoint and a subscription
 
 You configure webhooks per agent, in the Mistral console or through the API:
 
@@ -29,15 +33,15 @@ You configure webhooks per agent, in the Mistral console or through the API:
 
 One endpoint can serve several agents, and one agent can have several subscriptions.
 
-:::warning
-Store the signing secret securely: you need it to verify signatures. It's generated once and can't be rotated. If it leaks, delete the endpoint, create a new one, and update your verification code.
-:::
+> **Warning:**
+>
+> Store the signing secret securely: you need it to verify signatures. It's generated once and can't be rotated. If it leaks, delete the endpoint, create a new one, and update your verification code.
 
-## Verify signatures and handle deliveries
+### Verify signatures and handle deliveries
 
 Every delivery has an `x-mistral-signature` header: an HMAC-SHA256 digest of the raw request body, computed with your endpoint secret.
 
-```text
+```txt
 x-mistral-signature: hmac-sha256=<hex_digest>
 ```
 
@@ -47,8 +51,7 @@ To verify a delivery:
 2. Compute `HMAC-SHA256(secret, raw_body)`.
 3. Compare your digest with the value after `hmac-sha256=`, with a constant-time comparison.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import hashlib
@@ -62,8 +65,7 @@ def verify_signature(raw_body: bytes, secret: str, header: str) -> bool:
     return hmac.compare_digest(expected, received)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -79,17 +81,13 @@ function verifySignature(
 }
 ```
 
-  </TabItem>
-</Tabs>
-
-:::warning
-Always verify the raw bytes of the body, not a JSON string you serialized again: that can change whitespace or key order, and the digest no longer matches.
-:::
+> **Warning:**
+>
+> Always verify the raw bytes of the body, not a JSON string you serialized again: that can change whitespace or key order, and the digest no longer matches.
 
 A safe receiver verifies the signature, returns a 200 right away, then processes the event. This minimal server dispatches by event type:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import hashlib
@@ -130,8 +128,7 @@ async def webhook_handler(
     return {"status": "ok"}
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -177,12 +174,9 @@ app.post(
 app.listen(3000, () => console.log("Listening on port 3000"));
 ```
 
-  </TabItem>
-</Tabs>
-
 Because deliveries can be retried, the same event can arrive more than once: use `session_id` and `event` together to skip duplicates.
 
-## Event types and payloads
+### Event types and payloads
 
 | Event | Sent when |
 | --- | --- |
@@ -190,7 +184,7 @@ Because deliveries can be retried, the same event can arrive more than once: use
 | `call_ended` | A session ends normally. |
 | `call_failed` | A session fails to start, or hits a fatal error during the call. |
 
-### call_started
+#### call_started
 
 ```json
 {
@@ -212,7 +206,7 @@ Because deliveries can be retried, the same event can arrive more than once: use
 | `model` | string | Model used for the answers. |
 | `started_at` | integer | When the session was created, as a Unix timestamp in seconds. |
 
-### call_ended
+#### call_ended
 
 Sent when a session ends normally. It adds the duration and, when available, the full transcript.
 
@@ -246,11 +240,11 @@ Sent when a session ends normally. It adds the duration and, when available, the
 | `ended_at` | integer | When the session ended, as a Unix timestamp in seconds. |
 | `transcript` | array or null | The turns of the conversation, in order. Each turn has a `role` (`user` or `assistant`) and a `content` (text, or null if empty). |
 
-:::note
-The transcript is best effort: if it isn't ready in time for the delivery, `transcript` is null. The rest of the payload is complete either way.
-:::
+> **Note:**
+>
+> The transcript is best effort: if it isn't ready in time for the delivery, `transcript` is null. The rest of the payload is complete either way.
 
-### call_failed
+#### call_failed
 
 Sent when a session fails to start, for example because of an infrastructure error, or hits a fatal error during the call.
 
@@ -274,7 +268,7 @@ Sent when a session fails to start, for example because of an infrastructure err
 | `model` | string | Model used for the answers. |
 | `error` | string | Machine-readable reason, for example `token_error`, `db_error`, `livekit_error`, or a disconnection reason for failures during the call. |
 
-## Delivery and retries
+### Delivery and retries
 
 | Behavior | Detail |
 | --- | --- |
@@ -291,13 +285,8 @@ Follow these practices:
 - **Use HTTPS.** The API accepts plain HTTP URLs, but HTTPS protects the payload and your secret in transit.
 - **Keep the secret safe.** It can't be rotated: if it leaks, replace the endpoint.
 
-## Test locally
+### Test locally
 
 To receive webhooks on your machine during development, expose your local server with an HTTP tunneling tool, and register the URL it gives you as the endpoint.
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/voice-agents/agents" title="Create and manage agents" />
-  <LinkCard href="/studio/audio/voice-agents/sessions" title="Manage agent sessions" />
-</UsefullLinkContainer>
+### Going further

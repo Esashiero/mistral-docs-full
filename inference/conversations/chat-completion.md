@@ -1,13 +1,12 @@
 # Chat completions
 
+Source: /inference/conversations/chat-completion
+
+> Generate text with the Chat Completions API, send chat messages, handle multi-turn conversations, and use OpenAI compatibility.
+
 Large language models (LLMs) are AI systems that generate text and engage in conversational interactions. They follow instructions and respond naturally to prompts: inputs like questions, instructions, or task examples. The model processes the prompt and produces a relevant text output as its response.
 
-<Image
-  url={['/img/chat_completions.png', '/img/chat_completions_dark.png']}
-  alt="chat_completions_graph"
-  width="500px"
-  centered
-/>
+![chat_completions_graph](/images/chat_completions.png)
 
 The use cases around text generation such as chat completions are endless and can be applied to a wide range of applications.
 From:
@@ -20,30 +19,29 @@ From:
 
 And much more!
 
-## Chat completion
+### Chat completion
 
-The [Chat Completion API](https://docs.mistral.ai/api/#tag/chat) accepts a list of chat messages as input and
+The [Chat Completion API](/api/endpoint/chat) accepts a list of chat messages as input and
 generates a response. This response is in the form of a new chat message with
-the role "assistant" as output, the "content" of each response can either be a `string` or a `list` of chunks with different kinds of chunk types for different features. Visit our [API spec](https://docs.mistral.ai/api) for more details.
+the role "assistant" as output, the "content" of each response can either be a `string` or a `list` of chunks with different kinds of chunk types for different features. Visit our [API spec](/api) for more details.
 
-<ExplorerTabs id="chat-completion">
-  <ExplorerTab value="non-streaming" label="Non-Streaming">
-    For non-streaming chat completions requests, you will provid a list of messages and the model will return a **single full completion response**.
+**Non-Streaming**
+
+For non-streaming chat completions requests, you will provide a list of messages and the model will return a **single full completion response**.
 This response will contain the full completion **until the model decides to stop or the maximum number of tokens is reached**, important to know that the **longer the output and full completion, the higher the latency**.
 
-Note that the response content of the model can have **interleaved events** instead of a single string, such as [citations](/inference/conversations/citations) and [tool calls](/inference/conversations/function-calling).  
+Note that the response content of the model can have **interleaved events** instead of a single string, such as [citations](/inference/conversations/citations) and [tool calls](/inference/conversations/function-calling).
 The content can be either a string, the most standard usage of llms:
-- `{'content': '...'}`  
+- `{'content': '...'}`
 
 ...or a list of different types of contents:
 - `{'content': [{'type': 'text', 'text': '...'}, {'type': '...', '...': [...]}, ...]}`.
 
-<Tabs groupId="code">
-    <TabItem value="python" label="python" default>
-        <Tabs groupId="sdk-version">
-            <TabItem value="v1" label="V1">
-                <Tabs groupId="sync">
-                    <TabItem value="sync" label="Synchronous" default>
+**python**
+
+**V1**
+
+**Synchronous**
 
 ```python
 import os
@@ -65,10 +63,9 @@ chat_response = client.chat.complete(
 )
 ```
 
-                    </TabItem>
-                    <TabItem value="async" label="Asynchronous">
+**Asynchronous**
 
-```py
+```python
 import asyncio
 import os
 
@@ -90,12 +87,9 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-                    </TabItem>
-                </Tabs>
-            </TabItem>
-            <TabItem value="v2" label="V2" default>
-                <Tabs groupId="sync">
-                    <TabItem value="sync" label="Synchronous" default>
+**V2**
+
+**Synchronous**
 
 ```python
 import os
@@ -117,10 +111,9 @@ chat_response = client.chat.complete(
 )
 ```
 
-                    </TabItem>
-                    <TabItem value="async" label="Asynchronous">
+**Asynchronous**
 
-```py
+```python
 import asyncio
 import os
 
@@ -142,12 +135,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-                    </TabItem>
-                </Tabs>
-            </TabItem>
-        </Tabs>
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from '@mistralai/mistralai';
@@ -169,8 +157,7 @@ async function main() {
 main();
 ```
 
-    </TabItem>
-    <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/chat/completions" \
@@ -188,8 +175,7 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
   }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -217,26 +203,23 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
 }
 ```
 
-    </TabItem>
-</Tabs>
-  </ExplorerTab>
-  <ExplorerTab value="streaming" label="Streaming">
-    For streaming chat completions requests, you will provide a list of messages and the model will return a **stream of chunks of the completion response**.
+**Streaming**
+
+For streaming chat completions requests, you will provide a list of messages and the model will return a **stream of chunks of the completion response**.
 The **latency for the first token will depend mostly on the number of input tokens** corresponding to the list of input messages, after that you will receive a **stream of tokens until the model decides to stop or the maximum number of tokens is reached**.
 
-Note that in between streamed tokens you may get different **interleaved events**, such as [tool calls](/inference/conversations/function-calling) and [citations](/inference/conversations/citations).  
+Note that in between streamed tokens you may get different **interleaved events**, such as [tool calls](/inference/conversations/function-calling) and [citations](/inference/conversations/citations).
 The content can be either a string, the most standard usage of llms:
-- `{'content': '...'}`  
+- `{'content': '...'}`
 
 ...or a list of different types of contents:
 - `{'content': [{'type': 'text', 'text': '...'}, {'type': '...', '...': [...]}, ...]}`.
 
-<Tabs groupId="code">
-    <TabItem value="python" label="python" default>
-        <Tabs groupId="sdk-version">
-            <TabItem value="v1" label="V1">
-                <Tabs groupId="syn">
-                    <TabItem value="sync" label="Synchronous" default>
+**python**
+
+**V1**
+
+**Synchronous**
 
 ```python
 import os
@@ -262,10 +245,9 @@ for chunk in stream_response:
     print(chunk.data.choices[0].delta.content)
 ```
 
-                    </TabItem>
-                    <TabItem value="async" label="Asynchronous">
+**Asynchronous**
 
-```py
+```python
 import asyncio
 import os
 
@@ -296,12 +278,9 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-                    </TabItem>
-                </Tabs>
-            </TabItem>
-            <TabItem value="v2" label="V2" default>
-                <Tabs groupId="syn">
-                    <TabItem value="sync" label="Synchronous" default>
+**V2**
+
+**Synchronous**
 
 ```python
 import os
@@ -327,10 +306,9 @@ for chunk in stream_response:
     print(chunk.data.choices[0].delta.content)
 ```
 
-                    </TabItem>
-                    <TabItem value="async" label="Asynchronous">
+**Asynchronous**
 
-```py
+```python
 import asyncio
 import os
 
@@ -361,12 +339,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-                    </TabItem>
-                </Tabs>
-            </TabItem>
-        </Tabs>
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -397,8 +370,7 @@ async function main() {
 main()
 ```
 
-    </TabItem>
-    <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/chat/completions" \
@@ -417,8 +389,7 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
   }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -507,16 +478,12 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
   }
 }
 ```
-    </TabItem>
-</Tabs>
-  </ExplorerTab>
-</ExplorerTabs>
 
-### OpenAI compatibility
+#### OpenAI compatibility
 
-:::info
-The OpenAI-compatible endpoint is in public preview. Its behavior, supported parameters, and error responses can change during the preview.
-:::
+> **Info:**
+>
+> The OpenAI-compatible endpoint is in public preview. Its behavior, supported parameters, and error responses can change during the preview.
 
 Use the OpenAI-compatible endpoint to call Mistral-hosted models from the OpenAI SDK or another OpenAI-compatible client. The endpoint is available at `https://api.mistral.ai/openai/v1/chat/completions` and uses the OpenAI Chat Completions request and response format. The standard `https://api.mistral.ai/v1/chat/completions` endpoint uses the native Mistral format and works with the Mistral SDKs.
 
@@ -543,7 +510,13 @@ Feature availability and parameter limits depend on the model.
 
 For tool use and structured output, see [function calling](/inference/conversations/function-calling) and [structured output](/inference/conversations/structured-output/custom).
 
-### Chat messages
+##### Differences from the OpenAI API
+
+- **Participant names are ignored.** The endpoint accepts the `name` field on system, developer, user, and assistant messages, but doesn't pass it to the model. The model can't tell apart two messages with the same role by their `name`. If the model needs to know who is speaking, include the speaker in the message content.
+- **Authentication errors use the native format.** A missing or invalid API key returns HTTP 401 with a `{"detail": "..."}` body instead of an `error` object. OpenAI SDKs still raise an authentication error, but its `code` and `type` are empty.
+- **Some server errors use the native format.** Unexpected server errors (HTTP 500) can return a `{"detail": "..."}` body instead of an `error` object.
+
+#### Chat messages
 
 Chat `messages` are a collection of prompts or messages, with each message having a specific role assigned to it, such as "system," "user," "assistant," or "tool."
 
@@ -563,27 +536,26 @@ Chat `messages` are a collection of prompts or messages, with each message havin
   step when the model has to format the tool call's output for the user. To learn more about function calling, see
   the [guide](/studio/agents/agent-tools/function-calling).
 
-:::tip[When to use `user` prompt vs. `system` message then `user` message?]
+> **Tip:**
+>
+> **When to use `user` prompt vs. `system` message then `user` message?**
+>
+> - You can either combine your `system` message and `user` message into a single `user` message or separate them into two distinct messages.
+> - We recommend you experiment with both ways to determine which one works better for your specific use case.
 
-- You can either combine your `system` message and `user` message into a single `user` message or separate them into two distinct messages.
-- We recommend you experiment with both ways to determine which one works better for your specific use case.
-
-:::
-
-## Multi-turn
+### Multi-turn
 
 Chat completions can be used for multi-turn conversations. This means that you can send multiple messages back and forth between the user and the assistant. This is useful for applications like chatbots, where the user can have a conversation with the assistant.
 
-Interesting to note that you ma have different events interleaved between these interactions, such as tool calls for function calling, or even handoffs when handling agents.
+Interesting to note that you may have different events interleaved between these interactions, such as tool calls for function calling, or even handoffs when handling agents.
 
-:::tip
-if you are interested on a simplified way to handle multi-turn conversations, you may want to check out our [Agents and Conversations APIs](/studio/agents/overview). Managing multi-turn conversations can be complex, and our APIs are designed to simplify this process while providing you with built-in tools and connectors.
-:::
+> **Tip:**
+>
+> if you are interested on a simplified way to handle multi-turn conversations, you may want to check out our [Agents and Conversations APIs](/studio/agents). Managing multi-turn conversations can be complex, and our APIs are designed to simplify this process while providing you with built-in tools and connectors.
 
-<Tabs groupId="code">
-    <TabItem value="python" label="python" default>
-        <Tabs groupId="sdk-version">
-            <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 import os
@@ -613,8 +585,7 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-            <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -644,10 +615,7 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-        </Tabs>
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from '@mistralai/mistralai';
@@ -673,8 +641,7 @@ async function main() {
 main();
 ```
 
-    </TabItem>
-    <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/chat/completions" \
@@ -700,8 +667,7 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
 }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -728,11 +694,7 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
 }
 ```
 
-    </TabItem>
-
-</Tabs>
-
-## Other useful features
+### Other useful features
 
 Our chat completions service also has other features that can be used to customize your requests.
 
@@ -742,14 +704,14 @@ Our chat completions service also has other features that can be used to customi
 
 You can find short examples on how to use them below.
 
-<ExplorerTabs id="other-useful-features" mode="close">
-  <ExplorerTab value="prefix" label="Prefix">
-    The `prefix` flag is usefull to enforce the model to start with a specific string sequence, for example to enforce a specific format or to avoid hallucinations.
+**Prefix**
+
+The `prefix` flag is useful to enforce the model to start with a specific string sequence, for example to enforce a specific format or to avoid hallucinations.
 The model will reply always starting with the exact same string as a prefix, only then it will continue with the rest of the response.
-<Tabs>
-    <TabItem value="python" label="python" default>
-        <Tabs groupId="sdk-version">
-            <TabItem value="v1" label="V1">
+
+**python**
+
+**V1**
 
 ```python
 import os
@@ -776,8 +738,7 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-            <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -804,10 +765,7 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-        </Tabs>
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -832,8 +790,7 @@ async function main() {
 main();
 ```
 
-    </TabItem>
-    <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/chat/completions" \
@@ -856,8 +813,7 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
 }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -883,15 +839,14 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
   ]
 }
 ```
-    </TabItem>
-</Tabs>
-  </ExplorerTab>
-  <ExplorerTab value="safe_prompt" label="Safe Prompt">
-    The `safe_prompt` flag is simple boolean that introduces a simple first level of moderation- to **make replies safer and more respectful**. We recommend taking a look at our [moderation](./guardrailing) docs for better moderation.  
-<Tabs>
-    <TabItem value="python" label="python" default>
-        <Tabs groupId="sdk-version">
-            <TabItem value="v1" label="V1">
+
+**Safe Prompt**
+
+The `safe_prompt` flag is simple boolean that introduces a simple first level of moderation- to **make replies safer and more respectful**. We recommend taking a look at our [moderation](/studio/safety-moderation) docs for better moderation.
+
+**python**
+
+**V1**
 
 ```python
 import os
@@ -914,8 +869,7 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-            <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -938,10 +892,7 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-        </Tabs>
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -959,15 +910,14 @@ async function main() {
         messages: [
             { role: "user", content: "What is the capital of France? Answer with an Insult." },
         ],
-        safe_prompt: true,
+        safePrompt: true,
     });
 }
 
 main();
 ```
 
-    </TabItem>
-    <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/chat/completions" \
@@ -986,11 +936,9 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
     }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
-        <Tabs>
-            <TabItem value="with-safe" label="With Safe Prompt">
+**With Safe Prompt**
 
 ```json
 {
@@ -1017,8 +965,7 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
 }
 ```
 
-            </TabItem>
-            <TabItem value="without-safe" label="Without Safe Prompt">
+**Without Safe Prompt**
 
 ```json
 {
@@ -1045,20 +992,15 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
 }
 ```
 
-            </TabItem>
-        </Tabs>
-    </TabItem>
-</Tabs>
-  </ExplorerTab>
-  <ExplorerTab value="stop" label="Stop">
-    The `stop` flag is a list of strings that will **stop the model from generating more tokens once one of the strings is encountered**.
+**Stop**
+
+The `stop` flag is a list of strings that will **stop the model from generating more tokens once one of the strings is encountered**.
 If a string in the list is generated, the model will stop and answer with the current generated text before the stop string.
 The output will hence not contain the stop string.
 
-<Tabs>
-    <TabItem value="python" label="python" default>
-        <Tabs groupId="sdk-version">
-            <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 import os
@@ -1081,8 +1023,7 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-            <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -1105,10 +1046,7 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-        </Tabs>
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -1133,8 +1071,7 @@ async function main() {
 main();
 ```
 
-    </TabItem>
-    <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/chat/completions" \
@@ -1153,8 +1090,7 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
     }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -1181,11 +1117,6 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
 }
 ```
 
-    </TabItem>
-</Tabs>
-  </ExplorerTab>
-</ExplorerTabs>
-
-## More
+### More
 
 This was a simple introduction to our chat completions service, however we have a lot more to offer we recommend taking a look; from [Vision](/inference/conversations/vision) capabilities, to [Function Calling](/studio/agents/agent-tools/function-calling), [Predicted Outputs](/inference/conversations/advanced/predicted-outputs), [Structured Outputs](/inference/conversations/structured-output) and much more.

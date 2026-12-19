@@ -1,8 +1,12 @@
 # Commands and slash commands
 
+Source: /vibe/code/vs-code-extension/commands-slash-commands
+
+> Control Vibe Code in VS Code with slash commands, keyboard shortcuts and Command Palette commands, and see how they compare with the CLI.
+
 Use **slash commands** and **keyboard shortcuts** to control Vibe Code from inside the editor. A couple of VS Code commands are also available from the Command Palette for setup and debugging.
 
-## Slash commands
+### Slash commands
 
 The extension exposes a subset of Vibe slash commands. Type `/` in the Vibe panel to see the available commands. [Skills](/vibe/code/cli/skills) that opt in are surfaced in the same picker.
 
@@ -21,7 +25,7 @@ The extension exposes a subset of Vibe slash commands. Type `/` in the Vibe pane
 
 For the full CLI command set, see [Commands and shortcuts](/vibe/code/cli/commands-shortcuts).
 
-## Keyboard shortcuts
+### Keyboard shortcuts
 
 Inside the Vibe panel, `Mod` means `Command` on macOS and `Ctrl` on Windows or Linux.
 
@@ -35,7 +39,7 @@ Inside the Vibe panel, `Mod` means `Command` on macOS and `Ctrl` on Windows or L
 | `Escape` | Cancel or blur the current input state. |
 | `Shift+Tab` | Cycle the active input mode. |
 
-## CLI parity
+### CLI parity
 
 The extension doesn't expose every CLI slash command, but it still lets you control most runtime settings through the UI:
 
@@ -44,7 +48,7 @@ The extension doesn't expose every CLI slash command, but it still lets you cont
 - **`/rename`** has a UI equivalent in the panel. Use it to rename the current session.
 - Use the CLI for the remaining session and runtime controls: `/rewind`, `/loop`, `/voice`, and adding or browsing MCP servers with `/mcp`.
 
-## VS Code commands
+### VS Code commands
 
 A small set of VS Code Command Palette entries is available for setup and debugging.
 
@@ -53,6 +57,6 @@ A small set of VS Code Command Palette entries is available for setup and debugg
 | **Mistral Vibe: Open Mistral Vibe** | Focuses the Mistral Vibe panel. |
 | **Mistral Vibe: Show Logs** | Opens the extension log output. |
 
-:::note
-The extension doesn't declare default VS Code keybindings. Add custom shortcuts in `keybindings.json` if you want direct keyboard access to these commands.
-:::
+> **Note:**
+>
+> The extension doesn't declare default VS Code keybindings. Add custom shortcuts in `keybindings.json` if you want direct keyboard access to these commands.

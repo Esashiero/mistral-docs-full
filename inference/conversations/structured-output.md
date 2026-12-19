@@ -1,23 +1,24 @@
 # Structured Outputs
 
-When utilizing LLMs as agents or steps within a lengthy process, chain, or pipeline, it is often necessary for the outputs to adhere to a specific structured format. JSON is the most commonly used format for this purpose.
+Source: /inference/conversations/structured-output
 
-:::tip
-Before continuing, we recommend reading the [Chat Completions](/inference/conversations/chat-completion) documentation to learn more about the chat completions API and how to use it before proceeding.
-:::
+> Get model outputs in a structured format, with built-in JSON mode or custom structured outputs based on a schema.
 
-We offer a reliable method to obtain structured output in your desired format.
+Agents, pipelines, and APIs read model outputs best when every answer has the same shape. JSON is the standard format for this.
 
-Our system includes a built-in mode for JSON output, along with the capability to use custom structured outputs.
+> **Tip:**
+>
+> New to the API? Read [Chat Completions](/inference/conversations/chat-completion) first.
 
-:::warning
-For JSON mode, it is essential to explicitly instruct the model in your prompt to output JSON and specify the desired format.
+Two options are available:
 
-Custom structured outputs are more reliable and are recommended whenever possible. However, it is still advisable to iterate on your prompts.  
-Use JSON mode when more flexibility in the output is required while maintaining a JSON structure, and customize it if you want to enforce a clearer format to improve reliability.
-:::
+- **JSON mode**: the model outputs JSON in the shape your prompt describes.
+- **Custom structured outputs**: the model follows your own schema.
 
-## Structured Outputs Available
+> **Warning:**
+>
+> For JSON mode, explicitly instruct the model in your prompt to output JSON and describe the format.
+>
+> Custom structured outputs are more reliable: use them whenever possible. Use JSON mode when you need a looser JSON structure.
 
-- [Custom](structured-output/custom): Use your own schema to enforce a specific format.
-- [JSON](structured-output/json_mode): To enforce a JSON output.
+### Structured Outputs Available

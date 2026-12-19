@@ -1,15 +1,18 @@
 # Manage agent sessions
 
-A session is one conversation with an agent. `init()` returns a `VoiceAgentSession`: you subscribe to its events, mute or unmute the microphone, wait for it to end, and close it. This page is for developers taking an agent past the first demo. It assumes you have an agent running, see the [quickstart](/studio/audio/voice-agents/quickstarts/build-a-voice-agent). The session works the same way in Python, in Node.js, and in the browser, where `initSession()` returns it.
+Source: /studio/audio/voice-agents/sessions
 
-## Lifecycle
+> Session lifecycle, the event model, and error handling for production voice agents.
+
+A session is one conversation with an agent. `init()` returns a `VoiceAgentSession`: you subscribe to its events, mute or unmute the microphone, wait for it to end, and close it. This page is for developers taking an agent past the first demo. It assumes you have an agent running, see the [quickstart](/studio/audio/voice-agents/quickstarts). The session works the same way in Python, in Node.js, and in the browser, where `initSession()` returns it.
+
+### Lifecycle
 
 A session connects, exchanges audio and events while the conversation runs, then ends. Mute the microphone with `set_input_enabled(False)`, wait for the end with `wait()`, and always call `close()` when you're done.
 
 `init()` creates the session on the backend but does not connect the WebSocket yet, so you can register event handlers before the conversation starts. Call `connect()` (or use `async with session` in Python, `await using session` in TypeScript) to join the real-time room and start exchanging audio. Call `close()` when the conversation ends — it leaves the room and deletes the server-side session.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 await session.set_input_enabled(False)  # mute
@@ -19,8 +22,7 @@ await session.wait()   # blocks until disconnected
 await session.close()  # close the session, should always be called
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 await session.setInputEnabled(false); // mute
@@ -30,12 +32,9 @@ await session.wait();  // resolves when disconnected
 await session.close(); // close the session, should always be called
 ```
 
-  </TabItem>
-</Tabs>
-
 `init()` creates the session with `POST /v1/audio/sessions`, and `close()` removes it with `DELETE /v1/audio/sessions/{id}`. To call these endpoints yourself, use `client.audio.sessions.create(...)` and `client.audio.sessions.close(session_id)`.
 
-## Events
+### Events
 
 Register a handler with `session.on(event, handler)`.
 
@@ -54,8 +53,7 @@ Register a handler with `session.on(event, handler)`.
 
 `disconnected` has no `reason` after a normal close. Otherwise, `reason` is `user_interrupt`, `start_failed`, `audio_input_error`, `audio_output_error`, or `error`.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 from mistralai.extra.voice_agents import (
@@ -88,8 +86,7 @@ session.on("agent_state_changed", on_agent_state_changed)
 session.on("error", on_error)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import type {
@@ -121,13 +118,9 @@ session.on("error", (event: VoiceAgentErrorEvent) => {
 });
 ```
 
-  </TabItem>
-</Tabs>
-
 `session.on()` returns a function that unsubscribes the handler. You can also call `session.off()` with the original handler:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 unsubscribe = session.on("transcript", on_transcript)
@@ -137,8 +130,7 @@ unsubscribe()  # stop receiving
 session.off("transcript", on_transcript)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const unsubscribe = session.on("transcript", onTranscript);
@@ -148,10 +140,7 @@ unsubscribe(); // stop receiving
 session.off("transcript", onTranscript);
 ```
 
-  </TabItem>
-</Tabs>
-
-## Errors and cleanup
+### Errors and cleanup
 
 Every error carries `fatal`:
 
@@ -160,12 +149,6 @@ Every error carries `fatal`:
 
 Register an `error` handler to decide what your app does. Without one, the SDK logs the error (Python `logging`, `console.error` in Node.js), so errors are never silent. Because `init()` starts the session before it returns, a startup failure also raises `VoiceAgentConnectionException`, with the error in `error_event` (Python) or `errorEvent` (TypeScript).
 
-In both cases, call `close()` in a `finally` block, as in the [quickstart](/studio/audio/voice-agents/quickstarts/build-a-voice-agent#talk-to-your-agent), so the session is always released.
+In both cases, call `close()` in a `finally` block, as in the [quickstart](/studio/audio/voice-agents/quickstarts#chat-with-your-agent), so the session is always released.
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/voice-agents/tools" title="Tools" />
-  <LinkCard href="/studio/audio/voice-agents/webhooks" title="Webhooks" />
-  <LinkCard href="/studio/audio/voice-agents/custom-audio" title="Custom audio interfaces" />
-</UsefullLinkContainer>
+### Going further

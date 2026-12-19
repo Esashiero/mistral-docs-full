@@ -1,10 +1,14 @@
 # Limits and lifecycle
 
+Source: /vibe/code/web/limits-and-lifecycle
+
+> Understand how a Vibe Code Web session starts, runs and ends, which limits and daily quotas apply, and what persists afterwards.
+
 A Vibe Code Web session is **one run of the Vibe Code agent against a GitHub repository in a managed cloud sandbox**. This page covers how a session starts, what state it can be in, what persists, what gets deleted, and which limits apply.
 
-## Lifecycle
+### Lifecycle
 
-### Phases
+#### Phases
 
 | Phase | What happens |
 |---|---|
@@ -16,7 +20,7 @@ A Vibe Code Web session is **one run of the Vibe Code agent against a GitHub rep
 
 A pushed branch or pull request **doesn't end the session automatically**. You can keep iterating by sending follow-up prompts, reviewer comments, or CI failures.
 
-### Active states
+#### Active states
 
 While a session is alive, it reports one of these operational states:
 
@@ -29,7 +33,7 @@ While a session is alive, it reports one of these operational states:
 
 You can scan all active sessions across your projects from the Vibe Code Web sidebar.
 
-### End states
+#### End states
 
 | End state | What happened |
 |---|---|
@@ -39,13 +43,13 @@ You can scan all active sessions across your projects from the Vibe Code Web sid
 
 In every case, **GitHub branches and pull requests already created by Vibe Code Web remain in your repository**.
 
-:::note
-Cancellation, interrupt, and manual-stop controls are not available yet. See [Follow-up capabilities](#follow-ups).
-:::
+> **Note:**
+>
+> Cancellation, interrupt, and manual-stop controls are not available yet. See [Follow-up capabilities](#follow-up-capabilities).
 
-## Limits, quotas, and models
+### Limits, quotas, and models
 
-### Session limits
+#### Session limits
 
 | Limit | Current value |
 |---|---|
@@ -55,20 +59,20 @@ Cancellation, interrupt, and manual-stop controls are not available yet. See [Fo
 
 Session limits can depend on your plan and rollout status.
 
-### Daily quotas
+#### Daily quotas
 
 | User type | Limit |
 |---|---|
 | Free users | 2 sessions per day, where access is enabled |
 | Paid users | 100 sessions per day |
 
-### Model behavior
+#### Model behavior
 
 Vibe Code Web sessions use Mistral Medium 3.5.
 
-## After a session
+### After a session
 
-### What persists
+#### What persists
 
 | Data | What persists |
 |---|---|
@@ -80,17 +84,17 @@ Vibe Code Web sessions use Mistral Medium 3.5.
 
 Session history can be inspected after a run, but inactive sessions cannot be resumed once the sandbox has been deprovisioned. To continue, start a new session.
 
-:::note
-Vibe Code Web runs in a **cloud sandbox, not on your machine**. Use the CLI or VS Code extension for tasks that require local files, local services, local secrets, unsupported runtimes, or hardware-specific dependencies.
-:::
+> **Note:**
+>
+> Vibe Code Web runs in a **cloud sandbox, not on your machine**. Use the CLI or VS Code extension for tasks that require local files, local services, local secrets, unsupported runtimes, or hardware-specific dependencies.
 
-### Visibility and sharing
+#### Visibility and sharing
 
 Sessions are **personal**: each session belongs to the user who created it and is visible only to that user from the Vibe Code Web sidebar.
 
 To collaborate on the agent's output, share the resulting GitHub branch or pull request. Teammates review and comment using the normal GitHub flow.
 
-## Follow-up capabilities
+### Follow-up capabilities
 
 The capabilities below are planned for release after the May 28 launch. They are scoped here so you can plan around the launch surface.
 
@@ -100,16 +104,3 @@ The capabilities below are planned for release after the May 28 launch. They are
 | **Session control** | Approvals for sensitive actions, cancellation, interrupt, and steering. |
 | **Visibility** | Notifications, rich in-app diff and review UI. |
 | **Sandbox customization** | Custom sandbox configuration, setup scripts, project-level secrets, and environment variables. |
-
-## Common issues
-
-| Issue | What to check |
-|---|---|
-| Session looks stuck | Check whether it's **waiting for input**, has hit a timeout, or lost GitHub access. |
-| Repository clone is slow | Large repositories take longer. If cloning fails, retry or scope the task to a smaller repository or branch. |
-| Project commands fail | The sandbox may not have local services, OS-specific tooling, GPUs, or private dependencies required by your project. See [Sandbox environment](/vibe/code/web/sandbox-environment). |
-| GitHub authorization revoked or expired | Reconnect the Mistral GitHub App from [github.com/settings/installations](https://github.com/settings/installations). |
-| Organization owner approval pending | The Mistral GitHub App may require organization owner approval before members can use it. |
-| Repository not selected in GitHub App installation | Open the App configuration in GitHub and add the repository to the selected list. |
-| Repository belongs to a different GitHub owner | A project includes repositories from a single GitHub owner. Create a separate project for the other owner. |
-| Cannot resume an inactive session | Once the sandbox is deprovisioned, a session cannot be resumed. Start a new session to continue. |

@@ -1,1998 +1,8449 @@
-# Beta Conversations Endpoints
+# Beta Conversations
+
+Source: /api/endpoint/beta/conversations
+
+> (beta) Conversations API
+
+## Beta Conversations Endpoints
 
 (beta) Conversations API
 
-### Examples
-
-Real world code examples
+### <b>GET</b> /v1/conversations \{#operation-agents_api_v1_conversations_list\}
 
 _List all created conversations._
 
-**GET** /v1/conversations
-
----
-
 Retrieve a list of conversation entities sorted by creation time.
-
-### Parameters
-
-application/json
-
-##### page
-
-integer
-
-##### page\_size
-
-integer
-
-##### metadata
-
-map<any\>|null
-
-200
-
-Response Type
-
-array<[ModelConversation](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_list_responses_modelconversation)
-|[AgentConversation](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_list_responses_agentconversation)
-\>
-
-Successful Response
-
-#### ModelConversation
-
-{object}
-
-#### AgentConversation
-
-{object}
-
-#### Playground
-
-Test the endpoints **live**
 
 TypeScript
 
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.beta.conversations.list({});
+
+  console.log(result);
+}
+
+run();
+
+```
+
 Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.conversations.list(page=0, page_size=100)
+
+    # Handle response
+    print(res)
+
+```
 
 cURL
 
-    import { Mistral } from "@mistralai/mistralai";
+```curl
+curl https://api.mistral.ai/v1/conversations \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+#### Parameters \{#operation-agents_api_v1_conversations_list_parameters\}
 
-    async function run() {
-      const result = await mistral.beta.conversations.list({});
+###### page \{#operation-agents_api_v1_conversations_list_parameters_page\}
 
-      console.log(result);
-    }
+###### page_size \{#operation-agents_api_v1_conversations_list_parameters_page_size\}
 
-    run();
+###### metadata \{#operation-agents_api_v1_conversations_list_parameters_metadata\}
 
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.conversations.list({});
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.conversations.list(page=0, page_size=100)
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.conversations.list(page=0, page_size=100)
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/conversations \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/conversations \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+#### Responses Examples \{#operation-agents_api_v1_conversations_list_responses-examples\}
 
 200
 
-    [\
-      {\
-        "created_at": "2025-12-17T10:25:07.818693Z",\
-        "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-        "model": "mistral-small-latest",\
-        "updated_at": "2025-12-17T10:41:03.469341Z"\
-      }\
-    ]
+```json
+[
+  {
+    "created_at": "2025-10-07T20:56:01.974Z",
+    "id": "ipsum eiusmod",
+    "model": "consequat do",
+    "updated_at": "2025-10-07T20:56:01.974Z"
+  }
+]
+```
 
-    [\
-      {\
-        "created_at": "2025-12-17T10:25:07.818693Z",\
-        "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-        "model": "mistral-small-latest",\
-        "updated_at": "2025-12-17T10:41:03.469341Z"\
-      }\
-    ]
+#### Responses \{#operation-agents_api_v1_conversations_list_responses\}
 
-_Create a conversation and append entries to it._
+200
 
-**POST** /v1/conversations
+<FrontMatterDisplayType
+/>
 
----
+Successful Response
 
-Create a new conversation, using a base model or an agent and append entries. Completion and tool executions are run and the response is appended to the conversation.Use the returned conversation\_id to continue the conversation.
+##### ModelConversation \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation\}
 
-### Request Body
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-application/json
-
-##### agent\_id
-
-string|null
-
-##### agent\_version
-
-string|integer|null
-
-##### completion\_args
-
-[CompletionArgs](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_completion_args_completionargs)
+###### completion_args \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args\}
 
 White-listed arguments from the completion API
 
-##### description
+##### CompletionArgs \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs\}
 
-string|null
+White-listed arguments from the completion API
 
-##### guardrails
+###### frequency_penalty \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_frequency_penalty\}
 
-[array](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig)
-<[GuardrailConfig](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig)
-\>|null
+###### max_tokens \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_max_tokens\}
 
-##### handoff\_execution
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-"client"|"server"
+###### prediction \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_prediction\}
 
-##### inputs
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
 
-\*string|array<[MessageInputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry)
-|[MessageOutputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry)
-|[FunctionResultEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_inputs_functionresultentry)
-|[FunctionCallEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry)
-|[ToolExecutionEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_inputs_toolexecutionentry)
-|[AgentHandoffEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_inputs_agenthandoffentry)
-\>
+##### Prediction \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_prediction_prediction\}
 
-##### instructions
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
 
-string|null
+###### content \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_prediction_prediction_content\}
 
-##### metadata
+_Default Value:_ `""`
 
-map<any\>|null
+###### type \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_prediction_prediction_type\}
 
-##### model
+_Default Value:_ `"content"`
 
-string|null
+###### presence_penalty \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_presence_penalty\}
 
-##### name
+###### random_seed \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_random_seed\}
 
-string|null
+###### reasoning_effort \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_reasoning_effort\}
 
-##### store
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-boolean|null
+###### response_format \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_response_format\}
 
-##### stream
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
 
-boolean
+##### ResponseFormat \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### json_schema \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_json_schema\}
+
+##### JsonSchema \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema\}
+
+###### description \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_description\}
+
+###### name \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_name\}
+
+###### schema_definition \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_schema_definition\}
+
+###### strict \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_strict\}
 
 _Default Value:_ `false`
 
-##### tools
+###### type \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_type\}
 
-array<[FunctionTool](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_tools_functiontool)
-|[WebSearchTool](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_tools_websearchtool)
-|[WebSearchPremiumTool](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_tools_websearchpremiumtool)
-|[CodeInterpreterTool](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_tools_codeinterpretertool)
-|[ImageGenerationTool](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_tools_imagegenerationtool)
-|[DocumentLibraryTool](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_tools_documentlibrarytool)
-|[CustomConnector](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_request_tools_customconnector)
-\>|null
+###### stop \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_stop\}
+
+###### temperature \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_temperature\}
+
+###### tool_choice \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_tool_choice\}
+
+###### top_p \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_completion_args_completionargs_top_p\}
+
+###### created_at \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_created_at\}
+
+###### description \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_description\}
+
+Description of the what the conversation is about.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### guardrails \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails\}
+
+##### GuardrailConfig \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig\}
+
+###### block_on_error \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_block_on_error\}
+
+If true, return HTTP 403 and block request in the event of a server-side error
+
+_Default Value:_ `false`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### moderation_llm_v1 \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1\}
+
+##### ModerationLLMV1Config \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config\}
+
+###### action \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_action\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### custom_category_thresholds \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds\}
+
+##### ModerationLLMV1CategoryThresholds \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds\}
+
+###### dangerous_and_criminal_content \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_dangerous_and_criminal_content\}
+
+###### financial \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_financial\}
+
+###### hate_and_discrimination \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_hate_and_discrimination\}
+
+###### health \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_health\}
+
+###### law \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_law\}
+
+###### pii \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_pii\}
+
+###### selfharm \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_selfharm\}
+
+###### sexual \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_sexual\}
+
+###### violence_and_threats \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_violence_and_threats\}
+
+###### ignore_other_categories \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_ignore_other_categories\}
+
+If true, only evaluate categories in custom_category_thresholds; others are ignored.
+
+_Default Value:_ `false`
+
+###### model_name \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_model_name\}
+
+Override model name. Should be omitted in general.
+
+_Default Value:_ `"mistral-moderation-2411"`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### moderation_llm_v2 \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2\}
+
+##### ModerationLLMV2Config \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config\}
+
+###### action \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_action\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### custom_category_thresholds \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds\}
+
+##### ModerationLLMV2CategoryThresholds \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds\}
+
+###### criminal \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_criminal\}
+
+###### dangerous \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_dangerous\}
+
+###### financial \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_financial\}
+
+###### hate_and_discrimination \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_hate_and_discrimination\}
+
+###### health \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_health\}
+
+###### jailbreaking \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_jailbreaking\}
+
+###### law \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_law\}
+
+###### pii \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_pii\}
+
+###### selfharm \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_selfharm\}
+
+###### sexual \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_sexual\}
+
+###### violence_and_threats \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_violence_and_threats\}
+
+###### ignore_other_categories \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_ignore_other_categories\}
+
+If true, only evaluate categories in custom_category_thresholds; others are ignored.
+
+_Default Value:_ `false`
+
+###### model_name \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_model_name\}
+
+Override model name. Should be omitted in general.
+
+_Default Value:_ `"mistral-moderation-2603"`
+
+###### id \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_id\}
+
+###### instructions \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_instructions\}
+
+Instruction prompt the model will follow during the conversation.
+
+###### metadata \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_metadata\}
+
+Custom metadata for the conversation.
+
+###### model \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_model\}
+
+###### name \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_name\}
+
+Name given to the conversation.
+
+###### object \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_object\}
+
+_Default Value:_ `"conversation"`
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tools \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools\}
+
+List of tools which are available to the model during the conversation.
+
+##### FunctionTool \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_functiontool\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### function \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_functiontool_function\}
+
+##### Function \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_functiontool_function_function\}
+
+###### description \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_functiontool_function_function_description\}
+
+_Default Value:_ `""`
+
+###### name \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_functiontool_function_function_name\}
+
+###### parameters \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_functiontool_function_function_parameters\}
+
+###### strict \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_functiontool_function_function_strict\}
+
+_Default Value:_ `false`
+
+###### type \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_functiontool_type\}
+
+_Default Value:_ `"function"`
+
+##### WebSearchTool \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchtool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchtool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchtool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchtool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchtool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchtool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchtool_type\}
+
+_Default Value:_ `"web_search"`
+
+##### WebSearchPremiumTool \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchpremiumtool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchpremiumtool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchpremiumtool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchpremiumtool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchpremiumtool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchpremiumtool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_websearchpremiumtool_type\}
+
+_Default Value:_ `"web_search_premium"`
+
+##### CodeInterpreterTool \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_codeinterpretertool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_codeinterpretertool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_codeinterpretertool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_codeinterpretertool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_codeinterpretertool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_codeinterpretertool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_codeinterpretertool_type\}
+
+_Default Value:_ `"code_interpreter"`
+
+##### ImageGenerationTool \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_imagegenerationtool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_imagegenerationtool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_imagegenerationtool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_imagegenerationtool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_imagegenerationtool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_imagegenerationtool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_imagegenerationtool_type\}
+
+_Default Value:_ `"image_generation"`
+
+##### DocumentLibraryTool \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_documentlibrarytool\}
+
+###### library_ids \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_documentlibrarytool_library_ids\}
+
+Ids of the library in which to search.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_documentlibrarytool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_documentlibrarytool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_documentlibrarytool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_documentlibrarytool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_documentlibrarytool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_documentlibrarytool_type\}
+
+_Default Value:_ `"document_library"`
+
+##### CustomConnector \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### authorization \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_authorization\}
+
+Deprecated: per-request connector credentials will be removed. Authenticate the connector through the Connectors API instead.
+
+##### OAuth2TokenAuth \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_authorization_oauth2tokenauth\}
+
+###### type \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_authorization_oauth2tokenauth_type\}
+
+_Default Value:_ `"oauth2-token"`
+
+###### value \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_authorization_oauth2tokenauth_value\}
+
+##### APIKeyAuth \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_authorization_apikeyauth\}
+
+###### type \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_authorization_apikeyauth_type\}
+
+_Default Value:_ `"api-key"`
+
+###### value \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_authorization_apikeyauth_value\}
+
+###### connector_id \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_connector_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_tools_customconnector_type\}
+
+_Default Value:_ `"connector"`
+
+###### updated_at \{#operation-agents_api_v1_conversations_list_responses_200_application-json_modelconversation_updated_at\}
+
+##### AgentConversation \{#operation-agents_api_v1_conversations_list_responses_200_application-json_agentconversation\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_list_responses_200_application-json_agentconversation_agent_id\}
+
+###### agent_version \{#operation-agents_api_v1_conversations_list_responses_200_application-json_agentconversation_agent_version\}
+
+###### created_at \{#operation-agents_api_v1_conversations_list_responses_200_application-json_agentconversation_created_at\}
+
+###### description \{#operation-agents_api_v1_conversations_list_responses_200_application-json_agentconversation_description\}
+
+Description of the what the conversation is about.
+
+###### id \{#operation-agents_api_v1_conversations_list_responses_200_application-json_agentconversation_id\}
+
+###### metadata \{#operation-agents_api_v1_conversations_list_responses_200_application-json_agentconversation_metadata\}
+
+Custom metadata for the conversation.
+
+###### name \{#operation-agents_api_v1_conversations_list_responses_200_application-json_agentconversation_name\}
+
+Name given to the conversation.
+
+###### object \{#operation-agents_api_v1_conversations_list_responses_200_application-json_agentconversation_object\}
+
+_Default Value:_ `"conversation"`
+
+###### updated_at \{#operation-agents_api_v1_conversations_list_responses_200_application-json_agentconversation_updated_at\}
+
+### <b>POST</b> /v1/conversations \{#operation-agents_api_v1_conversations_start\}
+
+_Create a conversation and append entries to it._
+
+Create a new conversation, using a base model or an agent and append entries. Completion and tool executions are run and the response is appended to the conversation.Use the returned conversation_id to continue the conversation.
+
+TypeScript
+
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.beta.conversations.start({
+    inputs: "<value>",
+    completionArgs: {
+      responseFormat: {
+        type: "text",
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.conversations.start(inputs="<value>", completion_args={
+        "response_format": {
+            "type": "text",
+        },
+    })
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/conversations \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "inputs": "ipsum eiusmod"
+}'
+```
+
+#### Request Example \{#operation-agents_api_v1_conversations_start_request-examples\}
+
+```json
+{
+  "inputs": "ipsum eiusmod"
+}
+```
+
+#### Request Body \{#operation-agents_api_v1_conversations_start_request\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_request_agent_id\}
+
+###### agent_version \{#operation-agents_api_v1_conversations_start_request_agent_version\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### completion_args \{#operation-agents_api_v1_conversations_start_request_completion_args\}
+
+White-listed arguments from the completion API
+
+##### CompletionArgs \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs\}
+
+White-listed arguments from the completion API
+
+###### frequency_penalty \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_frequency_penalty\}
+
+###### max_tokens \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_max_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prediction \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_prediction\}
+
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
+
+##### Prediction \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_prediction_prediction\}
+
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
+
+###### content \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_prediction_prediction_content\}
+
+_Default Value:_ `""`
+
+###### type \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_prediction_prediction_type\}
+
+_Default Value:_ `"content"`
+
+###### presence_penalty \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_presence_penalty\}
+
+###### random_seed \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_random_seed\}
+
+###### reasoning_effort \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_reasoning_effort\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### response_format \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_response_format\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+##### ResponseFormat \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_response_format_responseformat\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### json_schema \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_response_format_responseformat_json_schema\}
+
+##### JsonSchema \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema\}
+
+###### description \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_description\}
+
+###### name \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_name\}
+
+###### schema_definition \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_schema_definition\}
+
+###### strict \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_strict\}
+
+_Default Value:_ `false`
+
+###### type \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_response_format_responseformat_type\}
+
+###### stop \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_stop\}
+
+###### temperature \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_temperature\}
+
+###### tool_choice \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_tool_choice\}
+
+###### top_p \{#operation-agents_api_v1_conversations_start_request_completion_args_completionargs_top_p\}
+
+###### description \{#operation-agents_api_v1_conversations_start_request_description\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### guardrails \{#operation-agents_api_v1_conversations_start_request_guardrails\}
+
+##### GuardrailConfig \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig\}
+
+###### block_on_error \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_block_on_error\}
+
+If true, return HTTP 403 and block request in the event of a server-side error
+
+_Default Value:_ `false`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### moderation_llm_v1 \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1\}
+
+##### ModerationLLMV1Config \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config\}
+
+###### action \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_action\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### custom_category_thresholds \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds\}
+
+##### ModerationLLMV1CategoryThresholds \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds\}
+
+###### dangerous_and_criminal_content \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_dangerous_and_criminal_content\}
+
+###### financial \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_financial\}
+
+###### hate_and_discrimination \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_hate_and_discrimination\}
+
+###### health \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_health\}
+
+###### law \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_law\}
+
+###### pii \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_pii\}
+
+###### selfharm \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_selfharm\}
+
+###### sexual \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_sexual\}
+
+###### violence_and_threats \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_violence_and_threats\}
+
+###### ignore_other_categories \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_ignore_other_categories\}
+
+If true, only evaluate categories in custom_category_thresholds; others are ignored.
+
+_Default Value:_ `false`
+
+###### model_name \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_model_name\}
+
+Override model name. Should be omitted in general.
+
+_Default Value:_ `"mistral-moderation-2411"`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### moderation_llm_v2 \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2\}
+
+##### ModerationLLMV2Config \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config\}
+
+###### action \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_action\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### custom_category_thresholds \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds\}
+
+##### ModerationLLMV2CategoryThresholds \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds\}
+
+###### criminal \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_criminal\}
+
+###### dangerous \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_dangerous\}
+
+###### financial \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_financial\}
+
+###### hate_and_discrimination \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_hate_and_discrimination\}
+
+###### health \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_health\}
+
+###### jailbreaking \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_jailbreaking\}
+
+###### law \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_law\}
+
+###### pii \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_pii\}
+
+###### selfharm \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_selfharm\}
+
+###### sexual \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_sexual\}
+
+###### violence_and_threats \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_violence_and_threats\}
+
+###### ignore_other_categories \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_ignore_other_categories\}
+
+If true, only evaluate categories in custom_category_thresholds; others are ignored.
+
+_Default Value:_ `false`
+
+###### model_name \{#operation-agents_api_v1_conversations_start_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_model_name\}
+
+Override model name. Should be omitted in general.
+
+_Default Value:_ `"mistral-moderation-2603"`
+
+###### handoff_execution \{#operation-agents_api_v1_conversations_start_request_handoff_execution\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### inputs \{#operation-agents_api_v1_conversations_start_request_inputs\}
+
+##### MessageInputEntry \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry\}
+
+Representation of an input message inside the conversation.
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+###### created_at \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### prefix \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_prefix\}
+
+_Default Value:_ `false`
+
+###### role \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_role\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageinputentry_type\}
+
+_Default Value:_ `"message.input"`
+
+##### MessageOutputEntry \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_agent_id\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_content_toolreferencechunk_url\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_model\}
+
+###### object \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### role \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_messageoutputentry_type\}
+
+_Default Value:_ `"message.output"`
+
+##### FunctionResultEntry \{#operation-agents_api_v1_conversations_start_request_inputs_functionresultentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_request_inputs_functionresultentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_request_inputs_functionresultentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_request_inputs_functionresultentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_start_request_inputs_functionresultentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### result \{#operation-agents_api_v1_conversations_start_request_inputs_functionresultentry_result\}
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_start_request_inputs_functionresultentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_functionresultentry_type\}
+
+_Default Value:_ `"function.result"`
+
+##### FunctionCallEntry \{#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry_completed_at\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_functioncallentry_type\}
+
+_Default Value:_ `"function.call"`
+
+##### ToolExecutionEntry \{#operation-agents_api_v1_conversations_start_request_inputs_toolexecutionentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_request_inputs_toolexecutionentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_start_request_inputs_toolexecutionentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_request_inputs_toolexecutionentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_request_inputs_toolexecutionentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_request_inputs_toolexecutionentry_id\}
+
+###### info \{#operation-agents_api_v1_conversations_start_request_inputs_toolexecutionentry_info\}
+
+###### model \{#operation-agents_api_v1_conversations_start_request_inputs_toolexecutionentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_start_request_inputs_toolexecutionentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_start_request_inputs_toolexecutionentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_toolexecutionentry_type\}
+
+_Default Value:_ `"tool.execution"`
+
+##### AgentHandoffEntry \{#operation-agents_api_v1_conversations_start_request_inputs_agenthandoffentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_request_inputs_agenthandoffentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_request_inputs_agenthandoffentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_request_inputs_agenthandoffentry_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_start_request_inputs_agenthandoffentry_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_start_request_inputs_agenthandoffentry_next_agent_name\}
+
+###### object \{#operation-agents_api_v1_conversations_start_request_inputs_agenthandoffentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_start_request_inputs_agenthandoffentry_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_start_request_inputs_agenthandoffentry_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_inputs_agenthandoffentry_type\}
+
+_Default Value:_ `"agent.handoff"`
+
+###### instructions \{#operation-agents_api_v1_conversations_start_request_instructions\}
+
+###### metadata \{#operation-agents_api_v1_conversations_start_request_metadata\}
+
+###### model \{#operation-agents_api_v1_conversations_start_request_model\}
+
+###### name \{#operation-agents_api_v1_conversations_start_request_name\}
+
+###### store \{#operation-agents_api_v1_conversations_start_request_store\}
+
+###### stream \{#operation-agents_api_v1_conversations_start_request_stream\}
+
+_Default Value:_ `false`
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tools \{#operation-agents_api_v1_conversations_start_request_tools\}
+
+##### FunctionTool \{#operation-agents_api_v1_conversations_start_request_tools_functiontool\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### function \{#operation-agents_api_v1_conversations_start_request_tools_functiontool_function\}
+
+##### Function \{#operation-agents_api_v1_conversations_start_request_tools_functiontool_function_function\}
+
+###### description \{#operation-agents_api_v1_conversations_start_request_tools_functiontool_function_function_description\}
+
+_Default Value:_ `""`
+
+###### name \{#operation-agents_api_v1_conversations_start_request_tools_functiontool_function_function_name\}
+
+###### parameters \{#operation-agents_api_v1_conversations_start_request_tools_functiontool_function_function_parameters\}
+
+###### strict \{#operation-agents_api_v1_conversations_start_request_tools_functiontool_function_function_strict\}
+
+_Default Value:_ `false`
+
+###### type \{#operation-agents_api_v1_conversations_start_request_tools_functiontool_type\}
+
+_Default Value:_ `"function"`
+
+##### WebSearchTool \{#operation-agents_api_v1_conversations_start_request_tools_websearchtool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_start_request_tools_websearchtool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_start_request_tools_websearchtool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_start_request_tools_websearchtool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_start_request_tools_websearchtool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_start_request_tools_websearchtool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_tools_websearchtool_type\}
+
+_Default Value:_ `"web_search"`
+
+##### WebSearchPremiumTool \{#operation-agents_api_v1_conversations_start_request_tools_websearchpremiumtool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_start_request_tools_websearchpremiumtool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_start_request_tools_websearchpremiumtool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_start_request_tools_websearchpremiumtool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_start_request_tools_websearchpremiumtool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_start_request_tools_websearchpremiumtool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_tools_websearchpremiumtool_type\}
+
+_Default Value:_ `"web_search_premium"`
+
+##### CodeInterpreterTool \{#operation-agents_api_v1_conversations_start_request_tools_codeinterpretertool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_start_request_tools_codeinterpretertool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_start_request_tools_codeinterpretertool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_start_request_tools_codeinterpretertool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_start_request_tools_codeinterpretertool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_start_request_tools_codeinterpretertool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_tools_codeinterpretertool_type\}
+
+_Default Value:_ `"code_interpreter"`
+
+##### ImageGenerationTool \{#operation-agents_api_v1_conversations_start_request_tools_imagegenerationtool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_start_request_tools_imagegenerationtool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_start_request_tools_imagegenerationtool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_start_request_tools_imagegenerationtool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_start_request_tools_imagegenerationtool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_start_request_tools_imagegenerationtool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_tools_imagegenerationtool_type\}
+
+_Default Value:_ `"image_generation"`
+
+##### DocumentLibraryTool \{#operation-agents_api_v1_conversations_start_request_tools_documentlibrarytool\}
+
+###### library_ids \{#operation-agents_api_v1_conversations_start_request_tools_documentlibrarytool_library_ids\}
+
+Ids of the library in which to search.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_start_request_tools_documentlibrarytool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_start_request_tools_documentlibrarytool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_start_request_tools_documentlibrarytool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_start_request_tools_documentlibrarytool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_start_request_tools_documentlibrarytool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_tools_documentlibrarytool_type\}
+
+_Default Value:_ `"document_library"`
+
+##### CustomConnector \{#operation-agents_api_v1_conversations_start_request_tools_customconnector\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### authorization \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_authorization\}
+
+Deprecated: per-request connector credentials will be removed. Authenticate the connector through the Connectors API instead.
+
+##### OAuth2TokenAuth \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_authorization_oauth2tokenauth\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_authorization_oauth2tokenauth_type\}
+
+_Default Value:_ `"oauth2-token"`
+
+###### value \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_authorization_oauth2tokenauth_value\}
+
+##### APIKeyAuth \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_authorization_apikeyauth\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_authorization_apikeyauth_type\}
+
+_Default Value:_ `"api-key"`
+
+###### value \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_authorization_apikeyauth_value\}
+
+###### connector_id \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_connector_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_start_request_tools_customconnector_type\}
+
+_Default Value:_ `"connector"`
+
+#### Responses Examples \{#operation-agents_api_v1_conversations_start_responses-examples\}
+
+200
+
+```json
+{
+  "conversation_id": "ipsum eiusmod",
+  "outputs": [
+    {
+      "content": "consequat do"
+    }
+  ],
+  "usage": {}
+}
+```
+
+#### Responses \{#operation-agents_api_v1_conversations_start_responses\}
 
 200
 
 Successful Response
 
-##### conversation\_id
+###### conversation_id \{#operation-agents_api_v1_conversations_start_responses_200_application-json_conversation_id\}
 
-\*string
+###### guardrails \{#operation-agents_api_v1_conversations_start_responses_200_application-json_guardrails\}
 
-##### guardrails
-
-array<map<any\>\>|null
-
-##### object
-
-string
+###### object \{#operation-agents_api_v1_conversations_start_responses_200_application-json_object\}
 
 _Default Value:_ `"conversation.response"`
 
-##### outputs
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*array<[MessageOutputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry)
-|[ToolExecutionEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_toolexecutionentry)
-|[FunctionCallEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry)
-|[AgentHandoffEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_agenthandoffentry)
-\>
+###### outputs \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs\}
 
-##### usage
+##### MessageOutputEntry \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry\}
 
-\*[ConversationUsageInfo](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_responses_200_application-json_usage_conversationusageinfo)
+###### agent_id \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_agent_id\}
 
-#### Playground
+###### completed_at \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_completed_at\}
 
-Test the endpoints **live**
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-TypeScript
+###### content \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content\}
 
-Python
+##### TextChunk \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_textchunk\}
 
-cURL
+###### text \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_textchunk_text\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_textchunk_type\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+_Default Value:_ `"text"`
 
-    async function run() {
-      const result = await mistral.beta.conversations.start({
-        inputs: "<value>",
-        completionArgs: {
-          responseFormat: {
-            type: "text",
-          },
-        },
-      });
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk\}
 
-      console.log(result);
-    }
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
 
-    run();
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### image_url \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_image_url\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+##### ImageURL \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_image_url_imageurl\}
 
-    async function run() {
-      const result = await mistral.beta.conversations.start({
-        inputs: "<value>",
-        completionArgs: {
-          responseFormat: {
-            type: "text",
-          },
-        },
-      });
+###### detail \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_detail\}
 
-      console.log(result);
-    }
+###### url \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_url\}
 
-    run();
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_type\}
 
-V2V1
+_Default Value:_ `"image_url"`
 
-    from mistralai.client import Mistral
-    import os
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### file_id \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_file_id\}
 
-        res = mistral.beta.conversations.start(inputs="<value>", completion_args={
-            "response_format": {
-                "type": "text",
-            },
-        })
+###### file_name \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_file_name\}
 
-        # Handle response
-        print(res)
+###### file_type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_file_type\}
 
-    from mistralai.client import Mistral
-    import os
+###### tool \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_tool\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_type\}
 
-        res = mistral.beta.conversations.start(inputs="<value>", completion_args={
-            "response_format": {
-                "type": "text",
-            },
-        })
+_Default Value:_ `"tool_file"`
 
-        # Handle response
-        print(res)
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_documenturlchunk\}
 
-    curl https://api.mistral.ai/v1/conversations \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "inputs": "Example input."
-    }'
+###### document_name \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_documenturlchunk_document_name\}
 
-    curl https://api.mistral.ai/v1/conversations \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "inputs": "Example input."
-    }'
+The filename of the document
 
-200
+###### document_url \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_documenturlchunk_document_url\}
 
-    {
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "outputs": [\
-        {\
-          "content": "Example content."\
-        }\
-      ],
-      "usage": {}
-    }
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_documenturlchunk_type\}
 
-    {
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "outputs": [\
-        {\
-          "content": "Example content."\
-        }\
-      ],
-      "usage": {}
-    }
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_url\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_model\}
+
+###### object \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### role \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_messageoutputentry_type\}
+
+_Default Value:_ `"message.output"`
+
+##### ToolExecutionEntry \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_toolexecutionentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_toolexecutionentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_toolexecutionentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_toolexecutionentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_toolexecutionentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_toolexecutionentry_id\}
+
+###### info \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_toolexecutionentry_info\}
+
+###### model \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_toolexecutionentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_toolexecutionentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_toolexecutionentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_toolexecutionentry_type\}
+
+_Default Value:_ `"tool.execution"`
+
+##### FunctionCallEntry \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry_completed_at\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_functioncallentry_type\}
+
+_Default Value:_ `"function.call"`
+
+##### AgentHandoffEntry \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_agenthandoffentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_agenthandoffentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_agenthandoffentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_agenthandoffentry_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_agenthandoffentry_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_agenthandoffentry_next_agent_name\}
+
+###### object \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_agenthandoffentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_agenthandoffentry_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_agenthandoffentry_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_start_responses_200_application-json_outputs_agenthandoffentry_type\}
+
+_Default Value:_ `"agent.handoff"`
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### usage \{#operation-agents_api_v1_conversations_start_responses_200_application-json_usage\}
+
+##### ConversationUsageInfo \{#operation-agents_api_v1_conversations_start_responses_200_application-json_usage_conversationusageinfo\}
+
+###### completion_tokens \{#operation-agents_api_v1_conversations_start_responses_200_application-json_usage_conversationusageinfo_completion_tokens\}
+
+_Default Value:_ `0`
+
+###### connector_tokens \{#operation-agents_api_v1_conversations_start_responses_200_application-json_usage_conversationusageinfo_connector_tokens\}
+
+###### connectors \{#operation-agents_api_v1_conversations_start_responses_200_application-json_usage_conversationusageinfo_connectors\}
+
+###### prompt_tokens \{#operation-agents_api_v1_conversations_start_responses_200_application-json_usage_conversationusageinfo_prompt_tokens\}
+
+_Default Value:_ `0`
+
+###### total_tokens \{#operation-agents_api_v1_conversations_start_responses_200_application-json_usage_conversationusageinfo_total_tokens\}
+
+_Default Value:_ `0`
+
+### <b>GET</b> /v1/conversations/\{conversation\_id\} \{#operation-agents_api_v1_conversations_get\}
 
 _Retrieve a conversation information._
 
-**GET** /v1/conversations/{conversation\_id}
+Given a conversation_id retrieve a conversation entity with its attributes.
 
----
+TypeScript
 
-Given a conversation\_id retrieve a conversation entity with its attributes.
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-### Parameters
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-application/json
+async function run() {
+  const result = await mistral.beta.conversations.get({
+    conversationId: "<id>",
+  });
 
-##### conversation\_id
+  console.log(result);
+}
 
-\*string
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.conversations.get(conversation_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/conversations/{conversation_id} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-agents_api_v1_conversations_get_parameters\}
+
+###### conversation_id \{#operation-agents_api_v1_conversations_get_parameters_conversation_id\}
 
 ID of the conversation from which we are fetching metadata.
 
+#### Responses Examples \{#operation-agents_api_v1_conversations_get_responses-examples\}
+
 200
 
-Response Type
+```json
+{
+  "created_at": "2025-10-07T20:56:01.974Z",
+  "id": "ipsum eiusmod",
+  "model": "consequat do",
+  "updated_at": "2025-10-07T20:56:01.974Z"
+}
+```
 
-[ModelConversation](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_get_responses_modelconversation)
-|[AgentConversation](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_get_responses_agentconversation)
+#### Responses \{#operation-agents_api_v1_conversations_get_responses\}
+
+200
+
+<FrontMatterDisplayType
+/>
 
 Successful Response
 
-#### ModelConversation
+##### ModelConversation \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation\}
 
-{object}
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-#### AgentConversation
-
-{object}
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.conversations.get({
-        conversationId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.conversations.get({
-        conversationId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.conversations.get(conversation_id="<id>")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.conversations.get(conversation_id="<id>")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/conversations/{conversation_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/conversations/{conversation_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "model": "mistral-small-latest",
-      "updated_at": "2025-12-17T10:41:03.469341Z"
-    }
-
-    {
-      "created_at": "2025-12-17T10:25:07.818693Z",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "model": "mistral-small-latest",
-      "updated_at": "2025-12-17T10:41:03.469341Z"
-    }
-
-_Append new entries to an existing conversation._
-
-**POST** /v1/conversations/{conversation\_id}
-
----
-
-Run completion on the history of the conversation and the user entries. Return the new created entries.
-
-### Parameters
-
-application/json
-
-##### conversation\_id
-
-\*string
-
-ID of the conversation to which we append entries.
-
-### Request Body
-
-application/json
-
-##### completion\_args
-
-[CompletionArgs](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_request_completion_args_completionargs)
+###### completion_args \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args\}
 
 White-listed arguments from the completion API
 
-##### handoff\_execution
+##### CompletionArgs \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs\}
 
-"client"|"server"
+White-listed arguments from the completion API
 
-_Default Value:_ `"server"`
+###### frequency_penalty \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_frequency_penalty\}
 
-##### inputs
+###### max_tokens \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_max_tokens\}
 
-string|array<[MessageInputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry)
-|[MessageOutputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry)
-|[FunctionResultEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_request_inputs_functionresultentry)
-|[FunctionCallEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry)
-|[ToolExecutionEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_request_inputs_toolexecutionentry)
-|[AgentHandoffEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_request_inputs_agenthandoffentry)
-\>
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### store
+###### prediction \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_prediction\}
 
-boolean
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
 
-_Default Value:_ `true`
+##### Prediction \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_prediction_prediction\}
 
-Whether to store the results into our servers or not.
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
 
-##### stream
+###### content \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_prediction_prediction_content\}
 
-boolean
+_Default Value:_ `""`
+
+###### type \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_prediction_prediction_type\}
+
+_Default Value:_ `"content"`
+
+###### presence_penalty \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_presence_penalty\}
+
+###### random_seed \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_random_seed\}
+
+###### reasoning_effort \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_reasoning_effort\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### response_format \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_response_format\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+##### ResponseFormat \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### json_schema \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_json_schema\}
+
+##### JsonSchema \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema\}
+
+###### description \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_description\}
+
+###### name \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_name\}
+
+###### schema_definition \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_schema_definition\}
+
+###### strict \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_strict\}
 
 _Default Value:_ `false`
 
-##### tool\_confirmations
+###### type \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_response_format_responseformat_type\}
 
-[array](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_request_tool_confirmations_toolcallconfirmation)
-<[ToolCallConfirmation](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_request_tool_confirmations_toolcallconfirmation)
-\>|null
+###### stop \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_stop\}
+
+###### temperature \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_temperature\}
+
+###### tool_choice \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_tool_choice\}
+
+###### top_p \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_completion_args_completionargs_top_p\}
+
+###### created_at \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_created_at\}
+
+###### description \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_description\}
+
+Description of the what the conversation is about.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### guardrails \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails\}
+
+##### GuardrailConfig \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig\}
+
+###### block_on_error \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_block_on_error\}
+
+If true, return HTTP 403 and block request in the event of a server-side error
+
+_Default Value:_ `false`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### moderation_llm_v1 \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1\}
+
+##### ModerationLLMV1Config \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config\}
+
+###### action \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_action\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### custom_category_thresholds \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds\}
+
+##### ModerationLLMV1CategoryThresholds \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds\}
+
+###### dangerous_and_criminal_content \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_dangerous_and_criminal_content\}
+
+###### financial \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_financial\}
+
+###### hate_and_discrimination \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_hate_and_discrimination\}
+
+###### health \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_health\}
+
+###### law \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_law\}
+
+###### pii \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_pii\}
+
+###### selfharm \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_selfharm\}
+
+###### sexual \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_sexual\}
+
+###### violence_and_threats \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_violence_and_threats\}
+
+###### ignore_other_categories \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_ignore_other_categories\}
+
+If true, only evaluate categories in custom_category_thresholds; others are ignored.
+
+_Default Value:_ `false`
+
+###### model_name \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_model_name\}
+
+Override model name. Should be omitted in general.
+
+_Default Value:_ `"mistral-moderation-2411"`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### moderation_llm_v2 \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2\}
+
+##### ModerationLLMV2Config \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config\}
+
+###### action \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_action\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### custom_category_thresholds \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds\}
+
+##### ModerationLLMV2CategoryThresholds \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds\}
+
+###### criminal \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_criminal\}
+
+###### dangerous \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_dangerous\}
+
+###### financial \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_financial\}
+
+###### hate_and_discrimination \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_hate_and_discrimination\}
+
+###### health \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_health\}
+
+###### jailbreaking \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_jailbreaking\}
+
+###### law \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_law\}
+
+###### pii \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_pii\}
+
+###### selfharm \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_selfharm\}
+
+###### sexual \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_sexual\}
+
+###### violence_and_threats \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_violence_and_threats\}
+
+###### ignore_other_categories \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_ignore_other_categories\}
+
+If true, only evaluate categories in custom_category_thresholds; others are ignored.
+
+_Default Value:_ `false`
+
+###### model_name \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_model_name\}
+
+Override model name. Should be omitted in general.
+
+_Default Value:_ `"mistral-moderation-2603"`
+
+###### id \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_id\}
+
+###### instructions \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_instructions\}
+
+Instruction prompt the model will follow during the conversation.
+
+###### metadata \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_metadata\}
+
+Custom metadata for the conversation.
+
+###### model \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_model\}
+
+###### name \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_name\}
+
+Name given to the conversation.
+
+###### object \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_object\}
+
+_Default Value:_ `"conversation"`
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tools \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools\}
+
+List of tools which are available to the model during the conversation.
+
+##### FunctionTool \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_functiontool\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### function \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_functiontool_function\}
+
+##### Function \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_functiontool_function_function\}
+
+###### description \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_functiontool_function_function_description\}
+
+_Default Value:_ `""`
+
+###### name \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_functiontool_function_function_name\}
+
+###### parameters \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_functiontool_function_function_parameters\}
+
+###### strict \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_functiontool_function_function_strict\}
+
+_Default Value:_ `false`
+
+###### type \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_functiontool_type\}
+
+_Default Value:_ `"function"`
+
+##### WebSearchTool \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchtool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchtool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchtool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchtool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchtool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchtool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchtool_type\}
+
+_Default Value:_ `"web_search"`
+
+##### WebSearchPremiumTool \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchpremiumtool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchpremiumtool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchpremiumtool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchpremiumtool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchpremiumtool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchpremiumtool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_websearchpremiumtool_type\}
+
+_Default Value:_ `"web_search_premium"`
+
+##### CodeInterpreterTool \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_codeinterpretertool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_codeinterpretertool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_codeinterpretertool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_codeinterpretertool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_codeinterpretertool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_codeinterpretertool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_codeinterpretertool_type\}
+
+_Default Value:_ `"code_interpreter"`
+
+##### ImageGenerationTool \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_imagegenerationtool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_imagegenerationtool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_imagegenerationtool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_imagegenerationtool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_imagegenerationtool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_imagegenerationtool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_imagegenerationtool_type\}
+
+_Default Value:_ `"image_generation"`
+
+##### DocumentLibraryTool \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_documentlibrarytool\}
+
+###### library_ids \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_documentlibrarytool_library_ids\}
+
+Ids of the library in which to search.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_documentlibrarytool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_documentlibrarytool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_documentlibrarytool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_documentlibrarytool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_documentlibrarytool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_documentlibrarytool_type\}
+
+_Default Value:_ `"document_library"`
+
+##### CustomConnector \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### authorization \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_authorization\}
+
+Deprecated: per-request connector credentials will be removed. Authenticate the connector through the Connectors API instead.
+
+##### OAuth2TokenAuth \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_authorization_oauth2tokenauth\}
+
+###### type \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_authorization_oauth2tokenauth_type\}
+
+_Default Value:_ `"oauth2-token"`
+
+###### value \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_authorization_oauth2tokenauth_value\}
+
+##### APIKeyAuth \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_authorization_apikeyauth\}
+
+###### type \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_authorization_apikeyauth_type\}
+
+_Default Value:_ `"api-key"`
+
+###### value \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_authorization_apikeyauth_value\}
+
+###### connector_id \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_connector_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_tools_customconnector_type\}
+
+_Default Value:_ `"connector"`
+
+###### updated_at \{#operation-agents_api_v1_conversations_get_responses_200_application-json_modelconversation_updated_at\}
+
+##### AgentConversation \{#operation-agents_api_v1_conversations_get_responses_200_application-json_agentconversation\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_get_responses_200_application-json_agentconversation_agent_id\}
+
+###### agent_version \{#operation-agents_api_v1_conversations_get_responses_200_application-json_agentconversation_agent_version\}
+
+###### created_at \{#operation-agents_api_v1_conversations_get_responses_200_application-json_agentconversation_created_at\}
+
+###### description \{#operation-agents_api_v1_conversations_get_responses_200_application-json_agentconversation_description\}
+
+Description of the what the conversation is about.
+
+###### id \{#operation-agents_api_v1_conversations_get_responses_200_application-json_agentconversation_id\}
+
+###### metadata \{#operation-agents_api_v1_conversations_get_responses_200_application-json_agentconversation_metadata\}
+
+Custom metadata for the conversation.
+
+###### name \{#operation-agents_api_v1_conversations_get_responses_200_application-json_agentconversation_name\}
+
+Name given to the conversation.
+
+###### object \{#operation-agents_api_v1_conversations_get_responses_200_application-json_agentconversation_object\}
+
+_Default Value:_ `"conversation"`
+
+###### updated_at \{#operation-agents_api_v1_conversations_get_responses_200_application-json_agentconversation_updated_at\}
+
+### <b>POST</b> /v1/conversations/\{conversation\_id\} \{#operation-agents_api_v1_conversations_append\}
+
+_Append new entries to an existing conversation._
+
+Run completion on the history of the conversation and the user entries. Return the new created entries.
+
+TypeScript
+
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.beta.conversations.append({
+    conversationId: "<id>",
+    conversationAppendRequest: {
+      completionArgs: {
+        responseFormat: {
+          type: "text",
+        },
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.conversations.append(conversation_id="<id>", store=True, handoff_execution="server", completion_args={
+        "response_format": {
+            "type": "text",
+        },
+    })
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/conversations/{conversation_id} \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
+
+#### Parameters \{#operation-agents_api_v1_conversations_append_parameters\}
+
+###### conversation_id \{#operation-agents_api_v1_conversations_append_parameters_conversation_id\}
+
+ID of the conversation to which we append entries.
+
+#### Request Example \{#operation-agents_api_v1_conversations_append_request-examples\}
+
+```json
+{}
+```
+
+#### Request Body \{#operation-agents_api_v1_conversations_append_request\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### completion_args \{#operation-agents_api_v1_conversations_append_request_completion_args\}
+
+White-listed arguments from the completion API
+
+##### CompletionArgs \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs\}
+
+White-listed arguments from the completion API
+
+###### frequency_penalty \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_frequency_penalty\}
+
+###### max_tokens \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_max_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prediction \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_prediction\}
+
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
+
+##### Prediction \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_prediction_prediction\}
+
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
+
+###### content \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_prediction_prediction_content\}
+
+_Default Value:_ `""`
+
+###### type \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_prediction_prediction_type\}
+
+_Default Value:_ `"content"`
+
+###### presence_penalty \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_presence_penalty\}
+
+###### random_seed \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_random_seed\}
+
+###### reasoning_effort \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_reasoning_effort\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### response_format \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_response_format\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+##### ResponseFormat \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_response_format_responseformat\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### json_schema \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_response_format_responseformat_json_schema\}
+
+##### JsonSchema \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema\}
+
+###### description \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_description\}
+
+###### name \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_name\}
+
+###### schema_definition \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_schema_definition\}
+
+###### strict \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_strict\}
+
+_Default Value:_ `false`
+
+###### type \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_response_format_responseformat_type\}
+
+###### stop \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_stop\}
+
+###### temperature \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_temperature\}
+
+###### tool_choice \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_tool_choice\}
+
+###### top_p \{#operation-agents_api_v1_conversations_append_request_completion_args_completionargs_top_p\}
+
+###### handoff_execution \{#operation-agents_api_v1_conversations_append_request_handoff_execution\}
+
+_Default Value:_ `"server"`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### inputs \{#operation-agents_api_v1_conversations_append_request_inputs\}
+
+##### MessageInputEntry \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry\}
+
+Representation of an input message inside the conversation.
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+###### created_at \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### prefix \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_prefix\}
+
+_Default Value:_ `false`
+
+###### role \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_role\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageinputentry_type\}
+
+_Default Value:_ `"message.input"`
+
+##### MessageOutputEntry \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_agent_id\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_content_toolreferencechunk_url\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_model\}
+
+###### object \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### role \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_messageoutputentry_type\}
+
+_Default Value:_ `"message.output"`
+
+##### FunctionResultEntry \{#operation-agents_api_v1_conversations_append_request_inputs_functionresultentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_request_inputs_functionresultentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_request_inputs_functionresultentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_request_inputs_functionresultentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_append_request_inputs_functionresultentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### result \{#operation-agents_api_v1_conversations_append_request_inputs_functionresultentry_result\}
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_append_request_inputs_functionresultentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_functionresultentry_type\}
+
+_Default Value:_ `"function.result"`
+
+##### FunctionCallEntry \{#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry_completed_at\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_functioncallentry_type\}
+
+_Default Value:_ `"function.call"`
+
+##### ToolExecutionEntry \{#operation-agents_api_v1_conversations_append_request_inputs_toolexecutionentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_append_request_inputs_toolexecutionentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_append_request_inputs_toolexecutionentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_request_inputs_toolexecutionentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_request_inputs_toolexecutionentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_request_inputs_toolexecutionentry_id\}
+
+###### info \{#operation-agents_api_v1_conversations_append_request_inputs_toolexecutionentry_info\}
+
+###### model \{#operation-agents_api_v1_conversations_append_request_inputs_toolexecutionentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_append_request_inputs_toolexecutionentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_append_request_inputs_toolexecutionentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_toolexecutionentry_type\}
+
+_Default Value:_ `"tool.execution"`
+
+##### AgentHandoffEntry \{#operation-agents_api_v1_conversations_append_request_inputs_agenthandoffentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_request_inputs_agenthandoffentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_request_inputs_agenthandoffentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_request_inputs_agenthandoffentry_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_append_request_inputs_agenthandoffentry_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_append_request_inputs_agenthandoffentry_next_agent_name\}
+
+###### object \{#operation-agents_api_v1_conversations_append_request_inputs_agenthandoffentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_append_request_inputs_agenthandoffentry_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_append_request_inputs_agenthandoffentry_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_append_request_inputs_agenthandoffentry_type\}
+
+_Default Value:_ `"agent.handoff"`
+
+###### store \{#operation-agents_api_v1_conversations_append_request_store\}
+
+Whether to store the results into our servers or not.
+
+_Default Value:_ `true`
+
+###### stream \{#operation-agents_api_v1_conversations_append_request_stream\}
+
+_Default Value:_ `false`
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tool_confirmations \{#operation-agents_api_v1_conversations_append_request_tool_confirmations\}
+
+##### ToolCallConfirmation \{#operation-agents_api_v1_conversations_append_request_tool_confirmations_toolcallconfirmation\}
+
+###### confirmation \{#operation-agents_api_v1_conversations_append_request_tool_confirmations_toolcallconfirmation_confirmation\}
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_append_request_tool_confirmations_toolcallconfirmation_tool_call_id\}
+
+#### Responses Examples \{#operation-agents_api_v1_conversations_append_responses-examples\}
+
+200
+
+```json
+{
+  "conversation_id": "ipsum eiusmod",
+  "outputs": [
+    {
+      "content": "consequat do"
+    }
+  ],
+  "usage": {}
+}
+```
+
+#### Responses \{#operation-agents_api_v1_conversations_append_responses\}
 
 200
 
 Successful Response
 
-##### conversation\_id
+###### conversation_id \{#operation-agents_api_v1_conversations_append_responses_200_application-json_conversation_id\}
 
-\*string
+###### guardrails \{#operation-agents_api_v1_conversations_append_responses_200_application-json_guardrails\}
 
-##### guardrails
-
-array<map<any\>\>|null
-
-##### object
-
-string
+###### object \{#operation-agents_api_v1_conversations_append_responses_200_application-json_object\}
 
 _Default Value:_ `"conversation.response"`
 
-##### outputs
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*array<[MessageOutputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry)
-|[ToolExecutionEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_toolexecutionentry)
-|[FunctionCallEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry)
-|[AgentHandoffEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_agenthandoffentry)
-\>
+###### outputs \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs\}
 
-##### usage
+##### MessageOutputEntry \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry\}
 
-\*[ConversationUsageInfo](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_responses_200_application-json_usage_conversationusageinfo)
+###### agent_id \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_agent_id\}
 
-#### Playground
+###### completed_at \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_completed_at\}
 
-Test the endpoints **live**
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-TypeScript
+###### content \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content\}
 
-Python
+##### TextChunk \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_textchunk\}
 
-cURL
+###### text \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_textchunk_text\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_textchunk_type\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+_Default Value:_ `"text"`
 
-    async function run() {
-      const result = await mistral.beta.conversations.append({
-        conversationId: "<id>",
-        conversationAppendRequest: {
-          completionArgs: {
-            responseFormat: {
-              type: "text",
-            },
-          },
-        },
-      });
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk\}
 
-      console.log(result);
-    }
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
 
-    run();
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### image_url \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_image_url\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+##### ImageURL \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_image_url_imageurl\}
 
-    async function run() {
-      const result = await mistral.beta.conversations.append({
-        conversationId: "<id>",
-        conversationAppendRequest: {
-          completionArgs: {
-            responseFormat: {
-              type: "text",
-            },
-          },
-        },
-      });
+###### detail \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_detail\}
 
-      console.log(result);
-    }
+###### url \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_url\}
 
-    run();
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_type\}
 
-V2V1
+_Default Value:_ `"image_url"`
 
-    from mistralai.client import Mistral
-    import os
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### file_id \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_file_id\}
 
-        res = mistral.beta.conversations.append(conversation_id="<id>", store=True, handoff_execution="server", completion_args={
-            "response_format": {
-                "type": "text",
-            },
-        })
+###### file_name \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_file_name\}
 
-        # Handle response
-        print(res)
+###### file_type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_file_type\}
 
-    from mistralai.client import Mistral
-    import os
+###### tool \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_tool\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_type\}
 
-        res = mistral.beta.conversations.append(conversation_id="<id>", store=True, handoff_execution="server", completion_args={
-            "response_format": {
-                "type": "text",
-            },
-        })
+_Default Value:_ `"tool_file"`
 
-        # Handle response
-        print(res)
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_documenturlchunk\}
 
-    curl https://api.mistral.ai/v1/conversations/{conversation_id} \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+###### document_name \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_documenturlchunk_document_name\}
 
-    curl https://api.mistral.ai/v1/conversations/{conversation_id} \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+The filename of the document
 
-200
+###### document_url \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_documenturlchunk_document_url\}
 
-    {
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "outputs": [\
-        {\
-          "content": "Example content."\
-        }\
-      ],
-      "usage": {}
-    }
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_documenturlchunk_type\}
 
-    {
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "outputs": [\
-        {\
-          "content": "Example content."\
-        }\
-      ],
-      "usage": {}
-    }
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_url\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_model\}
+
+###### object \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### role \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_messageoutputentry_type\}
+
+_Default Value:_ `"message.output"`
+
+##### ToolExecutionEntry \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_toolexecutionentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_toolexecutionentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_toolexecutionentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_toolexecutionentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_toolexecutionentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_toolexecutionentry_id\}
+
+###### info \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_toolexecutionentry_info\}
+
+###### model \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_toolexecutionentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_toolexecutionentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_toolexecutionentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_toolexecutionentry_type\}
+
+_Default Value:_ `"tool.execution"`
+
+##### FunctionCallEntry \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry_completed_at\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_functioncallentry_type\}
+
+_Default Value:_ `"function.call"`
+
+##### AgentHandoffEntry \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_agenthandoffentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_agenthandoffentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_agenthandoffentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_agenthandoffentry_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_agenthandoffentry_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_agenthandoffentry_next_agent_name\}
+
+###### object \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_agenthandoffentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_agenthandoffentry_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_agenthandoffentry_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_append_responses_200_application-json_outputs_agenthandoffentry_type\}
+
+_Default Value:_ `"agent.handoff"`
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### usage \{#operation-agents_api_v1_conversations_append_responses_200_application-json_usage\}
+
+##### ConversationUsageInfo \{#operation-agents_api_v1_conversations_append_responses_200_application-json_usage_conversationusageinfo\}
+
+###### completion_tokens \{#operation-agents_api_v1_conversations_append_responses_200_application-json_usage_conversationusageinfo_completion_tokens\}
+
+_Default Value:_ `0`
+
+###### connector_tokens \{#operation-agents_api_v1_conversations_append_responses_200_application-json_usage_conversationusageinfo_connector_tokens\}
+
+###### connectors \{#operation-agents_api_v1_conversations_append_responses_200_application-json_usage_conversationusageinfo_connectors\}
+
+###### prompt_tokens \{#operation-agents_api_v1_conversations_append_responses_200_application-json_usage_conversationusageinfo_prompt_tokens\}
+
+_Default Value:_ `0`
+
+###### total_tokens \{#operation-agents_api_v1_conversations_append_responses_200_application-json_usage_conversationusageinfo_total_tokens\}
+
+_Default Value:_ `0`
+
+### <b>DELETE</b> /v1/conversations/\{conversation\_id\} \{#operation-agents_api_v1_conversations_delete\}
 
 _Delete a conversation._
 
-**DELETE** /v1/conversations/{conversation\_id}
+Delete a conversation given a conversation_id.
 
----
+TypeScript
 
-Delete a conversation given a conversation\_id.
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-### Parameters
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-application/json
+async function run() {
+  await mistral.beta.conversations.delete({
+    conversationId: "<id>",
+  });
 
-##### conversation\_id
+}
 
-\*string
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    mistral.beta.conversations.delete(conversation_id="<id>")
+
+    # Use the SDK ...
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/conversations/{conversation_id} \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
+
+#### Parameters \{#operation-agents_api_v1_conversations_delete_parameters\}
+
+###### conversation_id \{#operation-agents_api_v1_conversations_delete_parameters_conversation_id\}
 
 ID of the conversation from which we are fetching metadata.
 
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      await mistral.beta.conversations.delete({
-        conversationId: "<id>",
-      });
-
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      await mistral.beta.conversations.delete({
-        conversationId: "<id>",
-      });
-
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        mistral.beta.conversations.delete(conversation_id="<id>")
-
-        # Use the SDK ...
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        mistral.beta.conversations.delete(conversation_id="<id>")
-
-        # Use the SDK ...
-
-    curl https://api.mistral.ai/v1/conversations/{conversation_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-    curl https://api.mistral.ai/v1/conversations/{conversation_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+### <b>GET</b> /v1/conversations/\{conversation\_id\}/history \{#operation-agents_api_v1_conversations_history\}
 
 _Retrieve all entries in a conversation._
 
-**GET** /v1/conversations/{conversation\_id}/history
+Given a conversation_id retrieve all the entries belonging to that conversation. The entries are sorted in the order they were appended, those can be messages, connectors or function_call.
 
----
+TypeScript
 
-Given a conversation\_id retrieve all the entries belonging to that conversation. The entries are sorted in the order they were appended, those can be messages, connectors or function\_call.
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-### Parameters
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-application/json
+async function run() {
+  const result = await mistral.beta.conversations.getHistory({
+    conversationId: "<id>",
+  });
 
-##### conversation\_id
+  console.log(result);
+}
 
-\*string
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.conversations.get_history(conversation_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/conversations/{conversation_id}/history \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-agents_api_v1_conversations_history_parameters\}
+
+###### conversation_id \{#operation-agents_api_v1_conversations_history_parameters_conversation_id\}
 
 ID of the conversation from which we are fetching entries.
 
-200
-
-Successful Response
-
-##### conversation\_id
-
-\*string
-
-##### entries
-
-\*array<[MessageInputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry)
-|[MessageOutputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry)
-|[FunctionResultEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functionresultentry)
-|[FunctionCallEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry)
-|[ToolExecutionEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_toolexecutionentry)
-|[AgentHandoffEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_agenthandoffentry)
-\>
-
-##### object
-
-string
-
-_Default Value:_ `"conversation.history"`
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.conversations.getHistory({
-        conversationId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.conversations.getHistory({
-        conversationId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.conversations.get_history(conversation_id="<id>")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.conversations.get_history(conversation_id="<id>")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/conversations/{conversation_id}/history \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/conversations/{conversation_id}/history \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+#### Responses Examples \{#operation-agents_api_v1_conversations_history_responses-examples\}
 
 200
 
+```json
+{
+  "conversation_id": "ipsum eiusmod",
+  "entries": [
     {
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "entries": [\
-        {\
-          "content": "Example content.",\
-          "role": "assistant"\
-        }\
-      ]
+      "content": "consequat do",
+      "role": "assistant"
     }
+  ]
+}
+```
 
-    {
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "entries": [\
-        {\
-          "content": "Example content.",\
-          "role": "assistant"\
-        }\
-      ]
-    }
-
-_Retrieve all messages in a conversation._
-
-**GET** /v1/conversations/{conversation\_id}/messages
-
----
-
-Given a conversation\_id retrieve all the messages belonging to that conversation. This is similar to retrieving all entries except we filter the messages only.
-
-### Parameters
-
-application/json
-
-##### conversation\_id
-
-\*string
-
-ID of the conversation from which we are fetching messages.
+#### Responses \{#operation-agents_api_v1_conversations_history_responses\}
 
 200
 
 Successful Response
 
-##### conversation\_id
+###### conversation_id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_conversation_id\}
 
-\*string
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### messages
+###### entries \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries\}
 
-\*array<[MessageInputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry)
-|[MessageOutputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry)
-\>
+##### MessageInputEntry \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry\}
 
-##### object
+Representation of an input message inside the conversation.
 
-string
+###### completed_at \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_completed_at\}
 
-_Default Value:_ `"conversation.messages"`
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-#### Playground
+###### content \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content\}
 
-Test the endpoints **live**
+##### TextChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_textchunk\}
 
-TypeScript
+###### text \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_textchunk_text\}
 
-Python
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_textchunk_type\}
 
-cURL
+_Default Value:_ `"text"`
 
-    import { Mistral } from "@mistralai/mistralai";
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_imageurlchunk\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
 
-    async function run() {
-      const result = await mistral.beta.conversations.getMessages({
-        conversationId: "<id>",
-      });
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-      console.log(result);
-    }
+###### image_url \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_imageurlchunk_image_url\}
 
-    run();
+##### ImageURL \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_imageurlchunk_image_url_imageurl\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### detail \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_imageurlchunk_image_url_imageurl_detail\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### url \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_imageurlchunk_image_url_imageurl_url\}
 
-    async function run() {
-      const result = await mistral.beta.conversations.getMessages({
-        conversationId: "<id>",
-      });
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_imageurlchunk_type\}
 
-      console.log(result);
-    }
+_Default Value:_ `"image_url"`
 
-    run();
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_toolfilechunk\}
 
-V2V1
+###### file_id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_toolfilechunk_file_id\}
 
-    from mistralai.client import Mistral
-    import os
+###### file_name \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_toolfilechunk_file_name\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### file_type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_toolfilechunk_file_type\}
 
-        res = mistral.beta.conversations.get_messages(conversation_id="<id>")
+###### tool \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_toolfilechunk_tool\}
 
-        # Handle response
-        print(res)
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_toolfilechunk_type\}
 
-    from mistralai.client import Mistral
-    import os
+_Default Value:_ `"tool_file"`
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_documenturlchunk\}
 
-        res = mistral.beta.conversations.get_messages(conversation_id="<id>")
+###### document_name \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_documenturlchunk_document_name\}
 
-        # Handle response
-        print(res)
+The filename of the document
 
-    curl https://api.mistral.ai/v1/conversations/{conversation_id}/messages \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### document_url \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_documenturlchunk_document_url\}
 
-    curl https://api.mistral.ai/v1/conversations/{conversation_id}/messages \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_documenturlchunk_type\}
 
-200
+_Default Value:_ `"document_url"`
 
-    {
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "messages": [\
-        {\
-          "content": "Example content.",\
-          "role": "assistant"\
-        }\
-      ]
-    }
+##### ThinkChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk\}
 
-    {
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "messages": [\
-        {\
-          "content": "Example content.",\
-          "role": "assistant"\
-        }\
-      ]
-    }
+###### closed \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_closed\}
 
-_Restart a conversation starting from a given entry._
-
-**POST** /v1/conversations/{conversation\_id}/restart
-
----
-
-Given a conversation\_id and an id, recreate a conversation from this point and run completion. A new conversation is returned with the new entries returned.
-
-### Parameters
-
-application/json
-
-##### conversation\_id
-
-\*string
-
-ID of the original conversation which is being restarted.
-
-### Request Body
-
-application/json
-
-Request to restart a new conversation from a given entry in the conversation.
-
-##### agent\_version
-
-string|integer|null
-
-Specific version of the agent to use when restarting. If not provided, uses the current version.
-
-##### completion\_args
-
-[CompletionArgs](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs)
-
-White-listed arguments from the completion API
-
-##### from\_entry\_id
-
-\*string
-
-##### guardrails
-
-[array](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig)
-<[GuardrailConfig](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig)
-\>|null
-
-##### handoff\_execution
-
-"client"|"server"
-
-_Default Value:_ `"server"`
-
-##### inputs
-
-string|array<[MessageInputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry)
-|[MessageOutputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry)
-|[FunctionResultEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_request_inputs_functionresultentry)
-|[FunctionCallEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry)
-|[ToolExecutionEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_request_inputs_toolexecutionentry)
-|[AgentHandoffEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_request_inputs_agenthandoffentry)
-\>
-
-##### metadata
-
-map<any\>|null
-
-Custom metadata for the conversation.
-
-##### store
-
-boolean
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
 
 _Default Value:_ `true`
 
-Whether to store the results into our servers or not.
+###### signature \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_signature\}
 
-##### stream
+Signature to replay some reasoning blocks across turns.
 
-boolean
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+###### created_at \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### prefix \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_prefix\}
 
 _Default Value:_ `false`
 
-200
+###### role \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_role\}
 
-Successful Response
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageinputentry_type\}
 
-##### conversation\_id
+_Default Value:_ `"message.input"`
 
-\*string
+##### MessageOutputEntry \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry\}
 
-##### guardrails
+###### agent_id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_agent_id\}
 
-array<map<any\>\>|null
+###### completed_at \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_completed_at\}
 
-##### object
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-string
+###### content \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content\}
 
-_Default Value:_ `"conversation.response"`
+##### TextChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_textchunk\}
 
-##### outputs
+###### text \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_textchunk_text\}
 
-\*array<[MessageOutputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry)
-|[ToolExecutionEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_toolexecutionentry)
-|[FunctionCallEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry)
-|[AgentHandoffEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_agenthandoffentry)
-\>
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_textchunk_type\}
 
-##### usage
+_Default Value:_ `"text"`
 
-\*[ConversationUsageInfo](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_responses_200_application-json_usage_conversationusageinfo)
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_imageurlchunk\}
 
-#### Playground
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
 
-Test the endpoints **live**
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_content_toolreferencechunk_url\}
+
+###### created_at \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_model\}
+
+###### object \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### role \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_messageoutputentry_type\}
+
+_Default Value:_ `"message.output"`
+
+##### FunctionResultEntry \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functionresultentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functionresultentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functionresultentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functionresultentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functionresultentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### result \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functionresultentry_result\}
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functionresultentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functionresultentry_type\}
+
+_Default Value:_ `"function.result"`
+
+##### FunctionCallEntry \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry_completed_at\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_functioncallentry_type\}
+
+_Default Value:_ `"function.call"`
+
+##### ToolExecutionEntry \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_toolexecutionentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_toolexecutionentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_toolexecutionentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_toolexecutionentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_toolexecutionentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_toolexecutionentry_id\}
+
+###### info \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_toolexecutionentry_info\}
+
+###### model \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_toolexecutionentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_toolexecutionentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_toolexecutionentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_toolexecutionentry_type\}
+
+_Default Value:_ `"tool.execution"`
+
+##### AgentHandoffEntry \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_agenthandoffentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_agenthandoffentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_agenthandoffentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_agenthandoffentry_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_agenthandoffentry_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_agenthandoffentry_next_agent_name\}
+
+###### object \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_agenthandoffentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_agenthandoffentry_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_agenthandoffentry_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_history_responses_200_application-json_entries_agenthandoffentry_type\}
+
+_Default Value:_ `"agent.handoff"`
+
+###### object \{#operation-agents_api_v1_conversations_history_responses_200_application-json_object\}
+
+_Default Value:_ `"conversation.history"`
+
+### <b>GET</b> /v1/conversations/\{conversation\_id\}/messages \{#operation-agents_api_v1_conversations_messages\}
+
+_Retrieve all messages in a conversation._
+
+Given a conversation_id retrieve all the messages belonging to that conversation. This is similar to retrieving all entries except we filter the messages only.
 
 TypeScript
 
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.beta.conversations.getMessages({
+    conversationId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
 Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.conversations.get_messages(conversation_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
 
 cURL
 
-    import { Mistral } from "@mistralai/mistralai";
+```curl
+curl https://api.mistral.ai/v1/conversations/{conversation_id}/messages \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+#### Parameters \{#operation-agents_api_v1_conversations_messages_parameters\}
 
-    async function run() {
-      const result = await mistral.beta.conversations.restart({
-        conversationId: "<id>",
-        conversationRestartRequest: {
-          completionArgs: {
-            responseFormat: {
-              type: "text",
-            },
-          },
-          fromEntryId: "<id>",
-        },
-      });
+###### conversation_id \{#operation-agents_api_v1_conversations_messages_parameters_conversation_id\}
 
-      console.log(result);
-    }
+ID of the conversation from which we are fetching messages.
 
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.conversations.restart({
-        conversationId: "<id>",
-        conversationRestartRequest: {
-          completionArgs: {
-            responseFormat: {
-              type: "text",
-            },
-          },
-          fromEntryId: "<id>",
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.conversations.restart(conversation_id="<id>", from_entry_id="<id>", store=True, handoff_execution="server", completion_args={
-            "response_format": {
-                "type": "text",
-            },
-        })
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.conversations.restart(conversation_id="<id>", from_entry_id="<id>", store=True, handoff_execution="server", completion_args={
-            "response_format": {
-                "type": "text",
-            },
-        })
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/conversations/{conversation_id}/restart \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "from_entry_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }'
-
-    curl https://api.mistral.ai/v1/conversations/{conversation_id}/restart \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "from_entry_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }'
+#### Responses Examples \{#operation-agents_api_v1_conversations_messages_responses-examples\}
 
 200
 
+```json
+{
+  "conversation_id": "ipsum eiusmod",
+  "messages": [
     {
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "outputs": [\
-        {\
-          "content": "Example content."\
-        }\
-      ],
-      "usage": {}
+      "content": "consequat do",
+      "role": "assistant"
     }
+  ]
+}
+```
 
-    {
-      "conversation_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "outputs": [\
-        {\
-          "content": "Example content."\
-        }\
-      ],
-      "usage": {}
-    }
-
-_Create a conversation and append entries to it._
-
-**POST** /v1/conversations#stream
-
----
-
-Create a new conversation, using a base model or an agent and append entries. Completion and tool executions are run and the response is appended to the conversation.Use the returned conversation\_id to continue the conversation.
-
-### Request Body
-
-application/json
-
-##### agent\_id
-
-string|null
-
-##### agent\_version
-
-string|integer|null
-
-##### completion\_args
-
-[CompletionArgs](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs)
-
-White-listed arguments from the completion API
-
-##### description
-
-string|null
-
-##### guardrails
-
-[array](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig)
-<[GuardrailConfig](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig)
-\>|null
-
-##### handoff\_execution
-
-"client"|"server"
-
-##### inputs
-
-\*string|array<[MessageInputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry)
-|[MessageOutputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry)
-|[FunctionResultEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_inputs_functionresultentry)
-|[FunctionCallEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry)
-|[ToolExecutionEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_inputs_toolexecutionentry)
-|[AgentHandoffEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_inputs_agenthandoffentry)
-\>
-
-##### instructions
-
-string|null
-
-##### metadata
-
-map<any\>|null
-
-##### model
-
-string|null
-
-##### name
-
-string|null
-
-##### store
-
-boolean|null
-
-##### stream
-
-boolean
-
-_Default Value:_ `true`
-
-##### tools
-
-array<[FunctionTool](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_tools_functiontool)
-|[WebSearchTool](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_tools_websearchtool)
-|[WebSearchPremiumTool](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_tools_websearchpremiumtool)
-|[CodeInterpreterTool](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_tools_codeinterpretertool)
-|[ImageGenerationTool](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_tools_imagegenerationtool)
-|[DocumentLibraryTool](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_tools_documentlibrarytool)
-|[CustomConnector](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector)
-\>|null
+#### Responses \{#operation-agents_api_v1_conversations_messages_responses\}
 
 200
-
-Response Type
-
-[event-stream](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_responses_conversationevents)
-<[ConversationEvents](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_start_stream_responses_conversationevents)
-\>
 
 Successful Response
 
-#### ConversationEvents
+###### conversation_id \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_conversation_id\}
 
-{object}
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-#### Playground
+###### messages \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages\}
 
-Test the endpoints **live**
+##### MessageInputEntry \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry\}
 
-TypeScript
+Representation of an input message inside the conversation.
 
-Python
+###### completed_at \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_completed_at\}
 
-cURL
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### content \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+##### TextChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_textchunk\}
 
-    async function run() {
-      const result = await mistral.beta.conversations.startStream({
-        inputs: [\
-          {\
-            object: "entry",\
-            type: "agent.handoff",\
-            previousAgentId: "<id>",\
-            previousAgentName: "<value>",\
-            nextAgentId: "<id>",\
-            nextAgentName: "<value>",\
-          },\
-        ],
-        completionArgs: {
-          responseFormat: {
-            type: "text",
-          },
-        },
-      });
+###### text \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_textchunk_text\}
 
-      for await (const event of result) {
-        console.log(event);
-      }
-    }
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_textchunk_type\}
 
-    run();
+_Default Value:_ `"text"`
 
-    import { Mistral } from "@mistralai/mistralai";
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_imageurlchunk\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
 
-    async function run() {
-      const result = await mistral.beta.conversations.startStream({
-        inputs: [\
-          {\
-            object: "entry",\
-            type: "agent.handoff",\
-            previousAgentId: "<id>",\
-            previousAgentName: "<value>",\
-            nextAgentId: "<id>",\
-            nextAgentName: "<value>",\
-          },\
-        ],
-        completionArgs: {
-          responseFormat: {
-            type: "text",
-          },
-        },
-      });
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-      for await (const event of result) {
-        console.log(event);
-      }
-    }
+###### image_url \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_imageurlchunk_image_url\}
 
-    run();
+##### ImageURL \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_imageurlchunk_image_url_imageurl\}
 
-V2V1
+###### detail \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_imageurlchunk_image_url_imageurl_detail\}
 
-    from mistralai.client import Mistral
-    import os
+###### url \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_imageurlchunk_image_url_imageurl_url\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_imageurlchunk_type\}
 
-        res = mistral.beta.conversations.start_stream(inputs=[\
-            {\
-                "object": "entry",\
-                "type": "function.result",\
-                "tool_call_id": "<id>",\
-                "result": "<value>",\
-            },\
-        ], completion_args={
-            "response_format": {
-                "type": "text",
-            },
-        })
+_Default Value:_ `"image_url"`
 
-        with res as event_stream:
-            for event in event_stream:
-                # handle event
-                print(event, flush=True)
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_toolfilechunk\}
 
-    from mistralai.client import Mistral
-    import os
+###### file_id \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_toolfilechunk_file_id\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### file_name \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_toolfilechunk_file_name\}
 
-        res = mistral.beta.conversations.start_stream(inputs=[\
-            {\
-                "object": "entry",\
-                "type": "function.result",\
-                "tool_call_id": "<id>",\
-                "result": "<value>",\
-            },\
-        ], completion_args={
-            "response_format": {
-                "type": "text",
-            },
-        })
+###### file_type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_toolfilechunk_file_type\}
 
-        with res as event_stream:
-            for event in event_stream:
-                # handle event
-                print(event, flush=True)
+###### tool \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_toolfilechunk_tool\}
 
-    curl https://api.mistral.ai/v1/conversations#stream \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "inputs": "Example input."
-    }'
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_toolfilechunk_type\}
 
-    curl https://api.mistral.ai/v1/conversations#stream \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "inputs": "Example input."
-    }'
+_Default Value:_ `"tool_file"`
 
-200
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_documenturlchunk\}
 
-    null
+###### document_name \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_documenturlchunk_document_name\}
 
-    null
+The filename of the document
 
-_Append new entries to an existing conversation._
+###### document_url \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_documenturlchunk_document_url\}
 
-**POST** /v1/conversations/{conversation\_id}#stream
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_documenturlchunk_type\}
 
----
+_Default Value:_ `"document_url"`
 
-Run completion on the history of the conversation and the user entries. Return the new created entries.
+##### ThinkChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk\}
 
-### Parameters
+###### closed \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_closed\}
 
-application/json
-
-##### conversation\_id
-
-\*string
-
-ID of the conversation to which we append entries.
-
-### Request Body
-
-application/json
-
-##### completion\_args
-
-[CompletionArgs](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs)
-
-White-listed arguments from the completion API
-
-##### handoff\_execution
-
-"client"|"server"
-
-_Default Value:_ `"server"`
-
-##### inputs
-
-string|array<[MessageInputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry)
-|[MessageOutputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry)
-|[FunctionResultEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_stream_request_inputs_functionresultentry)
-|[FunctionCallEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry)
-|[ToolExecutionEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_stream_request_inputs_toolexecutionentry)
-|[AgentHandoffEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_stream_request_inputs_agenthandoffentry)
-\>
-
-##### store
-
-boolean
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
 
 _Default Value:_ `true`
 
-Whether to store the results into our servers or not.
+###### signature \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_signature\}
 
-##### stream
+Signature to replay some reasoning blocks across turns.
 
-boolean
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+###### created_at \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### prefix \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_prefix\}
+
+_Default Value:_ `false`
+
+###### role \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_role\}
+
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageinputentry_type\}
+
+_Default Value:_ `"message.input"`
+
+##### MessageOutputEntry \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_agent_id\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
 
 _Default Value:_ `true`
 
-##### tool\_confirmations
+###### signature \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_signature\}
 
-[array](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_stream_request_tool_confirmations_toolcallconfirmation)
-<[ToolCallConfirmation](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_stream_request_tool_confirmations_toolcallconfirmation)
-\>|null
+Signature to replay some reasoning blocks across turns.
 
-200
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-Response Type
+###### thinking \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking\}
 
-[event-stream](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_stream_responses_conversationevents)
-<[ConversationEvents](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_append_stream_responses_conversationevents)
-\>
+##### TextChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_textchunk\}
 
-Successful Response
+###### text \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_textchunk_text\}
 
-#### ConversationEvents
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_textchunk_type\}
 
-{object}
+_Default Value:_ `"text"`
 
-#### Playground
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk\}
 
-Test the endpoints **live**
+###### description \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
 
-TypeScript
+###### favicon \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
 
-Python
+###### title \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
 
-cURL
+###### tool \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+_Default Value:_ `"tool_reference"`
 
-    async function run() {
-      const result = await mistral.beta.conversations.appendStream({
-        conversationId: "<id>",
-        conversationAppendStreamRequest: {
-          completionArgs: {
-            responseFormat: {
-              type: "text",
-            },
-          },
-        },
-      });
+###### url \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
 
-      for await (const event of result) {
-        console.log(event);
-      }
-    }
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_referencechunk\}
 
-    run();
+###### reference_ids \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_thinking_referencechunk_type\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+_Default Value:_ `"reference"`
 
-    async function run() {
-      const result = await mistral.beta.conversations.appendStream({
-        conversationId: "<id>",
-        conversationAppendStreamRequest: {
-          completionArgs: {
-            responseFormat: {
-              type: "text",
-            },
-          },
-        },
-      });
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_thinkchunk_type\}
 
-      for await (const event of result) {
-        console.log(event);
-      }
-    }
+_Default Value:_ `"thinking"`
 
-    run();
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolreferencechunk\}
 
-V2V1
+###### description \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolreferencechunk_description\}
 
-    from mistralai.client import Mistral
-    import os
+###### favicon \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolreferencechunk_favicon\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### title \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolreferencechunk_title\}
 
-        res = mistral.beta.conversations.append_stream(conversation_id="<id>", store=True, handoff_execution="server", completion_args={
-            "response_format": {
-                "type": "text",
-            },
-        })
+###### tool \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolreferencechunk_tool\}
 
-        with res as event_stream:
-            for event in event_stream:
-                # handle event
-                print(event, flush=True)
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolreferencechunk_type\}
 
-    from mistralai.client import Mistral
-    import os
+_Default Value:_ `"tool_reference"`
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### url \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_content_toolreferencechunk_url\}
 
-        res = mistral.beta.conversations.append_stream(conversation_id="<id>", store=True, handoff_execution="server", completion_args={
-            "response_format": {
-                "type": "text",
-            },
-        })
+###### created_at \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_created_at\}
 
-        with res as event_stream:
-            for event in event_stream:
-                # handle event
-                print(event, flush=True)
+###### id \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_id\}
 
-    curl https://api.mistral.ai/v1/conversations/{conversation_id}#stream \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+###### model \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_model\}
 
-    curl https://api.mistral.ai/v1/conversations/{conversation_id}#stream \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+###### object \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_object\}
 
-200
+_Default Value:_ `"entry"`
 
-    null
+###### role \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_role\}
 
-    null
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_messages_messageoutputentry_type\}
+
+_Default Value:_ `"message.output"`
+
+###### object \{#operation-agents_api_v1_conversations_messages_responses_200_application-json_object\}
+
+_Default Value:_ `"conversation.messages"`
+
+### <b>POST</b> /v1/conversations/\{conversation\_id\}/restart \{#operation-agents_api_v1_conversations_restart\}
 
 _Restart a conversation starting from a given entry._
 
-**POST** /v1/conversations/{conversation\_id}/restart#stream
-
----
-
-Given a conversation\_id and an id, recreate a conversation from this point and run completion. A new conversation is returned with the new entries returned.
-
-### Parameters
-
-application/json
-
-##### conversation\_id
-
-\*string
-
-ID of the original conversation which is being restarted.
-
-### Request Body
-
-application/json
-
-Request to restart a new conversation from a given entry in the conversation.
-
-##### agent\_version
-
-string|integer|null
-
-Specific version of the agent to use when restarting. If not provided, uses the current version.
-
-##### completion\_args
-
-[CompletionArgs](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs)
-
-White-listed arguments from the completion API
-
-##### from\_entry\_id
-
-\*string
-
-##### guardrails
-
-[array](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig)
-<[GuardrailConfig](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig)
-\>|null
-
-##### handoff\_execution
-
-"client"|"server"
-
-_Default Value:_ `"server"`
-
-##### inputs
-
-string|array<[MessageInputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry)
-|[MessageOutputEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry)
-|[FunctionResultEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_stream_request_inputs_functionresultentry)
-|[FunctionCallEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry)
-|[ToolExecutionEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_stream_request_inputs_toolexecutionentry)
-|[AgentHandoffEntry](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_stream_request_inputs_agenthandoffentry)
-\>
-
-##### metadata
-
-map<any\>|null
-
-Custom metadata for the conversation.
-
-##### store
-
-boolean
-
-_Default Value:_ `true`
-
-Whether to store the results into our servers or not.
-
-##### stream
-
-boolean
-
-_Default Value:_ `true`
-
-200
-
-Response Type
-
-[event-stream](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_stream_responses_conversationevents)
-<[ConversationEvents](https://docs.mistral.ai/api/endpoint/beta/conversations#operation-agents_api_v1_conversations_restart_stream_responses_conversationevents)
-\>
-
-Successful Response
-
-#### ConversationEvents
-
-{object}
-
-#### Playground
-
-Test the endpoints **live**
+Given a conversation_id and an id, recreate a conversation from this point and run completion. A new conversation is returned with the new entries returned.
 
 TypeScript
 
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.beta.conversations.restart({
+    conversationId: "<id>",
+    conversationRestartRequest: {
+      completionArgs: {
+        responseFormat: {
+          type: "text",
+        },
+      },
+      fromEntryId: "<id>",
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
 Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.conversations.restart(conversation_id="<id>", from_entry_id="<id>", store=True, handoff_execution="server", completion_args={
+        "response_format": {
+            "type": "text",
+        },
+    })
+
+    # Handle response
+    print(res)
+
+```
 
 cURL
 
-    import { Mistral } from "@mistralai/mistralai";
+```curl
+curl https://api.mistral.ai/v1/conversations/{conversation_id}/restart \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "from_entry_id": "ipsum eiusmod"
+}'
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+#### Parameters \{#operation-agents_api_v1_conversations_restart_parameters\}
 
-    async function run() {
-      const result = await mistral.beta.conversations.restartStream({
-        conversationId: "<id>",
-        conversationRestartStreamRequest: {
-          completionArgs: {
-            responseFormat: {
-              type: "text",
-            },
-          },
-          fromEntryId: "<id>",
-        },
-      });
+###### conversation_id \{#operation-agents_api_v1_conversations_restart_parameters_conversation_id\}
 
-      for await (const event of result) {
-        console.log(event);
-      }
-    }
+ID of the original conversation which is being restarted.
 
-    run();
+#### Request Example \{#operation-agents_api_v1_conversations_restart_request-examples\}
 
-    import { Mistral } from "@mistralai/mistralai";
+```json
+{
+  "from_entry_id": "ipsum eiusmod"
+}
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+#### Request Body \{#operation-agents_api_v1_conversations_restart_request\}
 
-    async function run() {
-      const result = await mistral.beta.conversations.restartStream({
-        conversationId: "<id>",
-        conversationRestartStreamRequest: {
-          completionArgs: {
-            responseFormat: {
-              type: "text",
-            },
-          },
-          fromEntryId: "<id>",
-        },
-      });
+Request to restart a new conversation from a given entry in the conversation.
 
-      for await (const event of result) {
-        console.log(event);
-      }
-    }
+###### agent_version \{#operation-agents_api_v1_conversations_restart_request_agent_version\}
 
-    run();
+Specific version of the agent to use when restarting. If not provided, uses the current version.
 
-V2V1
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    from mistralai.client import Mistral
-    import os
+###### completion_args \{#operation-agents_api_v1_conversations_restart_request_completion_args\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+White-listed arguments from the completion API
 
-        res = mistral.beta.conversations.restart_stream(conversation_id="<id>", from_entry_id="<id>", store=True, handoff_execution="server", completion_args={
-            "response_format": {
-                "type": "text",
-            },
-        })
+##### CompletionArgs \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs\}
 
-        with res as event_stream:
-            for event in event_stream:
-                # handle event
-                print(event, flush=True)
+White-listed arguments from the completion API
 
-    from mistralai.client import Mistral
-    import os
+###### frequency_penalty \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_frequency_penalty\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### max_tokens \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_max_tokens\}
 
-        res = mistral.beta.conversations.restart_stream(conversation_id="<id>", from_entry_id="<id>", store=True, handoff_execution="server", completion_args={
-            "response_format": {
-                "type": "text",
-            },
-        })
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-        with res as event_stream:
-            for event in event_stream:
-                # handle event
-                print(event, flush=True)
+###### prediction \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_prediction\}
 
-    curl https://api.mistral.ai/v1/conversations/{conversation_id}/restart#stream \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "from_entry_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }'
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
 
-    curl https://api.mistral.ai/v1/conversations/{conversation_id}/restart#stream \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "from_entry_id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }'
+##### Prediction \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_prediction_prediction\}
+
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
+
+###### content \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_prediction_prediction_content\}
+
+_Default Value:_ `""`
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_prediction_prediction_type\}
+
+_Default Value:_ `"content"`
+
+###### presence_penalty \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_presence_penalty\}
+
+###### random_seed \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_random_seed\}
+
+###### reasoning_effort \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_reasoning_effort\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### response_format \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_response_format\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+##### ResponseFormat \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_response_format_responseformat\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### json_schema \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_response_format_responseformat_json_schema\}
+
+##### JsonSchema \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema\}
+
+###### description \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_description\}
+
+###### name \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_name\}
+
+###### schema_definition \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_schema_definition\}
+
+###### strict \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_strict\}
+
+_Default Value:_ `false`
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_response_format_responseformat_type\}
+
+###### stop \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_stop\}
+
+###### temperature \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_temperature\}
+
+###### tool_choice \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_tool_choice\}
+
+###### top_p \{#operation-agents_api_v1_conversations_restart_request_completion_args_completionargs_top_p\}
+
+###### from_entry_id \{#operation-agents_api_v1_conversations_restart_request_from_entry_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### guardrails \{#operation-agents_api_v1_conversations_restart_request_guardrails\}
+
+##### GuardrailConfig \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig\}
+
+###### block_on_error \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_block_on_error\}
+
+If true, return HTTP 403 and block request in the event of a server-side error
+
+_Default Value:_ `false`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### moderation_llm_v1 \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1\}
+
+##### ModerationLLMV1Config \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config\}
+
+###### action \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_action\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### custom_category_thresholds \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds\}
+
+##### ModerationLLMV1CategoryThresholds \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds\}
+
+###### dangerous_and_criminal_content \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_dangerous_and_criminal_content\}
+
+###### financial \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_financial\}
+
+###### hate_and_discrimination \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_hate_and_discrimination\}
+
+###### health \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_health\}
+
+###### law \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_law\}
+
+###### pii \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_pii\}
+
+###### selfharm \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_selfharm\}
+
+###### sexual \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_sexual\}
+
+###### violence_and_threats \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_violence_and_threats\}
+
+###### ignore_other_categories \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_ignore_other_categories\}
+
+If true, only evaluate categories in custom_category_thresholds; others are ignored.
+
+_Default Value:_ `false`
+
+###### model_name \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_model_name\}
+
+Override model name. Should be omitted in general.
+
+_Default Value:_ `"mistral-moderation-2411"`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### moderation_llm_v2 \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2\}
+
+##### ModerationLLMV2Config \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config\}
+
+###### action \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_action\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### custom_category_thresholds \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds\}
+
+##### ModerationLLMV2CategoryThresholds \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds\}
+
+###### criminal \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_criminal\}
+
+###### dangerous \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_dangerous\}
+
+###### financial \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_financial\}
+
+###### hate_and_discrimination \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_hate_and_discrimination\}
+
+###### health \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_health\}
+
+###### jailbreaking \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_jailbreaking\}
+
+###### law \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_law\}
+
+###### pii \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_pii\}
+
+###### selfharm \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_selfharm\}
+
+###### sexual \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_sexual\}
+
+###### violence_and_threats \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_violence_and_threats\}
+
+###### ignore_other_categories \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_ignore_other_categories\}
+
+If true, only evaluate categories in custom_category_thresholds; others are ignored.
+
+_Default Value:_ `false`
+
+###### model_name \{#operation-agents_api_v1_conversations_restart_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_model_name\}
+
+Override model name. Should be omitted in general.
+
+_Default Value:_ `"mistral-moderation-2603"`
+
+###### handoff_execution \{#operation-agents_api_v1_conversations_restart_request_handoff_execution\}
+
+_Default Value:_ `"server"`
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### inputs \{#operation-agents_api_v1_conversations_restart_request_inputs\}
+
+##### MessageInputEntry \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry\}
+
+Representation of an input message inside the conversation.
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### prefix \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_prefix\}
+
+_Default Value:_ `false`
+
+###### role \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_role\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageinputentry_type\}
+
+_Default Value:_ `"message.input"`
+
+##### MessageOutputEntry \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_agent_id\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_content_toolreferencechunk_url\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_model\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### role \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_messageoutputentry_type\}
+
+_Default Value:_ `"message.output"`
+
+##### FunctionResultEntry \{#operation-agents_api_v1_conversations_restart_request_inputs_functionresultentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_request_inputs_functionresultentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_request_inputs_functionresultentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_request_inputs_functionresultentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_request_inputs_functionresultentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### result \{#operation-agents_api_v1_conversations_restart_request_inputs_functionresultentry_result\}
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_restart_request_inputs_functionresultentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_functionresultentry_type\}
+
+_Default Value:_ `"function.result"`
+
+##### FunctionCallEntry \{#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry_completed_at\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_functioncallentry_type\}
+
+_Default Value:_ `"function.call"`
+
+##### ToolExecutionEntry \{#operation-agents_api_v1_conversations_restart_request_inputs_toolexecutionentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_restart_request_inputs_toolexecutionentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_restart_request_inputs_toolexecutionentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_request_inputs_toolexecutionentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_request_inputs_toolexecutionentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_request_inputs_toolexecutionentry_id\}
+
+###### info \{#operation-agents_api_v1_conversations_restart_request_inputs_toolexecutionentry_info\}
+
+###### model \{#operation-agents_api_v1_conversations_restart_request_inputs_toolexecutionentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_restart_request_inputs_toolexecutionentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_request_inputs_toolexecutionentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_toolexecutionentry_type\}
+
+_Default Value:_ `"tool.execution"`
+
+##### AgentHandoffEntry \{#operation-agents_api_v1_conversations_restart_request_inputs_agenthandoffentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_request_inputs_agenthandoffentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_request_inputs_agenthandoffentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_request_inputs_agenthandoffentry_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_restart_request_inputs_agenthandoffentry_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_restart_request_inputs_agenthandoffentry_next_agent_name\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_request_inputs_agenthandoffentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_restart_request_inputs_agenthandoffentry_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_restart_request_inputs_agenthandoffentry_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_request_inputs_agenthandoffentry_type\}
+
+_Default Value:_ `"agent.handoff"`
+
+###### metadata \{#operation-agents_api_v1_conversations_restart_request_metadata\}
+
+Custom metadata for the conversation.
+
+###### store \{#operation-agents_api_v1_conversations_restart_request_store\}
+
+Whether to store the results into our servers or not.
+
+_Default Value:_ `true`
+
+###### stream \{#operation-agents_api_v1_conversations_restart_request_stream\}
+
+_Default Value:_ `false`
+
+#### Responses Examples \{#operation-agents_api_v1_conversations_restart_responses-examples\}
 
 200
 
-    null
+```json
+{
+  "conversation_id": "ipsum eiusmod",
+  "outputs": [
+    {
+      "content": "consequat do"
+    }
+  ],
+  "usage": {}
+}
+```
 
-    null
+#### Responses \{#operation-agents_api_v1_conversations_restart_responses\}
+
+200
+
+Successful Response
+
+###### conversation_id \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_conversation_id\}
+
+###### guardrails \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_guardrails\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_object\}
+
+_Default Value:_ `"conversation.response"`
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### outputs \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs\}
+
+##### MessageOutputEntry \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_agent_id\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_content_toolreferencechunk_url\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_model\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### role \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_messageoutputentry_type\}
+
+_Default Value:_ `"message.output"`
+
+##### ToolExecutionEntry \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_toolexecutionentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_toolexecutionentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_toolexecutionentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_toolexecutionentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_toolexecutionentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_toolexecutionentry_id\}
+
+###### info \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_toolexecutionentry_info\}
+
+###### model \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_toolexecutionentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_toolexecutionentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_toolexecutionentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_toolexecutionentry_type\}
+
+_Default Value:_ `"tool.execution"`
+
+##### FunctionCallEntry \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry_completed_at\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_functioncallentry_type\}
+
+_Default Value:_ `"function.call"`
+
+##### AgentHandoffEntry \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_agenthandoffentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_agenthandoffentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_agenthandoffentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_agenthandoffentry_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_agenthandoffentry_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_agenthandoffentry_next_agent_name\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_agenthandoffentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_agenthandoffentry_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_agenthandoffentry_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_outputs_agenthandoffentry_type\}
+
+_Default Value:_ `"agent.handoff"`
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### usage \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_usage\}
+
+##### ConversationUsageInfo \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_usage_conversationusageinfo\}
+
+###### completion_tokens \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_usage_conversationusageinfo_completion_tokens\}
+
+_Default Value:_ `0`
+
+###### connector_tokens \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_usage_conversationusageinfo_connector_tokens\}
+
+###### connectors \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_usage_conversationusageinfo_connectors\}
+
+###### prompt_tokens \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_usage_conversationusageinfo_prompt_tokens\}
+
+_Default Value:_ `0`
+
+###### total_tokens \{#operation-agents_api_v1_conversations_restart_responses_200_application-json_usage_conversationusageinfo_total_tokens\}
+
+_Default Value:_ `0`
+
+### <b>POST</b> /v1/conversations\#stream \{#operation-agents_api_v1_conversations_start_stream\}
+
+_Create a conversation and append entries to it._
+
+Create a new conversation, using a base model or an agent and append entries. Completion and tool executions are run and the response is appended to the conversation.Use the returned conversation_id to continue the conversation.
+
+TypeScript
+
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.beta.conversations.startStream({
+    inputs: [
+      {
+        object: "entry",
+        type: "agent.handoff",
+        previousAgentId: "<id>",
+        previousAgentName: "<value>",
+        nextAgentId: "<id>",
+        nextAgentName: "<value>",
+      },
+    ],
+    completionArgs: {
+      responseFormat: {
+        type: "text",
+      },
+    },
+  });
+
+  for await (const event of result) {
+    console.log(event);
+  }
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.conversations.start_stream(inputs=[
+        {
+            "object": "entry",
+            "type": "function.result",
+            "tool_call_id": "<id>",
+            "result": "<value>",
+        },
+    ], completion_args={
+        "response_format": {
+            "type": "text",
+        },
+    })
+
+    with res as event_stream:
+        for event in event_stream:
+            # handle event
+            print(event, flush=True)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/conversations#stream \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "inputs": "ipsum eiusmod"
+}'
+```
+
+#### Request Example \{#operation-agents_api_v1_conversations_start_stream_request-examples\}
+
+```json
+{
+  "inputs": "ipsum eiusmod"
+}
+```
+
+#### Request Body \{#operation-agents_api_v1_conversations_start_stream_request\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_stream_request_agent_id\}
+
+###### agent_version \{#operation-agents_api_v1_conversations_start_stream_request_agent_version\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### completion_args \{#operation-agents_api_v1_conversations_start_stream_request_completion_args\}
+
+White-listed arguments from the completion API
+
+##### CompletionArgs \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs\}
+
+White-listed arguments from the completion API
+
+###### frequency_penalty \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_frequency_penalty\}
+
+###### max_tokens \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_max_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prediction \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_prediction\}
+
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
+
+##### Prediction \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_prediction_prediction\}
+
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
+
+###### content \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_prediction_prediction_content\}
+
+_Default Value:_ `""`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_prediction_prediction_type\}
+
+_Default Value:_ `"content"`
+
+###### presence_penalty \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_presence_penalty\}
+
+###### random_seed \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_random_seed\}
+
+###### reasoning_effort \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_reasoning_effort\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### response_format \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_response_format\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+##### ResponseFormat \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_response_format_responseformat\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### json_schema \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_response_format_responseformat_json_schema\}
+
+##### JsonSchema \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema\}
+
+###### description \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_description\}
+
+###### name \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_name\}
+
+###### schema_definition \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_schema_definition\}
+
+###### strict \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_strict\}
+
+_Default Value:_ `false`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_response_format_responseformat_type\}
+
+###### stop \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_stop\}
+
+###### temperature \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_temperature\}
+
+###### tool_choice \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_tool_choice\}
+
+###### top_p \{#operation-agents_api_v1_conversations_start_stream_request_completion_args_completionargs_top_p\}
+
+###### description \{#operation-agents_api_v1_conversations_start_stream_request_description\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### guardrails \{#operation-agents_api_v1_conversations_start_stream_request_guardrails\}
+
+##### GuardrailConfig \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig\}
+
+###### block_on_error \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_block_on_error\}
+
+If true, return HTTP 403 and block request in the event of a server-side error
+
+_Default Value:_ `false`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### moderation_llm_v1 \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1\}
+
+##### ModerationLLMV1Config \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config\}
+
+###### action \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_action\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### custom_category_thresholds \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds\}
+
+##### ModerationLLMV1CategoryThresholds \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds\}
+
+###### dangerous_and_criminal_content \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_dangerous_and_criminal_content\}
+
+###### financial \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_financial\}
+
+###### hate_and_discrimination \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_hate_and_discrimination\}
+
+###### health \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_health\}
+
+###### law \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_law\}
+
+###### pii \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_pii\}
+
+###### selfharm \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_selfharm\}
+
+###### sexual \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_sexual\}
+
+###### violence_and_threats \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_violence_and_threats\}
+
+###### ignore_other_categories \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_ignore_other_categories\}
+
+If true, only evaluate categories in custom_category_thresholds; others are ignored.
+
+_Default Value:_ `false`
+
+###### model_name \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_model_name\}
+
+Override model name. Should be omitted in general.
+
+_Default Value:_ `"mistral-moderation-2411"`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### moderation_llm_v2 \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2\}
+
+##### ModerationLLMV2Config \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config\}
+
+###### action \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_action\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### custom_category_thresholds \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds\}
+
+##### ModerationLLMV2CategoryThresholds \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds\}
+
+###### criminal \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_criminal\}
+
+###### dangerous \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_dangerous\}
+
+###### financial \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_financial\}
+
+###### hate_and_discrimination \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_hate_and_discrimination\}
+
+###### health \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_health\}
+
+###### jailbreaking \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_jailbreaking\}
+
+###### law \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_law\}
+
+###### pii \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_pii\}
+
+###### selfharm \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_selfharm\}
+
+###### sexual \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_sexual\}
+
+###### violence_and_threats \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_violence_and_threats\}
+
+###### ignore_other_categories \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_ignore_other_categories\}
+
+If true, only evaluate categories in custom_category_thresholds; others are ignored.
+
+_Default Value:_ `false`
+
+###### model_name \{#operation-agents_api_v1_conversations_start_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_model_name\}
+
+Override model name. Should be omitted in general.
+
+_Default Value:_ `"mistral-moderation-2603"`
+
+###### handoff_execution \{#operation-agents_api_v1_conversations_start_stream_request_handoff_execution\}
+
+<ExpandableProperty
+  typeAnnotations={[{"title":"required","variant":"warning"}]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### inputs \{#operation-agents_api_v1_conversations_start_stream_request_inputs\}
+
+##### MessageInputEntry \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry\}
+
+Representation of an input message inside the conversation.
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### prefix \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_prefix\}
+
+_Default Value:_ `false`
+
+###### role \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_role\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageinputentry_type\}
+
+_Default Value:_ `"message.input"`
+
+##### MessageOutputEntry \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_agent_id\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_content_toolreferencechunk_url\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_model\}
+
+###### object \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### role \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_messageoutputentry_type\}
+
+_Default Value:_ `"message.output"`
+
+##### FunctionResultEntry \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functionresultentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functionresultentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functionresultentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functionresultentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functionresultentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### result \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functionresultentry_result\}
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functionresultentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functionresultentry_type\}
+
+_Default Value:_ `"function.result"`
+
+##### FunctionCallEntry \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry_completed_at\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_functioncallentry_type\}
+
+_Default Value:_ `"function.call"`
+
+##### ToolExecutionEntry \{#operation-agents_api_v1_conversations_start_stream_request_inputs_toolexecutionentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_toolexecutionentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_start_stream_request_inputs_toolexecutionentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_stream_request_inputs_toolexecutionentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_request_inputs_toolexecutionentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_toolexecutionentry_id\}
+
+###### info \{#operation-agents_api_v1_conversations_start_stream_request_inputs_toolexecutionentry_info\}
+
+###### model \{#operation-agents_api_v1_conversations_start_stream_request_inputs_toolexecutionentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_start_stream_request_inputs_toolexecutionentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_start_stream_request_inputs_toolexecutionentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_toolexecutionentry_type\}
+
+_Default Value:_ `"tool.execution"`
+
+##### AgentHandoffEntry \{#operation-agents_api_v1_conversations_start_stream_request_inputs_agenthandoffentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_start_stream_request_inputs_agenthandoffentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_request_inputs_agenthandoffentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_agenthandoffentry_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_agenthandoffentry_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_start_stream_request_inputs_agenthandoffentry_next_agent_name\}
+
+###### object \{#operation-agents_api_v1_conversations_start_stream_request_inputs_agenthandoffentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_start_stream_request_inputs_agenthandoffentry_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_start_stream_request_inputs_agenthandoffentry_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_inputs_agenthandoffentry_type\}
+
+_Default Value:_ `"agent.handoff"`
+
+###### instructions \{#operation-agents_api_v1_conversations_start_stream_request_instructions\}
+
+###### metadata \{#operation-agents_api_v1_conversations_start_stream_request_metadata\}
+
+###### model \{#operation-agents_api_v1_conversations_start_stream_request_model\}
+
+###### name \{#operation-agents_api_v1_conversations_start_stream_request_name\}
+
+###### store \{#operation-agents_api_v1_conversations_start_stream_request_store\}
+
+###### stream \{#operation-agents_api_v1_conversations_start_stream_request_stream\}
+
+_Default Value:_ `true`
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tools \{#operation-agents_api_v1_conversations_start_stream_request_tools\}
+
+##### FunctionTool \{#operation-agents_api_v1_conversations_start_stream_request_tools_functiontool\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### function \{#operation-agents_api_v1_conversations_start_stream_request_tools_functiontool_function\}
+
+##### Function \{#operation-agents_api_v1_conversations_start_stream_request_tools_functiontool_function_function\}
+
+###### description \{#operation-agents_api_v1_conversations_start_stream_request_tools_functiontool_function_function_description\}
+
+_Default Value:_ `""`
+
+###### name \{#operation-agents_api_v1_conversations_start_stream_request_tools_functiontool_function_function_name\}
+
+###### parameters \{#operation-agents_api_v1_conversations_start_stream_request_tools_functiontool_function_function_parameters\}
+
+###### strict \{#operation-agents_api_v1_conversations_start_stream_request_tools_functiontool_function_function_strict\}
+
+_Default Value:_ `false`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_tools_functiontool_type\}
+
+_Default Value:_ `"function"`
+
+##### WebSearchTool \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchtool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchtool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchtool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchtool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchtool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchtool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchtool_type\}
+
+_Default Value:_ `"web_search"`
+
+##### WebSearchPremiumTool \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchpremiumtool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchpremiumtool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchpremiumtool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchpremiumtool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchpremiumtool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchpremiumtool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_tools_websearchpremiumtool_type\}
+
+_Default Value:_ `"web_search_premium"`
+
+##### CodeInterpreterTool \{#operation-agents_api_v1_conversations_start_stream_request_tools_codeinterpretertool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_start_stream_request_tools_codeinterpretertool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_start_stream_request_tools_codeinterpretertool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_start_stream_request_tools_codeinterpretertool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_start_stream_request_tools_codeinterpretertool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_start_stream_request_tools_codeinterpretertool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_tools_codeinterpretertool_type\}
+
+_Default Value:_ `"code_interpreter"`
+
+##### ImageGenerationTool \{#operation-agents_api_v1_conversations_start_stream_request_tools_imagegenerationtool\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_start_stream_request_tools_imagegenerationtool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_start_stream_request_tools_imagegenerationtool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_start_stream_request_tools_imagegenerationtool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_start_stream_request_tools_imagegenerationtool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_start_stream_request_tools_imagegenerationtool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_tools_imagegenerationtool_type\}
+
+_Default Value:_ `"image_generation"`
+
+##### DocumentLibraryTool \{#operation-agents_api_v1_conversations_start_stream_request_tools_documentlibrarytool\}
+
+###### library_ids \{#operation-agents_api_v1_conversations_start_stream_request_tools_documentlibrarytool_library_ids\}
+
+Ids of the library in which to search.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_start_stream_request_tools_documentlibrarytool_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_start_stream_request_tools_documentlibrarytool_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_start_stream_request_tools_documentlibrarytool_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_start_stream_request_tools_documentlibrarytool_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_start_stream_request_tools_documentlibrarytool_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_tools_documentlibrarytool_type\}
+
+_Default Value:_ `"document_library"`
+
+##### CustomConnector \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### authorization \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_authorization\}
+
+Deprecated: per-request connector credentials will be removed. Authenticate the connector through the Connectors API instead.
+
+##### OAuth2TokenAuth \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_authorization_oauth2tokenauth\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_authorization_oauth2tokenauth_type\}
+
+_Default Value:_ `"oauth2-token"`
+
+###### value \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_authorization_oauth2tokenauth_value\}
+
+##### APIKeyAuth \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_authorization_apikeyauth\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_authorization_apikeyauth_type\}
+
+_Default Value:_ `"api-key"`
+
+###### value \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_authorization_apikeyauth_value\}
+
+###### connector_id \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_connector_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### tool_configuration \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_tool_configuration\}
+
+##### ToolConfiguration \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_tool_configuration_toolconfiguration\}
+
+###### exclude \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_tool_configuration_toolconfiguration_exclude\}
+
+###### include \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_tool_configuration_toolconfiguration_include\}
+
+###### requires_confirmation \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_tool_configuration_toolconfiguration_requires_confirmation\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_request_tools_customconnector_type\}
+
+_Default Value:_ `"connector"`
+
+#### Responses Examples \{#operation-agents_api_v1_conversations_start_stream_responses-examples\}
+
+200
+
+```json
+null
+```
+
+#### Server-Side Events \{#operation-agents_api_v1_conversations_start_stream_responses\}
+
+200
+
+<FrontMatterDisplayType
+/>
+
+Successful Response
+
+##### ConversationEvents \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### data \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data\}
+
+##### ResponseStartedEvent \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsestartedevent\}
+
+###### conversation_id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsestartedevent_conversation_id\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsestartedevent_created_at\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsestartedevent_type\}
+
+_Default Value:_ `"conversation.response.started"`
+
+##### ResponseDoneEvent \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_created_at\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_type\}
+
+_Default Value:_ `"conversation.response.done"`
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### usage \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage\}
+
+##### ConversationUsageInfo \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo\}
+
+###### completion_tokens \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_completion_tokens\}
+
+_Default Value:_ `0`
+
+###### connector_tokens \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_connector_tokens\}
+
+###### connectors \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_connectors\}
+
+###### prompt_tokens \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_prompt_tokens\}
+
+_Default Value:_ `0`
+
+###### total_tokens \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_total_tokens\}
+
+_Default Value:_ `0`
+
+##### ResponseErrorEvent \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent\}
+
+###### code \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent_code\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent_created_at\}
+
+###### message \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent_message\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent_type\}
+
+_Default Value:_ `"conversation.response.error"`
+
+##### ToolExecutionStartedEvent \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_arguments\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_id\}
+
+###### model \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_model\}
+
+###### name \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_output_index\}
+
+_Default Value:_ `0`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_type\}
+
+_Default Value:_ `"tool.execution.started"`
+
+##### ToolExecutionDeltaEvent \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent\}
+
+###### arguments \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_arguments\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_id\}
+
+###### name \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_output_index\}
+
+_Default Value:_ `0`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_type\}
+
+_Default Value:_ `"tool.execution.delta"`
+
+##### ToolExecutionDoneEvent \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_id\}
+
+###### info \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_info\}
+
+###### name \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_output_index\}
+
+_Default Value:_ `0`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_type\}
+
+_Default Value:_ `"tool.execution.done"`
+
+##### MessageOutputEvent \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_agent_id\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_url\}
+
+###### content_index \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_index\}
+
+_Default Value:_ `0`
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_id\}
+
+###### model \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_model\}
+
+###### output_index \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_output_index\}
+
+_Default Value:_ `0`
+
+###### role \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_type\}
+
+_Default Value:_ `"message.output.delta"`
+
+##### FunctionCallEvent \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_arguments\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_id\}
+
+###### model \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_model\}
+
+###### name \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_output_index\}
+
+_Default Value:_ `0`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_type\}
+
+_Default Value:_ `"function.call.delta"`
+
+##### AgentHandoffStartedEvent \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_id\}
+
+###### output_index \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_output_index\}
+
+_Default Value:_ `0`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_type\}
+
+_Default Value:_ `"agent.handoff.started"`
+
+##### AgentHandoffDoneEvent \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent\}
+
+###### created_at \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_next_agent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_output_index\}
+
+_Default Value:_ `0`
+
+###### type \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_type\}
+
+_Default Value:_ `"agent.handoff.done"`
+
+###### event \{#operation-agents_api_v1_conversations_start_stream_responses_200_text-event-stream_conversationevents_event\}
+
+Server side events sent when streaming a conversation response.
+
+### <b>POST</b> /v1/conversations/\{conversation\_id\}\#stream \{#operation-agents_api_v1_conversations_append_stream\}
+
+_Append new entries to an existing conversation._
+
+Run completion on the history of the conversation and the user entries. Return the new created entries.
+
+TypeScript
+
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.beta.conversations.appendStream({
+    conversationId: "<id>",
+    conversationAppendStreamRequest: {
+      completionArgs: {
+        responseFormat: {
+          type: "text",
+        },
+      },
+    },
+  });
+
+  for await (const event of result) {
+    console.log(event);
+  }
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.conversations.append_stream(conversation_id="<id>", store=True, handoff_execution="server", completion_args={
+        "response_format": {
+            "type": "text",
+        },
+    })
+
+    with res as event_stream:
+        for event in event_stream:
+            # handle event
+            print(event, flush=True)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/conversations/{conversation_id}#stream \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
+
+#### Parameters \{#operation-agents_api_v1_conversations_append_stream_parameters\}
+
+###### conversation_id \{#operation-agents_api_v1_conversations_append_stream_parameters_conversation_id\}
+
+ID of the conversation to which we append entries.
+
+#### Request Example \{#operation-agents_api_v1_conversations_append_stream_request-examples\}
+
+```json
+{}
+```
+
+#### Request Body \{#operation-agents_api_v1_conversations_append_stream_request\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### completion_args \{#operation-agents_api_v1_conversations_append_stream_request_completion_args\}
+
+White-listed arguments from the completion API
+
+##### CompletionArgs \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs\}
+
+White-listed arguments from the completion API
+
+###### frequency_penalty \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_frequency_penalty\}
+
+###### max_tokens \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_max_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prediction \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_prediction\}
+
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
+
+##### Prediction \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_prediction_prediction\}
+
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
+
+###### content \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_prediction_prediction_content\}
+
+_Default Value:_ `""`
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_prediction_prediction_type\}
+
+_Default Value:_ `"content"`
+
+###### presence_penalty \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_presence_penalty\}
+
+###### random_seed \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_random_seed\}
+
+###### reasoning_effort \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_reasoning_effort\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### response_format \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_response_format\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+##### ResponseFormat \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_response_format_responseformat\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### json_schema \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_response_format_responseformat_json_schema\}
+
+##### JsonSchema \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema\}
+
+###### description \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_description\}
+
+###### name \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_name\}
+
+###### schema_definition \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_schema_definition\}
+
+###### strict \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_strict\}
+
+_Default Value:_ `false`
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_response_format_responseformat_type\}
+
+###### stop \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_stop\}
+
+###### temperature \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_temperature\}
+
+###### tool_choice \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_tool_choice\}
+
+###### top_p \{#operation-agents_api_v1_conversations_append_stream_request_completion_args_completionargs_top_p\}
+
+###### handoff_execution \{#operation-agents_api_v1_conversations_append_stream_request_handoff_execution\}
+
+_Default Value:_ `"server"`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### inputs \{#operation-agents_api_v1_conversations_append_stream_request_inputs\}
+
+##### MessageInputEntry \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry\}
+
+Representation of an input message inside the conversation.
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### prefix \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_prefix\}
+
+_Default Value:_ `false`
+
+###### role \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_role\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageinputentry_type\}
+
+_Default Value:_ `"message.input"`
+
+##### MessageOutputEntry \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_agent_id\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_content_toolreferencechunk_url\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_model\}
+
+###### object \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### role \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_messageoutputentry_type\}
+
+_Default Value:_ `"message.output"`
+
+##### FunctionResultEntry \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functionresultentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functionresultentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functionresultentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functionresultentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functionresultentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### result \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functionresultentry_result\}
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functionresultentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functionresultentry_type\}
+
+_Default Value:_ `"function.result"`
+
+##### FunctionCallEntry \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry_completed_at\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_functioncallentry_type\}
+
+_Default Value:_ `"function.call"`
+
+##### ToolExecutionEntry \{#operation-agents_api_v1_conversations_append_stream_request_inputs_toolexecutionentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_toolexecutionentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_append_stream_request_inputs_toolexecutionentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_stream_request_inputs_toolexecutionentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_request_inputs_toolexecutionentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_toolexecutionentry_id\}
+
+###### info \{#operation-agents_api_v1_conversations_append_stream_request_inputs_toolexecutionentry_info\}
+
+###### model \{#operation-agents_api_v1_conversations_append_stream_request_inputs_toolexecutionentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_append_stream_request_inputs_toolexecutionentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_append_stream_request_inputs_toolexecutionentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_toolexecutionentry_type\}
+
+_Default Value:_ `"tool.execution"`
+
+##### AgentHandoffEntry \{#operation-agents_api_v1_conversations_append_stream_request_inputs_agenthandoffentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_append_stream_request_inputs_agenthandoffentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_request_inputs_agenthandoffentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_agenthandoffentry_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_agenthandoffentry_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_append_stream_request_inputs_agenthandoffentry_next_agent_name\}
+
+###### object \{#operation-agents_api_v1_conversations_append_stream_request_inputs_agenthandoffentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_append_stream_request_inputs_agenthandoffentry_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_append_stream_request_inputs_agenthandoffentry_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_request_inputs_agenthandoffentry_type\}
+
+_Default Value:_ `"agent.handoff"`
+
+###### store \{#operation-agents_api_v1_conversations_append_stream_request_store\}
+
+Whether to store the results into our servers or not.
+
+_Default Value:_ `true`
+
+###### stream \{#operation-agents_api_v1_conversations_append_stream_request_stream\}
+
+_Default Value:_ `true`
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### tool_confirmations \{#operation-agents_api_v1_conversations_append_stream_request_tool_confirmations\}
+
+##### ToolCallConfirmation \{#operation-agents_api_v1_conversations_append_stream_request_tool_confirmations_toolcallconfirmation\}
+
+###### confirmation \{#operation-agents_api_v1_conversations_append_stream_request_tool_confirmations_toolcallconfirmation_confirmation\}
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_append_stream_request_tool_confirmations_toolcallconfirmation_tool_call_id\}
+
+#### Responses Examples \{#operation-agents_api_v1_conversations_append_stream_responses-examples\}
+
+200
+
+```json
+null
+```
+
+#### Server-Side Events \{#operation-agents_api_v1_conversations_append_stream_responses\}
+
+200
+
+<FrontMatterDisplayType
+/>
+
+Successful Response
+
+##### ConversationEvents \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### data \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data\}
+
+##### ResponseStartedEvent \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsestartedevent\}
+
+###### conversation_id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsestartedevent_conversation_id\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsestartedevent_created_at\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsestartedevent_type\}
+
+_Default Value:_ `"conversation.response.started"`
+
+##### ResponseDoneEvent \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_created_at\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_type\}
+
+_Default Value:_ `"conversation.response.done"`
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### usage \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage\}
+
+##### ConversationUsageInfo \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo\}
+
+###### completion_tokens \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_completion_tokens\}
+
+_Default Value:_ `0`
+
+###### connector_tokens \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_connector_tokens\}
+
+###### connectors \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_connectors\}
+
+###### prompt_tokens \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_prompt_tokens\}
+
+_Default Value:_ `0`
+
+###### total_tokens \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_total_tokens\}
+
+_Default Value:_ `0`
+
+##### ResponseErrorEvent \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent\}
+
+###### code \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent_code\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent_created_at\}
+
+###### message \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent_message\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent_type\}
+
+_Default Value:_ `"conversation.response.error"`
+
+##### ToolExecutionStartedEvent \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_arguments\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_id\}
+
+###### model \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_model\}
+
+###### name \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_output_index\}
+
+_Default Value:_ `0`
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_type\}
+
+_Default Value:_ `"tool.execution.started"`
+
+##### ToolExecutionDeltaEvent \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent\}
+
+###### arguments \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_arguments\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_id\}
+
+###### name \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_output_index\}
+
+_Default Value:_ `0`
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_type\}
+
+_Default Value:_ `"tool.execution.delta"`
+
+##### ToolExecutionDoneEvent \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_id\}
+
+###### info \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_info\}
+
+###### name \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_output_index\}
+
+_Default Value:_ `0`
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_type\}
+
+_Default Value:_ `"tool.execution.done"`
+
+##### MessageOutputEvent \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_agent_id\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_url\}
+
+###### content_index \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_index\}
+
+_Default Value:_ `0`
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_id\}
+
+###### model \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_model\}
+
+###### output_index \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_output_index\}
+
+_Default Value:_ `0`
+
+###### role \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_type\}
+
+_Default Value:_ `"message.output.delta"`
+
+##### FunctionCallEvent \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_arguments\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_id\}
+
+###### model \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_model\}
+
+###### name \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_output_index\}
+
+_Default Value:_ `0`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_type\}
+
+_Default Value:_ `"function.call.delta"`
+
+##### AgentHandoffStartedEvent \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_id\}
+
+###### output_index \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_output_index\}
+
+_Default Value:_ `0`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_type\}
+
+_Default Value:_ `"agent.handoff.started"`
+
+##### AgentHandoffDoneEvent \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent\}
+
+###### created_at \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_next_agent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_output_index\}
+
+_Default Value:_ `0`
+
+###### type \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_type\}
+
+_Default Value:_ `"agent.handoff.done"`
+
+###### event \{#operation-agents_api_v1_conversations_append_stream_responses_200_text-event-stream_conversationevents_event\}
+
+Server side events sent when streaming a conversation response.
+
+### <b>POST</b> /v1/conversations/\{conversation\_id\}/restart\#stream \{#operation-agents_api_v1_conversations_restart_stream\}
+
+_Restart a conversation starting from a given entry._
+
+Given a conversation_id and an id, recreate a conversation from this point and run completion. A new conversation is returned with the new entries returned.
+
+TypeScript
+
+```typescript
+import { Mistral } from "@mistralai/mistralai";
+
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
+
+async function run() {
+  const result = await mistral.beta.conversations.restartStream({
+    conversationId: "<id>",
+    conversationRestartStreamRequest: {
+      completionArgs: {
+        responseFormat: {
+          type: "text",
+        },
+      },
+      fromEntryId: "<id>",
+    },
+  });
+
+  for await (const event of result) {
+    console.log(event);
+  }
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.conversations.restart_stream(conversation_id="<id>", from_entry_id="<id>", store=True, handoff_execution="server", completion_args={
+        "response_format": {
+            "type": "text",
+        },
+    })
+
+    with res as event_stream:
+        for event in event_stream:
+            # handle event
+            print(event, flush=True)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/conversations/{conversation_id}/restart#stream \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "from_entry_id": "ipsum eiusmod"
+}'
+```
+
+#### Parameters \{#operation-agents_api_v1_conversations_restart_stream_parameters\}
+
+###### conversation_id \{#operation-agents_api_v1_conversations_restart_stream_parameters_conversation_id\}
+
+ID of the original conversation which is being restarted.
+
+#### Request Example \{#operation-agents_api_v1_conversations_restart_stream_request-examples\}
+
+```json
+{
+  "from_entry_id": "ipsum eiusmod"
+}
+```
+
+#### Request Body \{#operation-agents_api_v1_conversations_restart_stream_request\}
+
+Request to restart a new conversation from a given entry in the conversation.
+
+###### agent_version \{#operation-agents_api_v1_conversations_restart_stream_request_agent_version\}
+
+Specific version of the agent to use when restarting. If not provided, uses the current version.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### completion_args \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args\}
+
+White-listed arguments from the completion API
+
+##### CompletionArgs \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs\}
+
+White-listed arguments from the completion API
+
+###### frequency_penalty \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_frequency_penalty\}
+
+###### max_tokens \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_max_tokens\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### prediction \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_prediction\}
+
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
+
+##### Prediction \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_prediction_prediction\}
+
+Enable users to specify an expected completion, optimizing response times by leveraging known or predictable content.
+
+###### content \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_prediction_prediction_content\}
+
+_Default Value:_ `""`
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_prediction_prediction_type\}
+
+_Default Value:_ `"content"`
+
+###### presence_penalty \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_presence_penalty\}
+
+###### random_seed \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_random_seed\}
+
+###### reasoning_effort \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_reasoning_effort\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### response_format \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_response_format\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+##### ResponseFormat \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_response_format_responseformat\}
+
+Specify the format that the model must output. By default it will use `\{ "type": "text" \}`. Setting to `\{ "type": "json_object" \}` enables JSON mode, which guarantees the message the model generates is in JSON. When using JSON mode you MUST also instruct the model to produce JSON yourself with a system or a user message. Setting to `\{ "type": "json_schema" \}` enables JSON schema mode, which guarantees the message the model generates is in JSON and follows the schema you provide. Note: on third-party models (for example GLM), the schema is still enforced, but field descriptions may not influence the output; put field-level requirements in the prompt.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### json_schema \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_response_format_responseformat_json_schema\}
+
+##### JsonSchema \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema\}
+
+###### description \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_description\}
+
+###### name \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_name\}
+
+###### schema_definition \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_schema_definition\}
+
+###### strict \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_response_format_responseformat_json_schema_jsonschema_strict\}
+
+_Default Value:_ `false`
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_response_format_responseformat_type\}
+
+###### stop \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_stop\}
+
+###### temperature \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_temperature\}
+
+###### tool_choice \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_tool_choice\}
+
+###### top_p \{#operation-agents_api_v1_conversations_restart_stream_request_completion_args_completionargs_top_p\}
+
+###### from_entry_id \{#operation-agents_api_v1_conversations_restart_stream_request_from_entry_id\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### guardrails \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails\}
+
+##### GuardrailConfig \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig\}
+
+###### block_on_error \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_block_on_error\}
+
+If true, return HTTP 403 and block request in the event of a server-side error
+
+_Default Value:_ `false`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### moderation_llm_v1 \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1\}
+
+##### ModerationLLMV1Config \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config\}
+
+###### action \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_action\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### custom_category_thresholds \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds\}
+
+##### ModerationLLMV1CategoryThresholds \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds\}
+
+###### dangerous_and_criminal_content \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_dangerous_and_criminal_content\}
+
+###### financial \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_financial\}
+
+###### hate_and_discrimination \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_hate_and_discrimination\}
+
+###### health \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_health\}
+
+###### law \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_law\}
+
+###### pii \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_pii\}
+
+###### selfharm \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_selfharm\}
+
+###### sexual \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_sexual\}
+
+###### violence_and_threats \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_custom_category_thresholds_moderationllmv1categorythresholds_violence_and_threats\}
+
+###### ignore_other_categories \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_ignore_other_categories\}
+
+If true, only evaluate categories in custom_category_thresholds; others are ignored.
+
+_Default Value:_ `false`
+
+###### model_name \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v1_moderationllmv1config_model_name\}
+
+Override model name. Should be omitted in general.
+
+_Default Value:_ `"mistral-moderation-2411"`
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### moderation_llm_v2 \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2\}
+
+##### ModerationLLMV2Config \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config\}
+
+###### action \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_action\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### custom_category_thresholds \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds\}
+
+##### ModerationLLMV2CategoryThresholds \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds\}
+
+###### criminal \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_criminal\}
+
+###### dangerous \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_dangerous\}
+
+###### financial \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_financial\}
+
+###### hate_and_discrimination \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_hate_and_discrimination\}
+
+###### health \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_health\}
+
+###### jailbreaking \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_jailbreaking\}
+
+###### law \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_law\}
+
+###### pii \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_pii\}
+
+###### selfharm \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_selfharm\}
+
+###### sexual \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_sexual\}
+
+###### violence_and_threats \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_custom_category_thresholds_moderationllmv2categorythresholds_violence_and_threats\}
+
+###### ignore_other_categories \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_ignore_other_categories\}
+
+If true, only evaluate categories in custom_category_thresholds; others are ignored.
+
+_Default Value:_ `false`
+
+###### model_name \{#operation-agents_api_v1_conversations_restart_stream_request_guardrails_guardrailconfig_moderation_llm_v2_moderationllmv2config_model_name\}
+
+Override model name. Should be omitted in general.
+
+_Default Value:_ `"mistral-moderation-2603"`
+
+###### handoff_execution \{#operation-agents_api_v1_conversations_restart_stream_request_handoff_execution\}
+
+_Default Value:_ `"server"`
+
+<ExpandableProperty
+  typeAnnotations={[]}
+  hasExpandableContent={true}
+  expandByDefault={false}
+
+###### inputs \{#operation-agents_api_v1_conversations_restart_stream_request_inputs\}
+
+##### MessageInputEntry \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry\}
+
+Representation of an input message inside the conversation.
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### prefix \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_prefix\}
+
+_Default Value:_ `false`
+
+###### role \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_role\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageinputentry_type\}
+
+_Default Value:_ `"message.input"`
+
+##### MessageOutputEntry \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_agent_id\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_completed_at\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_content_toolreferencechunk_url\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_model\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### role \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_messageoutputentry_type\}
+
+_Default Value:_ `"message.output"`
+
+##### FunctionResultEntry \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functionresultentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functionresultentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functionresultentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functionresultentry_id\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functionresultentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### result \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functionresultentry_result\}
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functionresultentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functionresultentry_type\}
+
+_Default Value:_ `"function.result"`
+
+##### FunctionCallEntry \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry_completed_at\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry_id\}
+
+###### model \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_functioncallentry_type\}
+
+_Default Value:_ `"function.call"`
+
+##### ToolExecutionEntry \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_toolexecutionentry\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_toolexecutionentry_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_toolexecutionentry_arguments\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_toolexecutionentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_toolexecutionentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_toolexecutionentry_id\}
+
+###### info \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_toolexecutionentry_info\}
+
+###### model \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_toolexecutionentry_model\}
+
+###### name \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_toolexecutionentry_name\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_toolexecutionentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_toolexecutionentry_type\}
+
+_Default Value:_ `"tool.execution"`
+
+##### AgentHandoffEntry \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_agenthandoffentry\}
+
+###### completed_at \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_agenthandoffentry_completed_at\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_agenthandoffentry_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_agenthandoffentry_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_agenthandoffentry_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_agenthandoffentry_next_agent_name\}
+
+###### object \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_agenthandoffentry_object\}
+
+_Default Value:_ `"entry"`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_agenthandoffentry_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_agenthandoffentry_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_request_inputs_agenthandoffentry_type\}
+
+_Default Value:_ `"agent.handoff"`
+
+###### metadata \{#operation-agents_api_v1_conversations_restart_stream_request_metadata\}
+
+Custom metadata for the conversation.
+
+###### store \{#operation-agents_api_v1_conversations_restart_stream_request_store\}
+
+Whether to store the results into our servers or not.
+
+_Default Value:_ `true`
+
+###### stream \{#operation-agents_api_v1_conversations_restart_stream_request_stream\}
+
+_Default Value:_ `true`
+
+#### Responses Examples \{#operation-agents_api_v1_conversations_restart_stream_responses-examples\}
+
+200
+
+```json
+null
+```
+
+#### Server-Side Events \{#operation-agents_api_v1_conversations_restart_stream_responses\}
+
+200
+
+<FrontMatterDisplayType
+/>
+
+Successful Response
+
+##### ConversationEvents \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### data \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data\}
+
+##### ResponseStartedEvent \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsestartedevent\}
+
+###### conversation_id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsestartedevent_conversation_id\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsestartedevent_created_at\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsestartedevent_type\}
+
+_Default Value:_ `"conversation.response.started"`
+
+##### ResponseDoneEvent \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_created_at\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_type\}
+
+_Default Value:_ `"conversation.response.done"`
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### usage \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage\}
+
+##### ConversationUsageInfo \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo\}
+
+###### completion_tokens \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_completion_tokens\}
+
+_Default Value:_ `0`
+
+###### connector_tokens \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_connector_tokens\}
+
+###### connectors \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_connectors\}
+
+###### prompt_tokens \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_prompt_tokens\}
+
+_Default Value:_ `0`
+
+###### total_tokens \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responsedoneevent_usage_conversationusageinfo_total_tokens\}
+
+_Default Value:_ `0`
+
+##### ResponseErrorEvent \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent\}
+
+###### code \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent_code\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent_created_at\}
+
+###### message \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent_message\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_responseerrorevent_type\}
+
+_Default Value:_ `"conversation.response.error"`
+
+##### ToolExecutionStartedEvent \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_arguments\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_id\}
+
+###### model \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_model\}
+
+###### name \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_output_index\}
+
+_Default Value:_ `0`
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutionstartedevent_type\}
+
+_Default Value:_ `"tool.execution.started"`
+
+##### ToolExecutionDeltaEvent \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent\}
+
+###### arguments \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_arguments\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_id\}
+
+###### name \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_output_index\}
+
+_Default Value:_ `0`
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondeltaevent_type\}
+
+_Default Value:_ `"tool.execution.delta"`
+
+##### ToolExecutionDoneEvent \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_id\}
+
+###### info \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_info\}
+
+###### name \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_output_index\}
+
+_Default Value:_ `0`
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_toolexecutiondoneevent_type\}
+
+_Default Value:_ `"tool.execution.done"`
+
+##### MessageOutputEvent \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_agent_id\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### content \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ImageURLChunk \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk\}
+
+\{"type":"image_url","image_url":"data:image/png;base64,iVBORw0"\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### image_url \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_image_url\}
+
+##### ImageURL \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_image_url_imageurl\}
+
+###### detail \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_image_url_imageurl_detail\}
+
+###### url \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_image_url_imageurl_url\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_imageurlchunk_type\}
+
+_Default Value:_ `"image_url"`
+
+##### ToolFileChunk \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk\}
+
+###### file_id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_file_id\}
+
+###### file_name \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_file_name\}
+
+###### file_type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_file_type\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolfilechunk_type\}
+
+_Default Value:_ `"tool_file"`
+
+##### DocumentURLChunk \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_documenturlchunk\}
+
+###### document_name \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_documenturlchunk_document_name\}
+
+The filename of the document
+
+###### document_url \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_documenturlchunk_document_url\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_documenturlchunk_type\}
+
+_Default Value:_ `"document_url"`
+
+##### ThinkChunk \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk\}
+
+###### closed \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_closed\}
+
+Whether the thinking chunk is closed or not. Currently only used for prefixing.
+
+_Default Value:_ `true`
+
+###### signature \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_signature\}
+
+Signature to replay some reasoning blocks across turns.
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### thinking \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking\}
+
+##### TextChunk \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_textchunk\}
+
+###### text \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_textchunk_text\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_textchunk_type\}
+
+_Default Value:_ `"text"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_toolreferencechunk_url\}
+
+##### ReferenceChunk \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_referencechunk\}
+
+###### reference_ids \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_referencechunk_reference_ids\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_thinking_referencechunk_type\}
+
+_Default Value:_ `"reference"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_thinkchunk_type\}
+
+_Default Value:_ `"thinking"`
+
+##### ToolReferenceChunk \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk\}
+
+###### description \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_description\}
+
+###### favicon \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_favicon\}
+
+###### title \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_title\}
+
+###### tool \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_tool\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_type\}
+
+_Default Value:_ `"tool_reference"`
+
+###### url \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_toolreferencechunk_url\}
+
+###### content_index \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_content_index\}
+
+_Default Value:_ `0`
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_id\}
+
+###### model \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_model\}
+
+###### output_index \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_output_index\}
+
+_Default Value:_ `0`
+
+###### role \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_role\}
+
+_Default Value:_ `"assistant"`
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_messageoutputevent_type\}
+
+_Default Value:_ `"message.output.delta"`
+
+##### FunctionCallEvent \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent\}
+
+###### agent_id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_agent_id\}
+
+###### arguments \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_arguments\}
+
+###### confirmation_status \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_confirmation_status\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_id\}
+
+###### model \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_model\}
+
+###### name \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_output_index\}
+
+_Default Value:_ `0`
+
+###### tool_call_id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_tool_call_id\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_functioncallevent_type\}
+
+_Default Value:_ `"function.call.delta"`
+
+##### AgentHandoffStartedEvent \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_id\}
+
+###### output_index \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_output_index\}
+
+_Default Value:_ `0`
+
+###### previous_agent_id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_previous_agent_id\}
+
+###### previous_agent_name \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_previous_agent_name\}
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffstartedevent_type\}
+
+_Default Value:_ `"agent.handoff.started"`
+
+##### AgentHandoffDoneEvent \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent\}
+
+###### created_at \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_created_at\}
+
+###### id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_id\}
+
+###### next_agent_id \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_next_agent_id\}
+
+###### next_agent_name \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_next_agent_name\}
+
+###### output_index \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_output_index\}
+
+_Default Value:_ `0`
+
+###### type \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_data_agenthandoffdoneevent_type\}
+
+_Default Value:_ `"agent.handoff.done"`
+
+###### event \{#operation-agents_api_v1_conversations_restart_stream_responses_200_text-event-stream_conversationevents_event\}
+
+Server side events sent when streaming a conversation response.

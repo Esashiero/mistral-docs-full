@@ -1,21 +1,40 @@
 # Mistral Large 2.1
 
-Our top-tier large model for high-complexity tasks with the lastest version released November 2024.
+Source: /models/mistral-large-2-1-24-11
 
-- API names: `mistral-large-2411`
-- Status: Deprecated
-- Type: Premier, Generalist
-- Release date: 2024-11-18
-- Version: 24.11
-- Context length: 128k
-- Input: text
-- Output: text
-- Features: structured-outputs, function-calling, predicted-outputs, document-qna, prefix, chat-completions, batching
-- Speed rating: 1/5
-- Performance rating: 4/5
-- Pricing: Input $2 /M Tokens; Output $6 /M Tokens
-- Licenses: MRL
-- Open weights: [Weights](https://huggingface.co/mistralai/Mistral-Large-Instruct-2411), 123B parameters, MRL
-- Deprecation date: 2026-02-27
-- Retirement date: 2026-05-31
-- Replacement: [Mistral Medium 3.5](/models/mistral-medium-3-5-26-04)
+> Our top-tier large model for high-complexity tasks with the lastest version released November 2024.
+
+> **Important:** This model is deprecated (2026-02-27). Use [Mistral Medium 3.5](/llms/models/mistral-medium-3-5-26-04/llms.txt) for new integrations.
+
+## Overview
+
+- **Version:** `v24.11`
+- **Status:** Deprecated
+- **License:** Premier
+- **API model IDs:** `mistral-large-2411`
+- **Aliases:** `mistral-large-2411`
+- **Released:** 2024-11-18
+- **Deprecated:** 2026-02-27
+- **Retired:** 2026-05-31
+- **Replacement:** [Mistral Medium 3.5](/llms/models/mistral-medium-3-5-26-04/llms.txt)
+- **Context window:** 128K tokens
+- **Input modalities:** Text
+- **Output modalities:** Text
+- **Ratings:** Speed: 1/4, Performance: 4/4
+- **Links:** [Playground](https://console.mistral.ai/build/playground) · [Blog](https://mistral.ai/news/pixtral-large)
+
+## Features
+
+- Structured Outputs
+- Function Calling
+- Predicted Outputs
+- Document QnA
+- Prefix
+- Chat Completions
+- Batching
+
+## Weights
+
+| Weights | License | Parameters (B) | Active (B) | Min GPU RAM | Context size |
+| --- | --- | --- | --- | --- | --- |
+| [Weights](https://huggingface.co/mistralai/Mistral-Large-Instruct-2411) | [MRL](https://mistral.ai/static/licenses/MRL-0.1.md) | 123 | 123 | bf16: 297 GB, fp8: 149 GB, fp4: 75 GB, fp4 (16k): 66 GB | 128K |

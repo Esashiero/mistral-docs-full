@@ -1,5 +1,9 @@
 # Mission: an agent and its builders build jq from its manual, scored on jq's own tests
 
+Source: /studio/agents/examples/mission
+
+> A planner agent builds jq in Python from the jq manual, milestone after milestone, with builder subagents in parallel. A hook scores each milestone on jq's own test suite, kept out of the agents' workspace, and a judge decides when to stop.
+
 A planner agent builds [jq](https://jqlang.org) 1.6 in Python, the package `jqpy/`, from the jq
 manual alone. The work takes hours, so the planner works in milestones. Code, not the agent, scores each milestone. From milestone 2, the planner gives features to builder subagents. They
 run in parallel in its sandbox. After each milestone, a hook runs jq's own test suite on the build:
@@ -7,28 +11,28 @@ run in parallel in its sandbox. After each milestone, a hook runs jq's own test 
 answer. A judge reads that answer and decides whether to run another milestone. To steer the
 running milestone, you type a line.
 
-<Image url={'/img/agents-sdk/mission-loop.svg'} alt="The mission's loop: drive.py starts one turn per milestone; the planner and up to four builders write jqpy/ in one sandbox; the Score hook runs jq's held-out tests on the answer; the judge decides between another milestone and the end" />
+![The mission's loop: drive.py starts one turn per milestone; the planner and up to four builders write jqpy/ in one sandbox; the Score hook runs jq's held-out tests on the answer; the judge decides between another milestone and the end](/images/agents-sdk/mission-loop.svg)
 
-Read it left to right: each milestone is one turn of the planner, scored before the judge sees it.
+Each milestone is one turn of the planner, scored before the judge sees it.
 
 In our run, two milestones took 26 minutes and 6.9M tokens, and the build passed 129, then 219, of
 jq's 307 tests.
 
-**Demonstrates:** [subagents](/studio/agents/learn/multiagent/subagents) in the planner's
-[sandbox](/studio/agents/learn/multiagent/subagents#sandbox), a [skill from a directory](/studio/agents/learn/agent/skills#from-a-directory),
-a [`post_agent_turn` hook](/studio/agents/reference/hooks-and-contexts#Hook.post_agent_turn) that runs
-a command in the sandbox and [replaces the answer](/studio/agents/reference/hooks-and-contexts#hook.ReplaceAssistantContent),
+**Demonstrates:** [subagents](/studio/agents/learn/multiagent) in the planner's
+[sandbox](/studio/agents/learn/multiagent#where-subagents-run), a [skill from a directory](/studio/agents/learn/agent/skills#from-a-directory),
+a [`post_agent_turn` hook](/studio/agents/reference/hooks-and-contexts#hook-post_agent_turn) that runs
+a command in the sandbox and [replaces the answer](/studio/agents/reference/hooks-and-contexts#hook-replaceassistantcontent),
 [turns](/studio/agents/learn/sessions/turns#start-a-turn) with idempotency keys and
-[a timeout](/studio/agents/learn/sessions/turns#wait-with-a-timeout), [live events](/studio/agents/learn/sessions/events#on-event),
-[steering](/studio/agents/learn/runs/channel#steer-while-following), a judge with
+[a timeout](/studio/agents/learn/sessions/turns#wait-with-a-timeout), [live events](/studio/agents/learn/sessions/events#follow-a-turn-while-you-wait),
+[steering](/studio/agents/learn/runs/channel#steer-a-turn-while-you-follow-it), a judge with
 [structured output](/studio/agents/learn/agent/structured-output#on-the-agent), and
-[`agents serve`](/studio/agents/learn/where-it-runs/serve), where the mission
-[outlives its driver](/studio/agents/learn/where-it-runs/run-modes#what-durability-buys-you).
+[`mistral agents serve`](/studio/agents/learn/where-it-runs/serve), where the mission
+[outlives its driver](/studio/agents/learn/where-it-runs#durability).
 
 **Run**: from the example's folder, with Docker running and `MISTRAL_API_KEY` set:
 `uv run python drive.py jq-1 2`
 
-## The planner and its builders
+### The planner and its builders
 
 The planner owns the core: the lexer, the parser and the interpreter. Each builder owns one file
 under `jqpy/builtins/`, which the planner names when it starts it, so two builders never edit the
@@ -41,7 +45,7 @@ agent = agents.Agent(
     name="jq-mission",
     instructions=PLANNER,
     environment=(
-        agents.MistralSandbox(default_exec_timeout_seconds=300)  # dev_tests.py takes minutes; the default is 30 s
+        agents.MistralSandbox(default_exec_timeout_seconds=300)  # dev_tests.py can take minutes; the default is 30 s
         if os.environ.get("MISSION_SANDBOX") == "mistral"  # served, an agent with subagents needs it
         else agents.LocalDockerSandbox()
     ),
@@ -66,10 +70,10 @@ once, and `Builtins(subagents=False)` keeps a builder from starting builders of 
 
 On your machine, the build runs in a [Docker sandbox](/studio/agents/learn/environment/local-sandboxes#local-docker-sandbox).
 With `MISSION_SANDBOX=mistral`, it runs in a
-[`MistralSandbox`](/studio/agents/learn/environment/mistral-sandbox), which needs the `cloud_user`
+[`MistralSandbox`](/studio/agents/reference/sandboxes#mistralsandbox), which needs the `cloud_user`
 workspace role, shown as Mistral Cloud User in the [admin console](https://admin.mistral.ai).
 
-## A score from code, not from the model
+### A score from code, not from the model
 
 The agents check their own work on the manual's examples. The score that counts comes from
 elsewhere: jq 1.6's own test suite, `held_out/jq.test`, which stays in the example's folder. After
@@ -80,6 +84,7 @@ workspace, runs the score, and puts its line before the planner's report:
 class Score(agents.Hook):
     """After each planner turn, run jq's held-out tests on the build and put the score first in the answer."""
 
+    @override
     async def post_agent_turn(self, ctx, answer):
         score = await ctx.sandbox.write_file("score.py", SCORE)
         tests = await ctx.sandbox.write_file("jq.test", HELD_OUT)
@@ -98,15 +103,15 @@ the sandbox. It runs each case in a new Python process that gets the program and
 the expected output. The system lets that process start no other process, so the build cannot run
 a `jq` binary itself. It prints one line, such as `jq.test 219/307`.
 
-## One turn per milestone
+### One turn per milestone
 
 `drive.py` starts each milestone as a turn, with an idempotency key made of the mission's name and
 the milestone's number. It waits 40 minutes at most and prints each tool call of the planner as it
 happens. A milestone still running then gets a steer: interrupt your builders, then report. An
 interrupt of the planner's turn would stop the planner only, and its builders would keep editing
-files. `drive.py` waits 10 more minutes, which includes the score's run, then interrupts the
-milestone. The next one starts from the files it wrote, and a builder still running then reports
-to it:
+files. `drive.py` waits up to 10 more minutes, which includes the score's run, then interrupts a
+milestone still running. The next one starts from the files it wrote, and a builder still running
+then reports to it:
 
 ```python title="drive.py"
 turn = await session.start_turn(milestone(n), idempotency_key=f"{name}:m{n}")  # a rerun gets the same turn
@@ -143,7 +148,7 @@ async def judged(report: str) -> bool:
     return False
 ```
 
-## Steer the running milestone
+### Steer the running milestone
 
 Type a line and press Enter: `drive.py` adds it to the running milestone with `turn.steer()`.
 Between two milestones there is no turn to steer, and `drive.py` prints `not sent`, as it does when
@@ -163,14 +168,15 @@ async def steer(self, line: str) -> None:
         print(f"  {DIM}↳ not sent: no milestone is running{RESET}")
 ```
 
-## Served: the mission outlives the terminal
+### Deployed: the mission outlives the terminal
 
-With [`agents serve`](/studio/agents/learn/where-it-runs/serve#self-hosted-worker---agents-serve), or when
-you [deploy with Studio](/studio/agents/learn/where-it-runs/deploy) (self-hosted or Mistral-managed), the
-planner and its builders run in the served agent. `drive.py --served` starts the turns, waits, and
-asks the judge. Kill the driver and run it again: the same idempotency keys return the same session and the
-same running milestone, and the driver attaches to it. It keeps the session's id and the last
-milestone's cursor in `.missions/`.
+Once you deploy the agent with Studio (self-hosted with
+[`mistral agents serve`](/studio/agents/learn/where-it-runs/serve#serve-the-agent) or Mistral-managed with
+[`mistral agents deploy`](/studio/agents/learn/where-it-runs/deploy)), the planner and its builders run in the
+deployed agent. `drive.py --served` starts the turns, waits, and
+asks the judge. Kill the driver and run it again: the same idempotency keys return the same session
+and the same running milestone, and the driver attaches to it. It keeps the session's id and the
+last milestone's cursor in `.missions/`.
 
 From a second terminal, `watch.py` follows the same session, and steers whichever milestone runs:
 
@@ -194,19 +200,19 @@ async def main(name: str) -> None:
         reading.cancel()
 ```
 
-For `agents serve`, the key's user needs a workspace role with Workflows access, such as Developer
-or Workspace Contributor; a workspace administrator assigns it. Served, an agent with
-subagents needs a `MistralSandbox`: set `MISSION_SANDBOX=mistral` in the shell of `agents serve`, or add
-`ENV MISSION_SANDBOX=mistral` to the Dockerfile that `agents deploy` writes. The key's user, or the
+For `mistral agents serve`, the key's user needs a workspace role with Workflows access, such as Developer
+or Workspace Contributor; a workspace administrator assigns it. Deployed, an agent with subagents
+needs a `MistralSandbox`: set `MISSION_SANDBOX=mistral` in the shell of `mistral agents serve`, or add
+`ENV MISSION_SANDBOX=mistral` to the Dockerfile that `mistral agents deploy` writes. The key's user, or the
 deployment's service account, then needs the `cloud_user` role.
 
-## The mission's code
+### The mission's code
 
 | File | What it holds |
 |---|---|
-| `main.py` | The planner, the builder subagent, the `Score` and `Tokens` hooks, the judge. `agents serve` loads `agent` |
+| `main.py` | The planner, the builder subagent, the `Score` and `Tokens` hooks, the judge. `mistral agents serve` loads `agent` |
 | `drive.py` | One turn per milestone, the live view, the judge, steering from the keyboard |
-| `watch.py` | A second terminal on a served mission: its live events, and steering |
+| `watch.py` | A second terminal on a deployed mission: its live events, and steering |
 | `score.py` | Runs jq's held-out tests on the build, in the sandbox |
 | `skills/jq-manual/` | The skill: the jq 1.6 manual, its 198 examples as `dev_tests.py`, the layout rules |
 | `held_out/jq.test` | jq 1.6's test suite, 307 cases scored |
@@ -215,7 +221,7 @@ deployment's service account, then needs the `cloud_user` role.
 jq's manual and tests are from [jq 1.6](https://github.com/jqlang/jq/tree/jq-1.6), under the MIT
 license (`skills/jq-manual/COPYING`).
 
-## Run it
+### Run it
 
 You need Docker. From the example's folder:
 
@@ -227,29 +233,27 @@ uv run python drive.py jq-1 2        # at most 2 milestones; without a number, a
 
 To run the build in a `MistralSandbox`, set `MISSION_SANDBOX=mistral`.
 
-Served, in three terminals:
+Deployed with Studio (self-hosted, `mistral agents serve`), in three terminals:
 
 ```bash
-MISSION_SANDBOX=mistral uv run agents serve     # terminal 1
+MISSION_SANDBOX=mistral mistral agents serve    # terminal 1
 uv run python drive.py jq-1 6 --served          # terminal 2: kill it, run it again, it attaches
 uv run python watch.py jq-1                     # terminal 3: the live events; type a line to steer
 ```
 
 The test needs no key: `uv run pytest -o asyncio_mode=auto test_mission.py`.
 
-## Output
+### Output
 
 Two milestones in a `MistralSandbox` (`MISSION_SANDBOX=mistral`), on your machine. Long runs of
 tool calls are folded, and long report lines end in `…`:
 
-```output
+```txt
   read           jq-manual
-  bash           ls -la /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/ && ls -la ~ && pwd
-  bash           cat /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/dev_tests.py && grep -n
-  … 50 more tool calls
+  … 52 more tool calls
   edit
   bash           cd /workspace && PYTHONPATH=/workspace python3 /tmp/smoke.py 2>/dev/null | tail -8 && pyth
-  bash           cd /workspace && python3 /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/de
+  … 1 more tool call
 m1  jq.test 129/307  15 min · 2.12M tokens
 Milestone 1 is complete — all milestone-1-scope examples pass, and the 124 remaining failures are all later-milestone builtins (length/keys/sort/regex/dates/paths/streaming) or update-assignment operators, which are out…
 
@@ -260,9 +264,7 @@ Milestone 1 is complete — all milestone-1-scope examples pass, and the 124 rem
 - **Next:** Milestone 2 — spawn up to 4 parallel builder agents, each owning one feature module under `jqpy/builtins/` (e.g. math/type predicates, object/array functions, string functions, regex/PCRE) with its manual se…
 go on: The score (129/307 ≈ 42%) is below 90% and the build is not stuck, as the report explicitly states progress toward Milestone 2.
   read           jq-manual
-  bash           cd /workspace && python3 /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/de
-  bash           cd /workspace && python3 /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/de
-  … 6 more tool calls
+  … 8 more tool calls
   spawn          collections_b
   spawn          strings_b
   spawn          generators_b
@@ -287,21 +289,19 @@ tokens: 6,683,541 in, 236,604 out
 
 The two milestones took 26 minutes. In milestone 2, the four builders wrote their modules at the
 same time, and the score rose from 129 to 219. Of the 6.9M tokens, 97% are input: each model call
-sends the conversation so far, and the planner reads long sections of the manual.
+sends the history so far, and the planner reads long sections of the manual.
 
-The served run below shows milestone 1, with long report lines cut at `[...]`. The driver was
+The deployed run below shows milestone 1, with long report lines cut at `[...]`. The driver was
 killed 4 minutes into the milestone and run again 20 seconds later. It attaches to the running
 milestone and replays its events from the start:
 
-```output
+```txt
 mission jq-served · session 01a1a939-5173-7664-971e-aaa90f10eec3
 m1 still running, attaching
   read           jq-manual
-  bash           ls -la /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/ && ls -la . && pwd
-  bash           grep -n "title:" /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/manual.yml
-  … 33 more tool calls
+  … 35 more tool calls
   bash           cd /workspace && for f in "Identity" "Index" "Slice" "Iterator" "Pipe" "Parenthesis" "cons
-  bash           cd /workspace && python3 /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/de
+  … 1 more tool call
   bash           cd /workspace && grep -rn "subprocess\|os.system\|popen" jqpy/ ; python3 -c "
 m1  jq.test 130/307  9 min
 manual 72/198 — dev_tests.py full run (and 67/67 on every example in this milestone's scope: `python3 dev_tests.py` sections Identity/Index/Slice/Iterator/Comma/Pipe/Parenthesis, array/object construction, recursive des…
@@ -312,15 +312,10 @@ go on: The score on jq's own held-out tests is 130/307, which is approximately 4
 Meanwhile, in `watch.py`, a line typed during milestone 1 asked for the `dev_tests.py` count on
 the first line of the report. The report above opens with it:
 
-```output
+```txt
 watching mission jq-served · session 01a1a939-5173-7664-971e-aaa90f10eec3
   read           jq-manual
-  bash           ls -la /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/ && ls -la . && pwd
-  bash           grep -n "title:" /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/manual.yml
-  … 8 more tool calls
-  bash           sed -n '2382,2810p' /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/manual.
-  bash           sed -n '2759,2810p' /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/manual.
-  bash           sed -n '2634,2706p' /tmp/vibe-harness-files/skills-74fd9300/jq-manual-e5d56928f19a/manual.
+  … 13 more tool calls
   ↳ steered: Put the dev_tests.py count on the first line of your report.
   bash           mkdir -p /workspace/jqpy/builtins && ls /workspace
   write_file     /workspace/jqpy/interp.py
@@ -330,10 +325,10 @@ watching mission jq-served · session 01a1a939-5173-7664-971e-aaa90f10eec3
 jq.test 130/307
 ```
 
-Served, the model calls run in the served agent, not in the driver, so the driver prints no token
+Deployed, the model calls run in the deployed agent, not in the driver, so the driver prints no token
 count.
 
-## Adapt it
+### Adapt it
 
 - **Another spec and its tests**: swap the manual and the held-out suite for your own: a library
   ported to another language, a parser built from its grammar, a client built from its API

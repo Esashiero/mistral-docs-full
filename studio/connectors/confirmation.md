@@ -1,17 +1,21 @@
 # Human-in-the-loop
 
+Source: /studio/connectors/confirmation
+
+> Require approval before sensitive tool calls run, then approve or deny them with the REST API or the Python SDK.
+
 Some tool calls, such as sending an email or changing data, need a person to approve them first. With `requires_confirmation`, the conversation stops before these calls run, so that a user or your system can approve or deny each one.
 
-:::info
-Confirmation works for connector tools, built-in tools such as `web_search_premium`, and local functions. Local functions are available in the Python SDK only.
-:::
+> **Info:**
+>
+> Confirmation works for connector tools, built-in tools such as `web_search_premium`, and local functions. Local functions are available in the Python SDK only.
 
 You can implement the confirmation flow in two ways:
 
-- **[REST API](#raw-api)**: you manage the conversation IDs and tool call IDs. Works with any language or HTTP client.
-- **[Python SDK](#python-sdk)**: `RunContext` and `DeferredToolCallsException` manage the IDs for you.
+- **[REST API](#confirm-tool-calls-with-the-rest-api)**: you manage the conversation IDs and tool call IDs. Works with any language or HTTP client.
+- **[Python SDK](#confirm-tool-calls-with-the-python-sdk)**: `RunContext` and `DeferredToolCallsException` manage the IDs for you.
 
-## Choose the tools that need approval
+### Choose the tools that need approval
 
 In the `tool_configuration` of a connector or built-in tool, list the names of the tools that need approval in `requires_confirmation`:
 
@@ -33,14 +37,14 @@ In the `tool_configuration` of a connector or built-in tool, list the names of t
 ]
 ```
 
-## Confirm tool calls with the REST API
+### Confirm tool calls with the REST API
 
 The REST API flow has two steps:
 
-1. [Start the conversation](#start-conversation) and get a pending `function.call`.
-2. [Approve](#approve) or [deny](#deny) the call to resume the conversation.
+1. [Start the conversation](#start-a-conversation-that-needs-approval) and get a pending `function.call`.
+2. [Approve](#approve-a-pending-tool-call) or [deny](#deny-a-pending-tool-call) the call to resume the conversation.
 
-## Start a conversation that needs approval
+### Start a conversation that needs approval
 
 The API returns a pending `function.call` entry instead of running the tool.
 
@@ -83,7 +87,7 @@ The response contains a pending `function.call`:
 }
 ```
 
-## Approve a pending tool call
+### Approve a pending tool call
 
 To run the tool and get the model response, send `"allow"`.
 
@@ -98,7 +102,7 @@ curl -X POST "https://api.mistral.ai/v1/conversations/$CONVERSATION_ID" \
   }'
 ```
 
-## Deny a pending tool call
+### Deny a pending tool call
 
 To reject the call, send `"deny"`. The tool doesn't run, and the model answers without its result.
 
@@ -113,19 +117,19 @@ curl -X POST "https://api.mistral.ai/v1/conversations/$CONVERSATION_ID" \
   }'
 ```
 
-:::tip
-Several tool calls can be pending at the same time. Approve or deny them one by one, or send all the decisions in one `tool_confirmations` array.
-:::
+> **Tip:**
+>
+> Several tool calls can be pending at the same time. Approve or deny them one by one, or send all the decisions in one `tool_confirmations` array.
 
-## Confirm tool calls with the Python SDK
+### Confirm tool calls with the Python SDK
 
-:::info
-The Python SDK flow requires `mistralai` 2.4 or later with the `agents` extra: `pip install "mistralai[agents]"`. With an earlier version, use the [REST API flow](#raw-api).
-:::
+> **Info:**
+>
+> The Python SDK flow requires `mistralai` 2.4 or later with the `agents` extra: `pip install "mistralai[agents]"`. With an earlier version, use the [REST API flow](#confirm-tool-calls-with-the-rest-api).
 
 `run_async` runs the conversation loop and raises `DeferredToolCallsException` when a tool needs approval. Call `dc.confirm()` or `dc.reject()` on each deferred call, then run the loop again to resume.
 
-## Confirm local function calls
+### Confirm local function calls
 
 Register your Python functions with `register_func`. For each function that needs approval, set `requires_confirmation=True`.
 
@@ -138,17 +142,14 @@ from mistralai.client import Mistral
 from mistralai.extra.run.context import RunContext
 from mistralai.extra.exceptions import DeferredToolCallsException
 
-
 def get_weather(city: str) -> str:
     """Get the current weather for a city."""
     temp = random.randint(10, 30)
     return f"The weather in {city} is {random.choice(['sunny', 'cloudy'])}, {temp}C"
 
-
 def book_flight(destination: str, date: str) -> str:
     """Book a flight to a destination."""
     return f"Flight booked to {destination} on {date}. Confirmation: FL-{random.randint(10000, 99999)}"
-
 
 async def main():
     client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
@@ -182,11 +183,10 @@ async def main():
                     approved = input("Approve? (y/n): ").strip().lower() == "y"
                     pending_inputs.append(dc.confirm() if approved else dc.reject("Denied by user"))
 
-
 asyncio.run(main())
 ```
 
-## Confirm connector tool calls
+### Confirm connector tool calls
 
 Connector tools work the same way: `run_async` raises `DeferredToolCallsException` when the server returns a `function.call` with `confirmation_status: "pending"`.
 
@@ -197,7 +197,6 @@ import os
 from mistralai.client import Mistral
 from mistralai.extra.exceptions import DeferredToolCallsException
 from mistralai.extra.run.context import RunContext
-
 
 async def main():
     client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
@@ -238,16 +237,14 @@ async def main():
                     approved = input("Approve? (y/n): ").strip().lower() == "y"
                     pending_inputs.append(dc.confirm() if approved else dc.reject("Denied by user"))
 
-
 asyncio.run(main())
 ```
 
-## Resume from a separate request
+### Resume from a separate request
 
 When the approval arrives in a separate request, for example from your frontend, serialize the deferred state and rebuild it when the approval arrives.
 
-<Tabs groupId="stateless">
-  <TabItem value="start" label="Start and serialize" default>
+**Start and serialize**
 
 ```python
 import asyncio, json, os
@@ -255,11 +252,9 @@ from mistralai.client import Mistral
 from mistralai.extra.run.context import RunContext
 from mistralai.extra.exceptions import DeferredToolCallsException
 
-
 def book_flight(destination: str, date: str) -> str:
     """Book a flight to a destination."""
     return f"Flight booked to {destination} on {date}"
-
 
 async def main():
     client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
@@ -279,12 +274,10 @@ async def main():
             # Serialize and send to frontend / store in DB
             print(json.dumps(deferred.to_dict()))
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="resume" label="Deserialize and resume">
+**Deserialize and resume**
 
 ```python
 import asyncio, json, os
@@ -292,11 +285,9 @@ from mistralai.client import Mistral
 from mistralai.extra.run.context import RunContext
 from mistralai.extra.exceptions import DeferredToolCallsException
 
-
 def book_flight(destination: str, date: str) -> str:
     """Book a flight to a destination."""
     return f"Flight booked to {destination} on {date}"
-
 
 async def main():
     state = json.loads(os.environ["DEFERRED_STATE"])
@@ -321,13 +312,9 @@ async def main():
         )
         print("Final response:", result.output_as_text)
 
-
 asyncio.run(main())
 ```
 
-  </TabItem>
-</Tabs>
-
-:::info
-`deferred.executed_results` contains the results of the tools that ran before the deferral. Put them first in the inputs when you resume, so that the model has the full context.
-:::
+> **Info:**
+>
+> `deferred.executed_results` contains the results of the tools that ran before the deferral. Put them first in the inputs when you resume, so that the model has the full context.

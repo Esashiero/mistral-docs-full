@@ -1,20 +1,29 @@
 # Triggers and webhooks
 
+Source: /studio/workflows/building-workflows/triggers-and-webhooks
+
+> Start workflows from events in business tools and APIs.
+
 Start a workflow when something happens in an external tool. A **webhook** is an HTTP endpoint that receives events from a third-party provider. A **trigger** binds an event source to an action — here, starting a workflow.
 
-### Supported providers
+#### Supported providers
 
 | Provider | `provider` value | Notes |
 |----------|------------------|-------|
 | Slack | `slack` | Signing secret from Slack app settings |
 | GitHub | `github` | Webhook secret you set on both sides |
+| GitLab | `gitlab` | Signing token generated in the GitLab webhook settings (starts with `whsec_`), not the secret token |
 | Notion | `notion` | No secret on creation — Notion sends it during URL verification |
-| Linear | `linear` | |
-| Microsoft Graph | `microsoft` | |
-| Lucca | `lucca` | |
-| Ashby | `ashby` | |
+| Linear | `linear` | Signing secret Linear generates for the webhook |
+| Microsoft Graph | `microsoft` | The `clientState` you set on the Graph subscription |
+| Lucca | `lucca` | Secret Lucca returns once, when you create the webhook endpoint |
+| Ashby | `ashby` | Secret you choose and set on both sides |
+| WhatsApp | `whatsapp` | Meta app secret, plus a verify token you choose, sent as `url_verification_token` |
+| Rootly | `rootly` | Signing secret Rootly shows once, when you save the endpoint |
+| Google Pub/Sub | `google_pubsub` | No signing secret: `secret` is the email of the service account that authenticates the push subscription |
+| Any sender that signs requests with a Hash-based Message Authentication Code (HMAC) | `custom` | Shared secret, plus `signature_header_name` and `signature_hash_algorithm` |
 
-### What you'll do
+#### What you'll do
 
 This guide walks through the end-to-end flow:
 
@@ -24,17 +33,16 @@ This guide walks through the end-to-end flow:
 1. Configure the provider to send events to the generated webhook URL.
 1. Send a real or signed test event and verify that the workflow starts.
 
-## Prerequisites
+### Prerequisites
 
 - A [Mistral account](https://console.mistral.ai/) and an [API key](https://console.mistral.ai/api-keys), exported as `MISTRAL_API_KEY`.
-- A deployed workflow that accepts a generic payload. Follow [Quickstart: build your first workflow](/studio/workflows/quickstarts/your-first-workflow) to create one, and [Quickstart: deploy a workflow to Mistral](/studio/deployments/managed/workflows/getting-started) to deploy it.
+- A deployed workflow that accepts a generic payload. Follow [Quickstart: build your first workflow](/studio/workflows/quickstarts) to create one, and [Quickstart: deploy a workflow to Mistral](/studio/deployments/managed/workflows/getting-started) to deploy it.
 
-## Step 1: Create a webhook
+### Step 1: Create a webhook
 
-Create a webhook event source from the [**Webhooks**](https://console.mistral.ai/webhooks) page in AI Studio, or with `POST /v1/webhooks`. In the API, the `provider` field selects the event source type, `secret` is the signing secret used to authenticate incoming events, and `owner_type` scopes the webhook to your workspace:
+Create a webhook event source from the [**Webhooks**](https://console.mistral.ai/webhooks) page in Studio, or with `POST /v1/webhooks`. In the API, the `provider` field selects the event source type, `secret` is the signing secret used to authenticate incoming events, and `owner_type` scopes the webhook to your workspace:
 
-<Tabs>
-  <TabItem value="slack" label="Slack">
+**Slack**
 
 ```bash
 curl -X POST https://api.mistral.ai/v1/webhooks \
@@ -48,8 +56,7 @@ curl -X POST https://api.mistral.ai/v1/webhooks \
   }'
 ```
 
-  </TabItem>
-  <TabItem value="github" label="GitHub">
+**GitHub**
 
 ```bash
 curl -X POST https://api.mistral.ai/v1/webhooks \
@@ -63,8 +70,7 @@ curl -X POST https://api.mistral.ai/v1/webhooks \
   }'
 ```
 
-  </TabItem>
-  <TabItem value="notion" label="Notion">
+**Notion**
 
 Notion webhooks use a different signing-secret flow. **Do not include a `secret` or `signing_secret` field** in the creation payload — the secret is provisioned during Notion's URL verification in [Step 4](#step-4-configure-the-provider):
 
@@ -79,18 +85,15 @@ curl -X POST https://api.mistral.ai/v1/webhooks \
   }'
 ```
 
-  </TabItem>
-</Tabs>
-
 Save the webhook URL returned by the API. You register it on the provider side in [Step 4](#step-4-configure-the-provider).
 
-:::warning
-Never commit a real signing secret or paste one into a shared document. Use a temporary secret for testing, and rotate it by deleting and recreating the webhook if it is exposed.
-:::
+> **Warning:**
+>
+> Never commit a real signing secret or paste one into a shared document. Use a temporary secret for testing, and rotate it by deleting and recreating the webhook if it is exposed.
 
-## Step 2: Create a workflow
+### Step 2: Create a workflow
 
-Create and deploy a workflow that accepts the webhook payload. See [Quickstart: build your first workflow](/studio/workflows/quickstarts/your-first-workflow).
+Create and deploy a workflow that accepts the webhook payload. See [Quickstart: build your first workflow](/studio/workflows/quickstarts).
 
 The workflow receives the incoming HTTP request as its input. Nothing is mapped or templated — the input is the whole request:
 
@@ -114,7 +117,7 @@ The workflow receives the incoming HTTP request as its input. Nothing is mapped 
 | `body` | The parsed JSON body, or `null` if the body isn't JSON |
 | `raw_body` | The body as a UTF-8 string |
 
-### Typed inputs
+#### Typed inputs
 
 The workflows triggers plugin (`mistralai-workflows-plugins-triggers`) provides typed input models for each provider:
 
@@ -132,7 +135,6 @@ A provider `Event` validates into the class matching the payload (for example `g
 ```python
 import mistralai.workflows as workflows
 from mistralai.workflows.plugins.triggers import github
-
 
 @workflows.workflow.define(name="pr-triage")
 class PrTriageWorkflow:
@@ -155,10 +157,8 @@ from pydantic import BaseModel
 import mistralai.workflows as workflows
 from mistralai.workflows.plugins.triggers import TriggerEvent
 
-
 class Payload(BaseModel):
     id: str
-
 
 @workflows.workflow.define(name="on-event")
 class OnEvent:
@@ -170,13 +170,13 @@ class OnEvent:
         ...
 ```
 
-:::warning
-Use the workflow **name** when creating the trigger, not the workflow ID. Make sure the intended deployment is active before testing. If multiple deployments are active, the trigger fails to start the workflow.
-:::
+> **Warning:**
+>
+> Use the workflow **name** when creating the trigger, not the workflow ID. Make sure the intended deployment is active before testing. If multiple deployments are active, the trigger fails to start the workflow.
 
-## Step 3: Create a trigger
+### Step 3: Create a trigger
 
-Create a trigger that starts the workflow when the webhook receives an event, from the [**Triggers**](https://console.mistral.ai/triggers) page in AI Studio, or with `POST /v1/triggers`:
+Create a trigger that starts the workflow when the webhook receives an event, from the [**Triggers**](https://console.mistral.ai/triggers) page in Studio, or with `POST /v1/triggers`:
 
 ```bash
 curl -X POST https://api.mistral.ai/v1/triggers \
@@ -202,11 +202,11 @@ curl -X POST https://api.mistral.ai/v1/triggers \
 
 Save the trigger ID for cleanup and debugging.
 
-:::note
-The workflow runs as the user who created the trigger, not as the person behind the provider event. Triggers can't start [on-behalf-of (OBO) workflows](/studio/workflows/building-workflows/on_behalf_of).
-:::
+> **Note:**
+>
+> The workflow runs as the user who created the trigger, not as the person behind the provider event. Triggers can't start [on-behalf-of (OBO) workflows](/studio/workflows/building-workflows/on-behalf-of).
 
-### Optional filters
+#### Optional filters
 
 Filters restrict which events start the workflow. Filter expressions follow [JMESPath](https://jmespath.org/). Every event has an `event_type` field, whatever the provider, so you can always filter on it:
 
@@ -218,23 +218,21 @@ event_type == 'message.channels' && author == 'octocat' && channel != 'general'
 event_type == 'pull_request' && repository.name == 'dashboard' && pusher.name == 'octocat'
 ```
 
-:::note
-The filter property is a double-quoted string, and filtered values (for example `'message.channels'`) must be single-quoted.
-:::
+> **Note:**
+>
+> The filter property is a double-quoted string, and filtered values (for example `'message.channels'`) must be single-quoted.
 
 Filter syntax and normalized field names can vary by implementation version. If a filter is rejected or never matches, inspect the normalized event and compare it with the trigger-matching and event-schema behavior of the current API version.
 
-## Step 4: Configure the provider
+### Step 4: Configure the provider
 
 Use the webhook URL returned by the API to configure the provider. Provider-specific URL verification may be required before events are accepted.
 
-<Tabs>
-  <TabItem value="slack" label="Slack">
+**Slack**
 
 Configure the request URL in your Slack app.
 
-  </TabItem>
-  <TabItem value="github" label="GitHub">
+**GitHub**
 
 Configure a repository or organization webhook with:
 
@@ -245,8 +243,7 @@ Configure a repository or organization webhook with:
 
 GitHub signs each delivery with the webhook secret.
 
-  </TabItem>
-  <TabItem value="notion" label="Notion">
+**Notion**
 
 Notion is the exception to the normal signing-secret flow:
 
@@ -263,14 +260,11 @@ curl -X GET "https://api.mistral.ai/v1/webhooks/<webhook-id>/signing-secret" \
 
 1. Send the returned secret back to Notion through the Notion UI to complete the URL-verification process.
 
-  </TabItem>
-</Tabs>
+> **Warning:**
+>
+> Treat the returned Notion signing secret as sensitive. Once URL verification is complete, Notion can deliver events to the webhook, and the stored secret authenticates subsequent deliveries.
 
-:::warning
-Treat the returned Notion signing secret as sensitive. Once URL verification is complete, Notion can deliver events to the webhook, and the stored secret authenticates subsequent deliveries.
-:::
-
-## Step 5: Send a test event
+### Step 5: Send a test event
 
 Send a real or signed test event from the provider, then verify that the workflow starts by checking its executions in the [Mistral Console](https://console.mistral.ai/). You can also check trigger activity through the API with `GET /v1/triggers/{trigger_id}/events`:
 
@@ -287,14 +281,41 @@ Each event is recorded with a status:
 | `SUBMISSION_FAILED` | The event matched but couldn't be handed to the handler |
 | `TRIGGERED` | The action ran. The response includes a `url` linking to the run |
 | `TRIGGER_FAILED` | The action couldn't be triggered, so it never ran. `detail` gives the reason |
+| `SKIPPED` | The action wasn't run. `detail` gives the reason |
 
-### Delivery behavior
+#### Delivery behavior
 
 - **One run per delivery.** The execution ID is derived from the delivery's dedup key and the action, so retries and redeliveries never start the same workflow twice.
 - **Retries.** Transient failures (no active deployment, rate limit, timeout, 5xx) are retried up to 4 times, after 60s, 180s, then 600s. Permanent failures (workflow not found, 4xx) are not retried. The event then shows as `TRIGGER_FAILED` with the reason in `detail`.
 - **Asynchronous.** The provider gets its response once the event is accepted, before the workflow starts. The workflow's result is never sent back to the provider.
 
-## Clean up
+### Deactivate and activate a trigger
+
+Deactivate a trigger to stop it from starting its workflow, without deleting it. Use **Deactivate trigger** on the trigger's page in Studio, or `POST /v1/triggers/{trigger_id}/deactivate`:
+
+```bash
+curl -X POST https://api.mistral.ai/v1/triggers/<trigger-id>/deactivate \
+  -H "Authorization: Bearer $MISTRAL_API_KEY"
+```
+
+A deactivated trigger shows as **Deactivated** in Studio. In the API, its `state` is `deactivated_by_user` and `deactivated_at` gives the date. Events its webhook receives while it's deactivated are recorded as `SKIPPED` and not run.
+
+The platform also deactivates a trigger automatically when its workflow fails to start several times in a row. Its `state` is then `deactivated_after_repeated_failures`. Check the `detail` of its `TRIGGER_FAILED` events, fix the cause, then activate it.
+
+To activate a trigger, use **Activate trigger** in Studio, or `POST /v1/triggers/{trigger_id}/activate`. Events received from then on start the workflow.
+
+```bash
+curl -X POST https://api.mistral.ai/v1/triggers/<trigger-id>/activate \
+  -H "Authorization: Bearer $MISTRAL_API_KEY"
+```
+
+Both calls return the trigger, unchanged if it's already in that state.
+
+> **Note:**
+>
+> Both calls need the workspace permission to activate and deactivate triggers. Any member with it who can access the trigger can deactivate it. Only the trigger's creator can activate it, because the workflow runs as them.
+
+### Clean up
 
 Delete the trigger before deleting its webhook (the webhook returns 409 if triggers still reference it):
 
@@ -308,7 +329,7 @@ curl -X DELETE https://api.mistral.ai/v1/webhooks/<webhook-id> \
 
 The signing secret can't be changed after creation. To rotate it, create a new webhook, recreate your triggers on it, and update the URL and secret in the provider.
 
-### Managing webhooks
+#### Managing webhooks
 
 | Method | Path | Purpose |
 |--------|------|---------|
@@ -316,23 +337,20 @@ The signing secret can't be changed after creation. To rotate it, create a new w
 | GET | `/v1/webhooks/{webhook_id}` | Get one webhook |
 | DELETE | `/v1/webhooks/{webhook_id}` | Delete a webhook (409 if triggers still reference it) |
 
-### Managing triggers
+#### Managing triggers
 
 | Method | Path | Purpose |
 |--------|------|---------|
 | GET | `/v1/triggers` | List triggers (filter with `event_source_id`, or with `handler` and `primitive_id` together) |
 | GET | `/v1/triggers/{trigger_id}` | Get one trigger |
 | GET | `/v1/triggers/{trigger_id}/events` | List recent events and their statuses |
+| POST | `/v1/triggers/{trigger_id}/deactivate` | [Deactivate a trigger](#deactivate-and-activate-a-trigger) |
+| POST | `/v1/triggers/{trigger_id}/activate` | [Activate a deactivated trigger](#deactivate-and-activate-a-trigger) |
 | DELETE | `/v1/triggers/{trigger_id}` | Delete a trigger |
 
-## In production
+### In production
 
 - Triggers start workflows on a deployment. To run the workflow on Mistral Cloud, follow [Quickstart: deploy a workflow to Mistral](/studio/deployments/managed/workflows/getting-started). See [Managed deployments](/studio/deployments/managed/workflows) for the full deploy path.
 - Store credentials in [Secrets](/studio/deployments/managed/workflows/secrets) rather than in workflow code.
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/triggers-and-webhooks" title="Triggers and webhooks" />
-  <LinkCard href="/studio/workflows/building-workflows/scheduling" title="Workflow scheduling" />
-</UsefullLinkContainer>
+### Going further

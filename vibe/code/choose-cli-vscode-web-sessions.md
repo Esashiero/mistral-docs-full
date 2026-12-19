@@ -1,15 +1,18 @@
 # Choose CLI, VS Code, web, or Desktop sessions
 
+Source: /vibe/code/choose-cli-vscode-web-sessions
+
+> Compare the Vibe Code CLI, VS Code extension, Vibe Code Web, and Vibe Desktop to choose the surface that fits your task.
+
 **One agent, four surfaces.** Vibe Code runs as the CLI, the VS Code extension, Vibe Code Web, and Vibe Desktop. They share a core agent engine, but their runtimes, tools, and prompts can differ. Pick the interface that fits your task; sharing an engine does not imply identical features or configuration across every surface.
 
-:::info
-Vibe also implements the [Agent Client Protocol (ACP)](https://agentclientprotocol.com/) and is published in the [ACP registry](https://github.com/agentclientprotocol/registry/tree/main/mistral-vibe), so you can run it in other [ACP-compatible clients](https://agentclientprotocol.com/get-started/clients), including JetBrains IDEs. For setup steps, see [Use Vibe in other IDEs](/vibe/code/use-vibe-in-other-ides). This page focuses on the supported surfaces.
-:::
+> **Info:**
+>
+> Vibe also implements the [Agent Client Protocol (ACP)](https://agentclientprotocol.com/) and is published in the [ACP registry](https://github.com/agentclientprotocol/registry/tree/main/mistral-vibe), so you can run it in other [ACP-compatible clients](https://agentclientprotocol.com/get-started/clients), including JetBrains IDEs. For setup steps, see [Use Vibe in other IDEs](/vibe/code/use-vibe-in-other-ides). This page focuses on the supported surfaces.
 
-## Get started
+### Get started
 
-<ExplorerTabs>
-<ExplorerTab value="cli" label="CLI" default>
+**CLI**
 
 **Pick the CLI when you want Vibe directly in your terminal.**
 
@@ -22,10 +25,9 @@ Typical tasks:
 - *"Run the test suite, fix what fails, and commit the result."*
 - Scripted or unattended runs with `vibe --prompt` for CI and automation.
 
-[Get started with the CLI](/vibe/code/cli/install-setup)
+[Get started with the CLI](/vibe/code/cli)
 
-</ExplorerTab>
-<ExplorerTab value="vscode" label="VS Code extension">
+**VS Code extension**
 
 **Pick the VS Code extension when you want Vibe in your editor.**
 
@@ -37,10 +39,9 @@ Typical tasks:
 - *"Review this diff for edge cases before I open a pull request."*
 - *"Refactor this selection to make error handling explicit."*
 
-[Get started with the VS Code extension](/vibe/code/vs-code-extension/install-authenticate)
+[Get started with the VS Code extension](/vibe/code/vs-code-extension)
 
-</ExplorerTab>
-<ExplorerTab value="web" label="Vibe Code Web">
+**Vibe Code Web**
 
 **Pick Vibe Code Web for a cloud session on a GitHub repository, straight from your browser.**
 
@@ -52,14 +53,13 @@ Typical tasks:
 - *"Prepare a branch and open a PR from a remote session."*
 - Let an agent work autonomously on your codebase while you do something else.
 
-[Get started with Vibe Code Web](/vibe/code/web/get-started)
+[Get started with Vibe Code Web](/vibe/code/web)
 
-</ExplorerTab>
-<ExplorerTab value="desktop" label="Vibe Desktop">
+**Vibe Desktop**
 
-**Pick Vibe Desktop to manage local and cloud coding sessions in one macOS or Windows app.**
+**Pick Vibe Desktop to manage local and cloud coding sessions in one macOS, Windows or Linux app.**
 
-Desktop combines local development capabilities with cloud agent sessions, alongside Work in the same app. Its [local sessions](/vibe/code/desktop/first-coding-task) share the CLI's core engine and session logs without embedding the CLI. Use the integrated browser, terminal, file viewer, and [pull request panel](/vibe/code/desktop/review-changes#open-pull-requests) to follow and review work. Linux support is coming soon.
+Desktop combines local development capabilities with cloud agent sessions, alongside Work in the same app. Its [local sessions](/vibe/code/desktop/first-coding-task) share the CLI's core engine and session logs without embedding the CLI. Use the integrated browser, terminal, file viewer, and [pull request panel](/vibe/code/desktop/review-changes#check-a-pull-request-s-status) to follow and review work.
 
 Typical tasks:
 
@@ -67,16 +67,13 @@ Typical tasks:
 - *"Browse the repo's file tree and open the pull request without leaving the app."*
 - Keep documentation and dashboards open in the built-in browser while a session runs.
 
-[Get started with Vibe Desktop](/vibe/code/desktop/overview)
+[Get started with Vibe Desktop](/vibe/code/desktop)
 
-</ExplorerTab>
-</ExplorerTabs>
+> **Tip:**
+>
+> **CLI and VS Code extension share the same configuration and sessions** (agents, skills, MCP servers, profiles, and conversation history). You can start a session in the CLI and resume it in the extension, or the other way around, without losing context. Desktop local sessions share the CLI's core engine and session logs, but their tools and prompts can differ. No separate CLI installation is required.
 
-:::tip
-**CLI and VS Code extension share the same configuration and sessions** (agents, skills, MCP servers, profiles, and conversation history). You can start a session in the CLI and resume it in the extension, or the other way around, without losing context. Desktop local sessions share the CLI's core engine and session logs, but their tools and prompts can differ. No separate CLI installation is required.
-:::
-
-## What each surface gives you
+### What each surface gives you
 
 | | CLI | VS Code extension | Vibe Code Web | Vibe Desktop |
 |---|---|---|---|---|

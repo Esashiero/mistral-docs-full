@@ -1,309 +1,383 @@
-# Beta Admin Api Keys Endpoints
+# Beta Admin API Keys
+
+Source: /api/endpoint/beta/admin/api-keys
+
+> (beta) Admin API - manage API keys. Requires an admin API key.
+
+## Beta Admin API Keys Endpoints
 
 (beta) Admin API - manage API keys. Requires an admin API key.
 
-### Examples
-
-Real world code examples
+### <b>GET</b> /v1/admin/api-keys \{#operation-users_api_admin_api_keys_get_api_keys\}
 
 _Get Api Keys_
 
-**GET** /v1/admin/api-keys
-
----
-
 List API keys for the Organization.
 
-### Security
+cURL
 
-application/json
+```curl
+curl https://api.mistral.ai/v1/admin/api-keys \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-##### AdminApiKey
+#### Security \{#operation-users_api_admin_api_keys_get_api_keys_security\}
 
-### Parameters
+###### AdminApiKey \{#operation-users_api_admin_api_keys_get_api_keys_security_adminapikey\}
 
-application/json
+#### Parameters \{#operation-users_api_admin_api_keys_get_api_keys_parameters\}
 
-##### limit
-
-integer
+###### limit \{#operation-users_api_admin_api_keys_get_api_keys_parameters_limit\}
 
 Maximum number of results to return.
 
-##### offset
-
-integer
+###### offset \{#operation-users_api_admin_api_keys_get_api_keys_parameters_offset\}
 
 Number of results to skip before returning results.
 
-##### name
-
-string|null
+###### name \{#operation-users_api_admin_api_keys_get_api_keys_parameters_name\}
 
 Filter API keys by name substring or the last 4 characters of the key. Matching is case-insensitive and accent-insensitive.
 
+#### Responses Examples \{#operation-users_api_admin_api_keys_get_api_keys_responses-examples\}
+
+200
+
+```json
+{
+  "keys": [
+    {
+      "created_at": null,
+      "created_by": null,
+      "expiration_date": null,
+      "hidden_key": "HQSx...Ug6Y",
+      "key_id": "9b2d6f4e-1c3a-4e8b-a5f7-2d0c8e6b4a1f",
+      "last_used": null,
+      "name": null,
+      "product": "Vibe",
+      "service_account_id": null,
+      "user_id": null,
+      "workspace_id": null,
+      "workspace_name": null
+    }
+  ]
+}
+```
+
+#### Responses \{#operation-users_api_admin_api_keys_get_api_keys_responses\}
+
 200
 
 OK
 
-##### keys
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/beta/admin/api-keys#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_apikeyextendedout)
-<[APIKeyExtendedOUT](https://docs.mistral.ai/api/endpoint/beta/admin/api-keys#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_apikeyextendedout)
-\>
+###### keys \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys\}
 
 API keys for the Organization.
 
-#### Playground
+##### AdminAPIKeyOut \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout\}
 
-Test the endpoints **live**
-
-cURL
-
-    curl https://api.mistral.ai/v1/admin/api-keys \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/admin/api-keys \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "keys": [\
-        {\
-          "actions": {},\
-          "can_delete": null,\
-          "created_at": null,\
-          "created_by": null,\
-          "expiration_date": null,\
-          "hidden_key": "HQSx...Ug6Y",\
-          "key": null,\
-          "key_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "last_used": null,\
-          "name": null,\
-          "product": "API",\
-          "workspace_id": null,\
-          "workspace_name": null\
-        }\
-      ]
-    }
-
-    {
-      "keys": [\
-        {\
-          "actions": {},\
-          "can_delete": null,\
-          "created_at": null,\
-          "created_by": null,\
-          "expiration_date": null,\
-          "hidden_key": "HQSx...Ug6Y",\
-          "key": null,\
-          "key_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "last_used": null,\
-          "name": null,\
-          "product": "API",\
-          "workspace_id": null,\
-          "workspace_name": null\
-        }\
-      ]
-    }
-
-_Create Api Key_
-
-**POST** /v1/admin/api-keys
-
----
-
-Create a Workspace API key.
-
-### Security
-
-application/json
-
-##### AdminApiKey
-
-### Request Body
-
-application/json
-
-##### expiration
-
-date|null
-
-Date when the API key should expire.
-
-##### name
-
-string|null
-
-Optional name for the API key.
-
-##### user\_id
-
-\*string
-
-ID of the user the API key is created for.
-
-##### workspace\_uuid
-
-\*string
-
-Workspace ID for the API key.
-
-200
-
-OK
-
-##### actions
-
-\*[APIKeyActions](https://docs.mistral.ai/api/endpoint/beta/admin/api-keys#operation-users_api_admin_api_keys_create_api_key_responses_200_application-json_actions_apikeyactions)
-
-Per-action availability for an API key, keyed by action name.
-
-This is the generic, reusable shape for surfacing what a viewer may do with a resource on get/list endpoints: each action maps to a value that is either available or unavailable with an optional reason code. Add fields here as more actions are exposed.
-
-Every action is opt-in: fields default to `None` (the action is absent), and an absent action means "unavailable, with no specified reason". An action is only available when a producer explicitly sets it to `ActionAvailable`. This keeps permissions opt-in rather than opt-out, so forgetting to populate an action can never accidentally expose it.
-
-##### created\_at
-
-\*date-time|null
+###### created_at \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_created_at\}
 
 Time when the API key was created.
 
-##### expiration\_date
+###### created_by \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_created_by\}
 
-\*date|null
+Display name of the user who owns the API key. Null for keys not owned by a user.
 
-Date when the API key expires.
+_Example:_
 
-##### hidden\_key
+```
+Alice Martin
+```
 
-\*string
+###### expiration_date \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_expiration_date\}
+
+Date when the API key expires. Null if it never expires.
+
+###### hidden_key \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_hidden_key\}
 
 Masked API key value for display.
 
-##### key
+_Example:_
 
-\*string|null
+```
+HQSx...Ug6Y
+```
 
-Plaintext API key value. Only returned at creation time.
+###### key \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_key\}
 
-##### key\_id
+Deprecated: always null. The plaintext API key value is only returned when the key is created.
 
-\*string
+_Example:_
+
+```
+null
+```
+
+###### key_id \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_key_id\}
 
 API key ID.
 
-##### name
+_Example:_
 
-\*string|null
+```
+9b2d6f4e-1c3a-4e8b-a5f7-2d0c8e6b4a1f
+```
+
+###### last_used \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_last_used\}
+
+Date when the API key was last used. Null if it was never used.
+
+###### name \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_name\}
 
 Name of the API key.
 
-#### Playground
+_Example:_
 
-Test the endpoints **live**
+```
+Production API Key
+```
+
+###### product \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_product\}
+
+Product the API key is restricted to. Null for general API keys.
+
+_Example:_
+
+```
+Vibe
+```
+
+###### service_account_id \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_service_account_id\}
+
+ID of the service account that owns the API key. Null for keys not owned by a service account.
+
+_Example:_
+
+```
+6d3f9a1c-2b7e-4c8a-9f10-1a2b3c4d5e6f
+```
+
+###### user_id \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_user_id\}
+
+ID of the user who owns the API key. Null for keys not owned by a user.
+
+_Example:_
+
+```
+3fa85f64-5717-4562-b3fc-2c963f66afa6
+```
+
+###### workspace_id \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_workspace_id\}
+
+ID of the Workspace the API key belongs to.
+
+_Example:_
+
+```
+7c1e5a9d-3f2b-4d6e-8a0c-5b9f1e3d7a2c
+```
+
+###### workspace_name \{#operation-users_api_admin_api_keys_get_api_keys_responses_200_application-json_keys_adminapikeyout_workspace_name\}
+
+Name of the Workspace the API key belongs to.
+
+_Example:_
+
+```
+Product Team
+```
+
+### <b>POST</b> /v1/admin/api-keys \{#operation-users_api_admin_api_keys_create_api_key\}
+
+_Create Api Key_
+
+Create a Workspace API key.
 
 cURL
 
-    curl https://api.mistral.ai/v1/admin/api-keys \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "user_id": "9c0ab39f-0cd0-46cd-bd30-8bf2d50be5ce",
-      "workspace_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }'
+```curl
+curl https://api.mistral.ai/v1/admin/api-keys \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "user_id": "ipsum eiusmod",
+  "workspace_uuid": "3f8a2c1e-5b7d-4e9f-a1c3-6d2b8e4f0a7c"
+}'
+```
 
-    curl https://api.mistral.ai/v1/admin/api-keys \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "user_id": "9c0ab39f-0cd0-46cd-bd30-8bf2d50be5ce",
-      "workspace_uuid": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }'
+#### Security \{#operation-users_api_admin_api_keys_create_api_key_security\}
+
+###### AdminApiKey \{#operation-users_api_admin_api_keys_create_api_key_security_adminapikey\}
+
+#### Request Example \{#operation-users_api_admin_api_keys_create_api_key_request-examples\}
+
+```json
+{
+  "user_id": "ipsum eiusmod",
+  "workspace_uuid": "3f8a2c1e-5b7d-4e9f-a1c3-6d2b8e4f0a7c"
+}
+```
+
+#### Request Body \{#operation-users_api_admin_api_keys_create_api_key_request\}
+
+###### expiration \{#operation-users_api_admin_api_keys_create_api_key_request_expiration\}
+
+Date when the API key should expire.
+
+_Example:_
+
+```
+2027-12-31
+```
+
+###### name \{#operation-users_api_admin_api_keys_create_api_key_request_name\}
+
+Optional name for the API key.
+
+_Example:_
+
+```
+Production API Key
+```
+
+###### user_id \{#operation-users_api_admin_api_keys_create_api_key_request_user_id\}
+
+ID of the user the API key is created for.
+
+###### workspace_uuid \{#operation-users_api_admin_api_keys_create_api_key_request_workspace_uuid\}
+
+Workspace ID for the API key.
+
+_Example:_
+
+```
+3f8a2c1e-5b7d-4e9f-a1c3-6d2b8e4f0a7c
+```
+
+#### Responses Examples \{#operation-users_api_admin_api_keys_create_api_key_responses-examples\}
 
 200
 
-    {
-      "actions": {},
-      "created_at": null,
-      "expiration_date": null,
-      "hidden_key": "HQSx...Ug6Y",
-      "key": null,
-      "key_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": null
-    }
+```json
+{
+  "key_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "key": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "name": "Production API Key",
+  "hidden_key": "xxxx...xxxx",
+  "created_at": "2026-11-27T09:00:00Z",
+  "expiration_date": "2027-11-27"
+}
+```
 
-    {
-      "actions": {},
-      "created_at": null,
-      "expiration_date": null,
-      "hidden_key": "HQSx...Ug6Y",
-      "key": null,
-      "key_id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": null
-    }
-
-_Delete Api Key_
-
-**DELETE** /v1/admin/api-keys/{key\_id}
-
----
-
-Delete an API key.
-
-### Security
-
-application/json
-
-##### AdminApiKey
-
-### Parameters
-
-application/json
-
-##### key\_id
-
-\*string
-
-API key ID.
+#### Responses \{#operation-users_api_admin_api_keys_create_api_key_responses\}
 
 200
 
 OK
 
-##### detail
+###### created_at \{#operation-users_api_admin_api_keys_create_api_key_responses_200_application-json_created_at\}
 
-\*string
+Time when the API key was created.
 
-API key deletion result message.
+###### expiration_date \{#operation-users_api_admin_api_keys_create_api_key_responses_200_application-json_expiration_date\}
 
-#### Playground
+Date when the API key expires. Null if it never expires.
 
-Test the endpoints **live**
+###### hidden_key \{#operation-users_api_admin_api_keys_create_api_key_responses_200_application-json_hidden_key\}
+
+Masked API key value for display.
+
+_Example:_
+
+```
+HQSx...Ug6Y
+```
+
+###### key \{#operation-users_api_admin_api_keys_create_api_key_responses_200_application-json_key\}
+
+Plaintext API key value. It is only returned in this response: store it securely.
+
+_Example:_
+
+```
+HQSxfB7IaJRKNHRv0e5OAYJNO1h2Ug6Y
+```
+
+###### key_id \{#operation-users_api_admin_api_keys_create_api_key_responses_200_application-json_key_id\}
+
+API key ID.
+
+_Example:_
+
+```
+9b2d6f4e-1c3a-4e8b-a5f7-2d0c8e6b4a1f
+```
+
+###### name \{#operation-users_api_admin_api_keys_create_api_key_responses_200_application-json_name\}
+
+Name of the API key.
+
+_Example:_
+
+```
+Production API Key
+```
+
+### <b>DELETE</b> /v1/admin/api-keys/\{key\_id\} \{#operation-users_api_admin_api_keys_delete_api_key\}
+
+_Delete Api Key_
+
+Delete an API key.
 
 cURL
 
-    curl https://api.mistral.ai/v1/admin/api-keys/{key_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+```curl
+curl https://api.mistral.ai/v1/admin/api-keys/{key_id} \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
 
-    curl https://api.mistral.ai/v1/admin/api-keys/{key_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
+#### Security \{#operation-users_api_admin_api_keys_delete_api_key_security\}
+
+###### AdminApiKey \{#operation-users_api_admin_api_keys_delete_api_key_security_adminapikey\}
+
+#### Parameters \{#operation-users_api_admin_api_keys_delete_api_key_parameters\}
+
+###### key_id \{#operation-users_api_admin_api_keys_delete_api_key_parameters_key_id\}
+
+API key ID.
+
+#### Responses Examples \{#operation-users_api_admin_api_keys_delete_api_key_responses-examples\}
 
 200
 
-    {
-      "detail": "API key deleted successfully"
-    }
+```json
+{
+  "detail": "API key deleted successfully"
+}
+```
 
-    {
-      "detail": "API key deleted successfully"
-    }
+#### Responses \{#operation-users_api_admin_api_keys_delete_api_key_responses\}
+
+200
+
+OK
+
+###### detail \{#operation-users_api_admin_api_keys_delete_api_key_responses_200_application-json_detail\}
+
+API key deletion result message.
+
+_Example:_
+
+```
+API key deleted successfully
+```

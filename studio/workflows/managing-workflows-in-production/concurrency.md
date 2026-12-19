@@ -1,32 +1,32 @@
 # Concurrency patterns: scale your workflows
 
+Source: /studio/workflows/managing-workflows-in-production/concurrency
+
+> Process large batches in parallel with asyncio.gather, the List Executor, or the Chain Executor, and stay under the event history limit.
+
 _Process thousands of items efficiently with Mistral Workflows' parallel execution patterns_
 
-## Overview
+### Overview
 
-:::tip
-**Small batches**: For fewer than ~10,000 activities, `asyncio.gather` works well and keeps your code simple. Use the concurrency framework below when you need automatic continue-as-new, progress tracking, or are processing larger datasets that could exceed the 51,200-event history limit.
-:::
+> **Tip:**
+>
+> **Small batches**: For fewer than ~10,000 activities, `asyncio.gather` works well and keeps your code simple. Use the concurrency framework below when you need automatic continue-as-new, progress tracking, or are processing larger datasets that could exceed the 51,200-event history limit.
 
 For small batches, `asyncio.gather` is the simplest approach:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**SDK v4**
 
 ```python
 import asyncio
 import mistralai.workflows as workflows
 from pydantic import BaseModel
 
-
 @workflows.activity()
 async def process_item(item: str) -> dict:
     return {"item": item, "result": f"processed:{item}"}
 
-
 class Input(BaseModel):
     items: list[str]
-
 
 @workflows.workflow.define(name="concurrency_workflow")
 class ConcurrencyWorkflow:
@@ -35,6 +35,33 @@ class ConcurrencyWorkflow:
         results = await asyncio.gather(*[process_item(item) for item in params.items])
         return list(results)
 
+async def main():
+    await workflows.run_worker([ConcurrencyWorkflow])
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+**SDK v3**
+
+```python
+import asyncio
+import mistralai.workflows as workflows
+from pydantic import BaseModel
+
+@workflows.activity()
+async def process_item(item: str) -> dict:
+    return {"item": item, "result": f"processed:{item}"}
+
+class Input(BaseModel):
+    items: list[str]
+
+@workflows.workflow.define(name="concurrency_workflow")
+class ConcurrencyWorkflow:
+    @workflows.workflow.entrypoint
+    async def run(self, params: Input) -> list[dict]:
+        results = await asyncio.gather(*[process_item(item) for item in params.items])
+        return list(results)
 
 async def main():
     result = await workflows.execute_workflow(
@@ -45,18 +72,37 @@ async def main():
         print(r)
 ```
 
-  </TabItem>
-  <TabItem value="output" label="Output">
+With the worker running, start an execution from another process and wait for its result:
 
-```text
+**Python**
+
+```python
+import asyncio
+
+from mistralai.client import Mistral
+
+async def main():
+    client = Mistral()  # reads MISTRAL_API_KEY
+
+    execution = await client.workflows.execute_workflow_async(
+        workflow_identifier="concurrency_workflow",
+        input={"items": ["alpha", "beta", "gamma", "delta"]},
+        wait_for_result=True,
+    )
+    for r in execution.result["result"]:
+        print(r)
+
+asyncio.run(main())
+```
+
+**Output**
+
+```txt
 {'item': 'alpha', 'result': 'processed:alpha'}
 {'item': 'beta', 'result': 'processed:beta'}
 {'item': 'gamma', 'result': 'processed:gamma'}
 {'item': 'delta', 'result': 'processed:delta'}
 ```
-
-  </TabItem>
-</Tabs>
 
 Mistral Workflows provides a concurrency framework that enables you to execute activities in parallel across three distinct patterns:
 
@@ -66,7 +112,7 @@ Mistral Workflows provides a concurrency framework that enables you to execute a
 
 All patterns provide automatic fault tolerance, progress tracking, and scalability for large datasets.
 
-### Key Benefits
+#### Key Benefits
 
 - **Massive Parallelism**: Execute thousands of activities concurrently
 - **Automatic Continue-As-New**: Handle large datasets without hitting execution history limits (51,200 events)
@@ -74,23 +120,22 @@ All patterns provide automatic fault tolerance, progress tracking, and scalabili
 - **Fault Tolerance**: Built-in error handling and retry mechanisms
 - **Progress Tracking**: Monitor execution progress through built-in observability features
 
-## List Executor Pattern
+### List Executor Pattern
 
-### Use Case
+#### Use Case
 
 Process a known collection of items where you have all items upfront.
 
-### When to Use
+#### When to Use
 
 - Database query results
 - File contents or uploaded documents
 - API responses that return all items at once
 - Batch processing of users, files, or records
 
-### Code Pattern
+#### Code Pattern
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import mistralai.workflows as workflows
@@ -111,10 +156,7 @@ results = await workflows.execute_activities_in_parallel(
 # ...
 ```
 
-  </TabItem>
-</Tabs>
-
-### Configuration Options
+#### Configuration Options
 
 | Parameter                        | Description                                                                                                                                                | Default |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
@@ -124,23 +166,22 @@ results = await workflows.execute_activities_in_parallel(
 
 **Note**: The List Executor doesn't use `max_concurrent_executions_per_worker` parameter. This parameter is only relevant for the Offset Pagination Executor.
 
-## Chain Executor Pattern
+### Chain Executor Pattern
 
-### Use Case
+#### Use Case
 
 Process items sequentially from a stream/queue using token-based pagination.
 
-### When to Use
+#### When to Use
 
 - AWS S3 ListObjects (uses ContinuationToken)
 - DynamoDB Scan/Query (uses LastEvaluatedKey)
 - Azure Blob Storage (uses marker)
 - Any API that uses continuation tokens instead of page numbers
 
-### Code Pattern
+#### Code Pattern
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import mistralai.workflows as workflows
@@ -172,12 +213,9 @@ results = await workflows.execute_activities_in_parallel(
 # ...
 ```
 
-  </TabItem>
-</Tabs>
-
 **Note**: The Chain Executor doesn't use `max_concurrent_scheduled_tasks` or `max_concurrent_executions_per_worker` parameters.
 
-### How It Works
+#### How It Works
 
 The Chain Executor separates **item discovery** (sequential) from **item processing** (parallel):
 
@@ -186,23 +224,22 @@ The Chain Executor separates **item discovery** (sequential) from **item process
 
 This means fetching item N+1 depends on item N's result, but _processing_ item N+1 runs concurrently with processing items 1 through N.
 
-## Offset Pagination Executor Pattern
+### Offset Pagination Executor Pattern
 
-### Use Case
+#### Use Case
 
 Process items by fetching pages/chunks using index-based pagination.
 
-### When to Use
+#### When to Use
 
 - Traditional REST APIs with page numbers
 - SQL database chunking with OFFSET/LIMIT
 - File processing by byte offset
 - Any index-based data fetching
 
-### Code Pattern
+#### Code Pattern
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import mistralai.workflows as workflows
@@ -232,10 +269,7 @@ results = await workflows.execute_activities_in_parallel(
 )
 ```
 
-  </TabItem>
-</Tabs>
-
-### Configuration Options
+#### Configuration Options
 
 | Parameter                              | Description                                                                                                                                                | Default  |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
@@ -247,9 +281,9 @@ results = await workflows.execute_activities_in_parallel(
 
 **Note**: Items processed together are wrapped in a single activity. If any item fails, the entire group is retried together.
 
-## Offset Pagination Executor Best Practices
+### Offset Pagination Executor Best Practices
 
-### Understanding Parameter Interactions
+#### Understanding Parameter Interactions
 
 The Offset Pagination Executor uses two key parameters:
 
@@ -262,7 +296,7 @@ The Offset Pagination Executor uses two key parameters:
 - Execute up to 5 groups concurrently
 - Process all items efficiently while maintaining manageable group sizes
 
-### Retry Behavior Considerations
+#### Retry Behavior Considerations
 
 **Important**: All items processed together are wrapped in a single activity. This means:
 
@@ -275,8 +309,10 @@ The Offset Pagination Executor uses two key parameters:
 - Smaller values: More fine-grained retries, but higher overhead
 - Larger values: More efficient, but larger retry scope
 - Consider item failure rates when choosing values
+- Annotate the types of every activity you pass to an executor
+- To debug the Offset Pagination Executor, start with `max_concurrent_executions_per_worker=1` so that each item runs in its own activity and a failing item doesn't retry a whole group, then raise the value
 
-### Performance Optimization Strategies
+#### Performance Optimization Strategies
 
 1. **For I/O-bound tasks** (API calls, database queries):
 
@@ -295,15 +331,15 @@ The Offset Pagination Executor uses two key parameters:
    - Balanced concurrency (50-100)
    - Example: `max_concurrent_executions_per_worker=25, max_concurrent_scheduled_tasks=75`
 
-### Memory and Resource Considerations
+#### Memory and Resource Considerations
 
 - **Group size impacts memory usage**: Larger groups consume more memory per activity
 - **Concurrency impacts resource contention**: Higher concurrency may lead to resource exhaustion
 - **Size limits**: Remember the 2MB input/output limit per activity
 
-## Advanced Features
+### Advanced Features
 
-### Error Handling
+#### Error Handling
 
 The concurrency framework automatically handles:
 
@@ -312,14 +348,13 @@ The concurrency framework automatically handles:
 - Workflow continuation for large datasets
 - Progress tracking and state management
 
-### Performance Optimization
+#### Performance Optimization
 
-### Concurrency Limits
+#### Concurrency Limits
 
 Adjust concurrency based on your workload:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 # For I/O-bound tasks (API calls, database queries)
@@ -337,15 +372,11 @@ results = await workflows.execute_activities_in_parallel(
 )
 ```
 
-  </TabItem>
-</Tabs>
-
-### Batch Processing
+#### Batch Processing
 
 For very large datasets, the framework automatically handles continue-as-new:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 # Process 100,000 items with List Executor - automatically continues as new workflow
@@ -365,15 +396,11 @@ results = await workflows.execute_activities_in_parallel(
 )
 ```
 
-  </TabItem>
-</Tabs>
-
-### Long-running parallel executions
+#### Long-running parallel executions
 
 Parallel execution runs in a child workflow. It uses the [one-hour default execution timeout](/studio/workflows/concepts/workflows#execution-timeout) unless you pass `execution_timeout` to the helper. Set the calling workflow's timeout long enough to wait for the result:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 from datetime import timedelta
@@ -381,15 +408,12 @@ from datetime import timedelta
 import mistralai.workflows as workflows
 from pydantic import BaseModel
 
-
 @workflows.activity()
 async def process_item(item: str) -> str:
     return item.upper()
 
-
 class BatchInput(BaseModel):
     items: list[str]
-
 
 @workflows.workflow.define(name="long_parallel_batch", execution_timeout=timedelta(hours=4))
 class LongParallelBatch:
@@ -402,19 +426,15 @@ class LongParallelBatch:
         )
 ```
 
-  </TabItem>
-</Tabs>
-
 The timeout applies to the child workflow, not to [individual activities](/studio/workflows/building-workflows/activities/basics#timeouts). Offset pagination may start multiple children; each gets this timeout. It is not a deadline for the entire `execute_activities_in_parallel` call.
 
-## Real-World Examples
+### Real-World Examples
 
-### Document Processing Pipeline
+#### Document Processing Pipeline
 
 Extract text from a set of documents in parallel using an OCR service. Each document is processed as a separate activity, so failures are isolated — a single failed extraction doesn't block the rest.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 @workflows.activity()
@@ -435,15 +455,11 @@ results = await workflows.execute_activities_in_parallel(
 )
 ```
 
-  </TabItem>
-</Tabs>
-
-### Batch Data Transformation
+#### Batch Data Transformation
 
 Enrich user records by fetching data from multiple external services. The `max_concurrent_scheduled_tasks` parameter caps how many activities run at once, preventing you from overwhelming downstream services.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 @workflows.activity()
@@ -469,15 +485,11 @@ enriched_users = await workflows.execute_activities_in_parallel(
 )
 ```
 
-  </TabItem>
-</Tabs>
-
-### Multi-Service Orchestration
+#### Multi-Service Orchestration
 
 Process pending orders by coordinating payment, inventory, and shipping services. Each order is handled as its own activity, and within each activity the service calls run in parallel.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 @workflows.activity()
@@ -505,75 +517,36 @@ results = await workflows.execute_activities_in_parallel(
 )
 ```
 
-  </TabItem>
-</Tabs>
+### Performance Considerations
 
-## Performance Considerations
-
-### Memory Usage
+#### Memory Usage
 
 - Large datasets are processed efficiently to avoid memory issues
 - The continue-as-new mechanism ensures workflow state remains manageable
 - Each activity execution is isolated with its own memory footprint
 
-### Network I/O Optimization
+#### Network I/O Optimization
 
 - Activities can be executed on workers close to data sources
 - Use `sticky_to_worker=True` for activities that benefit from locality
 - Configure appropriate concurrency limits based on network bandwidth
 
-### Error Recovery
+#### Error Recovery
 
 - Failed activities are automatically retried according to their retry policy
 - The framework maintains progress state, so only failed items need reprocessing
 
-### Monitoring and Alerting
+#### Monitoring and Alerting
 
 - Set up alerts for long-running or failed executions
 
-## Troubleshooting
+### API Reference
 
-### Common Issues
+#### execute_activities_in_parallel() function
 
-**Issue**: `ValueError: 'activity' must be an activity, please decorate it with @workflows.activity`
+`execute_activities_in_parallel()` starts a child workflow, so call it from workflow code. Since Workflows SDK v4, calling it outside workflow code raises a `WorkflowsException` with code `child_workflow_outside_workflow` instead of running inline.
 
-**Solution**: Ensure your activity function is decorated with `@workflows.activity()`
-
-**Issue**: `ValueError: Must specify one execution pattern`
-
-**Solution**: Provide exactly one of: `items`, `get_item_from_prev_item_activity`, or `get_item_from_index_activity`
-
-**Issue**: Excessive retries with Offset Pagination Executor
-
-**Solution**: If you're experiencing excessive retries with the Offset Pagination Executor, consider:
-
-- Reducing `max_concurrent_executions_per_worker` to create smaller groups of items
-- Investigating individual item failures that might be causing entire groups to retry
-- Adding better error handling within your activity to prevent failures
-
-**Issue**: Memory issues with large groups
-
-**Solution**: If you encounter memory issues:
-
-- Reduce `max_concurrent_executions_per_worker` to process fewer items together
-- Ensure individual items are not too large (remember the 2MB limit)
-- Monitor memory usage and adjust group sizes accordingly
-
-### Debugging Tips
-
-1. **Check Activity Signatures**: Ensure all activities have proper type annotations
-2. **Validate Concurrency Limits**: Start with lower concurrency and increase gradually
-3. **Use Logging**: Add detailed logging in your activities for debugging
-4. **Offset Pagination Debugging**: For Offset Pagination Executor issues:
-   - Start with small values (e.g., `max_concurrent_executions_per_worker=1`)
-   - Check for individual item failures that might affect entire groups
-
-## API Reference
-
-### `execute_activities_in_parallel()` Function
-
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 async def execute_activities_in_parallel(
@@ -596,9 +569,6 @@ async def execute_activities_in_parallel(
     execution_timeout: timedelta | None = None,
 ) -> None | List[U]
 ```
-
-  </TabItem>
-</Tabs>
 
 **Parameters**:
 

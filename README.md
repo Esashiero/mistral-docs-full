@@ -1,166 +1,201 @@
 # Mistral AI — docs mirror (canonical markdown)
 
-Source: <https://docs.mistral.ai> · Pages: 619 · Updated: 2026-11-24
+Source: <https://docs.mistral.ai> · Pages: 833 · Updated: 2026-12-19
 
-Built from the site's own LLM exports (`llms-full.txt`), so the markdown is the
-published source, not an HTML re-render. One file per page, path mirrors the URL.
+Built from the site's own `llms-full.txt` export, so the markdown is the
+published source rather than an HTML re-render. One file per page, path
+mirrors the URL.
 
 Update with `./update.sh`.
 
-`openapi.yaml` is the source the `/api/*` reference pages are generated from.
+Not mirrored: `/` (landing page), `/robots`, `/fr/**` and the
+`/resources/cookbooks/**` notebook listings, none of which appear in
+`llms-full.txt`.
 
 ## Sections
 
-- **studio/** — 311 pages
-- **models/** — 78 pages
-- **vibe/** — 69 pages
-- **api/** — 56 pages
-- **admin/** — 38 pages
-- **inference/** — 31 pages
-- **resources/** — 23 pages
-- **getting-started/** — 13 pages
+- **studio/** — 338 pages
+- **resources/** — 157 pages
+- **models/** — 88 pages
+- **vibe/** — 79 pages
+- **api/** — 57 pages
+- **inference/** — 50 pages
+- **admin/** — 46 pages
+- **getting-started/** — 18 pages
 
-## admin/ (38)
+## admin/ (46)
 
-- [admin](admin.md) — `/admin`
+- [Admin overview](admin.md) — `/admin`
+- [Admin API overview](admin/admin-api.md) — `/admin/admin-api`
 - [API reference](admin/admin-api/api-reference.md) — `/admin/admin-api/api-reference`
 - [Authentication and Admin API keys](admin/admin-api/authentication.md) — `/admin/admin-api/authentication`
 - [Manage groups and roles with the Admin API](admin/admin-api/manage-groups-roles.md) — `/admin/admin-api/manage-groups-roles`
 - [Manage users with the Admin API](admin/admin-api/manage-users.md) — `/admin/admin-api/manage-users`
 - [Manage Workspaces with the Admin API](admin/admin-api/manage-workspaces.md) — `/admin/admin-api/manage-workspaces`
-- [Admin API overview](admin/admin-api/overview.md) — `/admin/admin-api/overview`
 - [Usage metrics with the Admin API](admin/admin-api/usage-metrics.md) — `/admin/admin-api/usage-metrics`
 - [User provisioning with the Admin API](admin/admin-api/user-provisioning.md) — `/admin/admin-api/user-provisioning`
+- [Billing and usage](admin/billing-usage.md) — `/admin/billing-usage`
 - [Billing](admin/billing-usage/billing.md) — `/admin/billing-usage/billing`
 - [Invoices](admin/billing-usage/invoices.md) — `/admin/billing-usage/invoices`
+- [Limits](admin/billing-usage/limits.md) — `/admin/billing-usage/limits`
+- [Studio Pricing](admin/billing-usage/studio-pricing.md) — `/admin/billing-usage/studio-pricing`
 - [Subscription](admin/billing-usage/subscriptions.md) — `/admin/billing-usage/subscriptions`
-- [Usage and limits](admin/billing-usage/usage-limits.md) — `/admin/billing-usage/usage-limits`
+- [Usage and rate limits](admin/billing-usage/usage-limits.md) — `/admin/billing-usage/usage-limits`
+- [Access and permissions](admin/identity-access.md) — `/admin/identity-access`
+- [API key expiration policy](admin/identity-access/api-key-policy.md) — `/admin/identity-access/api-key-policy`
 - [API keys](admin/identity-access/api-keys.md) — `/admin/identity-access/api-keys`
 - [Connectors](admin/identity-access/connectors.md) — `/admin/identity-access/connectors`
 - [User groups](admin/identity-access/groups.md) — `/admin/identity-access/groups`
 - [Roles and permissions (RBAC)](admin/identity-access/roles-permissions.md) — `/admin/identity-access/roles-permissions`
+- [SCIM provisioning](admin/identity-access/scim.md) — `/admin/identity-access/scim`
 - [Set up SCIM with Microsoft Entra ID](admin/identity-access/scim/microsoft-entra.md) — `/admin/identity-access/scim/microsoft-entra`
-- [SCIM provisioning](admin/identity-access/scim/overview.md) — `/admin/identity-access/scim/overview`
 - [Service accounts](admin/identity-access/service-accounts.md) — `/admin/identity-access/service-accounts`
 - [User management](admin/identity-access/user-management.md) — `/admin/identity-access/user-management`
 - [Web search domain filtering](admin/identity-access/web-search-domain-filtering.md) — `/admin/identity-access/web-search-domain-filtering`
 - [Workload identity federation](admin/identity-access/workload-identity.md) — `/admin/identity-access/workload-identity`
+- [Monitor and comply](admin/monitor-comply.md) — `/admin/monitor-comply`
+- [Audit logs](admin/monitor-comply/audit-logs.md) — `/admin/monitor-comply/audit-logs`
 - [Managed deployments audit logs](admin/monitor-comply/audit-logs/managed-deployments.md) — `/admin/monitor-comply/audit-logs/managed-deployments`
-- [Audit logs](admin/monitor-comply/audit-logs/overview.md) — `/admin/monitor-comply/audit-logs/overview`
 - [Audit logs reference](admin/monitor-comply/audit-logs/reference.md) — `/admin/monitor-comply/audit-logs/reference`
 - [Workflows audit logs](admin/monitor-comply/audit-logs/workflows.md) — `/admin/monitor-comply/audit-logs/workflows`
+- [Content marking](admin/monitor-comply/content-marking.md) — `/admin/monitor-comply/content-marking`
 - [Zero data retention](admin/monitor-comply/zero-data-retention.md) — `/admin/monitor-comply/zero-data-retention`
-- [Admin overview](admin/overview.md) — `/admin/overview`
+- [Set up your Organization](admin/set-up-organization.md) — `/admin/set-up-organization`
 - [Create your Organization](admin/set-up-organization/create-organization.md) — `/admin/set-up-organization/create-organization`
 - [Enterprise Accounts](admin/set-up-organization/enterprise-accounts.md) — `/admin/set-up-organization/enterprise-accounts`
+- [Choose a sign-in method](admin/set-up-organization/sign-in-method.md) — `/admin/set-up-organization/sign-in-method`
 - [Email domain authentication](admin/set-up-organization/sign-in-method/email-domain-authentication.md) — `/admin/set-up-organization/sign-in-method/email-domain-authentication`
 - [Single sign-on (SSO)](admin/set-up-organization/sign-in-method/saml-sso.md) — `/admin/set-up-organization/sign-in-method/saml-sso`
 - [Verify your domain](admin/set-up-organization/verify-domain.md) — `/admin/set-up-organization/verify-domain`
+- [Create your first Workspace](admin/workspaces.md) — `/admin/workspaces`
 - [Manage Workspace usage and limits](admin/workspaces/usage-limits.md) — `/admin/workspaces/usage-limits`
 - [Workspaces in Studio](admin/workspaces/workspaces-in-studio.md) — `/admin/workspaces/workspaces-in-studio`
 - [Workspaces in Vibe](admin/workspaces/workspaces-in-vibe.md) — `/admin/workspaces/workspaces-in-vibe`
-- [Create your first Workspace](admin/workspaces/your-first-workspace.md) — `/admin/workspaces/your-first-workspace`
 
-## api/ (56)
+## api/ (57)
 
-- [API reference](api/index.md) — `/api`
-- [Audio Speech Endpoints](api/endpoint/audio/speech.md) — `/api/endpoint/audio/speech`
-- [Audio Transcriptions Endpoints](api/endpoint/audio/transcriptions.md) — `/api/endpoint/audio/transcriptions`
-- [Audio Voices Endpoints](api/endpoint/audio/voices.md) — `/api/endpoint/audio/voices`
-- [Batch Endpoints](api/endpoint/batch.md) — `/api/endpoint/batch`
-- [Beta Admin Api Keys Endpoints](api/endpoint/beta/admin/api-keys.md) — `/api/endpoint/beta/admin/api-keys`
-- [Beta Admin Audit Logs Endpoints](api/endpoint/beta/admin/audit-logs.md) — `/api/endpoint/beta/admin/audit-logs`
-- [Beta Admin Billing Endpoints](api/endpoint/beta/admin/billing.md) — `/api/endpoint/beta/admin/billing`
-- [Beta Admin Scim Endpoints](api/endpoint/beta/admin/scim.md) — `/api/endpoint/beta/admin/scim`
-- [Beta Admin User Groups Endpoints](api/endpoint/beta/admin/user-groups.md) — `/api/endpoint/beta/admin/user-groups`
-- [Beta Admin Users Endpoints](api/endpoint/beta/admin/users.md) — `/api/endpoint/beta/admin/users`
-- [Beta Admin Vibe Code Analytics Endpoints](api/endpoint/beta/admin/vibe-code-analytics.md) — `/api/endpoint/beta/admin/vibe-code-analytics`
-- [Beta Admin Vibe Work Analytics Endpoints](api/endpoint/beta/admin/vibe-work-analytics.md) — `/api/endpoint/beta/admin/vibe-work-analytics`
-- [Beta Admin Workspaces Endpoints](api/endpoint/beta/admin/workspaces.md) — `/api/endpoint/beta/admin/workspaces`
-- [Beta Agents Endpoints](api/endpoint/beta/agents.md) — `/api/endpoint/beta/agents`
-- [Beta Connectors Endpoints](api/endpoint/beta/connectors.md) — `/api/endpoint/beta/connectors`
-- [Search Index API](api/endpoint/beta/context/search_indexes.md) — `/api/endpoint/beta/context/search_indexes`
-- [Beta Conversations Endpoints](api/endpoint/beta/conversations.md) — `/api/endpoint/beta/conversations`
-- [Beta Libraries Endpoints](api/endpoint/beta/libraries.md) — `/api/endpoint/beta/libraries`
-- [Beta Libraries Accesses Endpoints](api/endpoint/beta/libraries/accesses.md) — `/api/endpoint/beta/libraries/accesses`
-- [Beta Libraries Documents Endpoints](api/endpoint/beta/libraries/documents.md) — `/api/endpoint/beta/libraries/documents`
-- [Beta Observability Datasets Endpoints](api/endpoint/beta/observability/datasets.md) — `/api/endpoint/beta/observability/datasets`
-- [Beta Observability Datasets Records Endpoints](api/endpoint/beta/observability/datasets/records.md) — `/api/endpoint/beta/observability/datasets/records`
-- [Beta Observability Evaluations Endpoints](api/endpoint/beta/observability/evaluations.md) — `/api/endpoint/beta/observability/evaluations`
-- [Beta Observability Evaluations Optimizations Endpoints](api/endpoint/beta/observability/evaluations/optimizations.md) — `/api/endpoint/beta/observability/evaluations/optimizations`
-- [Beta Observability Evaluations Projects Endpoints](api/endpoint/beta/observability/evaluations/projects.md) — `/api/endpoint/beta/observability/evaluations/projects`
-- [Beta Observability Evaluations Records Endpoints](api/endpoint/beta/observability/evaluations/records.md) — `/api/endpoint/beta/observability/evaluations/records`
-- [Beta Observability Evaluations Runs Endpoints](api/endpoint/beta/observability/evaluations/runs.md) — `/api/endpoint/beta/observability/evaluations/runs`
-- [Beta Observability Evaluations Scorers Endpoints](api/endpoint/beta/observability/evaluations/scorers.md) — `/api/endpoint/beta/observability/evaluations/scorers`
-- [Beta Observability Logs Endpoints](api/endpoint/beta/observability/logs.md) — `/api/endpoint/beta/observability/logs`
-- [Beta Observability Spans Endpoints](api/endpoint/beta/observability/spans.md) — `/api/endpoint/beta/observability/spans`
-- [Beta Observability Traces Endpoints](api/endpoint/beta/observability/traces.md) — `/api/endpoint/beta/observability/traces`
-- [Beta Prompts Endpoints](api/endpoint/beta/prompts.md) — `/api/endpoint/beta/prompts`
-- [Beta Rag Ingestion Pipeline Configurations Endpoints](api/endpoint/beta/rag/ingestion_pipeline_configurations.md) — `/api/endpoint/beta/rag/ingestion_pipeline_configurations`
-- [Beta Rag Search Indexes Endpoints](api/endpoint/beta/rag/search_indexes.md) — `/api/endpoint/beta/rag/search_indexes`
-- [Beta Service Accounts Endpoints](api/endpoint/beta/service_accounts.md) — `/api/endpoint/beta/service_accounts`
-- [Beta Skills Endpoints](api/endpoint/beta/skills.md) — `/api/endpoint/beta/skills`
-- [Beta Users Endpoints](api/endpoint/beta/users.md) — `/api/endpoint/beta/users`
-- [Chat Endpoints](api/endpoint/chat.md) — `/api/endpoint/chat`
-- [Classifiers Endpoints](api/endpoint/classifiers.md) — `/api/endpoint/classifiers`
-- [Deprecated Agents Endpoints](api/endpoint/deprecated/agents.md) — `/api/endpoint/deprecated/agents`
-- [Embeddings Endpoints](api/endpoint/embeddings.md) — `/api/endpoint/embeddings`
-- [Events Endpoints](api/endpoint/events.md) — `/api/endpoint/events`
-- [Files Endpoints](api/endpoint/files.md) — `/api/endpoint/files`
-- [Fim Endpoints](api/endpoint/fim.md) — `/api/endpoint/fim`
-- [Models Endpoints](api/endpoint/models.md) — `/api/endpoint/models`
-- [OCR Endpoints](api/endpoint/ocr.md) — `/api/endpoint/ocr`
-- [Realtime Sessions Endpoints](api/endpoint/realtime/sessions.md) — `/api/endpoint/realtime/sessions`
-- [Responses Endpoints](api/endpoint/responses.md) — `/api/endpoint/responses`
-- [Workflows Endpoints](api/endpoint/workflows.md) — `/api/endpoint/workflows`
-- [Workflows Deployments Endpoints](api/endpoint/workflows/deployments.md) — `/api/endpoint/workflows/deployments`
-- [Workflows Events Endpoints](api/endpoint/workflows/events.md) — `/api/endpoint/workflows/events`
-- [Workflows Executions Endpoints](api/endpoint/workflows/executions.md) — `/api/endpoint/workflows/executions`
-- [Workflows Metrics Endpoints](api/endpoint/workflows/metrics.md) — `/api/endpoint/workflows/metrics`
-- [Workflows Runs Endpoints](api/endpoint/workflows/runs.md) — `/api/endpoint/workflows/runs`
-- [Workflows Schedules Endpoints](api/endpoint/workflows/schedules.md) — `/api/endpoint/workflows/schedules`
+- [API Reference](api.md) — `/api`
+- [Agents](api/endpoint/agents.md) — `/api/endpoint/agents`
+- [Audio Agents](api/endpoint/audio/agents.md) — `/api/endpoint/audio/agents`
+- [Audio Sessions](api/endpoint/audio/sessions.md) — `/api/endpoint/audio/sessions`
+- [Audio Speech](api/endpoint/audio/speech.md) — `/api/endpoint/audio/speech`
+- [Audio Transcriptions](api/endpoint/audio/transcriptions.md) — `/api/endpoint/audio/transcriptions`
+- [Audio Voices](api/endpoint/audio/voices.md) — `/api/endpoint/audio/voices`
+- [Batch](api/endpoint/batch.md) — `/api/endpoint/batch`
+- [Beta Admin API Keys](api/endpoint/beta/admin/api-keys.md) — `/api/endpoint/beta/admin/api-keys`
+- [Beta Admin Audit Logs](api/endpoint/beta/admin/audit-logs.md) — `/api/endpoint/beta/admin/audit-logs`
+- [Beta Admin Billing](api/endpoint/beta/admin/billing.md) — `/api/endpoint/beta/admin/billing`
+- [Beta Admin SCIM](api/endpoint/beta/admin/scim.md) — `/api/endpoint/beta/admin/scim`
+- [Beta Admin User Groups](api/endpoint/beta/admin/user-groups.md) — `/api/endpoint/beta/admin/user-groups`
+- [Beta Admin Users](api/endpoint/beta/admin/users.md) — `/api/endpoint/beta/admin/users`
+- [Beta Admin Vibe Code Analytics](api/endpoint/beta/admin/vibe-code-analytics.md) — `/api/endpoint/beta/admin/vibe-code-analytics`
+- [Beta Admin Vibe Work Analytics](api/endpoint/beta/admin/vibe-work-analytics.md) — `/api/endpoint/beta/admin/vibe-work-analytics`
+- [Beta Admin Workspaces](api/endpoint/beta/admin/workspaces.md) — `/api/endpoint/beta/admin/workspaces`
+- [Beta Agents](api/endpoint/beta/agents.md) — `/api/endpoint/beta/agents`
+- [Beta Billing](api/endpoint/beta/billing.md) — `/api/endpoint/beta/billing`
+- [Beta Connectors](api/endpoint/beta/connectors.md) — `/api/endpoint/beta/connectors`
+- [Beta Context Search Indexes](api/endpoint/beta/context/search_indexes.md) — `/api/endpoint/beta/context/search_indexes`
+- [Beta Conversations](api/endpoint/beta/conversations.md) — `/api/endpoint/beta/conversations`
+- [Beta Libraries](api/endpoint/beta/libraries.md) — `/api/endpoint/beta/libraries`
+- [Beta Libraries Accesses](api/endpoint/beta/libraries/accesses.md) — `/api/endpoint/beta/libraries/accesses`
+- [Beta Libraries Documents](api/endpoint/beta/libraries/documents.md) — `/api/endpoint/beta/libraries/documents`
+- [Beta Observability Datasets](api/endpoint/beta/observability/datasets.md) — `/api/endpoint/beta/observability/datasets`
+- [Beta Observability Datasets Records](api/endpoint/beta/observability/datasets/records.md) — `/api/endpoint/beta/observability/datasets/records`
+- [Beta Observability Evaluations](api/endpoint/beta/observability/evaluations.md) — `/api/endpoint/beta/observability/evaluations`
+- [Beta Observability Evaluations Scorers](api/endpoint/beta/observability/evaluations/scorers.md) — `/api/endpoint/beta/observability/evaluations/scorers`
+- [Beta Observability Logs](api/endpoint/beta/observability/logs.md) — `/api/endpoint/beta/observability/logs`
+- [Beta Observability Spans](api/endpoint/beta/observability/spans.md) — `/api/endpoint/beta/observability/spans`
+- [Beta Observability Traces](api/endpoint/beta/observability/traces.md) — `/api/endpoint/beta/observability/traces`
+- [Beta Prompts](api/endpoint/beta/prompts.md) — `/api/endpoint/beta/prompts`
+- [Beta RAG Ingestion Pipeline Configurations](api/endpoint/beta/rag/ingestion_pipeline_configurations.md) — `/api/endpoint/beta/rag/ingestion_pipeline_configurations`
+- [Beta Service Accounts](api/endpoint/beta/service_accounts.md) — `/api/endpoint/beta/service_accounts`
+- [Beta Skills](api/endpoint/beta/skills.md) — `/api/endpoint/beta/skills`
+- [Beta Triggers](api/endpoint/beta/triggers.md) — `/api/endpoint/beta/triggers`
+- [Beta Users](api/endpoint/beta/users.md) — `/api/endpoint/beta/users`
+- [Beta Webhooks](api/endpoint/beta/webhooks.md) — `/api/endpoint/beta/webhooks`
+- [Chat](api/endpoint/chat.md) — `/api/endpoint/chat`
+- [Classifiers](api/endpoint/classifiers.md) — `/api/endpoint/classifiers`
+- [Embeddings](api/endpoint/embeddings.md) — `/api/endpoint/embeddings`
+- [Events](api/endpoint/events.md) — `/api/endpoint/events`
+- [Files](api/endpoint/files.md) — `/api/endpoint/files`
+- [FIM](api/endpoint/fim.md) — `/api/endpoint/fim`
+- [Models](api/endpoint/models.md) — `/api/endpoint/models`
+- [OCR](api/endpoint/ocr.md) — `/api/endpoint/ocr`
+- [Realtime Sessions](api/endpoint/realtime/sessions.md) — `/api/endpoint/realtime/sessions`
+- [Responses](api/endpoint/responses.md) — `/api/endpoint/responses`
+- [Watermarking](api/endpoint/watermarking.md) — `/api/endpoint/watermarking`
+- [Workflows](api/endpoint/workflows.md) — `/api/endpoint/workflows`
+- [Workflows Deployments](api/endpoint/workflows/deployments.md) — `/api/endpoint/workflows/deployments`
+- [Workflows Events](api/endpoint/workflows/events.md) — `/api/endpoint/workflows/events`
+- [Workflows Executions](api/endpoint/workflows/executions.md) — `/api/endpoint/workflows/executions`
+- [Workflows Metrics](api/endpoint/workflows/metrics.md) — `/api/endpoint/workflows/metrics`
+- [Workflows Runs](api/endpoint/workflows/runs.md) — `/api/endpoint/workflows/runs`
+- [Workflows Schedules](api/endpoint/workflows/schedules.md) — `/api/endpoint/workflows/schedules`
 
-## getting-started/ (13)
+## getting-started/ (18)
 
-- [SDK Clients](getting-started/clients.md) — `/getting-started/clients`
+- [Getting started](getting-started.md) — `/getting-started`
 - [Platform overview](getting-started/platform-overview.md) — `/getting-started/platform-overview`
+- [Quickstarts](getting-started/quickstarts.md) — `/getting-started/quickstarts`
+- [Admin quickstarts](getting-started/quickstarts/admin.md) — `/getting-started/quickstarts/admin`
 - [Configure SSO and domain verification](getting-started/quickstarts/admin/configure-sso.md) — `/getting-started/quickstarts/admin/configure-sso`
 - [Create your organization](getting-started/quickstarts/admin/create-organization.md) — `/getting-started/quickstarts/admin/create-organization`
 - [Manage workspaces and API keys](getting-started/quickstarts/admin/manage-workspaces.md) — `/getting-started/quickstarts/admin/manage-workspaces`
+- [Studio quickstarts](getting-started/quickstarts/studio.md) — `/getting-started/quickstarts/studio`
 - [Quickstart: create your first API key](getting-started/quickstarts/studio/activate-and-generate-api-key.md) — `/getting-started/quickstarts/studio/activate-and-generate-api-key`
 - [Build and deploy an agent end to end](getting-started/quickstarts/studio/build-an-agent-end-to-end.md) — `/getting-started/quickstarts/studio/build-an-agent-end-to-end`
 - [Quickstart: compare models in the playground](getting-started/quickstarts/studio/test-model-playground.md) — `/getting-started/quickstarts/studio/test-model-playground`
+- [Vibe Code quickstarts](getting-started/quickstarts/vibe-code.md) — `/getting-started/quickstarts/vibe-code`
 - [Install the Vibe CLI and send your first prompt](getting-started/quickstarts/vibe-code/install-cli.md) — `/getting-started/quickstarts/vibe-code/install-cli`
 - [Scaffold a project with Vibe Code](getting-started/quickstarts/vibe-code/scaffold-a-project.md) — `/getting-started/quickstarts/vibe-code/scaffold-a-project`
+- [Vibe Work quickstarts](getting-started/quickstarts/vibe-work.md) — `/getting-started/quickstarts/vibe-work`
 - [Analyze a dataset](getting-started/quickstarts/vibe-work/analyze-data.md) — `/getting-started/quickstarts/vibe-work/analyze-data`
 - [Create your first Skill](getting-started/quickstarts/vibe-work/create-first-skill.md) — `/getting-started/quickstarts/vibe-work/create-first-skill`
 - [Run your first Vibe Work task](getting-started/quickstarts/vibe-work/first-task.md) — `/getting-started/quickstarts/vibe-work/first-task`
 
-## inference/ (31)
+## inference/ (50)
 
-- [inference](inference.md) — `/inference`
+- [Models and inference](inference.md) — `/inference`
 - [Batch Processing](inference/batch-processing.md) — `/inference/batch-processing`
+- [Conversations](inference/conversations.md) — `/inference/conversations`
+- [Advanced](inference/conversations/advanced.md) — `/inference/conversations/advanced`
 - [Predicted Outputs](inference/conversations/advanced/predicted-outputs.md) — `/inference/conversations/advanced/predicted-outputs`
 - [Prompt caching](inference/conversations/advanced/prompt-caching.md) — `/inference/conversations/advanced/prompt-caching`
 - [Chat completions](inference/conversations/chat-completion.md) — `/inference/conversations/chat-completion`
 - [Prompting](inference/conversations/chat-completion/prompting.md) — `/inference/conversations/chat-completion/prompting`
-- [citations](inference/conversations/citations.md) — `/inference/conversations/citations`
+- [Citations & References](inference/conversations/citations.md) — `/inference/conversations/citations`
 - [Function Calling](inference/conversations/function-calling.md) — `/inference/conversations/function-calling`
 - [Reasoning](inference/conversations/reasoning.md) — `/inference/conversations/reasoning`
 - [Responses API](inference/conversations/responses.md) — `/inference/conversations/responses`
 - [Structured Outputs](inference/conversations/structured-output.md) — `/inference/conversations/structured-output`
 - [Custom Structured Outputs](inference/conversations/structured-output/custom.md) — `/inference/conversations/structured-output/custom`
-- [JSON Mode](inference/conversations/structured-output/json_mode.md) — `/inference/conversations/structured-output/json_mode`
+- [JSON Mode](inference/conversations/structured-output/json-mode.md) — `/inference/conversations/structured-output/json-mode`
 - [Vision](inference/conversations/vision.md) — `/inference/conversations/vision`
+- [Deployment](inference/deployment.md) — `/inference/deployment`
+- [Cloud](inference/deployment/cloud-deployments.md) — `/inference/deployment/cloud-deployments`
+- [Amazon Bedrock](inference/deployment/cloud-deployments/amazon-bedrock.md) — `/inference/deployment/cloud-deployments/amazon-bedrock`
+- [Azure AI](inference/deployment/cloud-deployments/azure.md) — `/inference/deployment/cloud-deployments/azure`
+- [IBM watsonx.ai](inference/deployment/cloud-deployments/ibm-watsonx.md) — `/inference/deployment/cloud-deployments/ibm-watsonx`
+- [Outscale](inference/deployment/cloud-deployments/outscale.md) — `/inference/deployment/cloud-deployments/outscale`
+- [Snowflake Cortex](inference/deployment/cloud-deployments/sfcortex.md) — `/inference/deployment/cloud-deployments/sfcortex`
+- [Vertex AI](inference/deployment/cloud-deployments/vertex.md) — `/inference/deployment/cloud-deployments/vertex`
+- [Self-Deployment](inference/deployment/local-deployment.md) — `/inference/deployment/local-deployment`
+- [Deploy with Cerebrium](inference/deployment/local-deployment/cerebrium.md) — `/inference/deployment/local-deployment/cerebrium`
+- [Deploy with Cloudflare Workers AI](inference/deployment/local-deployment/cloudflare.md) — `/inference/deployment/local-deployment/cloudflare`
+- [Deploy with SkyPilot](inference/deployment/local-deployment/skypilot.md) — `/inference/deployment/local-deployment/skypilot`
+- [Text Generation Inference](inference/deployment/local-deployment/tgi.md) — `/inference/deployment/local-deployment/tgi`
+- [TensorRT](inference/deployment/local-deployment/trt.md) — `/inference/deployment/local-deployment/trt`
+- [vLLM](inference/deployment/local-deployment/vllm.md) — `/inference/deployment/local-deployment/vllm`
 - [Embeddings](inference/embeddings.md) — `/inference/embeddings`
-- [Code Embeddings](inference/embeddings/code_embeddings.md) — `/inference/embeddings/code_embeddings`
-- [Text Embeddings](inference/embeddings/text_embeddings.md) — `/inference/embeddings/text_embeddings`
+- [Code Embeddings](inference/embeddings/code-embeddings.md) — `/inference/embeddings/code-embeddings`
+- [Text Embeddings](inference/embeddings/text-embeddings.md) — `/inference/embeddings/text-embeddings`
 - [Labs](inference/labs.md) — `/inference/labs`
 - [Model lifecycle policy](inference/model-lifecycle.md) — `/inference/model-lifecycle`
-- [Model Selection Guide](inference/model-selection-guide.md) — `/inference/model-selection-guide`
-- [API pricing](inference/pricing.md) — `/inference/pricing`
+- [Compare models](inference/model-selection.md) — `/inference/model-selection`
+- [Pricing](inference/pricing.md) — `/inference/pricing`
 - [Priority Tier](inference/priority-tier.md) — `/inference/priority-tier`
 - [Prompting](inference/prompting.md) — `/inference/prompting`
+- [Inference quickstarts](inference/quickstarts.md) — `/inference/quickstarts`
 - [Quickstart: analyze an image](inference/quickstarts/analyze-an-image.md) — `/inference/quickstarts/analyze-an-image`
 - [Quickstart: call your own functions](inference/quickstarts/call-your-own-functions.md) — `/inference/quickstarts/call-your-own-functions`
 - [Quickstart: find the closest text with embeddings](inference/quickstarts/create-embeddings.md) — `/inference/quickstarts/create-embeddings`
@@ -169,12 +204,13 @@ Update with `./update.sh`.
 - [Quickstart: send your first API request](inference/quickstarts/send-your-first-request.md) — `/inference/quickstarts/send-your-first-request`
 - [Regional inference](inference/regional-inference.md) — `/inference/regional-inference`
 - [Sampling](inference/sampling.md) — `/inference/sampling`
+- [Mark outputs and check content](inference/watermarking.md) — `/inference/watermarking`
 
-## models/ (78)
+## models/ (88)
 
-- [Models Overview](models.md) — `/models`
-- [Codestral](models/codestral-24-05.md) — `/models/codestral-24-05`
-- [Codestral](models/codestral-25-01.md) — `/models/codestral-25-01`
+- [Models](models.md) — `/models`
+- [Codestral 24.05](models/codestral-24-05.md) — `/models/codestral-24-05`
+- [Codestral 25.01](models/codestral-25-01.md) — `/models/codestral-25-01`
 - [Codestral](models/codestral-25-08.md) — `/models/codestral-25-08`
 - [Codestral Embed](models/codestral-embed-25-05.md) — `/models/codestral-embed-25-05`
 - [Codestral Mamba 7B](models/codestral-mamba-7b-0-1.md) — `/models/codestral-mamba-7b-0-1`
@@ -186,21 +222,28 @@ Update with `./update.sh`.
 - [Devstral Small 2](models/devstral-small-2-25-12.md) — `/models/devstral-small-2-25-12`
 - [Leanstral 1.5](models/leanstral-1-5.md) — `/models/leanstral-1-5`
 - [Leanstral](models/leanstral-26-03.md) — `/models/leanstral-26-03`
+- [Magistral Medium](models/magistral-medium.md) — `/models/magistral-medium`
 - [Magistral Medium 1.0](models/magistral-medium-1-0-25-06.md) — `/models/magistral-medium-1-0-25-06`
 - [Magistral Medium 1.1](models/magistral-medium-1-1-25-07.md) — `/models/magistral-medium-1-1-25-07`
 - [Magistral Medium 1.2](models/magistral-medium-1-2-25-09.md) — `/models/magistral-medium-1-2-25-09`
+- [Magistral Small](models/magistral-small.md) — `/models/magistral-small`
 - [Magistral Small 1.0](models/magistral-small-1-0-25-06.md) — `/models/magistral-small-1-0-25-06`
 - [Magistral Small 1.1](models/magistral-small-1-1-25-07.md) — `/models/magistral-small-1-1-25-07`
 - [Magistral Small 1.2](models/magistral-small-1-2-25-09.md) — `/models/magistral-small-1-2-25-09`
 - [Mathstral 7B](models/mathstral-7b-0-1.md) — `/models/mathstral-7b-0-1`
-- [Ministral 3 14B](models/ministral-3-14b-25-12.md) — `/models/ministral-3-14b-25-12`
-- [Ministral 3 3B](models/ministral-3-3b-25-12.md) — `/models/ministral-3-3b-25-12`
-- [Ministral 3 8B](models/ministral-3-8b-25-12.md) — `/models/ministral-3-8b-25-12`
+- [Ministral 3](models/ministral-3.md) — `/models/ministral-3`
+- [Ministral 3 (14B)](models/ministral-3-14b-25-12.md) — `/models/ministral-3-14b-25-12`
+- [Ministral 3 (3B)](models/ministral-3-3b-25-12.md) — `/models/ministral-3-3b-25-12`
+- [Ministral 3 (8B)](models/ministral-3-8b-25-12.md) — `/models/ministral-3-8b-25-12`
 - [Ministral 3B](models/ministral-3b-24-1.md) — `/models/ministral-3b-24-1`
 - [Ministral 8B](models/ministral-8b-24-1.md) — `/models/ministral-8b-24-1`
-- [Mistral 7B](models/mistral-7b-0-1.md) — `/models/mistral-7b-0-1`
-- [Mistral 7B](models/mistral-7b-0-2.md) — `/models/mistral-7b-0-2`
-- [Mistral 7B](models/mistral-7b-0-3.md) — `/models/mistral-7b-0-3`
+- [Mistral 5 Flash](models/mistral-5-flash.md) — `/models/mistral-5-flash`
+- [Mistral 5 Nano](models/mistral-5-nano.md) — `/models/mistral-5-nano`
+- [Mistral 7B](models/mistral-7b.md) — `/models/mistral-7b`
+- [Mistral 7B 0.1](models/mistral-7b-0-1.md) — `/models/mistral-7b-0-1`
+- [Mistral 7B 0.2](models/mistral-7b-0-2.md) — `/models/mistral-7b-0-2`
+- [Mistral 7B 0.3](models/mistral-7b-0-3.md) — `/models/mistral-7b-0-3`
+- [Crashstral](models/mistral-crash-dynamics-0-1.md) — `/models/mistral-crash-dynamics-0-1`
 - [Mistral Embed](models/mistral-embed-23-12.md) — `/models/mistral-embed-23-12`
 - [Mistral Large 1.0](models/mistral-large-1-0-24-02.md) — `/models/mistral-large-1-0-24-02`
 - [Mistral Large 2.0](models/mistral-large-2-0-24-07.md) — `/models/mistral-large-2-0-24-07`
@@ -213,7 +256,8 @@ Update with `./update.sh`.
 - [Mistral Medium 3.5](models/mistral-medium-3-5-26-04.md) — `/models/mistral-medium-3-5-26-04`
 - [Mistral Moderation](models/mistral-moderation-24-11.md) — `/models/mistral-moderation-24-11`
 - [Mistral Moderation 2](models/mistral-moderation-26-03.md) — `/models/mistral-moderation-26-03`
-- [Mistral Nemo 12B](models/mistral-nemo-12b-24-07.md) — `/models/mistral-nemo-12b-24-07`
+- [Clipstral](models/mistral-multimodal-embed.md) — `/models/mistral-multimodal-embed`
+- [Mistral NeMo](models/mistral-nemo-12b-24-07.md) — `/models/mistral-nemo-12b-24-07`
 - [Mistral Next](models/mistral-next.md) — `/models/mistral-next`
 - [Mistral Saba](models/mistral-saba-25-02.md) — `/models/mistral-saba-25-02`
 - [Mistral Small 1.0](models/mistral-small-1-0-24-02.md) — `/models/mistral-small-1-0-24-02`
@@ -232,7 +276,8 @@ Update with `./update.sh`.
 - [OCR 4.1](models/ocr-4-1.md) — `/models/ocr-4-1`
 - [Pixtral 12B](models/pixtral-12b-24-09.md) — `/models/pixtral-12b-24-09`
 - [Pixtral Large](models/pixtral-large-24-11.md) — `/models/pixtral-large-24-11`
-- [Shieldstral 1.0](models/shieldstral-1-0.md) — `/models/shieldstral-1-0`
+- [Shieldstral](models/shieldstral-1-0.md) — `/models/shieldstral-1-0`
+- [Timestral](models/timestral.md) — `/models/timestral`
 - [Timestral 1.0 123M](models/timestral-1-0-123m.md) — `/models/timestral-1-0-123m`
 - [Timestral 1.0 209M](models/timestral-1-0-209m.md) — `/models/timestral-1-0-209m`
 - [Timestral 1.0 28M](models/timestral-1-0-28m.md) — `/models/timestral-1-0-28m`
@@ -243,27 +288,31 @@ Update with `./update.sh`.
 - [Voxtral Mini Transcribe 3](models/voxtral-mini-transcribe-3-0.md) — `/models/voxtral-mini-transcribe-3-0`
 - [Voxtral Mini Transcribe Realtime](models/voxtral-mini-transcribe-realtime-26-02.md) — `/models/voxtral-mini-transcribe-realtime-26-02`
 - [Voxtral Mini Transcribe Realtime 3](models/voxtral-mini-transcribe-realtime-3-0.md) — `/models/voxtral-mini-transcribe-realtime-3-0`
-- [Voxtral TTS 3](models/voxtral-mini-tts-3-0.md) — `/models/voxtral-mini-tts-3-0`
+- [Voxtral Mini TTS 3](models/voxtral-mini-tts-3-0.md) — `/models/voxtral-mini-tts-3-0`
 - [Voxtral Small](models/voxtral-small-25-07.md) — `/models/voxtral-small-25-07`
 - [Voxtral Small Transcribe 3](models/voxtral-small-transcribe-3-0.md) — `/models/voxtral-small-transcribe-3-0`
 - [Voxtral TTS](models/voxtral-tts-26-03.md) — `/models/voxtral-tts-26-03`
-- [Z.ai GLM 5.2](models/zai-glm-5-2.md) — `/models/zai-glm-5-2`
-- [Z.ai GLM 5.3](models/zai-glm-5-3.md) — `/models/zai-glm-5-3`
-- [Z.ai GLM 5.3 Flash](models/zai-glm-5-3-flash.md) — `/models/zai-glm-5-3-flash`
+- [GLM 5.2](models/zai-glm-5-2.md) — `/models/zai-glm-5-2`
+- [GLM 5.3](models/zai-glm-5-3.md) — `/models/zai-glm-5-3`
+- [GLM 5.3 Flash](models/zai-glm-5-3-flash.md) — `/models/zai-glm-5-3-flash`
+- [GLM-5.4](models/zai-glm-5-4.md) — `/models/zai-glm-5-4`
 
-## resources/ (23)
+## resources/ (157)
 
-- [resources](resources.md) — `/resources`
-- [Welcome to theistral](resources/ambassadors.md) — `/resources/ambassadors`
-- [Changelog](resources/changelogs.md) — `/resources/changelogs`
+- [Resources](resources.md) — `/resources`
+- [Output marking and detection](resources/ai-act-output-marking.md) — `/resources/ai-act-output-marking`
+- [Welcome to the Mistral Ambassador program](resources/ambassadors.md) — `/resources/ambassadors`
+- [Deprecated features](resources/deprecated.md) — `/resources/deprecated`
 - [Fine-tuning API (legacy)](resources/deprecated/customization.md) — `/resources/deprecated/customization`
 - [Fine-tuning](resources/deprecated/finetuning.md) — `/resources/deprecated/finetuning`
-- [Classifier Factory](resources/deprecated/finetuning/classifier_factory.md) — `/resources/deprecated/finetuning/classifier_factory`
-- [Text & Vision Fine-tuning](resources/deprecated/finetuning/text_vision_finetuning.md) — `/resources/deprecated/finetuning/text_vision_finetuning`
-- [Mistral Moderation 2411](resources/deprecated/guardrailing/mistral_moderation_2411.md) — `/resources/deprecated/guardrailing/mistral_moderation_2411`
-- [Safe Prompt](resources/deprecated/guardrailing/safe_prompt.md) — `/resources/deprecated/guardrailing/safe_prompt`
+- [Classifier Factory](resources/deprecated/finetuning/classifier-factory.md) — `/resources/deprecated/finetuning/classifier-factory`
+- [Text & Vision Fine-tuning](resources/deprecated/finetuning/text-vision-finetuning.md) — `/resources/deprecated/finetuning/text-vision-finetuning`
+- [Moderation & Guardrailing (deprecated)](resources/deprecated/guardrailing.md) — `/resources/deprecated/guardrailing`
+- [Mistral Moderation 2411](resources/deprecated/guardrailing/mistral-moderation-2411.md) — `/resources/deprecated/guardrailing/mistral-moderation-2411`
+- [Safe Prompt](resources/deprecated/guardrailing/safe-prompt.md) — `/resources/deprecated/guardrailing/safe-prompt`
 - [Native reasoning (deprecated)](resources/deprecated/native-reasoning.md) — `/resources/deprecated/native-reasoning`
 - [Error glossary](resources/error-glossary.md) — `/resources/error-glossary`
+- [Frequently asked questions](resources/faq.md) — `/resources/faq`
 - [Glossary](resources/glossary.md) — `/resources/glossary`
 - [Known limitations](resources/known-limitations.md) — `/resources/known-limitations`
 - [Supported languages](resources/languages.md) — `/resources/languages`
@@ -271,23 +320,156 @@ Update with `./update.sh`.
 - [Migration guides](resources/migration-guides.md) — `/resources/migration-guides`
 - [Observability integrations](resources/observability-integrations.md) — `/resources/observability-integrations`
 - [Release notes](resources/release-notes.md) — `/resources/release-notes`
+- [Guardrailing documentation fix: safe_prompt parameter](resources/release-notes/2024-01-11-guardrailing-safe-prompt-documentation-fix.md) — `/resources/release-notes/2024-01-11-guardrailing-safe-prompt-documentation-fix`
+- [Strict API parameter validation](resources/release-notes/2024-01-11-strict-api-parameter-validation.md) — `/resources/release-notes/2024-01-11-strict-api-parameter-validation`
+- [Token usage information in streaming responses](resources/release-notes/2024-01-16-token-usage-in-streaming-requests.md) — `/resources/release-notes/2024-01-16-token-usage-in-streaming-requests`
+- [Function calling and JSON mode in the API](resources/release-notes/2024-02-26-function-calling-and-json-mode.md) — `/resources/release-notes/2024-02-26-function-calling-and-json-mode`
+- [La Plateforme: multi-currency billing and enterprise admin management](resources/release-notes/2024-02-26-la-plateforme-multi-currency-and-enterprise-admin.md) — `/resources/release-notes/2024-02-26-la-plateforme-multi-currency-and-enterprise-admin`
+- [Introducing Le Chat](resources/release-notes/2024-02-26-le-chat-launch.md) — `/resources/release-notes/2024-02-26-le-chat-launch`
+- [Mistral Large, Mistral Small, and updated API model endpoints](resources/release-notes/2024-02-26-mistral-large-and-mistral-small-api-endpoints.md) — `/resources/release-notes/2024-02-26-mistral-large-and-mistral-small-api-endpoints`
+- [JSON mode now available for all models](resources/release-notes/2024-03-28-json-mode-available-for-all-models.md) — `/resources/release-notes/2024-03-28-json-mode-available-for-all-models`
+- [Open-source tokenizers released in mistral-common](resources/release-notes/2024-04-17-mistral-common-tokenizers-release.md) — `/resources/release-notes/2024-04-17-mistral-common-tokenizers-release`
+- [Mixtral 8x22B available on the API](resources/release-notes/2024-04-17-mixtral-8x22b-release.md) — `/resources/release-notes/2024-04-17-mixtral-8x22b-release`
+- [Function calling: tool_call_id is now mandatory for tool messages](resources/release-notes/2024-05-23-mandatory-tool-call-id-in-function-calling.md) — `/resources/release-notes/2024-05-23-mandatory-tool-call-id-in-function-calling`
+- [Codestral 24.05 available for code generation and FIM](resources/release-notes/2024-05-29-codestral-2405-release.md) — `/resources/release-notes/2024-05-29-codestral-2405-release`
+- [Fine-tuning API released](resources/release-notes/2024-06-05-fine-tuning-api-release.md) — `/resources/release-notes/2024-06-05-fine-tuning-api-release`
+- [Codestral Mamba and Mathstral released](resources/release-notes/2024-07-16-codestral-mamba-and-mathstral-release.md) — `/resources/release-notes/2024-07-16-codestral-mamba-and-mathstral-release`
+- [Mistral NeMo 12B released](resources/release-notes/2024-07-18-mistral-nemo-release.md) — `/resources/release-notes/2024-07-18-mistral-nemo-release`
+- [Fine-tuning support expanded to Codestral, Mistral NeMo, and Mistral Large 2](resources/release-notes/2024-07-24-fine-tuning-expanded-model-support.md) — `/resources/release-notes/2024-07-24-fine-tuning-expanded-model-support`
+- [Mistral Large 2 released](resources/release-notes/2024-07-24-mistral-large-2-release.md) — `/resources/release-notes/2024-07-24-mistral-large-2-release`
+- [Agents API released](resources/release-notes/2024-07-29-agents-api-release.md) — `/resources/release-notes/2024-07-29-agents-api-release`
+- [Python and JavaScript SDKs v1.0 released](resources/release-notes/2024-07-29-python-and-js-sdks-v1.md) — `/resources/release-notes/2024-07-29-python-and-js-sdks-v1`
+- [Security mitigation in Le Chat against obfuscated prompt data exfiltration](resources/release-notes/2024-09-13-le-chat-prompt-exfiltration-mitigation.md) — `/resources/release-notes/2024-09-13-le-chat-prompt-exfiltration-mitigation`
+- [Mistral Large 2 price reduction and new Free API tier](resources/release-notes/2024-09-17-mistral-large-2-price-reduction-and-free-api-tier.md) — `/resources/release-notes/2024-09-17-mistral-large-2-price-reduction-and-free-api-tier`
+- [Pixtral 12B and Mistral Small 24.09 released](resources/release-notes/2024-09-17-pixtral-12b-and-mistral-small-2409-release.md) — `/resources/release-notes/2024-09-17-pixtral-12b-and-mistral-small-2409-release`
+- [Ministral 3B and Ministral 8B released](resources/release-notes/2024-10-09-ministral-3b-and-8b-release.md) — `/resources/release-notes/2024-10-09-ministral-3b-and-8b-release`
+- [Moderation API and Batch API released](resources/release-notes/2024-11-06-moderation-api-and-batch-api-release.md) — `/resources/release-notes/2024-11-06-moderation-api-and-batch-api-release`
+- [New sampling parameters (presence_penalty, frequency_penalty, n) and temperature scaling](resources/release-notes/2024-11-06-new-sampling-parameters-and-temperature-scaling.md) — `/resources/release-notes/2024-11-06-new-sampling-parameters-and-temperature-scaling`
+- [Major Le Chat update: web search, Canvas, vision, and image generation](resources/release-notes/2024-11-18-le-chat-web-search-canvas-and-image-generation.md) — `/resources/release-notes/2024-11-18-le-chat-web-search-canvas-and-image-generation`
+- [Mistral Large 2.1 and Pixtral Large released](resources/release-notes/2024-11-18-mistral-large-2-1-and-pixtral-large-release.md) — `/resources/release-notes/2024-11-18-mistral-large-2-1-and-pixtral-large-release`
+- [Codestral 25.01 released](resources/release-notes/2025-01-13-codestral-2501-release.md) — `/resources/release-notes/2025-01-13-codestral-2501-release`
+- [Custom structured outputs available for all models](resources/release-notes/2025-01-28-custom-structured-outputs-for-all-models.md) — `/resources/release-notes/2025-01-28-custom-structured-outputs-for-all-models`
+- [Mistral Small 3 released](resources/release-notes/2025-01-30-mistral-small-3-release.md) — `/resources/release-notes/2025-01-30-mistral-small-3-release`
+- [Mistral Saba released](resources/release-notes/2025-02-17-mistral-saba-release.md) — `/resources/release-notes/2025-02-17-mistral-saba-release`
+- [Mistral OCR and document understanding API released](resources/release-notes/2025-03-06-mistral-ocr-and-document-understanding.md) — `/resources/release-notes/2025-03-06-mistral-ocr-and-document-understanding`
+- [Mistral Small 3.1 released](resources/release-notes/2025-03-17-mistral-small-3-1-release.md) — `/resources/release-notes/2025-03-17-mistral-small-3-1-release`
+- [Classifier Factory released](resources/release-notes/2025-04-16-classifier-factory-release.md) — `/resources/release-notes/2025-04-16-classifier-factory-release`
+- [Mistral Medium 3 released](resources/release-notes/2025-05-07-mistral-medium-3-release.md) — `/resources/release-notes/2025-05-07-mistral-medium-3-release`
+- [Devstral Small 1.0 released](resources/release-notes/2025-05-21-devstral-small-release.md) — `/resources/release-notes/2025-05-21-devstral-small-release`
+- [Mistral OCR 2 and Document Annotations released](resources/release-notes/2025-05-22-mistral-ocr-2-and-annotations.md) — `/resources/release-notes/2025-05-22-mistral-ocr-2-and-annotations`
+- [New Agents API with built-in tools and conversations](resources/release-notes/2025-05-27-new-agents-api-release.md) — `/resources/release-notes/2025-05-27-new-agents-api-release`
+- [Codestral Embed released](resources/release-notes/2025-05-28-codestral-embed-release.md) — `/resources/release-notes/2025-05-28-codestral-embed-release`
+- [Magistral Medium and Magistral Small reasoning models released](resources/release-notes/2025-06-10-magistral-medium-and-small-release.md) — `/resources/release-notes/2025-06-10-magistral-medium-and-small-release`
+- [Mistral Small 3.2 released](resources/release-notes/2025-06-20-mistral-small-3-2-release.md) — `/resources/release-notes/2025-06-20-mistral-small-3-2-release`
+- [Mistral Small 3.2 available on the API](resources/release-notes/2025-06-23-mistral-small-3-2-api-available.md) — `/resources/release-notes/2025-06-23-mistral-small-3-2-api-available`
+- [Devstral Small 1.1 and Devstral Medium released](resources/release-notes/2025-07-10-devstral-small-1-1-and-devstral-medium-release.md) — `/resources/release-notes/2025-07-10-devstral-small-1-1-and-devstral-medium-release`
+- [Voxtral audio models and Transcription API released](resources/release-notes/2025-07-15-voxtral-audio-models-and-transcription-api.md) — `/resources/release-notes/2025-07-15-voxtral-audio-models-and-transcription-api`
+- [Document Library API and SDK audio/transcription support](resources/release-notes/2025-07-24-document-library-api-and-audio-sdk-support.md) — `/resources/release-notes/2025-07-24-document-library-api-and-audio-sdk-support`
+- [Magistral Medium 1.1 and Magistral Small 1.1 released](resources/release-notes/2025-07-24-magistral-1-1-release.md) — `/resources/release-notes/2025-07-24-magistral-1-1-release`
+- [Codestral 25.08 released](resources/release-notes/2025-07-30-codestral-2508-release.md) — `/resources/release-notes/2025-07-30-codestral-2508-release`
+- [Mistral Medium 3.1 released](resources/release-notes/2025-08-12-mistral-medium-3-1-release.md) — `/resources/release-notes/2025-08-12-mistral-medium-3-1-release`
+- [Security update: padding parameter p added to Completion API stream chunks](resources/release-notes/2025-08-27-streaming-padding-parameter-security-fix.md) — `/resources/release-notes/2025-08-27-streaming-padding-parameter-security-fix`
+- [Magistral Medium 1.2 and Magistral Small 1.2 released](resources/release-notes/2025-09-17-magistral-1-2-multimodal-reasoning-release.md) — `/resources/release-notes/2025-09-17-magistral-1-2-multimodal-reasoning-release`
+- [Mistral Large 3 and Ministral 3 family released](resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release.md) — `/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release`
+- [Devstral 2 and Devstral Small 2 released](resources/release-notes/2025-12-09-devstral-2-and-devstral-small-2-release.md) — `/resources/release-notes/2025-12-09-devstral-2-and-devstral-small-2-release`
+- [Mistral Vibe released](resources/release-notes/2025-12-09-mistral-vibe-release.md) — `/resources/release-notes/2025-12-09-mistral-vibe-release`
+- [Mistral Small Creative released in Labs](resources/release-notes/2025-12-16-mistral-small-creative-release.md) — `/resources/release-notes/2025-12-16-mistral-small-creative-release`
+- [Mistral OCR 3 and new OCR API formatting options](resources/release-notes/2025-12-18-ocr-3-and-ocr-api-enhancements.md) — `/resources/release-notes/2025-12-18-ocr-3-and-ocr-api-enhancements`
+- [Inline batching available in the Batch API](resources/release-notes/2026-01-19-inline-batching-api.md) — `/resources/release-notes/2026-01-19-inline-batching-api`
+- [Document Annotations update: 8-page limit removed](resources/release-notes/2026-01-27-document-annotations-8-page-limit-removed.md) — `/resources/release-notes/2026-01-27-document-annotations-8-page-limit-removed`
+- [Vibe 2.0 released and Devstral 2.0 moves to paid API access](resources/release-notes/2026-01-27-vibe-2-0-and-devstral-2-paid-api.md) — `/resources/release-notes/2026-01-27-vibe-2-0-and-devstral-2-paid-api`
+- [Voxtral Mini Transcribe 2, Voxtral Mini Transcribe Realtime, context biasing, and diarization](resources/release-notes/2026-02-04-voxtral-mini-transcribe-2-and-realtime.md) — `/resources/release-notes/2026-02-04-voxtral-mini-transcribe-2-and-realtime`
+- [Custom Guardrails support for Agents, Conversations, and Chat Completions](resources/release-notes/2026-03-12-custom-guardrails-for-agents-and-conversations.md) — `/resources/release-notes/2026-03-12-custom-guardrails-for-agents-and-conversations`
+- [Mistral Moderation 2 (26.03) released](resources/release-notes/2026-03-12-mistral-moderation-2603-release.md) — `/resources/release-notes/2026-03-12-mistral-moderation-2603-release`
+- [Leanstral released for Lean 4 formal proof engineering](resources/release-notes/2026-03-16-leanstral-release.md) — `/resources/release-notes/2026-03-16-leanstral-release`
+- [Mistral Small 4 released](resources/release-notes/2026-03-16-mistral-small-4-release.md) — `/resources/release-notes/2026-03-16-mistral-small-4-release`
+- [Voxtral TTS released](resources/release-notes/2026-03-23-voxtral-tts-release.md) — `/resources/release-notes/2026-03-23-voxtral-tts-release`
+- [Mistral Medium 3.5 released](resources/release-notes/2026-04-28-mistral-medium-3-5-release.md) — `/resources/release-notes/2026-04-28-mistral-medium-3-5-release`
+- [Documentation restructured under /vibe/*](resources/release-notes/2026-05-28-documentation-restructured-vibe-paths.md) — `/resources/release-notes/2026-05-28-documentation-restructured-vibe-paths`
+- [Launching Vibe: our unified agent across Work, Code, and Chat](resources/release-notes/2026-05-28-vibe-unified-agent-launch.md) — `/resources/release-notes/2026-05-28-vibe-unified-agent-launch`
+- [Mistral OCR 4 released with block extraction and flexible page ranges](resources/release-notes/2026-06-23-ocr-4-and-block-extraction-api.md) — `/resources/release-notes/2026-06-23-ocr-4-and-block-extraction-api`
+- [Leanstral 1.5 released](resources/release-notes/2026-06-30-leanstral-1-5-release.md) — `/resources/release-notes/2026-06-30-leanstral-1-5-release`
+- [Mistral OCR 4.1 released](resources/release-notes/2026-07-16-ocr-4-1-release.md) — `/resources/release-notes/2026-07-16-ocr-4-1-release`
+- [OCR API: block-level confidence score granularity](resources/release-notes/2026-07-16-ocr-api-block-confidence-scores.md) — `/resources/release-notes/2026-07-16-ocr-api-block-confidence-scores`
+- [Enhanced Search and Filtering for Workflows](resources/release-notes/2026-07-31-enhanced-search-and-filtering-for-workflows.md) — `/resources/release-notes/2026-07-31-enhanced-search-and-filtering-for-workflows`
+- [API key expiration policies and notifications](resources/release-notes/2026-08-20-api-key-expiration-policies-and-notifications.md) — `/resources/release-notes/2026-08-20-api-key-expiration-policies-and-notifications`
+- [OCR 4.1 is now Generally Available](resources/release-notes/2026-08-31-ocr-4-1-general-availability.md) — `/resources/release-notes/2026-08-31-ocr-4-1-general-availability`
+- [User and Permissions Management in the Admin Panel](resources/release-notes/2026-09-10-user-and-permissions-management-in-the-admin-panel.md) — `/resources/release-notes/2026-09-10-user-and-permissions-management-in-the-admin-panel`
+- [A simpler Vibe experience](resources/release-notes/2026-09-22-a-simpler-vibe-experience.md) — `/resources/release-notes/2026-09-22-a-simpler-vibe-experience`
+- [Agentic Knowledge Base](resources/release-notes/2026-09-22-agentic-knowledge-base.md) — `/resources/release-notes/2026-09-22-agentic-knowledge-base`
+- [Mini App Canvas](resources/release-notes/2026-09-22-mini-app-canvas.md) — `/resources/release-notes/2026-09-22-mini-app-canvas`
+- [Spreadsheets in Vibe Work](resources/release-notes/2026-09-22-spreadsheets-in-vibe-work.md) — `/resources/release-notes/2026-09-22-spreadsheets-in-vibe-work`
+- [Z.ai GLM 5.3 is now Generally Available](resources/release-notes/2026-09-28-zai-glm-5-3-general-availability.md) — `/resources/release-notes/2026-09-28-zai-glm-5-3-general-availability`
+- [Deprecation notice: Leanstral 1.5 (labs-leanstral-1-5)](resources/release-notes/2026-09-29-leanstral-1-5-deprecation.md) — `/resources/release-notes/2026-09-29-leanstral-1-5-deprecation`
+- [Deprecation notice: OCR 4.0 (mistral-ocr-4-0)](resources/release-notes/2026-09-29-ocr-4-0-deprecation.md) — `/resources/release-notes/2026-09-29-ocr-4-0-deprecation`
+- [Deprecation notice: Z.ai GLM 5.2 (zai-glm-5-2)](resources/release-notes/2026-09-29-zai-glm-5-2-deprecation.md) — `/resources/release-notes/2026-09-29-zai-glm-5-2-deprecation`
+- [Mistral Large 4 available in Public Preview](resources/release-notes/2026-10-06-mistral-large-4-public-preview.md) — `/resources/release-notes/2026-10-06-mistral-large-4-public-preview`
+- [Managed Deployments](resources/release-notes/2026-10-09-managed-deployments-public-preview.md) — `/resources/release-notes/2026-10-09-managed-deployments-public-preview`
+- [Secrets Manager — store and inject secrets in Studio](resources/release-notes/2026-10-14-secrets-manager-store-and-inject-secrets-in-studio.md) — `/resources/release-notes/2026-10-14-secrets-manager-store-and-inject-secrets-in-studio`
+- [Workflow Visualizer](resources/release-notes/2026-10-14-workflow-visualizer.md) — `/resources/release-notes/2026-10-14-workflow-visualizer`
+- [Voice Agents released: managed real-time bidirectional voice pipeline](resources/release-notes/2026-10-20-voice-agents-release.md) — `/resources/release-notes/2026-10-20-voice-agents-release`
+- [Voxtral 3 audio model family released in Public Preview](resources/release-notes/2026-10-20-voxtral-3-audio-family-release.md) — `/resources/release-notes/2026-10-20-voxtral-3-audio-family-release`
+- [Z.ai GLM 5.3 Flash available on the API](resources/release-notes/2026-10-22-zai-glm-5-3-flash-release.md) — `/resources/release-notes/2026-10-22-zai-glm-5-3-flash-release`
+- [Mistral Large 4 reasoning effort now supports low, medium, and high only](resources/release-notes/2026-10-29-mistral-large-4-reasoning-effort-update.md) — `/resources/release-notes/2026-10-29-mistral-large-4-reasoning-effort-update`
+- [Managed search index: a managed vector index for agents and workflows](resources/release-notes/2026-10-30-managed-search-index-a-managed-vector-index-for-agents-and-workflows.md) — `/resources/release-notes/2026-10-30-managed-search-index-a-managed-vector-index-for-agents-and-workflows`
+- [Build datasets from production telemetry](resources/release-notes/2026-11-05-build-datasets-from-production-telemetry.md) — `/resources/release-notes/2026-11-05-build-datasets-from-production-telemetry`
+- [HTTP API connectors: connect any web API](resources/release-notes/2026-11-05-http-api-connectors-connect-any-web-api.md) — `/resources/release-notes/2026-11-05-http-api-connectors-connect-any-web-api`
+- [Managed Agents: write an agent once, run it anywhere](resources/release-notes/2026-11-05-managed-agents-write-an-agent-once-run-it-anywhere.md) — `/resources/release-notes/2026-11-05-managed-agents-write-an-agent-once-run-it-anywhere`
+- [Managed datasets for evaluations](resources/release-notes/2026-11-05-managed-datasets-for-evaluations.md) — `/resources/release-notes/2026-11-05-managed-datasets-for-evaluations`
+- [Mistral Apps CLI: scaffold, develop, and deploy Studio apps](resources/release-notes/2026-11-05-mistral-apps-cli-scaffold-develop-and-deploy-studio-apps.md) — `/resources/release-notes/2026-11-05-mistral-apps-cli-scaffold-develop-and-deploy-studio-apps`
+- [Offline evaluations with the Evaluation SDK](resources/release-notes/2026-11-05-offline-evaluations-with-the-evaluation-sdk.md) — `/resources/release-notes/2026-11-05-offline-evaluations-with-the-evaluation-sdk`
+- [Online evaluations: catch regressions on live traffic](resources/release-notes/2026-11-05-online-evaluations-catch-regressions-on-live-traffic.md) — `/resources/release-notes/2026-11-05-online-evaluations-catch-regressions-on-live-traffic`
+- [Studio apps in Vibe Code Web](resources/release-notes/2026-11-05-studio-apps-in-vibe-code-web.md) — `/resources/release-notes/2026-11-05-studio-apps-in-vibe-code-web`
+- [Tracing for managed agents](resources/release-notes/2026-11-05-tracing-for-managed-agents.md) — `/resources/release-notes/2026-11-05-tracing-for-managed-agents`
+- [Webhooks and triggers: react to events in your tools](resources/release-notes/2026-11-05-webhooks-and-triggers-react-to-events-in-your-tools.md) — `/resources/release-notes/2026-11-05-webhooks-and-triggers-react-to-events-in-your-tools`
+- [Workflow builder: describe your automation in natural language](resources/release-notes/2026-11-05-workflow-builder-describe-your-automation-in-natural-language.md) — `/resources/release-notes/2026-11-05-workflow-builder-describe-your-automation-in-natural-language`
+- [Spending limits in the Admin Panel](resources/release-notes/2026-11-12-spending-limits-in-admin-panel.md) — `/resources/release-notes/2026-11-12-spending-limits-in-admin-panel`
+- [Responses API in Public Preview](resources/release-notes/2026-11-13-responses-api-public-preview.md) — `/resources/release-notes/2026-11-13-responses-api-public-preview`
+- [Unified Search in Vibe Work](resources/release-notes/2026-11-17-unified-search-in-vibe-work.md) — `/resources/release-notes/2026-11-17-unified-search-in-vibe-work`
+- [Vibe Desktop: Work and Code in one app](resources/release-notes/2026-11-17-vibe-desktop.md) — `/resources/release-notes/2026-11-17-vibe-desktop`
+- [DataSync in Private Preview](resources/release-notes/2026-11-30-datasync-private-preview.md) — `/resources/release-notes/2026-11-30-datasync-private-preview`
+- [Mistral Multimodal Embed (Clipstral) released](resources/release-notes/2026-11-30-mistral-multimodal-embed-clipstral-release.md) — `/resources/release-notes/2026-11-30-mistral-multimodal-embed-clipstral-release`
+- [Output marking and Content Credentials](resources/release-notes/2026-12-02-output-marking-and-content-credentials.md) — `/resources/release-notes/2026-12-02-output-marking-and-content-credentials`
+- [Z.ai GLM 5.4 available on Mistral Cloud and the API](resources/release-notes/2026-12-02-zai-glm-5-4-release.md) — `/resources/release-notes/2026-12-02-zai-glm-5-4-release`
+- [Mistral Crash Dynamics (Crashtral) early preview](resources/release-notes/2026-12-03-mistral-crash-dynamics-crashtral-early-preview.md) — `/resources/release-notes/2026-12-03-mistral-crash-dynamics-crashtral-early-preview`
+- [Workflows SDK v4](resources/release-notes/2026-12-03-workflows-sdk-v4.md) — `/resources/release-notes/2026-12-03-workflows-sdk-v4`
+- [Knowledge in Studio](resources/release-notes/2026-12-07-knowledge-in-studio-public-preview.md) — `/resources/release-notes/2026-12-07-knowledge-in-studio-public-preview`
+- [Vibe CLI 3.1.4 to 3.2.1](resources/release-notes/2026-12-07-vibe-cli-3-2-updates.md) — `/resources/release-notes/2026-12-07-vibe-cli-3-2-updates`
+- [Search Toolkit: workflow-based ingestion](resources/release-notes/2026-12-08-search-toolkit-workflow-ingestion.md) — `/resources/release-notes/2026-12-08-search-toolkit-workflow-ingestion`
+- [Agents SDK v1.2](resources/release-notes/2026-12-09-agents-sdk-v1-2.md) — `/resources/release-notes/2026-12-09-agents-sdk-v1-2`
+- [Vibe Desktop on Linux](resources/release-notes/2026-12-10-vibe-desktop-on-linux.md) — `/resources/release-notes/2026-12-10-vibe-desktop-on-linux`
+- [Connectors: workspace scoping rollout and Marketplace submissions](resources/release-notes/2026-12-14-connectors-workspace-scoping-and-marketplace.md) — `/resources/release-notes/2026-12-14-connectors-workspace-scoping-and-marketplace`
+- [Vibe security plugin for Vibe Desktop](resources/release-notes/2026-12-15-vibe-security-plugin-for-vibe-desktop.md) — `/resources/release-notes/2026-12-15-vibe-security-plugin-for-vibe-desktop`
+- [Evaluation SDK updates (0.11.3 to 0.12.0)](resources/release-notes/2026-12-16-evaluation-sdk-0-12-0.md) — `/resources/release-notes/2026-12-16-evaluation-sdk-0-12-0`
+- [Triggers: signal running workflows and pause or resume triggers](resources/release-notes/2026-12-16-triggers-signaling-and-activation.md) — `/resources/release-notes/2026-12-16-triggers-signaling-and-activation`
+- [Mistral 5 Nano and Mistral 5 Flash in Public Preview](resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview.md) — `/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview`
+- [MAI-2026-001: Mistral AI Studio API files input filtering and access restriction](resources/release-notes/mai-2026-001-mistral-ai-studio-api-files-input-filtering.md) — `/resources/release-notes/mai-2026-001-mistral-ai-studio-api-files-input-filtering`
+- [MAI-2026-002: TanStack supply chain attack affecting Mistral SDK packages](resources/release-notes/mai-2026-002-tanstack-supply-chain-attack-mistral-sdk.md) — `/resources/release-notes/mai-2026-002-tanstack-supply-chain-attack-mistral-sdk`
+- [MAI-2026-003: Mistral Vibe shell permission vulnerabilities](resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities.md) — `/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities`
+- [Vibe Slides: generate, refine and deliver PowerPoint decks in Vibe Work](resources/release-notes/vibe-slides-public-preview.md) — `/resources/release-notes/vibe-slides-public-preview`
+- [Workflows General Availability](resources/release-notes/workflows-ga.md) — `/resources/release-notes/workflows-ga`
 - [SDK Clients](resources/sdks.md) — `/resources/sdks`
-- [Security advisories](resources/security-advisories.md) — `/resources/security-advisories`
-- [Mistral AI Studio API files input filtering and access restriction](resources/security-advisories/MAI-2026-001.md) — `/resources/security-advisories/MAI-2026-001`
-- [TanStack supply chain attack affecting Mistral SDK packages](resources/security-advisories/MAI-2026-002.md) — `/resources/security-advisories/MAI-2026-002`
-- [Mistral Vibe shell permission vulnerabilities](resources/security-advisories/MAI-2026-003.md) — `/resources/security-advisories/MAI-2026-003`
+- [Troubleshooting](resources/troubleshoot.md) — `/resources/troubleshoot`
+- [Troubleshoot the Admin Panel](resources/troubleshoot/admin.md) — `/resources/troubleshoot/admin`
+- [Troubleshoot agents](resources/troubleshoot/studio-agents.md) — `/resources/troubleshoot/studio-agents`
+- [Troubleshoot audio and OCR](resources/troubleshoot/studio-audio-ocr.md) — `/resources/troubleshoot/studio-audio-ocr`
+- [Troubleshoot evaluations and traces](resources/troubleshoot/studio-evaluations.md) — `/resources/troubleshoot/studio-evaluations`
+- [Troubleshoot workflows and deployments](resources/troubleshoot/studio-workflows.md) — `/resources/troubleshoot/studio-workflows`
+- [Troubleshoot Vibe](resources/troubleshoot/vibe.md) — `/resources/troubleshoot/vibe`
 
-## studio/ (311)
+## studio/ (338)
 
 - [Studio](studio.md) — `/studio`
+- [Managed Agents](studio/agents.md) — `/studio/agents`
 - [Tools](studio/agents/agent-tools.md) — `/studio/agents/agent-tools`
-- [Code Interpreter](studio/agents/agent-tools/code_interpreter.md) — `/studio/agents/agent-tools/code_interpreter`
+- [Code Interpreter](studio/agents/agent-tools/code-interpreter.md) — `/studio/agents/agent-tools/code-interpreter`
 - [Function Calling](studio/agents/agent-tools/function-calling.md) — `/studio/agents/agent-tools/function-calling`
-- [Image Generation](studio/agents/agent-tools/image_generation.md) — `/studio/agents/agent-tools/image_generation`
+- [Image Generation](studio/agents/agent-tools/image-generation.md) — `/studio/agents/agent-tools/image-generation`
 - [Websearch](studio/agents/agent-tools/websearch.md) — `/studio/agents/agent-tools/websearch`
 - [Agents & Conversations](studio/agents/agents-api.md) — `/studio/agents/agents-api`
-- [What are AI agents?](studio/agents/deprecated/overview.md) — `/studio/agents/deprecated/overview`
+- [What are AI agents?](studio/agents/deprecated.md) — `/studio/agents/deprecated`
 - [Examples](studio/agents/examples.md) — `/studio/agents/examples`
+- [Cookbooks](studio/agents/examples/cookbooks.md) — `/studio/agents/examples/cookbooks`
 - [Stop, re-run and answer a turn by id from another kernel](studio/agents/examples/cookbooks/answer-by-id.md) — `/studio/agents/examples/cookbooks/answer-by-id`
 - [Use one shared API key for a connector (Tavily web search)](studio/agents/examples/cookbooks/deployment-identity-agent.md) — `/studio/agents/examples/cookbooks/deployment-identity-agent`
 - [Triage a repository's open issues with one agent per issue](studio/agents/examples/cookbooks/issue-triage-swarm.md) — `/studio/agents/examples/cookbooks/issue-triage-swarm`
@@ -298,6 +480,8 @@ Update with `./update.sh`.
 - [Slack bot: one session per thread](studio/agents/examples/cookbooks/slack-bot.md) — `/studio/agents/examples/cookbooks/slack-bot`
 - [Validate structured output with a hook](studio/agents/examples/cookbooks/structured-output-hook.md) — `/studio/agents/examples/cookbooks/structured-output-hook`
 - [One approval policy for every subagent](studio/agents/examples/cookbooks/subagent-approvals.md) — `/studio/agents/examples/cookbooks/subagent-approvals`
+- [Meter tool calls with a credit budget](studio/agents/examples/cookbooks/usage-metering.md) — `/studio/agents/examples/cookbooks/usage-metering`
+- [Search and read the web with ready-made tools](studio/agents/examples/cookbooks/web-tools.md) — `/studio/agents/examples/cookbooks/web-tools`
 - [Majordome: a personal assistant that messages you first](studio/agents/examples/majordome.md) — `/studio/agents/examples/majordome`
 - [Mini Vibe: a coding agent in your terminal and your browser](studio/agents/examples/mini-vibe.md) — `/studio/agents/examples/mini-vibe`
 - [Mission: an agent and its builders build jq from its manual, scored on jq's own tests](studio/agents/examples/mission.md) — `/studio/agents/examples/mission`
@@ -308,13 +492,16 @@ Update with `./update.sh`.
 - [QA swarm: 60 agents test jq 1.6 and check each other's bugs](studio/agents/examples/swarm.md) — `/studio/agents/examples/swarm`
 - [Build a Telegram weather bot](studio/agents/examples/telegram-weather-bot.md) — `/studio/agents/examples/telegram-weather-bot`
 - [Build a used car finder with the Agents SDK](studio/agents/examples/used-car-finder.md) — `/studio/agents/examples/used-car-finder`
+- [Get started](studio/agents/getting-started.md) — `/studio/agents/getting-started`
 - [Deploy your agent](studio/agents/getting-started/deploy-it.md) — `/studio/agents/getting-started/deploy-it`
 - [Feature highlights](studio/agents/getting-started/feature-highlights.md) — `/studio/agents/getting-started/feature-highlights`
 - [Feedback](studio/agents/getting-started/feedback.md) — `/studio/agents/getting-started/feedback`
 - [Move from the Agents API](studio/agents/getting-started/from-agents-api.md) — `/studio/agents/getting-started/from-agents-api`
+- [Migrate from SDK 1.1 to 1.2](studio/agents/getting-started/migrate-1-1-to-1-2.md) — `/studio/agents/getting-started/migrate-1-1-to-1-2`
 - [Quickstart](studio/agents/getting-started/quickstart.md) — `/studio/agents/getting-started/quickstart`
 - [Handoffs](studio/agents/handoffs.md) — `/studio/agents/handoffs`
-- [What an agent is](studio/agents/learn/agent/agent.md) — `/studio/agents/learn/agent/agent`
+- [Learn](studio/agents/learn.md) — `/studio/agents/learn`
+- [What an agent is](studio/agents/learn/agent.md) — `/studio/agents/learn/agent`
 - [Approvals](studio/agents/learn/agent/approvals.md) — `/studio/agents/learn/agent/approvals`
 - [Configuring the agent](studio/agents/learn/agent/configuring-the-agent.md) — `/studio/agents/learn/agent/configuring-the-agent`
 - [Connectors and MCP](studio/agents/learn/agent/connectors.md) — `/studio/agents/learn/agent/connectors`
@@ -323,34 +510,36 @@ Update with `./update.sh`.
 - [Skills](studio/agents/learn/agent/skills.md) — `/studio/agents/learn/agent/skills`
 - [Structured output](studio/agents/learn/agent/structured-output.md) — `/studio/agents/learn/agent/structured-output`
 - [Tools](studio/agents/learn/agent/tools.md) — `/studio/agents/learn/agent/tools`
-- [Environment](studio/agents/learn/environment/environment.md) — `/studio/agents/learn/environment/environment`
+- [Environment: give the agent a sandbox](studio/agents/learn/environment.md) — `/studio/agents/learn/environment`
 - [Local sandboxes](studio/agents/learn/environment/local-sandboxes.md) — `/studio/agents/learn/environment/local-sandboxes`
 - [Mistral sandbox](studio/agents/learn/environment/mistral-sandbox.md) — `/studio/agents/learn/environment/mistral-sandbox`
 - [Network access](studio/agents/learn/environment/network.md) — `/studio/agents/learn/environment/network`
 - [Sandbox hooks](studio/agents/learn/environment/sandbox-hooks.md) — `/studio/agents/learn/environment/sandbox-hooks`
 - [Sandbox setup](studio/agents/learn/environment/sandbox-setup.md) — `/studio/agents/learn/environment/sandbox-setup`
+- [Subagents](studio/agents/learn/multiagent.md) — `/studio/agents/learn/multiagent`
 - [Configure subagents](studio/agents/learn/multiagent/configure-subagents.md) — `/studio/agents/learn/multiagent/configure-subagents`
 - [Approvals across subagents](studio/agents/learn/multiagent/subagent-approvals.md) — `/studio/agents/learn/multiagent/subagent-approvals`
-- [Subagents](studio/agents/learn/multiagent/subagents.md) — `/studio/agents/learn/multiagent/subagents`
-- [One call: agent.run()](studio/agents/learn/runs/agent-run.md) — `/studio/agents/learn/runs/agent-run`
-- [Callbacks](studio/agents/learn/runs/callbacks.md) — `/studio/agents/learn/runs/callbacks`
+- [Runs](studio/agents/learn/runs.md) — `/studio/agents/learn/runs`
+- [Run an agent in one call](studio/agents/learn/runs/agent-run.md) — `/studio/agents/learn/runs/agent-run`
+- [Callbacks: answer approvals, client tools and sign-ins](studio/agents/learn/runs/callbacks.md) — `/studio/agents/learn/runs/callbacks`
 - [Build a session app](studio/agents/learn/runs/channel.md) — `/studio/agents/learn/runs/channel`
 - [Step through a session](studio/agents/learn/runs/run-stepper.md) — `/studio/agents/learn/runs/run-stepper`
+- [Sessions](studio/agents/learn/sessions.md) — `/studio/agents/learn/sessions`
 - [Events](studio/agents/learn/sessions/events.md) — `/studio/agents/learn/sessions/events`
 - [History entries](studio/agents/learn/sessions/history-entries.md) — `/studio/agents/learn/sessions/history-entries`
-- [Sessions](studio/agents/learn/sessions/sessions.md) — `/studio/agents/learn/sessions/sessions`
 - [Turns and the turn record](studio/agents/learn/sessions/turns.md) — `/studio/agents/learn/sessions/turns`
+- [Run modes](studio/agents/learn/where-it-runs.md) — `/studio/agents/learn/where-it-runs`
 - [Agent lifecycle](studio/agents/learn/where-it-runs/agent-lifecycle.md) — `/studio/agents/learn/where-it-runs/agent-lifecycle`
-- [Let Mistral host the agent: agents deploy](studio/agents/learn/where-it-runs/deploy.md) — `/studio/agents/learn/where-it-runs/deploy`
-- [Run an agent in your process](studio/agents/learn/where-it-runs/local-runtime.md) — `/studio/agents/learn/where-it-runs/local-runtime`
-- [Run modes](studio/agents/learn/where-it-runs/run-modes.md) — `/studio/agents/learn/where-it-runs/run-modes`
-- [Deploy on your own infrastructure: agents serve](studio/agents/learn/where-it-runs/serve.md) — `/studio/agents/learn/where-it-runs/serve`
+- [Mistral-managed: mistral agents deploy](studio/agents/learn/where-it-runs/deploy.md) — `/studio/agents/learn/where-it-runs/deploy`
+- [Local: in your process](studio/agents/learn/where-it-runs/local-runtime.md) — `/studio/agents/learn/where-it-runs/local-runtime`
+- [Self-hosted: mistral agents serve](studio/agents/learn/where-it-runs/serve.md) — `/studio/agents/learn/where-it-runs/serve`
 - [Session lifecycle and listing](studio/agents/learn/where-it-runs/session-lifecycle.md) — `/studio/agents/learn/where-it-runs/session-lifecycle`
-- [Managed Agents](studio/agents/overview.md) — `/studio/agents/overview`
 - [The whole API on one page](studio/agents/reference.md) — `/studio/agents/reference`
 - [Agent](studio/agents/reference/agent.md) — `/studio/agents/reference/agent`
+- [Agent settings](studio/agents/reference/agent-settings.md) — `/studio/agents/reference/agent-settings`
 - [Approvals and sign-ins](studio/agents/reference/approvals.md) — `/studio/agents/reference/approvals`
 - [CLI reference](studio/agents/reference/cli.md) — `/studio/agents/reference/cli`
+- [SDK and control plane compatibility](studio/agents/reference/compatibility.md) — `/studio/agents/reference/compatibility`
 - [Connectors and MCP](studio/agents/reference/connectors-and-mcp.md) — `/studio/agents/reference/connectors-and-mcp`
 - [Errors](studio/agents/reference/errors.md) — `/studio/agents/reference/errors`
 - [Events and history entries](studio/agents/reference/events-and-entries.md) — `/studio/agents/reference/events-and-entries`
@@ -362,60 +551,61 @@ Update with `./update.sh`.
 - [Testing](studio/agents/reference/testing.md) — `/studio/agents/reference/testing`
 - [Tools and client tools](studio/agents/reference/tools.md) — `/studio/agents/reference/tools`
 - [Turn records](studio/agents/reference/turn-records.md) — `/studio/agents/reference/turn-records`
-- [Available capabilities](studio/apps/capabilities/available-capabilities.md) — `/studio/apps/capabilities/available-capabilities`
+- [Apps overview](studio/apps.md) — `/studio/apps`
+- [Available capabilities](studio/apps/capabilities.md) — `/studio/apps/capabilities`
 - [Selecting capabilities](studio/apps/capabilities/selecting-capabilities.md) — `/studio/apps/capabilities/selecting-capabilities`
 - [Deploy an app](studio/apps/deploy.md) — `/studio/apps/deploy`
 - [Develop locally](studio/apps/local-development.md) — `/studio/apps/local-development`
-- [Apps overview](studio/apps/overview.md) — `/studio/apps/overview`
 - [Publish to Vibe](studio/apps/publish-to-vibe.md) — `/studio/apps/publish-to-vibe`
 - [Quickstart: build your first app](studio/apps/quickstart.md) — `/studio/apps/quickstart`
+- [Voice](studio/audio.md) — `/studio/audio`
 - [Audio in chat completions](studio/audio/audio-in-chat.md) — `/studio/audio/audio-in-chat`
+- [Concepts](studio/audio/concepts.md) — `/studio/audio/concepts`
 - [Custom vocabulary](studio/audio/concepts/custom-vocabulary.md) — `/studio/audio/concepts/custom-vocabulary`
 - [Latency](studio/audio/concepts/latency.md) — `/studio/audio/concepts/latency`
 - [Offline and realtime audio](studio/audio/concepts/offline-and-realtime.md) — `/studio/audio/concepts/offline-and-realtime`
 - [Speakers and diarization](studio/audio/concepts/speakers-and-diarization.md) — `/studio/audio/concepts/speakers-and-diarization`
 - [Turns and turn-taking](studio/audio/concepts/turns.md) — `/studio/audio/concepts/turns`
 - [Voices](studio/audio/concepts/voices.md) — `/studio/audio/concepts/voices`
-- [Audio](studio/audio/deprecated/overview.md) — `/studio/audio/deprecated/overview`
-- [Speech Transcription](studio/audio/deprecated/speech_to_text.md) — `/studio/audio/deprecated/speech_to_text`
-- [Offline Transcription](studio/audio/deprecated/speech_to_text/offline_transcription.md) — `/studio/audio/deprecated/speech_to_text/offline_transcription`
-- [Realtime](studio/audio/deprecated/speech_to_text/realtime_transcription.md) — `/studio/audio/deprecated/speech_to_text/realtime_transcription`
-- [Client authentication](studio/audio/deprecated/speech_to_text/realtime_transcription/client_auth.md) — `/studio/audio/deprecated/speech_to_text/realtime_transcription/client_auth`
-- [Text to Speech](studio/audio/deprecated/text_to_speech.md) — `/studio/audio/deprecated/text_to_speech`
-- [Speech Generation](studio/audio/deprecated/text_to_speech/speech.md) — `/studio/audio/deprecated/text_to_speech/speech`
-- [Voices](studio/audio/deprecated/text_to_speech/voices.md) — `/studio/audio/deprecated/text_to_speech/voices`
+- [Audio](studio/audio/deprecated.md) — `/studio/audio/deprecated`
+- [Speech Transcription](studio/audio/deprecated/speech-to-text.md) — `/studio/audio/deprecated/speech-to-text`
+- [Offline Transcription](studio/audio/deprecated/speech-to-text/offline-transcription.md) — `/studio/audio/deprecated/speech-to-text/offline-transcription`
+- [Realtime](studio/audio/deprecated/speech-to-text/realtime-transcription.md) — `/studio/audio/deprecated/speech-to-text/realtime-transcription`
+- [Client authentication](studio/audio/deprecated/speech-to-text/realtime-transcription/client-auth.md) — `/studio/audio/deprecated/speech-to-text/realtime-transcription/client-auth`
+- [Text to Speech](studio/audio/deprecated/text-to-speech.md) — `/studio/audio/deprecated/text-to-speech`
+- [Speech Generation](studio/audio/deprecated/text-to-speech/speech.md) — `/studio/audio/deprecated/text-to-speech/speech`
+- [Voices](studio/audio/deprecated/text-to-speech/voices.md) — `/studio/audio/deprecated/text-to-speech/voices`
 - [Migrate from Voxtral 2](studio/audio/migrate-from-voxtral-2.md) — `/studio/audio/migrate-from-voxtral-2`
-- [Voice](studio/audio/overview.md) — `/studio/audio/overview`
+- [Specs and limits](studio/audio/specs-and-limits.md) — `/studio/audio/specs-and-limits`
 - [Audio formats](studio/audio/specs-and-limits/audio-formats.md) — `/studio/audio/specs-and-limits/audio-formats`
 - [Languages](studio/audio/specs-and-limits/languages.md) — `/studio/audio/specs-and-limits/languages`
 - [Limits](studio/audio/specs-and-limits/limits.md) — `/studio/audio/specs-and-limits/limits`
+- [Speech to Text](studio/audio/speech-to-text.md) — `/studio/audio/speech-to-text`
 - [Context bias: keyphrases and free-form text](studio/audio/speech-to-text/bias-context-and-vocabulary.md) — `/studio/audio/speech-to-text/bias-context-and-vocabulary`
 - [Diarize speakers](studio/audio/speech-to-text/diarize-speakers.md) — `/studio/audio/speech-to-text/diarize-speakers`
-- [Speech to Text](studio/audio/speech-to-text/overview.md) — `/studio/audio/speech-to-text/overview`
+- [Speech to Text quickstarts](studio/audio/speech-to-text/quickstarts.md) — `/studio/audio/speech-to-text/quickstarts`
 - [Quickstart: transcribe an audio file](studio/audio/speech-to-text/quickstarts/transcribe-a-file.md) — `/studio/audio/speech-to-text/quickstarts/transcribe-a-file`
 - [Quickstart: transcribe speech in realtime](studio/audio/speech-to-text/quickstarts/transcribe-in-realtime.md) — `/studio/audio/speech-to-text/quickstarts/transcribe-in-realtime`
 - [File transcription](studio/audio/speech-to-text/transcribe-files.md) — `/studio/audio/speech-to-text/transcribe-files`
 - [Realtime transcription](studio/audio/speech-to-text/transcribe-in-realtime.md) — `/studio/audio/speech-to-text/transcribe-in-realtime`
-- [Speech to Text troubleshooting](studio/audio/speech-to-text/troubleshooting.md) — `/studio/audio/speech-to-text/troubleshooting`
 - [Turn detection](studio/audio/speech-to-text/turn-detection.md) — `/studio/audio/speech-to-text/turn-detection`
+- [Text to Speech](studio/audio/text-to-speech.md) — `/studio/audio/text-to-speech`
 - [Custom pronunciation](studio/audio/text-to-speech/custom-pronunciation.md) — `/studio/audio/text-to-speech/custom-pronunciation`
 - [Emotion and pace tags](studio/audio/text-to-speech/emotion-tags.md) — `/studio/audio/text-to-speech/emotion-tags`
 - [Speech generation](studio/audio/text-to-speech/generate-speech.md) — `/studio/audio/text-to-speech/generate-speech`
-- [Text to Speech](studio/audio/text-to-speech/overview.md) — `/studio/audio/text-to-speech/overview`
-- [Quickstart: generate speech](studio/audio/text-to-speech/quickstarts/generate-speech.md) — `/studio/audio/text-to-speech/quickstarts/generate-speech`
+- [Quickstart: generate speech](studio/audio/text-to-speech/quickstarts.md) — `/studio/audio/text-to-speech/quickstarts`
 - [Speak in realtime](studio/audio/text-to-speech/speak-in-realtime.md) — `/studio/audio/text-to-speech/speak-in-realtime`
 - [Stream speech](studio/audio/text-to-speech/stream-speech.md) — `/studio/audio/text-to-speech/stream-speech`
 - [Style instructions](studio/audio/text-to-speech/style-instructions.md) — `/studio/audio/text-to-speech/style-instructions`
-- [Text to Speech troubleshooting](studio/audio/text-to-speech/troubleshooting.md) — `/studio/audio/text-to-speech/troubleshooting`
 - [Voice cloning](studio/audio/text-to-speech/voice-cloning.md) — `/studio/audio/text-to-speech/voice-cloning`
 - [Voices](studio/audio/text-to-speech/voices.md) — `/studio/audio/text-to-speech/voices`
+- [Voice agents](studio/audio/voice-agents.md) — `/studio/audio/voice-agents`
 - [Create and manage agents](studio/audio/voice-agents/agents.md) — `/studio/audio/voice-agents/agents`
 - [Audio interface](studio/audio/voice-agents/audio-interface.md) — `/studio/audio/voice-agents/audio-interface`
 - [Browser (TypeScript) guide](studio/audio/voice-agents/browser.md) — `/studio/audio/voice-agents/browser`
 - [Agent configuration](studio/audio/voice-agents/configuration.md) — `/studio/audio/voice-agents/configuration`
 - [Custom audio interfaces](studio/audio/voice-agents/custom-audio.md) — `/studio/audio/voice-agents/custom-audio`
-- [Voice agents](studio/audio/voice-agents/overview.md) — `/studio/audio/voice-agents/overview`
-- [Quickstart: build a voice agent](studio/audio/voice-agents/quickstarts/build-a-voice-agent.md) — `/studio/audio/voice-agents/quickstarts/build-a-voice-agent`
+- [Quickstart: build a voice agent](studio/audio/voice-agents/quickstarts.md) — `/studio/audio/voice-agents/quickstarts`
 - [Manage agent sessions](studio/audio/voice-agents/sessions.md) — `/studio/audio/voice-agents/sessions`
 - [Telephony (SIP)](studio/audio/voice-agents/telephony.md) — `/studio/audio/voice-agents/telephony`
 - [Tools](studio/audio/voice-agents/tools.md) — `/studio/audio/voice-agents/tools`
@@ -423,44 +613,51 @@ Update with `./update.sh`.
 - [Choose what to build](studio/choose-what-to-build.md) — `/studio/choose-what-to-build`
 - [All components](studio/components.md) — `/studio/components`
 - [Concepts](studio/concepts.md) — `/studio/concepts`
+- [Connectors](studio/connectors.md) — `/studio/connectors`
 - [Human-in-the-loop](studio/connectors/confirmation.md) — `/studio/connectors/confirmation`
 - [Use connectors in conversations](studio/connectors/conversations.md) — `/studio/connectors/conversations`
 - [Debug connectors](studio/connectors/debugger.md) — `/studio/connectors/debugger`
 - [HTTP connectors](studio/connectors/http-connectors.md) — `/studio/connectors/http-connectors`
 - [Manage connectors](studio/connectors/management.md) — `/studio/connectors/management`
-- [Connectors](studio/connectors/overview.md) — `/studio/connectors/overview`
+- [Providers](studio/connectors/providers.md) — `/studio/connectors/providers`
 - [Google](studio/connectors/providers/google.md) — `/studio/connectors/providers/google`
 - [Microsoft](studio/connectors/providers/microsoft.md) — `/studio/connectors/providers/microsoft`
 - [Quickstart: add a connector](studio/connectors/quickstart.md) — `/studio/connectors/quickstart`
-- [Direct tool calling](studio/connectors/tool_calling.md) — `/studio/connectors/tool_calling`
+- [Required changes](studio/connectors/required-changes.md) — `/studio/connectors/required-changes`
+- [Workspace scoping](studio/connectors/required-changes/workspace-scoping.md) — `/studio/connectors/required-changes/workspace-scoping`
+- [Direct tool calling](studio/connectors/tool-calling.md) — `/studio/connectors/tool-calling`
 - [Deployments](studio/deployments.md) — `/studio/deployments`
+- [Introduction](studio/deployments/managed.md) — `/studio/deployments/managed`
 - [Deploy apps with managed deployments](studio/deployments/managed/apps.md) — `/studio/deployments/managed/apps`
-- [Introduction](studio/deployments/managed/introduction.md) — `/studio/deployments/managed/introduction`
 - [Managed deployments](studio/deployments/managed/workflows.md) — `/studio/deployments/managed/workflows`
 - [Quickstart: deploy a workflow to Mistral](studio/deployments/managed/workflows/getting-started.md) — `/studio/deployments/managed/workflows/getting-started`
 - [How it works](studio/deployments/managed/workflows/how-it-works.md) — `/studio/deployments/managed/workflows/how-it-works`
 - [Quotas](studio/deployments/managed/workflows/quotas.md) — `/studio/deployments/managed/workflows/quotas`
 - [Secrets](studio/deployments/managed/workflows/secrets.md) — `/studio/deployments/managed/workflows/secrets`
-- [Troubleshooting](studio/deployments/managed/workflows/troubleshooting.md) — `/studio/deployments/managed/workflows/troubleshooting`
+- [Introduction](studio/deployments/self-hosted.md) — `/studio/deployments/self-hosted`
 - [Hardened deployments](studio/deployments/self-hosted/hardened-workflows.md) — `/studio/deployments/self-hosted/hardened-workflows`
-- [Introduction](studio/deployments/self-hosted/introduction.md) — `/studio/deployments/self-hosted/introduction`
 - [Self-host workflows](studio/deployments/self-hosted/workflows.md) — `/studio/deployments/self-hosted/workflows`
-- [Annotations](studio/document-processing/annotations.md) — `/studio/document-processing/annotations`
-- [Document AI OCR processor](studio/document-processing/basic_ocr.md) — `/studio/document-processing/basic_ocr`
-- [Document AI QnA](studio/document-processing/document_qna.md) — `/studio/document-processing/document_qna`
-- [Document AI](studio/document-processing/overview.md) — `/studio/document-processing/overview`
+- [Mistral OCR Overview](studio/document-processing.md) — `/studio/document-processing`
+- [Extract Structured Data with Mistral OCR Annotations](studio/document-processing/annotations.md) — `/studio/document-processing/annotations`
+- [Ask Questions about a Document with Document QnA](studio/document-processing/document-qna.md) — `/studio/document-processing/document-qna`
+- [Process PDFs and Images with Mistral OCR](studio/document-processing/process-documents.md) — `/studio/document-processing/process-documents`
 - [Governance](studio/governance.md) — `/studio/governance`
+- [Content marking in Studio](studio/governance/content-marking.md) — `/studio/governance/content-marking`
 - [Mistral CLI](studio/mistral-cli.md) — `/studio/mistral-cli`
 - [CLI reference](studio/mistral-cli/cli-reference.md) — `/studio/mistral-cli/cli-reference`
-- [Mistral CLI](studio/mistral-cli/overview.md) — `/studio/mistral-cli/overview`
 - [Quickstart: install the Mistral CLI and create a project](studio/mistral-cli/quickstart.md) — `/studio/mistral-cli/quickstart`
 - [Telemetry](studio/mistral-cli/telemetry.md) — `/studio/mistral-cli/telemetry`
 - [Observability](studio/observability.md) — `/studio/observability`
 - [Offline evaluations](studio/observability/evaluations.md) — `/studio/observability/evaluations`
+- [Advanced guides](studio/observability/evaluations/advanced-guides.md) — `/studio/observability/evaluations/advanced-guides`
+- [Run your code during a run or an optimization](studio/observability/evaluations/advanced-guides/callbacks.md) — `/studio/observability/evaluations/advanced-guides/callbacks`
+- [Compare runs against a baseline](studio/observability/evaluations/advanced-guides/comparing-runs.md) — `/studio/observability/evaluations/advanced-guides/comparing-runs`
 - [Use context objects](studio/observability/evaluations/advanced-guides/context-objects.md) — `/studio/observability/evaluations/advanced-guides/context-objects`
+- [Set how values display](studio/observability/evaluations/advanced-guides/display-format.md) — `/studio/observability/evaluations/advanced-guides/display-format`
 - [Iterate locally](studio/observability/evaluations/advanced-guides/local-mode.md) — `/studio/observability/evaluations/advanced-guides/local-mode`
 - [Multiple evaluators](studio/observability/evaluations/advanced-guides/multiple-evaluators.md) — `/studio/observability/evaluations/advanced-guides/multiple-evaluators`
 - [Reduce variance with multiple generations](studio/observability/evaluations/advanced-guides/num-generations.md) — `/studio/observability/evaluations/advanced-guides/num-generations`
+- [Read your results from code](studio/observability/evaluations/advanced-guides/read-results.md) — `/studio/observability/evaluations/advanced-guides/read-results`
 - [Rescore persisted runs](studio/observability/evaluations/advanced-guides/rescoring.md) — `/studio/observability/evaluations/advanced-guides/rescoring`
 - [Retry failed records](studio/observability/evaluations/advanced-guides/retry-failed-records.md) — `/studio/observability/evaluations/advanced-guides/retry-failed-records`
 - [Use run-level evaluators](studio/observability/evaluations/advanced-guides/run-evaluators.md) — `/studio/observability/evaluations/advanced-guides/run-evaluators`
@@ -478,6 +675,7 @@ Update with `./update.sh`.
 - [Evaluate Agents SDK agents in a workflow](studio/observability/evaluations/workflows-plugin/agents.md) — `/studio/observability/evaluations/workflows-plugin/agents`
 - [Workflow evaluation plugin API reference](studio/observability/evaluations/workflows-plugin/api-reference.md) — `/studio/observability/evaluations/workflows-plugin/api-reference`
 - [Building blocks](studio/observability/evaluations/workflows-plugin/building-blocks.md) — `/studio/observability/evaluations/workflows-plugin/building-blocks`
+- [Compare runs in a workflow](studio/observability/evaluations/workflows-plugin/comparing-runs.md) — `/studio/observability/evaluations/workflows-plugin/comparing-runs`
 - [Decorators](studio/observability/evaluations/workflows-plugin/decorators.md) — `/studio/observability/evaluations/workflows-plugin/decorators`
 - [Optimize prompts and parameters in a workflow](studio/observability/evaluations/workflows-plugin/optimization.md) — `/studio/observability/evaluations/workflows-plugin/optimization`
 - [Rescore persisted runs in a workflow](studio/observability/evaluations/workflows-plugin/rescoring.md) — `/studio/observability/evaluations/workflows-plugin/rescoring`
@@ -493,22 +691,25 @@ Update with `./update.sh`.
 - [Explore traces](studio/observability/traces/explorer.md) — `/studio/observability/traces/explorer`
 - [Quickstart: send your first trace](studio/observability/traces/quickstart.md) — `/studio/observability/traces/quickstart`
 - [Send traces](studio/observability/traces/send-traces.md) — `/studio/observability/traces/send-traces`
+- [Prompts and Skills](studio/prompts-and-skills.md) — `/studio/prompts-and-skills`
 - [Create a prompt in Studio](studio/prompts-and-skills/create-a-prompt.md) — `/studio/prompts-and-skills/create-a-prompt`
 - [Create a skill in Studio](studio/prompts-and-skills/create-a-skill.md) — `/studio/prompts-and-skills/create-a-skill`
-- [Prompts and Skills](studio/prompts-and-skills/overview.md) — `/studio/prompts-and-skills/overview`
 - [Quickstart: create and use a prompt](studio/prompts-and-skills/quickstart.md) — `/studio/prompts-and-skills/quickstart`
 - [Use prompts in chat completions](studio/prompts-and-skills/use-prompts-in-chat-completions.md) — `/studio/prompts-and-skills/use-prompts-in-chat-completions`
 - [Versions and aliases](studio/prompts-and-skills/versions-and-aliases.md) — `/studio/prompts-and-skills/versions-and-aliases`
 - [Moderation & Guardrailing](studio/safety-moderation.md) — `/studio/safety-moderation`
-- [Quickstart: moderate an input](studio/safety-moderation/quickstarts/moderate-an-input.md) — `/studio/safety-moderation/quickstarts/moderate-an-input`
+- [Quickstart: moderate an input](studio/safety-moderation/quickstarts.md) — `/studio/safety-moderation/quickstarts`
+- [Search](studio/search.md) — `/studio/search`
 - [Agentic Search](studio/search/agentic-search.md) — `/studio/search/agentic-search`
 - [Knowledge](studio/search/knowledge.md) — `/studio/search/knowledge`
 - [Libraries](studio/search/libraries.md) — `/studio/search/libraries`
 - [Quickstart: create a library and ask it a question](studio/search/libraries/quickstart.md) — `/studio/search/libraries/quickstart`
+- [Search Index](studio/search/search-index.md) — `/studio/search/search-index`
 - [Basic operations](studio/search/search-index/basic-operations.md) — `/studio/search/search-index/basic-operations`
-- [Search Index](studio/search/search-index/overview.md) — `/studio/search/search-index/overview`
-- [Quickstart: create and query an index](studio/search/search-index/quickstarts/create-and-query-an-index.md) — `/studio/search/search-index/quickstarts/create-and-query-an-index`
+- [Quickstart: create and query an index](studio/search/search-index/quickstarts.md) — `/studio/search/search-index/quickstarts`
+- [Search Toolkit](studio/search/search-toolkit.md) — `/studio/search/search-toolkit`
 - [Changelog](studio/search/search-toolkit/changelog.md) — `/studio/search/search-toolkit/changelog`
+- [Concepts](studio/search/search-toolkit/concepts.md) — `/studio/search/search-toolkit/concepts`
 - [Document model](studio/search/search-toolkit/concepts/document-model.md) — `/studio/search/search-toolkit/concepts/document-model`
 - [Embedding model](studio/search/search-toolkit/concepts/embedding-model.md) — `/studio/search/search-toolkit/concepts/embedding-model`
 - [Ingestion](studio/search/search-toolkit/ingestion.md) — `/studio/search/search-toolkit/ingestion`
@@ -517,7 +718,7 @@ Update with `./update.sh`.
 - [Document extractors](studio/search/search-toolkit/ingestion/extractors.md) — `/studio/search/search-toolkit/ingestion/extractors`
 - [File loaders](studio/search/search-toolkit/ingestion/loaders.md) — `/studio/search/search-toolkit/ingestion/loaders`
 - [Text splitters](studio/search/search-toolkit/ingestion/splitters.md) — `/studio/search/search-toolkit/ingestion/splitters`
-- [Search Toolkit](studio/search/search-toolkit/overview.md) — `/studio/search/search-toolkit/overview`
+- [Ingest with workflows](studio/search/search-toolkit/ingestion/workflows.md) — `/studio/search/search-toolkit/ingestion/workflows`
 - [Quickstart: build a RAG pipeline](studio/search/search-toolkit/quickstart.md) — `/studio/search/search-toolkit/quickstart`
 - [Retrieval](studio/search/search-toolkit/retrieval.md) — `/studio/search/search-toolkit/retrieval`
 - [Document navigation](studio/search/search-toolkit/retrieval/document-navigation.md) — `/studio/search/search-toolkit/retrieval/document-navigation`
@@ -538,69 +739,78 @@ Update with `./update.sh`.
 - [Manage ranking](studio/search/search-toolkit/search-index/vespa/query-profiles.md) — `/studio/search/search-toolkit/search-index/vespa/query-profiles`
 - [Secrets Manager](studio/secrets.md) — `/studio/secrets`
 - [Triggers and webhooks](studio/triggers-and-webhooks.md) — `/studio/triggers-and-webhooks`
+- [What is Mistral Workflows?](studio/workflows.md) — `/studio/workflows`
+- [Building Workflows](studio/workflows/building-workflows.md) — `/studio/workflows/building-workflows`
 - [Activities](studio/workflows/building-workflows/activities.md) — `/studio/workflows/building-workflows/activities`
 - [Activity basics](studio/workflows/building-workflows/activities/basics.md) — `/studio/workflows/building-workflows/activities/basics`
-- [Local activities](studio/workflows/building-workflows/activities/local_activities.md) — `/studio/workflows/building-workflows/activities/local_activities`
-- [Sticky worker sessions](studio/workflows/building-workflows/activities/sticky_worker_sessions.md) — `/studio/workflows/building-workflows/activities/sticky_worker_sessions`
+- [Local activities](studio/workflows/building-workflows/activities/local-activities.md) — `/studio/workflows/building-workflows/activities/local-activities`
+- [Sticky worker sessions](studio/workflows/building-workflows/activities/sticky-worker-sessions.md) — `/studio/workflows/building-workflows/activities/sticky-worker-sessions`
 - [Build in Vibe](studio/workflows/building-workflows/build-in-vibe.md) — `/studio/workflows/building-workflows/build-in-vibe`
 - [Compression](studio/workflows/building-workflows/compression.md) — `/studio/workflows/building-workflows/compression`
 - [Connectors in workflows](studio/workflows/building-workflows/connectors.md) — `/studio/workflows/building-workflows/connectors`
-- [Consuming Streaming Events](studio/workflows/building-workflows/consuming_events.md) — `/studio/workflows/building-workflows/consuming_events`
-- [Continue-As-New](studio/workflows/building-workflows/continue_as_new.md) — `/studio/workflows/building-workflows/continue_as_new`
-- [Dependency Injection](studio/workflows/building-workflows/dependency_injection.md) — `/studio/workflows/building-workflows/dependency_injection`
-- [Durable agents](studio/workflows/building-workflows/durable_agents.md) — `/studio/workflows/building-workflows/durable_agents`
+- [Consuming Streaming Events](studio/workflows/building-workflows/consuming-events.md) — `/studio/workflows/building-workflows/consuming-events`
+- [Continue-As-New](studio/workflows/building-workflows/continue-as-new.md) — `/studio/workflows/building-workflows/continue-as-new`
+- [Dependency Injection](studio/workflows/building-workflows/dependency-injection.md) — `/studio/workflows/building-workflows/dependency-injection`
+- [Durable agents](studio/workflows/building-workflows/durable-agents.md) — `/studio/workflows/building-workflows/durable-agents`
 - [Encryption](studio/workflows/building-workflows/encryption.md) — `/studio/workflows/building-workflows/encryption`
 - [Install the SDK](studio/workflows/building-workflows/installation.md) — `/studio/workflows/building-workflows/installation`
-- [Mistral client](studio/workflows/building-workflows/mistral_client.md) — `/studio/workflows/building-workflows/mistral_client`
-- [On-behalf-of workflows](studio/workflows/building-workflows/on_behalf_of.md) — `/studio/workflows/building-workflows/on_behalf_of`
-- [Payload offloading](studio/workflows/building-workflows/payload_offloading.md) — `/studio/workflows/building-workflows/payload_offloading`
+- [Mistral client](studio/workflows/building-workflows/mistral-client.md) — `/studio/workflows/building-workflows/mistral-client`
+- [On-behalf-of workflows](studio/workflows/building-workflows/on-behalf-of.md) — `/studio/workflows/building-workflows/on-behalf-of`
+- [Payload offloading](studio/workflows/building-workflows/payload-offloading.md) — `/studio/workflows/building-workflows/payload-offloading`
 - [Plugins](studio/workflows/building-workflows/plugins.md) — `/studio/workflows/building-workflows/plugins`
 - [Workflow scheduling](studio/workflows/building-workflows/scheduling.md) — `/studio/workflows/building-workflows/scheduling`
-- [Search Keys](studio/workflows/building-workflows/search_keys.md) — `/studio/workflows/building-workflows/search_keys`
+- [Search Keys](studio/workflows/building-workflows/search-keys.md) — `/studio/workflows/building-workflows/search-keys`
+- [Signaling workflows with triggers](studio/workflows/building-workflows/signaling-with-triggers.md) — `/studio/workflows/building-workflows/signaling-with-triggers`
 - [Streaming Events](studio/workflows/building-workflows/streaming.md) — `/studio/workflows/building-workflows/streaming`
-- [Child workflows](studio/workflows/building-workflows/sub_workflows.md) — `/studio/workflows/building-workflows/sub_workflows`
+- [Child workflows](studio/workflows/building-workflows/sub-workflows.md) — `/studio/workflows/building-workflows/sub-workflows`
 - [Triggers and webhooks](studio/workflows/building-workflows/triggers-and-webhooks.md) — `/studio/workflows/building-workflows/triggers-and-webhooks`
 - [Visualize your workflow](studio/workflows/building-workflows/visualize-your-workflow.md) — `/studio/workflows/building-workflows/visualize-your-workflow`
-- [Waiting for Conditions](studio/workflows/building-workflows/waiting_for_conditions.md) — `/studio/workflows/building-workflows/waiting_for_conditions`
-- [WorkflowsException](studio/workflows/building-workflows/workflow_exception.md) — `/studio/workflows/building-workflows/workflow_exception`
-- [Workflow Tags](studio/workflows/building-workflows/workflow_tags.md) — `/studio/workflows/building-workflows/workflow_tags`
+- [Waiting for Conditions](studio/workflows/building-workflows/waiting-for-conditions.md) — `/studio/workflows/building-workflows/waiting-for-conditions`
+- [WorkflowsException](studio/workflows/building-workflows/workflow-exception.md) — `/studio/workflows/building-workflows/workflow-exception`
+- [Workflow Tags](studio/workflows/building-workflows/workflow-tags.md) — `/studio/workflows/building-workflows/workflow-tags`
 - [Workflows](studio/workflows/building-workflows/workflows.md) — `/studio/workflows/building-workflows/workflows`
 - [Workflow Determinism](studio/workflows/building-workflows/workflows/determinism.md) — `/studio/workflows/building-workflows/workflows/determinism`
+- [Core concepts](studio/workflows/concepts.md) — `/studio/workflows/concepts`
 - [Activities](studio/workflows/concepts/activities.md) — `/studio/workflows/concepts/activities`
 - [Deployments](studio/workflows/concepts/deployments.md) — `/studio/workflows/concepts/deployments`
 - [Events](studio/workflows/concepts/events.md) — `/studio/workflows/concepts/events`
 - [Executions](studio/workflows/concepts/executions.md) — `/studio/workflows/concepts/executions`
-- [Core concepts](studio/workflows/concepts/overview.md) — `/studio/workflows/concepts/overview`
 - [Workers](studio/workflows/concepts/workers.md) — `/studio/workflows/concepts/workers`
 - [Workflows](studio/workflows/concepts/workflows.md) — `/studio/workflows/concepts/workflows`
-- [Conversational Workflows](studio/workflows/interacting-with-workflows/conversational_workflows.md) — `/studio/workflows/interacting-with-workflows/conversational_workflows`
-- [Canvas](studio/workflows/interacting-with-workflows/conversational_workflows/canvas.md) — `/studio/workflows/interacting-with-workflows/conversational_workflows/canvas`
-- [Forms and confirmations](studio/workflows/interacting-with-workflows/conversational_workflows/forms_and_confirmations.md) — `/studio/workflows/interacting-with-workflows/conversational_workflows/forms_and_confirmations`
-- [Progress tracking](studio/workflows/interacting-with-workflows/conversational_workflows/progress_tracking.md) — `/studio/workflows/interacting-with-workflows/conversational_workflows/progress_tracking`
-- [Publish in Vibe](studio/workflows/interacting-with-workflows/conversational_workflows/publish_in_vibe.md) — `/studio/workflows/interacting-with-workflows/conversational_workflows/publish_in_vibe`
-- [Tool UI](studio/workflows/interacting-with-workflows/conversational_workflows/tool_ui.md) — `/studio/workflows/interacting-with-workflows/conversational_workflows/tool_ui`
+- [Interacting with Workflows](studio/workflows/interacting-with-workflows.md) — `/studio/workflows/interacting-with-workflows`
+- [Conversational Workflows](studio/workflows/interacting-with-workflows/conversational-workflows.md) — `/studio/workflows/interacting-with-workflows/conversational-workflows`
+- [Canvas](studio/workflows/interacting-with-workflows/conversational-workflows/canvas.md) — `/studio/workflows/interacting-with-workflows/conversational-workflows/canvas`
+- [Forms and confirmations](studio/workflows/interacting-with-workflows/conversational-workflows/forms-and-confirmations.md) — `/studio/workflows/interacting-with-workflows/conversational-workflows/forms-and-confirmations`
+- [Progress tracking](studio/workflows/interacting-with-workflows/conversational-workflows/progress-tracking.md) — `/studio/workflows/interacting-with-workflows/conversational-workflows/progress-tracking`
+- [Publish in Vibe](studio/workflows/interacting-with-workflows/conversational-workflows/publish-in-vibe.md) — `/studio/workflows/interacting-with-workflows/conversational-workflows/publish-in-vibe`
+- [Tool UI](studio/workflows/interacting-with-workflows/conversational-workflows/tool-ui.md) — `/studio/workflows/interacting-with-workflows/conversational-workflows/tool-ui`
 - [Queries](studio/workflows/interacting-with-workflows/queries.md) — `/studio/workflows/interacting-with-workflows/queries`
 - [Signals](studio/workflows/interacting-with-workflows/signals.md) — `/studio/workflows/interacting-with-workflows/signals`
 - [Updates](studio/workflows/interacting-with-workflows/updates.md) — `/studio/workflows/interacting-with-workflows/updates`
+- [Managing Workflows in Production](studio/workflows/managing-workflows-in-production.md) — `/studio/workflows/managing-workflows-in-production`
 - [Concurrency patterns: scale your workflows](studio/workflows/managing-workflows-in-production/concurrency.md) — `/studio/workflows/managing-workflows-in-production/concurrency`
-- [API Error Codes](studio/workflows/managing-workflows-in-production/error_codes.md) — `/studio/workflows/managing-workflows-in-production/error_codes`
-- [Execution Context](studio/workflows/managing-workflows-in-production/execution_context.md) — `/studio/workflows/managing-workflows-in-production/execution_context`
-- [Rate Limiting in Workflows](studio/workflows/managing-workflows-in-production/rate_limiting.md) — `/studio/workflows/managing-workflows-in-production/rate_limiting`
-- [Resetting Workflows](studio/workflows/managing-workflows-in-production/reset_workflow.md) — `/studio/workflows/managing-workflows-in-production/reset_workflow`
+- [API Error Codes](studio/workflows/managing-workflows-in-production/error-codes.md) — `/studio/workflows/managing-workflows-in-production/error-codes`
+- [Execution Context](studio/workflows/managing-workflows-in-production/execution-context.md) — `/studio/workflows/managing-workflows-in-production/execution-context`
+- [Product Limits](studio/workflows/managing-workflows-in-production/limits.md) — `/studio/workflows/managing-workflows-in-production/limits`
+- [Rate Limiting in Workflows](studio/workflows/managing-workflows-in-production/rate-limiting.md) — `/studio/workflows/managing-workflows-in-production/rate-limiting`
+- [Resetting Workflows](studio/workflows/managing-workflows-in-production/reset-workflow.md) — `/studio/workflows/managing-workflows-in-production/reset-workflow`
+- [Migrate from SDK v3 to v4](studio/workflows/migrate-v3-to-v4.md) — `/studio/workflows/migrate-v3-to-v4`
 - [Workflow observability](studio/workflows/observability.md) — `/studio/workflows/observability`
-- [What is Mistral Workflows?](studio/workflows/overview.md) — `/studio/workflows/overview`
-- [Quickstart: build your first workflow](studio/workflows/quickstarts/your-first-workflow.md) — `/studio/workflows/quickstarts/your-first-workflow`
+- [Quickstart: build your first workflow](studio/workflows/quickstarts.md) — `/studio/workflows/quickstarts`
 
-## vibe/ (69)
+## vibe/ (79)
 
 - [Vibe](vibe.md) — `/vibe`
+- [Chat (legacy)](vibe/chat-legacy.md) — `/vibe/chat-legacy`
 - [Agents](vibe/chat-legacy/agents.md) — `/vibe/chat-legacy/agents`
 - [Code Interpreter](vibe/chat-legacy/code-interpreter.md) — `/vibe/chat-legacy/code-interpreter`
 - [Deep Research](vibe/chat-legacy/deep-research.md) — `/vibe/chat-legacy/deep-research`
 - [Memories](vibe/chat-legacy/memories.md) — `/vibe/chat-legacy/memories`
 - [Think mode](vibe/chat-legacy/think-mode.md) — `/vibe/chat-legacy/think-mode`
 - [Choose Work or Code](vibe/choose-chat-work-code.md) — `/vibe/choose-chat-work-code`
+- [Vibe Code](vibe/code.md) — `/vibe/code`
 - [Choose CLI, VS Code, web, or Desktop sessions](vibe/code/choose-cli-vscode-web-sessions.md) — `/vibe/code/choose-cli-vscode-web-sessions`
+- [Install and setup](vibe/code/cli.md) — `/vibe/code/cli`
 - [Admin config](vibe/code/cli/admin-config.md) — `/vibe/code/cli/admin-config`
 - [Agents](vibe/code/cli/agents.md) — `/vibe/code/cli/agents`
 - [API keys and profiles](vibe/code/cli/api-keys-profiles.md) — `/vibe/code/cli/api-keys-profiles`
@@ -609,29 +819,29 @@ Update with `./update.sh`.
 - [Configuration reference](vibe/code/cli/configuration-reference.md) — `/vibe/code/cli/configuration-reference`
 - [Connectors](vibe/code/cli/connectors.md) — `/vibe/code/cli/connectors`
 - [Hooks](vibe/code/cli/hooks.md) — `/vibe/code/cli/hooks`
-- [Install and setup](vibe/code/cli/install-setup.md) — `/vibe/code/cli/install-setup`
 - [MCP servers](vibe/code/cli/mcp-servers.md) — `/vibe/code/cli/mcp-servers`
 - [Using offline models](vibe/code/cli/offline-models.md) — `/vibe/code/cli/offline-models`
 - [Plugins](vibe/code/cli/plugins.md) — `/vibe/code/cli/plugins`
 - [Skills](vibe/code/cli/skills.md) — `/vibe/code/cli/skills`
 - [Terminal support](vibe/code/cli/terminal-support.md) — `/vibe/code/cli/terminal-support`
 - [Work with the CLI](vibe/code/cli/work-with-cli.md) — `/vibe/code/cli/work-with-cli`
+- [Code on Desktop](vibe/code/desktop.md) — `/vibe/code/desktop`
 - [Your first coding task](vibe/code/desktop/first-coding-task.md) — `/vibe/code/desktop/first-coding-task`
 - [Follow and inspect work](vibe/code/desktop/follow-work.md) — `/vibe/code/desktop/follow-work`
+- [Vibe Desktop on Linux](vibe/code/desktop/linux.md) — `/vibe/code/desktop/linux`
 - [Organize your conversations](vibe/code/desktop/organize-conversations.md) — `/vibe/code/desktop/organize-conversations`
-- [Code on Desktop](vibe/code/desktop/overview.md) — `/vibe/code/desktop/overview`
 - [Work on parallel tasks](vibe/code/desktop/parallel-tasks.md) — `/vibe/code/desktop/parallel-tasks`
 - [Review changes and pull requests](vibe/code/desktop/review-changes.md) — `/vibe/code/desktop/review-changes`
-- [Vibe Code](vibe/code/overview.md) — `/vibe/code/overview`
+- [Review a project with the Vibe security plugin](vibe/code/desktop/security-plugin.md) — `/vibe/code/desktop/security-plugin`
 - [Safety, approvals, and permissions](vibe/code/safety-approvals-permissions.md) — `/vibe/code/safety-approvals-permissions`
 - [Use Vibe in other IDEs](vibe/code/use-vibe-in-other-ides.md) — `/vibe/code/use-vibe-in-other-ides`
+- [Install and authenticate](vibe/code/vs-code-extension.md) — `/vibe/code/vs-code-extension`
 - [Agents](vibe/code/vs-code-extension/agents.md) — `/vibe/code/vs-code-extension/agents`
 - [Commands and slash commands](vibe/code/vs-code-extension/commands-slash-commands.md) — `/vibe/code/vs-code-extension/commands-slash-commands`
-- [Install and authenticate](vibe/code/vs-code-extension/install-authenticate.md) — `/vibe/code/vs-code-extension/install-authenticate`
 - [Migration from Mistral Code Enterprise](vibe/code/vs-code-extension/migration-mistral-code-enterprise.md) — `/vibe/code/vs-code-extension/migration-mistral-code-enterprise`
 - [Extension settings](vibe/code/vs-code-extension/settings.md) — `/vibe/code/vs-code-extension/settings`
 - [Work with the extension](vibe/code/vs-code-extension/work-with-extension.md) — `/vibe/code/vs-code-extension/work-with-extension`
-- [Get started with Vibe Code Web](vibe/code/web/get-started.md) — `/vibe/code/web/get-started`
+- [Get started with Vibe Code Web](vibe/code/web.md) — `/vibe/code/web`
 - [GitHub repositories and permissions](vibe/code/web/github-repositories-permissions.md) — `/vibe/code/web/github-repositories-permissions`
 - [Limits and lifecycle](vibe/code/web/limits-and-lifecycle.md) — `/vibe/code/web/limits-and-lifecycle`
 - [Projects](vibe/code/web/projects.md) — `/vibe/code/web/projects`
@@ -639,23 +849,30 @@ Update with `./update.sh`.
 - [Security](vibe/code/web/security.md) — `/vibe/code/web/security`
 - [Sessions](vibe/code/web/sessions.md) — `/vibe/code/web/sessions`
 - [Vibe Code Web for Slack: Quickstart](vibe/code/web/slack-integration.md) — `/vibe/code/web/slack-integration`
+- [Vibe Work](vibe/work.md) — `/vibe/work`
 - [Work on Desktop](vibe/work/desktop.md) — `/vibe/work/desktop`
+- [Your first Vibe Work task](vibe/work/web.md) — `/vibe/work/web`
+- [Automate recurring tasks](vibe/work/web/automation.md) — `/vibe/work/web/automation`
 - [Code Interpreter](vibe/work/web/code-interpreter.md) — `/vibe/work/web/code-interpreter`
 - [Connect tools with Connectors](vibe/work/web/connectors.md) — `/vibe/work/web/connectors`
 - [MCP Connectors](vibe/work/web/connectors/mcp-connectors.md) — `/vibe/work/web/connectors/mcp-connectors`
+- [Content Credentials in Vibe](vibe/work/web/content-credentials.md) — `/vibe/work/web/content-credentials`
+- [Give Work the right context](vibe/work/web/context.md) — `/vibe/work/web/context`
 - [Set custom instructions](vibe/work/web/custom-instructions.md) — `/vibe/work/web/custom-instructions`
 - [Work with Files and Canvas](vibe/work/web/files-and-canvas.md) — `/vibe/work/web/files-and-canvas`
-- [Get started with Work](vibe/work/web/get-started.md) — `/vibe/work/web/get-started`
+- [Follow and inspect work](vibe/work/web/follow-work.md) — `/vibe/work/web/follow-work`
 - [Generate images](vibe/work/web/image-generation.md) — `/vibe/work/web/image-generation`
 - [Knowledge](vibe/work/web/knowledge.md) — `/vibe/work/web/knowledge`
 - [Add context with Libraries](vibe/work/web/libraries.md) — `/vibe/work/web/libraries`
 - [Mini apps](vibe/work/web/mini-apps.md) — `/vibe/work/web/mini-apps`
 - [Group tasks with Projects](vibe/work/web/projects.md) — `/vibe/work/web/projects`
+- [Organize and reuse your work](vibe/work/web/reuse.md) — `/vibe/work/web/reuse`
+- [Review and use the result](vibe/work/web/review-result.md) — `/vibe/work/web/review-result`
 - [Safety and approvals](vibe/work/web/safety-and-approvals.md) — `/vibe/work/web/safety-and-approvals`
 - [Schedule tasks](vibe/work/web/scheduled-tasks.md) — `/vibe/work/web/scheduled-tasks`
 - [Reuse work with Skills](vibe/work/web/skills.md) — `/vibe/work/web/skills`
+- [Slides](vibe/work/web/slides.md) — `/vibe/work/web/slides`
 - [Edit slides](vibe/work/web/slides/edit-slides.md) — `/vibe/work/web/slides/edit-slides`
-- [Slides](vibe/work/web/slides/overview.md) — `/vibe/work/web/slides/overview`
 - [Present, export, and share](vibe/work/web/slides/present-export-share.md) — `/vibe/work/web/slides/present-export-share`
 - [Spreadsheets](vibe/work/web/spreadsheets.md) — `/vibe/work/web/spreadsheets`
 - [Switch Organization or Workspace](vibe/work/web/switch-organization-workspace.md) — `/vibe/work/web/switch-organization-workspace`

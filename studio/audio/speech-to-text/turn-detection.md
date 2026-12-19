@@ -1,12 +1,16 @@
 # Turn detection
 
+Source: /studio/audio/speech-to-text/turn-detection
+
+> Enable end-of-turn detection in realtime transcription, read the turn events and their timing against the text, and tune the thresholds.
+
 Turn detection tells your application, in a realtime transcription session, when the user starts speaking and when they've finished. Use it whenever your application acts at the end of what someone says: a voice agent that answers, a voice command, or a live caption that closes its line.
 
-:::info
-For why the end of a turn is hard to detect, and how to choose between answering sooner and cutting people off, see [Turns and turn-taking](/studio/audio/concepts/turns).
-:::
+> **Info:**
+>
+> For why the end of a turn is hard to detect, and how to choose between answering sooner and cutting people off, see [Turns and turn-taking](/studio/audio/concepts/turns).
 
-## Enable turn detection
+### Enable turn detection
 
 To enable turn detection, add a `turn_detection` object to the `session.update` message that configures your [realtime session](/studio/audio/speech-to-text/transcribe-in-realtime). An empty object applies the default values:
 
@@ -22,21 +26,20 @@ To enable turn detection, add a `turn_detection` object to the `session.update` 
 
 Send it before the first audio chunk: once audio has started, the session rejects any change to its settings with the error `Session fields cannot be changed after audio has started.`
 
-:::caution
-Turn detection only works in realtime sessions, and not together with diarization:
-
-- A file transcription request with `turn_detection` returns a 400 error: `turn_detection is only supported on the realtime transcription endpoint.`
-- A realtime session that sets both `turn_detection` and `diarize` receives the error `Diarization is not compatible with turn detection.` To label speakers, see [Diarize speakers](/studio/audio/speech-to-text/diarize-speakers).
-:::
+> **Warning:**
+>
+> Turn detection only works in realtime sessions, and not together with diarization:
+>
+> - A file transcription request with `turn_detection` returns a 400 error: `turn_detection is only supported on the realtime transcription endpoint.`
+> - A realtime session that sets both `turn_detection` and `diarize` receives the error `Diarization is not compatible with turn detection.` To label speakers, see [Diarize speakers](/studio/audio/speech-to-text/diarize-speakers).
 
 The following example streams a WAV file at its own pace and prints each turn event with its time in the audio, then the full transcript.
 
-:::note
-The Voice Agents SDK sends `turn_detection` through the `stt` config. For raw WebSocket sessions, send `session.update` with `websockets` in Python and `ws` in TypeScript.
-:::
+> **Note:**
+>
+> The Voice Agents SDK sends `turn_detection` through the `stt` config. For raw WebSocket sessions, send `session.update` with `websockets` in Python and `ws` in TypeScript.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
@@ -90,8 +93,7 @@ async def main():
 asyncio.run(main())
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { readFileSync } from "node:fs";
@@ -154,12 +156,9 @@ ws.on("message", (message) => {
 });
 ```
 
-  </TabItem>
-</Tabs>
-
 The output looks like this:
 
-```text
+```txt
 turn_detection: {'start_threshold': 0.5, 'eager_end_threshold': 0.5, 'end_threshold': 0.33, 'min_silence_ms': 500, 'end_timeout_ms': 3000}
   0.00s  turn.start
   1.36s  turn.eager_end
@@ -178,22 +177,15 @@ In this output:
 - Each pause between sentences produces a `turn.eager_end`, followed by a `turn.resume` when the speaker goes on.
 - The turn only ends with `turn.end` once the speaker has stopped. Its `end_reason` says what ended it.
 
-## How end-of-turn works
+### How end-of-turn works
 
 While it transcribes, the model scores the probability that the user is in a semantically active segment of speech, from 0 to 1. The server compares that score with your thresholds and moves the session between three states. Each move sends one turn event.
 
-<DiagramFrame label="Turn states">
+**Turn states**
 
 Each arrow is an event, with the condition that sends it.
 
-<LinkedDiagram
-  src="/img/audio_turn_state_machine.svg"
-  alt="Turn detection states: Waiting, then turn.start to User speaking when the score rises above start_threshold, turn.eager_end to Probably finished when it falls below eager_end_threshold, turn.resume back to User speaking when it rises above start_threshold again, and turn.end back to Waiting when the score is below end_threshold after a pause of min_silence_ms, or when a pause reaches end_timeout_ms."
-  viewBox={[1100, 400]}
-  links={[]}
-/>
-
-</DiagramFrame>
+![Turn detection states: Waiting, then turn.start to User speaking when the score rises above start_threshold, turn.eager_end to Probably finished when it falls below eager_end_threshold, turn.resume back to User speaking when it rises above start_threshold again, and turn.end back to Waiting when the score is below end_threshold after a pause of min_silence_ms, or when a pause reaches end_timeout_ms.](/images/audio_turn_state_machine.svg)
 
 The same order holds in every session:
 
@@ -204,7 +196,7 @@ The same order holds in every session:
 
 The minimum silence and the end timeout bound the decision in time. The turn can't end before the pause reaches `min_silence_ms`, even when the model is confident. Once the pause reaches `end_timeout_ms`, the turn ends even if the model isn't confident, with `end_reason` set to `timeout`.
 
-## Events and text timing
+### Events and text timing
 
 Turn events arrive in the same stream as the transcript events. Each one carries `time_s`, the position in the audio in seconds from the start of the stream, not the time on your clock.
 
@@ -217,11 +209,11 @@ Turn events arrive in the same stream as the transcript events. Each one carries
 
 `end_reason` is `threshold` when the score ended the turn, or `timeout` when the end timeout did.
 
-:::caution
-Wait for `turn.end` before doing anything you can't undo, such as sending a message or calling a tool that changes data. Eager ends are frequent: most pauses between sentences send one.
-:::
+> **Warning:**
+>
+> Wait for `turn.end` before doing anything you can't undo, such as sending a message or calling a tool that changes data. Eager ends are frequent: most pauses between sentences send one.
 
-### The last words arrive after the turn event
+#### The last words arrive after the turn event
 
 The transcript runs behind the turn events. When `turn.end` arrives, the text of the last words of the turn can still be on its way: it comes in the following `transcription.text.delta` events.
 
@@ -231,19 +223,19 @@ Text events carry no time, so you can't match them to a turn by timestamp. To bu
 2. Close the turn's text once the streaming delay has passed after the event, or when the next `turn.start` arrives.
 3. Act on the complete text, for example send it to the model that writes the reply.
 
-:::tip
-On a `turn.eager_end`, the text you've received so far is enough to start preparing a reply. If you go ahead with it on `turn.end`, check that the words that arrived in the meantime don't change the request.
-:::
+> **Tip:**
+>
+> On a `turn.eager_end`, the text you've received so far is enough to start preparing a reply. If you go ahead with it on `turn.end`, check that the words that arrived in the meantime don't change the request.
 
 For the streaming delay and its effect on accuracy, see [Realtime transcription](/studio/audio/speech-to-text/transcribe-in-realtime) and [Latency](/studio/audio/concepts/latency#realtime-transcription).
 
-## Tune thresholds
+### Tune thresholds
 
 Five settings in `turn_detection` control when turns start and end. Set only the ones you want to change: the others keep their defaults.
 
-:::tip
-Start from one of the [common configurations](#common-configurations), then change one setting at a time and test with recordings of your real users.
-:::
+> **Tip:**
+>
+> Start from one of the [common configurations](#common-configurations), then change one setting at a time and test with recordings of your real users.
 
 | Setting | Default | What it does | Move it when |
 | --- | --- | --- | --- |
@@ -253,11 +245,11 @@ Start from one of the [common configurations](#common-configurations), then chan
 | `min_silence_ms` | `500` | Minimum pause before the turn can end. | Increase it to end turns too early less often. The reply then comes later. |
 | `end_timeout_ms` | `3000` | Maximum pause before the turn ends anyway. | Decrease it to cap the longest wait more tightly. |
 
-:::caution
-The thresholds must keep their order, `start_threshold` at least `eager_end_threshold`, itself above `end_threshold`, and `end_timeout_ms` must be at least `min_silence_ms`. Otherwise the session returns an error.
-:::
+> **Warning:**
+>
+> The thresholds must keep their order, `start_threshold` at least `eager_end_threshold`, itself above `end_threshold`, and `end_timeout_ms` must be at least `min_silence_ms`. Otherwise the session returns an error.
 
-## Common configurations
+### Common configurations
 
 Two sets of values cover most applications. Pick the closest one, then tune individual settings from there.
 
@@ -284,11 +276,4 @@ There's no field that selects a configuration by name: send its values in `turn_
 }
 ```
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/concepts/turns" title="Turns and turn-taking" />
-  <LinkCard href="/studio/audio/speech-to-text/transcribe-in-realtime" title="Realtime transcription" />
-  <LinkCard href="/studio/audio/voice-agents/overview" title="Voice agents" />
-  <LinkCard href="/studio/audio/speech-to-text/troubleshooting" title="Troubleshooting" />
-</UsefullLinkContainer>
+### Going further

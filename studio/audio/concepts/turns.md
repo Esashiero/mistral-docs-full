@@ -1,50 +1,47 @@
 # Turns and turn-taking
 
+Source: /studio/audio/concepts/turns
+
+> How Voxtral decides when someone has finished speaking, why it matters for live transcription and voice agents, and the trade-off between cutting people off and answering late.
+
 A turn ends at the moment a speaker hands the conversation over, and any live application that acts on speech has to detect that moment. This page explains how Voxtral makes that decision, how to lean between cutting people off and answering late, and how voice agents handle a user who talks over them.
 
-## Why silence isn't enough
+### Why silence isn't enough
 
 People stop talking for many reasons besides being done. They breathe, look for a word, read out an order number digit by digit, or think before the end of a sentence. Your application has to tell these pauses apart from a real end, because the end is when it acts: a voice agent answers, a voice command runs, or a live caption closes its line.
 
 In this clip, a caller reads out a reference number, stops, and corrects it: "4402... sorry, 4420 1187." A rule based on silence alone can end the turn at the pause, before the number is complete.
 
-<audio controls>
-  <source src="/audio/voxtral-3/voice-agent/caller-reads-a-number.m4a" type="audio/mp4"/>
-  Your browser does not support the audio element.
-</audio>
+> **Tip:**
+>
+> A rule based on silence alone can't do it well. With a short silence, the application cuts off everyone who pauses mid-sentence. With a long one, every reply comes late, even after a clear, complete question. A better decision also takes into account what the speaker said and how they said it.
 
-:::tip
-A rule based on silence alone can't do it well. With a short silence, the application cuts off everyone who pauses mid-sentence. With a long one, every reply comes late, even after a clear, complete question. A better decision also takes into account what the speaker said and how they said it.
-:::
-
-## How Voxtral detects the end of a turn
+### How Voxtral detects the end of a turn
 
 End-of-turn detection is built into the realtime transcription model, so it only exists in [realtime sessions](/studio/audio/concepts/offline-and-realtime). While it transcribes, the model scores the probability that the user is in a semantically active segment of speech, from 0 to 1. The server turns that estimate into events that mark the moments of a turn.
 
-<DiagramFrame label="One turn">
+**One turn**
 
 Read from left to right: the user speaks, pauses, speaks again, then stops.
 
-<LinkedDiagram
-  src="/img/audio_turn_timeline.svg"
-  alt="One turn on a timeline: start when the user begins speaking, an eager end during a short pause, a resume when the user speaks again, a second eager end in the final silence, then the end. A reply started on the first eager end is dropped; a reply started on the second is ready sooner."
-  viewBox={[1100, 345]}
-  links={[
-    { href: '#eager-end', label: 'Eager end: prepare before the turn is over', x: 415, y: 226, width: 150, height: 56, rx: 10 },
-    { href: '#eager-end', label: 'Eager end: prepare before the turn is over', x: 755, y: 226, width: 150, height: 56, rx: 10 },
-    { href: '/studio/audio/speech-to-text/turn-detection', label: 'Turn detection', x: 925, y: 150, width: 150, height: 56, rx: 10 },
-  ]}
-/>
+<object
+  data="/images/audio_turn_timeline.svg"
+  type="image/svg+xml"
+  aria-label="One turn on a timeline: start when the user begins speaking, an eager end during a short pause, a resume when the user speaks again, a second eager end in the final silence, then the end. A reply started on the first eager end is dropped; a reply started on the second is ready sooner."
+  className="w-full max-w-full h-auto"
+>
+  ![One turn on a timeline: start when the user begins speaking, an eager end during a short pause, a resume when the user speaks again, a second
+  eager end in the final silence, then the end. A reply started on the first eager end is dropped; a reply started on the second is ready
+  sooner.](/images/audio_turn_timeline.svg)
+</object>
 
 A pause produces an eager end, not an end. If the user goes on, a resume cancels it. The end comes once the silence lasts long enough and the model is confident that the turn is over.
 
-</DiagramFrame>
+> **Info:**
+>
+> Each moment has a matching event. For the events, their timing against the transcript, and how to enable detection, see [Turn detection](/studio/audio/speech-to-text/turn-detection).
 
-:::info
-Each moment has a matching event. For the events, their timing against the transcript, and how to enable detection, see [Turn detection](/studio/audio/speech-to-text/turn-detection).
-:::
-
-## Eager end: prepare before the turn is over
+### Eager end: prepare before the turn is over
 
 Waiting for the end costs time on every turn. The eager end lets your application use that time: when the turn is probably over, start preparing the reply, such as the model call or the first words of speech. If the user goes on, drop what you prepared. If the end follows, the reply is already underway and the user waits less. For where this time goes in a full reply, see [Latency](/studio/audio/concepts/latency#end-of-turn-detection).
 
@@ -52,11 +49,11 @@ Waiting for the end costs time on every turn. The eager end lets your applicatio
 
 The Voice Agents SDK handles turn detection internally and does not expose `turn.eager_end` or `turn.resume` events to the application.
 
-## Cutting people off or answering late
+### Cutting people off or answering late
 
 Every turn detection setting moves the same dial. End turns sooner, and replies come faster, but more users get cut off mid-sentence. End them later, and fewer users get cut off, but every reply waits longer. No setting removes the trade-off: you choose where your application sits on it.
 
-### Which way to lean
+#### Which way to lean
 
 The right balance depends on how your users speak and on which mistake costs them more. Find the row closest to your application. If it mixes cases, such as a support agent that also takes order numbers, start from the row where a mistake costs your users the most.
 
@@ -67,7 +64,7 @@ The right balance depends on how your users speak and on which mistake costs the
 | Collecting details, such as addresses, order numbers, or symptoms | Ending later | People pause while they read or remember. A cut-off makes them start over. |
 | Users who think aloud, such as in interviews, tutoring, or advice | Ending later | Pauses are part of the answer. Interrupting feels rude and loses information. |
 
-### Start from a preset
+#### Start from a preset
 
 Rather than tune each setting from scratch, start from a preset, a set of values chosen to work together:
 
@@ -76,13 +73,13 @@ Rather than tune each setting from scratch, start from a preset, a set of values
 
 A preset isn't a switch in the API: you copy its values into your session settings, then adjust from there. For the values, see the [common configurations](/studio/audio/speech-to-text/turn-detection#common-configurations) on Turn detection.
 
-:::tip
-To end turns sooner, the settings go in this direction: a shorter minimum silence, a higher end threshold, and a shorter end timeout. To end them later, move the same settings the other way. Change one at a time, and check the effect on interruptions as well as on speed. The settings, their ranges, and their defaults are on [Turn detection](/studio/audio/speech-to-text/turn-detection).
-:::
+> **Tip:**
+>
+> To end turns sooner, the settings go in this direction: a shorter minimum silence, a higher end threshold, and a shorter end timeout. To end them later, move the same settings the other way. Change one at a time, and check the effect on interruptions as well as on speed. The settings, their ranges, and their defaults are on [Turn detection](/studio/audio/speech-to-text/turn-detection).
 
-## Interruptions in voice agents
+### Interruptions in voice agents
 
-Turn-taking goes both ways. In a conversation with an [voice agent](/studio/audio/voice-agents/overview), the user also needs a way to take the floor back while the agent is speaking, for example to correct it or to skip a long answer.
+Turn-taking goes both ways. In a conversation with an [voice agent](/studio/audio/voice-agents), the user also needs a way to take the floor back while the agent is speaking, for example to correct it or to skip a long answer.
 
 By default, the user can interrupt the agent. When the user starts speaking while the agent talks, the agent stops its speech and listens. The `turn.allow_interruptions` setting controls this behavior (default: on). You can turn interruptions off in the [agent configuration](/studio/audio/voice-agents/configuration#agent-options). The choice comes down to who must be able to stop whom:
 
@@ -92,11 +89,11 @@ By default, the user can interrupt the agent. When the user starts speaking whil
 | Suits | Most conversations, where users expect to cut in as they would with a person | Messages that must be heard in full, such as a legal notice or a confirmation to read back |
 | Watch out for |  | A user who can't stop a long or wrong answer gets frustrated |
 
-:::tip
-To show who has the floor in your interface, such as a microphone indicator or a speaking animation, follow the agent state.  See the events on [Manage agent sessions](/studio/audio/voice-agents/sessions#events).
-:::
+> **Tip:**
+>
+> To show who has the floor in your interface, such as a microphone indicator or a speaking animation, follow the agent state.  See the events on [Manage agent sessions](/studio/audio/voice-agents/sessions#events).
 
-## Turn detection and diarization
+### Turn detection and diarization
 
 Realtime transcription offers both turn detection and speaker diarization, but not in the same session: a session that turns on both gets an error. The two features answer different questions about the audio.
 
@@ -107,10 +104,4 @@ For each session, pick the one your application needs:
 
 If you need both, for example to answer live and to label speakers in the record, you can keep the recording of the session and diarize it offline afterwards. See [Diarize speakers](/studio/audio/speech-to-text/diarize-speakers).
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/speech-to-text/turn-detection" title="Turn detection" />
-  <LinkCard href="/studio/audio/voice-agents/configuration" title="Agent configuration" />
-  <LinkCard href="/studio/audio/concepts/latency" title="Latency" />
-</UsefullLinkContainer>
+### Going further

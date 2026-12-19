@@ -1,5 +1,9 @@
 # Retrieval
 
+Source: /studio/search/search-toolkit/retrieval
+
+> Query the Mistral Search Index with search for simple queries, or retrieve to combine retrievers, weight fusion, and filter results.
+
 Retrieval finds the chunks that are relevant to a query. You query the [Mistral Search Index](/studio/search/search-toolkit/search-index/mistral-search-index) directly, through one of two methods:
 
 | Method | Use it for |
@@ -21,7 +25,7 @@ index = await MistralSearchIndexService().get_search_index("my_collection")
 embedder = MistralEmbedder(model_name="mistral-embed")
 ```
 
-## Search
+### Search
 
 `search` takes a `VectorSearchQuery` and returns a list of `SearchResult` objects, best match first. Embed the query with the same model that the index uses:
 
@@ -55,7 +59,7 @@ The fields that you set on the query determine the search strategy:
 
 Every hit includes its custom fields alongside the chunk. To filter on those fields, match keywords on a custom field, or weight the fusion, use `retrieve`.
 
-## Retrieve
+### Retrieve
 
 `retrieve` takes a retriever: a description of the query that the index runs as is. You compose it yourself, so you can express retrieval logic that `search` doesn't cover. Import the retrievers from `mistralai.search.toolkit.mistral_search_index.retriever`:
 
@@ -67,7 +71,7 @@ Every hit includes its custom fields alongside the chunk. To filter on those fie
 
 For all the options of each retriever, see [Retrievers](/studio/search/search-toolkit/retrieval/retrievers).
 
-### Filter the results
+#### Filter the results
 
 To keep only the chunks whose fields match, such as a category, a publication year, or a list of source documents, add a `filter` to any retriever. The index applies the filter as part of the search, so `top_k` only counts chunks that pass the filter. On an `RRFRetriever`, the filter applies to every child.
 
@@ -104,7 +108,7 @@ results = await index.retrieve(
 
 For the available conditions, how to combine them, and the fields that you can filter on, see [Filters](/studio/search/search-toolkit/retrieval/filters).
 
-## Results
+### Results
 
 Both methods return `SearchResult` objects. Each `chunk` carries the chunk's content, its document-scope and chunk-scope custom fields, and its identity (`id`, `source_id`, `locator`). Results don't include embeddings.
 

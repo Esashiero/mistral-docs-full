@@ -1,6 +1,10 @@
 # Scaffold a project with Vibe Code
 
-Use the <AppLink href="/vibe/code/overview">Vibe CLI</AppLink> to generate a full project from a natural-language description, review every change before it's applied, and run the result.
+Source: /getting-started/quickstarts/vibe-code/scaffold-a-project
+
+> Use Vibe Code to scaffold a new project from a natural-language description, reviewing every change before it's applied. ~10 minutes.
+
+Use the [Vibe CLI](/vibe/code) to generate a full project from a natural-language description, review every change before it's applied, and run the result.
 
 - **Natural-language scaffolding**: describe what you want and the CLI creates the files.
 - **Step-by-step confirmation**: Vibe Code splits large tasks into steps and asks for approval.
@@ -10,30 +14,30 @@ By the end you'll have a working project scaffolded from a single prompt.
 
 **Time to complete:** ~10 minutes
 
-## Prerequisites
+### Prerequisites
 
-- Vibe CLI installed and configured. If you haven't done that yet, run the <AppLink href="/getting-started/quickstarts/vibe-code/install-cli">Install the Vibe CLI</AppLink> quickstart first.
+- Vibe CLI installed and configured. If you haven't done that yet, run the [Install the Vibe CLI](/getting-started/quickstarts/vibe-code/install-cli) quickstart first.
 
-:::tip
-This quickstart uses the **`ask`** [agent](/vibe/code/cli/agents), which asks for approval before every edit. It's the safest choice for a first run. By default, Vibe starts with **`accept-edits`**, which writes files in your working directory without prompting per step.
-:::
+> **Tip:**
+>
+> This quickstart uses the **`ask`** [approval policy](/vibe/code/safety-approvals-permissions#approval-policies), which asks for approval before every edit. It's the safest choice for a first run. By default, Vibe starts with **`accept-edits`**, which writes files in your working directory without prompting per step.
 
-## Step 1: Create an empty directory and launch the CLI
+### Step 1: Create an empty directory and launch the CLI
 
-Start in a fresh directory so the CLI generates the project from scratch. Launch the CLI with the `ask` agent so you can review each change:
+Start in a fresh directory so the CLI generates the project from scratch. Launch the CLI with the `ask` approval policy so you can review each change:
 
 ```bash
 mkdir my-project && cd my-project
-vibe --agent ask
+vibe --approval-policy ask
 ```
 
 The CLI starts with an empty context, ready to scaffold.
 
-:::note
-If you run `vibe` in an existing project that contains an `AGENTS.md` file or Vibe configuration (such as `.vibe/config.toml` or `.agents/skills/`), the CLI asks whether you trust the folder before loading any local configuration. See [Trusted folders](/vibe/code/safety-approvals-permissions#trusted-folders).
-:::
+> **Note:**
+>
+> If you run `vibe` in an existing project that contains an `AGENTS.md` file or Vibe configuration (such as `.vibe/config.toml` or `.agents/skills/`), the CLI asks whether you trust the folder before loading any local configuration. See [Trusted folders](/vibe/code/safety-approvals-permissions#trusted-folders).
 
-## Step 2: Describe your project
+### Step 2: Describe your project
 
 Give the CLI a clear description. Be specific about language, framework, and key features. For example:
 
@@ -43,7 +47,7 @@ Vibe Code breaks the request into steps and begins generating files. Before crea
 
 ![Vibe Code showing a preview of changes and asking for confirmation](/assets/quickstarts/vibe/demo.png)
 
-## Step 3: Review and approve changes
+### Step 3: Review and approve changes
 
 For each step, the CLI displays the files it plans to create or modify, the content of each file, and a confirmation prompt. Press one of the [approval keys](/vibe/code/safety-approvals-permissions#approval-model):
 
@@ -60,7 +64,7 @@ After each approved step, the CLI shows the result.
 
 Continue approving steps until the project is complete.
 
-## Verify
+### Verify
 
 Check that the project was created:
 
@@ -92,11 +96,8 @@ curl -X POST http://localhost:5000/predict \
 
 Both endpoints should return valid JSON responses.
 
-## What's next
+## Next quickstarts
 
-<UsefullLinkContainer>
-  <LinkCard href="/vibe/code/cli/work-with-cli" title="Work with the CLI" description="Master `@` file refs, `/` slash commands, `!` shell, and `resume`." />
-  <LinkCard href="/vibe/code/cli/agents" title="CLI agents" description="Pick the right agent (ask, accept-edits, smart-approve, auto-approve)." />
-  <LinkCard href="/vibe/code/cli/skills" title="CLI Skills" />
-  <LinkCard href="/vibe/code/choose-cli-vscode-web-sessions" title="Choose CLI, VS Code, web, or Desktop sessions" />
-</UsefullLinkContainer>
+Keep going with the next step.
+
+### Going further

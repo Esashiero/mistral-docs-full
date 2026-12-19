@@ -1,1909 +1,1678 @@
-# Beta Prompts Endpoints
+# Beta Prompts
+
+Source: /api/endpoint/beta/prompts
+
+> (beta) Prompts API.
+
+## Beta Prompts Endpoints
 
 (beta) Prompts API.
 
-### Examples
-
-Real world code examples
+### <b>GET</b> /v2/prompts \{#operation-prompts_list\}
 
 _ListPrompts_
 
-**GET** /v2/prompts
-
----
-
 ListPrompts
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### pageSize
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-int32
+async function run() {
+  const result = await mistral.beta.prompts.list();
 
-##### pageToken
+  for await (const page of result) {
+    console.log(page);
+  }
+}
 
-string
+run();
 
-##### alias
+```
 
-string
+Python
 
-##### fields
+```python
+from mistralai.client import Mistral
+import os
 
-array<string\>
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
 
-##### sort.field
+    res = mistral.beta.prompts.list()
 
-"list\_sort\_field\_unspecified"|"list\_sort\_field\_created\_at"|"list\_sort\_field\_last\_modified\_at"|"list\_sort\_field\_name"|"list\_sort\_field\_title"
+    while res is not None:
+        # Handle items
 
-Defaults to created\_at when omitted.
+        res = res.next()
 
-##### sort.direction
+```
 
-"list\_sort\_direction\_unspecified"|"list\_sort\_direction\_asc"|"list\_sort\_direction\_desc"
+cURL
+
+```curl
+curl https://api.mistral.ai/v2/prompts \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-prompts_list_parameters\}
+
+###### pageSize \{#operation-prompts_list_parameters_pagesize\}
+
+###### pageToken \{#operation-prompts_list_parameters_pagetoken\}
+
+###### alias \{#operation-prompts_list_parameters_alias\}
+
+###### fields \{#operation-prompts_list_parameters_fields\}
+
+###### sort.field \{#operation-prompts_list_parameters_sort.field\}
+
+Defaults to created_at when omitted.
+
+###### sort.direction \{#operation-prompts_list_parameters_sort.direction\}
 
 Defaults to descending for timestamp fields and ascending for text fields.
 
-##### sort\_by
+###### sort_by \{#operation-prompts_list_parameters_sort_by\}
 
-string
+REST-friendly alias for sort.field. Supported values: created_at, last_modified_at, name, title.
 
-REST-friendly alias for sort.field. Supported values: created\_at, last\_modified\_at, name, title.
-
-##### sort\_direction
-
-string
+###### sort_direction \{#operation-prompts_list_parameters_sort_direction\}
 
 REST-friendly alias for sort.direction. Supported values: asc, desc.
 
+###### search \{#operation-prompts_list_parameters_search\}
+
+Case-insensitive substring match against the prompt name, title, description and content. Blank values do not filter.
+
+#### Responses Examples \{#operation-prompts_list_responses-examples\}
+
+200
+
+```json
+{}
+```
+
+#### Responses \{#operation-prompts_list_responses\}
+
 200
 
 Success
 
-##### data
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-[array](https://docs.mistral.ai/api/endpoint/beta/prompts#operation-prompts_list_responses_200_application-json_data_prompt)
-<[Prompt](https://docs.mistral.ai/api/endpoint/beta/prompts#operation-prompts_list_responses_200_application-json_data_prompt)
-\>
+###### data \{#operation-prompts_list_responses_200_application-json_data\}
 
-##### nextPageToken
+##### Prompt \{#operation-prompts_list_responses_200_application-json_data_prompt\}
 
-string
+###### aliases \{#operation-prompts_list_responses_200_application-json_data_prompt_aliases\}
 
-#### Playground
+Aliases pointing to this version.
 
-Test the endpoints **live**
+###### createdAt \{#operation-prompts_list_responses_200_application-json_data_prompt_createdat\}
 
-TypeScript
+RFC 3339 timestamp.
 
-Python
+_Examples:_
 
-cURL
+```
+1s
+```
 
-    import { Mistral } from "@mistralai/mistralai";
+```
+1.000340012s
+```
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+###### createdBy \{#operation-prompts_list_responses_200_application-json_data_prompt_createdby\}
 
-    async function run() {
-      const result = await mistral.beta.prompts.list();
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-      for await (const page of result) {
-        console.log(page);
-      }
-    }
+###### definition \{#operation-prompts_list_responses_200_application-json_data_prompt_definition\}
 
-    run();
+Versioned prompt content.
 
-    import { Mistral } from "@mistralai/mistralai";
+##### PromptDefinition \{#operation-prompts_list_responses_200_application-json_data_prompt_definition_promptdefinition\}
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+Versioned prompt content.
 
-    async function run() {
-      const result = await mistral.beta.prompts.list();
+###### content \{#operation-prompts_list_responses_200_application-json_data_prompt_definition_promptdefinition_content\}
 
-      for await (const page of result) {
-        console.log(page);
-      }
-    }
+Prompt template content.
 
-    run();
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-V2
+###### variables \{#operation-prompts_list_responses_200_application-json_data_prompt_definition_promptdefinition_variables\}
 
-    from mistralai.client import Mistral
-    import os
+Variables used by the prompt.
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+##### PromptVariable \{#operation-prompts_list_responses_200_application-json_data_prompt_definition_promptdefinition_variables_promptvariable\}
 
-        res = mistral.beta.prompts.list()
+###### name \{#operation-prompts_list_responses_200_application-json_data_prompt_definition_promptdefinition_variables_promptvariable_name\}
 
-        while res is not None:
-            # Handle items
+Stable object name.
 
-            res = res.next()
+###### description \{#operation-prompts_list_responses_200_application-json_data_prompt_description\}
 
-    from mistralai.client import Mistral
-    import os
+Display description.
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### id \{#operation-prompts_list_responses_200_application-json_data_prompt_id\}
 
-        res = mistral.beta.prompts.list()
+###### latestVersion \{#operation-prompts_list_responses_200_application-json_data_prompt_latestversion\}
 
-        while res is not None:
-            # Handle items
+Latest version number.
 
-            res = res.next()
+_Example:_
 
-    curl https://api.mistral.ai/v2/prompts \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+1
+```
 
-    curl https://api.mistral.ai/v2/prompts \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+###### name \{#operation-prompts_list_responses_200_application-json_data_prompt_name\}
 
-200
+Stable object name.
 
-    {
-      "data": [\
-        {\
-          "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "name": "support-answer-style",\
-          "definition": {\
-            "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",\
-            "variables": [\
-              {\
-                "name": "customer_name"\
-              },\
-              {\
-                "name": "issue"\
-              }\
-            ]\
-          },\
-          "version": 1,\
-          "notes": "Initial prompt version.",\
-          "aliases": [\
-            "production"\
-          ],\
-          "sharingScope": "workspace",\
-          "createdAt": "2025-01-15T09:30:00Z",\
-          "updatedAt": "2025-01-15T10:00:00Z",\
-          "latestVersion": 1,\
-          "title": "Support answer style",\
-          "description": "Prompt used by the support assistant."\
-        }\
-      ],
-      "nextPageToken": "eyJwYWdlIjoyfQ=="
-    }
+###### notes \{#operation-prompts_list_responses_200_application-json_data_prompt_notes\}
 
-    {
-      "data": [\
-        {\
-          "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",\
-          "name": "support-answer-style",\
-          "definition": {\
-            "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",\
-            "variables": [\
-              {\
-                "name": "customer_name"\
-              },\
-              {\
-                "name": "issue"\
-              }\
-            ]\
-          },\
-          "version": 1,\
-          "notes": "Initial prompt version.",\
-          "aliases": [\
-            "production"\
-          ],\
-          "sharingScope": "workspace",\
-          "createdAt": "2025-01-15T09:30:00Z",\
-          "updatedAt": "2025-01-15T10:00:00Z",\
-          "latestVersion": 1,\
-          "title": "Support answer style",\
-          "description": "Prompt used by the support assistant."\
-        }\
-      ],
-      "nextPageToken": "eyJwYWdlIjoyfQ=="
-    }
+Notes for this version.
+
+###### sharingScope \{#operation-prompts_list_responses_200_application-json_data_prompt_sharingscope\}
+
+###### title \{#operation-prompts_list_responses_200_application-json_data_prompt_title\}
+
+Display title.
+
+###### updatedAt \{#operation-prompts_list_responses_200_application-json_data_prompt_updatedat\}
+
+RFC 3339 timestamp.
+
+_Examples:_
+
+```
+1s
+```
+
+```
+1.000340012s
+```
+
+###### version \{#operation-prompts_list_responses_200_application-json_data_prompt_version\}
+
+_Example:_
+
+```
+1
+```
+
+###### versionCreatedAt \{#operation-prompts_list_responses_200_application-json_data_prompt_versioncreatedat\}
+
+RFC 3339 timestamp.
+
+_Examples:_
+
+```
+1s
+```
+
+```
+1.000340012s
+```
+
+###### nextPageToken \{#operation-prompts_list_responses_200_application-json_nextpagetoken\}
+
+### <b>POST</b> /v2/prompts \{#operation-prompts_create\}
 
 _CreatePrompt_
 
-**POST** /v2/prompts
-
----
-
 CreatePrompt
 
-### Request Body
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### aliases
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-array<string\>
+async function run() {
+  const result = await mistral.beta.prompts.create({
+    name: "<value>",
+    definition: {
+      content: "<value>",
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.prompts.create(name="<value>", definition={
+        "content": "<value>",
+    })
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v2/prompts \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "definition": {
+    "content": "ipsum eiusmod"
+  },
+  "name": "consequat do"
+}'
+```
+
+#### Request Example \{#operation-prompts_create_request-examples\}
+
+```json
+{
+  "definition": {
+    "content": "ipsum eiusmod"
+  },
+  "name": "consequat do"
+}
+```
+
+#### Request Body \{#operation-prompts_create_request\}
+
+###### aliases \{#operation-prompts_create_request_aliases\}
 
 Aliases pointing to this version.
 
-##### definition
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[PromptDefinition](https://docs.mistral.ai/api/endpoint/beta/prompts#operation-prompts_create_request_definition_promptdefinition)
+###### definition \{#operation-prompts_create_request_definition\}
 
 Versioned prompt content.
 
-##### description
+##### PromptDefinition \{#operation-prompts_create_request_definition_promptdefinition\}
 
-string|null
+Versioned prompt content.
 
-Display description.
+###### content \{#operation-prompts_create_request_definition_promptdefinition_content\}
 
-##### name
+Prompt template content.
 
-\*string
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### variables \{#operation-prompts_create_request_definition_promptdefinition_variables\}
+
+Variables used by the prompt.
+
+##### PromptVariable \{#operation-prompts_create_request_definition_promptdefinition_variables_promptvariable\}
+
+###### name \{#operation-prompts_create_request_definition_promptdefinition_variables_promptvariable_name\}
 
 Stable object name.
 
-##### notes
+###### description \{#operation-prompts_create_request_description\}
 
-string|null
+Display description.
+
+###### name \{#operation-prompts_create_request_name\}
+
+Stable object name.
+
+###### notes \{#operation-prompts_create_request_notes\}
 
 Notes for this version.
 
-##### sharingScope
+###### sharingScope \{#operation-prompts_create_request_sharingscope\}
 
-"sharing\_scope\_unspecified"|"private"|"workspace"
-
-##### title
-
-string|null
+###### title \{#operation-prompts_create_request_title\}
 
 Display title.
 
-##### workspaceRelation
-
-"share\_relation\_unspecified"|"reader"|"writer"
+###### workspaceRelation \{#operation-prompts_create_request_workspacerelation\}
 
 Relation a subject holds on a shared registry object.
+
+#### Responses Examples \{#operation-prompts_create_responses-examples\}
+
+200
+
+```json
+{}
+```
+
+#### Responses \{#operation-prompts_create_responses\}
 
 200
 
 Success
 
-##### aliases
-
-array<string\>
+###### aliases \{#operation-prompts_create_responses_200_application-json_aliases\}
 
 Aliases pointing to this version.
 
-##### createdAt
-
-date-time
+###### createdAt \{#operation-prompts_create_responses_200_application-json_createdat\}
 
 RFC 3339 timestamp.
 
-##### createdBy
+_Examples:_
 
-string
+```
+1s
+```
 
-##### definition
+```
+1.000340012s
+```
 
-[PromptDefinition](https://docs.mistral.ai/api/endpoint/beta/prompts#operation-prompts_create_responses_200_application-json_definition_promptdefinition)
+###### createdBy \{#operation-prompts_create_responses_200_application-json_createdby\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### definition \{#operation-prompts_create_responses_200_application-json_definition\}
 
 Versioned prompt content.
 
-##### description
+##### PromptDefinition \{#operation-prompts_create_responses_200_application-json_definition_promptdefinition\}
 
-string
+Versioned prompt content.
 
-Display description.
+###### content \{#operation-prompts_create_responses_200_application-json_definition_promptdefinition_content\}
 
-##### id
+Prompt template content.
 
-string
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### latestVersion
+###### variables \{#operation-prompts_create_responses_200_application-json_definition_promptdefinition_variables\}
 
-int32
+Variables used by the prompt.
 
-Latest version number.
+##### PromptVariable \{#operation-prompts_create_responses_200_application-json_definition_promptdefinition_variables_promptvariable\}
 
-##### name
-
-string
+###### name \{#operation-prompts_create_responses_200_application-json_definition_promptdefinition_variables_promptvariable_name\}
 
 Stable object name.
 
-##### notes
+###### description \{#operation-prompts_create_responses_200_application-json_description\}
 
-string
+Display description.
+
+###### id \{#operation-prompts_create_responses_200_application-json_id\}
+
+###### latestVersion \{#operation-prompts_create_responses_200_application-json_latestversion\}
+
+Latest version number.
+
+_Example:_
+
+```
+1
+```
+
+###### name \{#operation-prompts_create_responses_200_application-json_name\}
+
+Stable object name.
+
+###### notes \{#operation-prompts_create_responses_200_application-json_notes\}
 
 Notes for this version.
 
-##### sharingScope
+###### sharingScope \{#operation-prompts_create_responses_200_application-json_sharingscope\}
 
-"sharing\_scope\_unspecified"|"private"|"workspace"
-
-##### title
-
-string
+###### title \{#operation-prompts_create_responses_200_application-json_title\}
 
 Display title.
 
-##### updatedAt
-
-date-time
+###### updatedAt \{#operation-prompts_create_responses_200_application-json_updatedat\}
 
 RFC 3339 timestamp.
 
-##### version
+_Examples:_
 
-int32
+```
+1s
+```
 
-##### versionCreatedAt
+```
+1.000340012s
+```
 
-date-time
+###### version \{#operation-prompts_create_responses_200_application-json_version\}
+
+_Example:_
+
+```
+1
+```
+
+###### versionCreatedAt \{#operation-prompts_create_responses_200_application-json_versioncreatedat\}
 
 RFC 3339 timestamp.
 
-#### Playground
+_Examples:_
 
-Test the endpoints **live**
+```
+1s
+```
 
-TypeScript
+```
+1.000340012s
+```
 
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.create({
-        name: "<value>",
-        definition: {
-          content: "<value>",
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.create({
-        name: "<value>",
-        definition: {
-          content: "<value>",
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.create(name="<value>", definition={
-            "content": "<value>",
-        })
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.create(name="<value>", definition={
-            "content": "<value>",
-        })
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v2/prompts \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "definition": {
-        "content": "Example content."
-      },
-      "name": "My resource"
-    }'
-
-    curl https://api.mistral.ai/v2/prompts \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "definition": {
-        "content": "Example content."
-      },
-      "name": "My resource"
-    }'
-
-200
-
-    {
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "support-answer-style",
-      "definition": {
-        "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",
-        "variables": [\
-          {\
-            "name": "customer_name"\
-          },\
-          {\
-            "name": "issue"\
-          }\
-        ]
-      },
-      "version": 1,
-      "notes": "Initial prompt version.",
-      "aliases": [\
-        "production"\
-      ],
-      "sharingScope": "workspace",
-      "createdAt": "2025-01-15T09:30:00Z",
-      "updatedAt": "2025-01-15T10:00:00Z",
-      "latestVersion": 1,
-      "title": "Support answer style",
-      "description": "Prompt used by the support assistant."
-    }
-
-    {
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "support-answer-style",
-      "definition": {
-        "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",
-        "variables": [\
-          {\
-            "name": "customer_name"\
-          },\
-          {\
-            "name": "issue"\
-          }\
-        ]
-      },
-      "version": 1,
-      "notes": "Initial prompt version.",
-      "aliases": [\
-        "production"\
-      ],
-      "sharingScope": "workspace",
-      "createdAt": "2025-01-15T09:30:00Z",
-      "updatedAt": "2025-01-15T10:00:00Z",
-      "latestVersion": 1,
-      "title": "Support answer style",
-      "description": "Prompt used by the support assistant."
-    }
+### <b>GET</b> /v2/prompts/\{prompt\_id\} \{#operation-prompts_get\}
 
 _GetPrompt_
 
-**GET** /v2/prompts/{prompt\_id}
-
----
-
 GetPrompt
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### prompt\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.prompts.get({
+    promptId: "<id>",
+    version: 1,
+  });
 
-##### version
+  console.log(result);
+}
 
-int32
+run();
 
-##### alias
+```
 
-string
+Python
 
-##### fields
+```python
+from mistralai.client import Mistral
+import os
 
-array<string\>
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.prompts.get(prompt_id="<id>", version=1)
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v2/prompts/{prompt_id} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-prompts_get_parameters\}
+
+###### prompt_id \{#operation-prompts_get_parameters_prompt_id\}
+
+###### version \{#operation-prompts_get_parameters_version\}
+
+###### alias \{#operation-prompts_get_parameters_alias\}
+
+###### fields \{#operation-prompts_get_parameters_fields\}
+
+#### Responses Examples \{#operation-prompts_get_responses-examples\}
+
+200
+
+```json
+{}
+```
+
+#### Responses \{#operation-prompts_get_responses\}
 
 200
 
 Success
 
-##### aliases
-
-array<string\>
+###### aliases \{#operation-prompts_get_responses_200_application-json_aliases\}
 
 Aliases pointing to this version.
 
-##### createdAt
-
-date-time
+###### createdAt \{#operation-prompts_get_responses_200_application-json_createdat\}
 
 RFC 3339 timestamp.
 
-##### createdBy
+_Examples:_
 
-string
+```
+1s
+```
 
-##### definition
+```
+1.000340012s
+```
 
-[PromptDefinition](https://docs.mistral.ai/api/endpoint/beta/prompts#operation-prompts_get_responses_200_application-json_definition_promptdefinition)
+###### createdBy \{#operation-prompts_get_responses_200_application-json_createdby\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### definition \{#operation-prompts_get_responses_200_application-json_definition\}
 
 Versioned prompt content.
 
-##### description
+##### PromptDefinition \{#operation-prompts_get_responses_200_application-json_definition_promptdefinition\}
 
-string
+Versioned prompt content.
 
-Display description.
+###### content \{#operation-prompts_get_responses_200_application-json_definition_promptdefinition_content\}
 
-##### id
+Prompt template content.
 
-string
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### latestVersion
+###### variables \{#operation-prompts_get_responses_200_application-json_definition_promptdefinition_variables\}
 
-int32
+Variables used by the prompt.
 
-Latest version number.
+##### PromptVariable \{#operation-prompts_get_responses_200_application-json_definition_promptdefinition_variables_promptvariable\}
 
-##### name
-
-string
+###### name \{#operation-prompts_get_responses_200_application-json_definition_promptdefinition_variables_promptvariable_name\}
 
 Stable object name.
 
-##### notes
+###### description \{#operation-prompts_get_responses_200_application-json_description\}
 
-string
+Display description.
+
+###### id \{#operation-prompts_get_responses_200_application-json_id\}
+
+###### latestVersion \{#operation-prompts_get_responses_200_application-json_latestversion\}
+
+Latest version number.
+
+_Example:_
+
+```
+1
+```
+
+###### name \{#operation-prompts_get_responses_200_application-json_name\}
+
+Stable object name.
+
+###### notes \{#operation-prompts_get_responses_200_application-json_notes\}
 
 Notes for this version.
 
-##### sharingScope
+###### sharingScope \{#operation-prompts_get_responses_200_application-json_sharingscope\}
 
-"sharing\_scope\_unspecified"|"private"|"workspace"
-
-##### title
-
-string
+###### title \{#operation-prompts_get_responses_200_application-json_title\}
 
 Display title.
 
-##### updatedAt
-
-date-time
+###### updatedAt \{#operation-prompts_get_responses_200_application-json_updatedat\}
 
 RFC 3339 timestamp.
 
-##### version
+_Examples:_
 
-int32
+```
+1s
+```
 
-##### versionCreatedAt
+```
+1.000340012s
+```
 
-date-time
+###### version \{#operation-prompts_get_responses_200_application-json_version\}
+
+_Example:_
+
+```
+1
+```
+
+###### versionCreatedAt \{#operation-prompts_get_responses_200_application-json_versioncreatedat\}
 
 RFC 3339 timestamp.
 
-#### Playground
+_Examples:_
 
-Test the endpoints **live**
+```
+1s
+```
 
-TypeScript
+```
+1.000340012s
+```
 
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.get({
-        promptId: "<id>",
-        version: 1,
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.get({
-        promptId: "<id>",
-        version: 1,
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.get(prompt_id="<id>", version=1)
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.get(prompt_id="<id>", version=1)
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v2/prompts/{prompt_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v2/prompts/{prompt_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "support-answer-style",
-      "definition": {
-        "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",
-        "variables": [\
-          {\
-            "name": "customer_name"\
-          },\
-          {\
-            "name": "issue"\
-          }\
-        ]
-      },
-      "version": 1,
-      "notes": "Initial prompt version.",
-      "aliases": [\
-        "production"\
-      ],
-      "sharingScope": "workspace",
-      "createdAt": "2025-01-15T09:30:00Z",
-      "updatedAt": "2025-01-15T10:00:00Z",
-      "latestVersion": 1,
-      "title": "Support answer style",
-      "description": "Prompt used by the support assistant."
-    }
-
-    {
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "support-answer-style",
-      "definition": {
-        "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",
-        "variables": [\
-          {\
-            "name": "customer_name"\
-          },\
-          {\
-            "name": "issue"\
-          }\
-        ]
-      },
-      "version": 1,
-      "notes": "Initial prompt version.",
-      "aliases": [\
-        "production"\
-      ],
-      "sharingScope": "workspace",
-      "createdAt": "2025-01-15T09:30:00Z",
-      "updatedAt": "2025-01-15T10:00:00Z",
-      "latestVersion": 1,
-      "title": "Support answer style",
-      "description": "Prompt used by the support assistant."
-    }
+### <b>DELETE</b> /v2/prompts/\{prompt\_id\} \{#operation-prompts_delete\}
 
 _DeletePrompt_
 
-**DELETE** /v2/prompts/{prompt\_id}
-
----
-
 DeletePrompt
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### prompt\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.prompts.delete({
+    promptId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.prompts.delete(prompt_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v2/prompts/{prompt_id} \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
+
+#### Parameters \{#operation-prompts_delete_parameters\}
+
+###### prompt_id \{#operation-prompts_delete_parameters_prompt_id\}
+
+#### Responses Examples \{#operation-prompts_delete_responses-examples\}
+
+200
+
+```json
+{}
+```
+
+#### Responses \{#operation-prompts_delete_responses\}
 
 200
 
 Success
 
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.delete({
-        promptId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.delete({
-        promptId: "<id>",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.delete(prompt_id="<id>")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.delete(prompt_id="<id>")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v2/prompts/{prompt_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-    curl https://api.mistral.ai/v2/prompts/{prompt_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-200
-
-    {}
-
-    {}
+### <b>PATCH</b> /v2/prompts/\{prompt\_id\} \{#operation-prompts_update\}
 
 _UpdatePrompt_
 
-**PATCH** /v2/prompts/{prompt\_id}
-
----
-
 UpdatePrompt
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### prompt\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.prompts.updateMetadata("<id>", {});
 
-### Request Body
+  console.log(result);
+}
 
-application/json
+run();
 
-##### description
+```
 
-string|null
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.prompts.update_metadata(prompt_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v2/prompts/{prompt_id} \
+ -X PATCH \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
+
+#### Parameters \{#operation-prompts_update_parameters\}
+
+###### prompt_id \{#operation-prompts_update_parameters_prompt_id\}
+
+#### Request Example \{#operation-prompts_update_request-examples\}
+
+```json
+{}
+```
+
+#### Request Body \{#operation-prompts_update_request\}
+
+###### description \{#operation-prompts_update_request_description\}
 
 Display description.
 
-##### sharingScope
+###### sharingScope \{#operation-prompts_update_request_sharingscope\}
 
-"sharing\_scope\_unspecified"|"private"|"workspace"
-
-##### title
-
-string|null
+###### title \{#operation-prompts_update_request_title\}
 
 Display title.
 
-##### workspaceRelation
-
-"share\_relation\_unspecified"|"reader"|"writer"
+###### workspaceRelation \{#operation-prompts_update_request_workspacerelation\}
 
 Relation a subject holds on a shared registry object.
 
+#### Responses Examples \{#operation-prompts_update_responses-examples\}
+
+200
+
+```json
+{}
+```
+
+#### Responses \{#operation-prompts_update_responses\}
+
 200
 
 Success
 
-##### aliases
-
-array<string\>
+###### aliases \{#operation-prompts_update_responses_200_application-json_aliases\}
 
 Aliases pointing to this version.
 
-##### createdAt
-
-date-time
+###### createdAt \{#operation-prompts_update_responses_200_application-json_createdat\}
 
 RFC 3339 timestamp.
 
-##### createdBy
+_Examples:_
 
-string
+```
+1s
+```
 
-##### definition
+```
+1.000340012s
+```
 
-[PromptDefinition](https://docs.mistral.ai/api/endpoint/beta/prompts#operation-prompts_update_responses_200_application-json_definition_promptdefinition)
+###### createdBy \{#operation-prompts_update_responses_200_application-json_createdby\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### definition \{#operation-prompts_update_responses_200_application-json_definition\}
 
 Versioned prompt content.
 
-##### description
+##### PromptDefinition \{#operation-prompts_update_responses_200_application-json_definition_promptdefinition\}
 
-string
+Versioned prompt content.
 
-Display description.
+###### content \{#operation-prompts_update_responses_200_application-json_definition_promptdefinition_content\}
 
-##### id
+Prompt template content.
 
-string
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### latestVersion
+###### variables \{#operation-prompts_update_responses_200_application-json_definition_promptdefinition_variables\}
 
-int32
+Variables used by the prompt.
 
-Latest version number.
+##### PromptVariable \{#operation-prompts_update_responses_200_application-json_definition_promptdefinition_variables_promptvariable\}
 
-##### name
-
-string
+###### name \{#operation-prompts_update_responses_200_application-json_definition_promptdefinition_variables_promptvariable_name\}
 
 Stable object name.
 
-##### notes
+###### description \{#operation-prompts_update_responses_200_application-json_description\}
 
-string
+Display description.
+
+###### id \{#operation-prompts_update_responses_200_application-json_id\}
+
+###### latestVersion \{#operation-prompts_update_responses_200_application-json_latestversion\}
+
+Latest version number.
+
+_Example:_
+
+```
+1
+```
+
+###### name \{#operation-prompts_update_responses_200_application-json_name\}
+
+Stable object name.
+
+###### notes \{#operation-prompts_update_responses_200_application-json_notes\}
 
 Notes for this version.
 
-##### sharingScope
+###### sharingScope \{#operation-prompts_update_responses_200_application-json_sharingscope\}
 
-"sharing\_scope\_unspecified"|"private"|"workspace"
-
-##### title
-
-string
+###### title \{#operation-prompts_update_responses_200_application-json_title\}
 
 Display title.
 
-##### updatedAt
-
-date-time
+###### updatedAt \{#operation-prompts_update_responses_200_application-json_updatedat\}
 
 RFC 3339 timestamp.
 
-##### version
+_Examples:_
 
-int32
+```
+1s
+```
 
-##### versionCreatedAt
+```
+1.000340012s
+```
 
-date-time
+###### version \{#operation-prompts_update_responses_200_application-json_version\}
+
+_Example:_
+
+```
+1
+```
+
+###### versionCreatedAt \{#operation-prompts_update_responses_200_application-json_versioncreatedat\}
 
 RFC 3339 timestamp.
 
-#### Playground
+_Examples:_
 
-Test the endpoints **live**
+```
+1s
+```
 
-TypeScript
+```
+1.000340012s
+```
 
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.updateMetadata("<id>", {});
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.updateMetadata("<id>", {});
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.update_metadata(prompt_id="<id>")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.update_metadata(prompt_id="<id>")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v2/prompts/{prompt_id} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-    curl https://api.mistral.ai/v2/prompts/{prompt_id} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-200
-
-    {
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "support-answer-style",
-      "definition": {
-        "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",
-        "variables": [\
-          {\
-            "name": "customer_name"\
-          },\
-          {\
-            "name": "issue"\
-          }\
-        ]
-      },
-      "version": 1,
-      "notes": "Initial prompt version.",
-      "aliases": [\
-        "production"\
-      ],
-      "sharingScope": "workspace",
-      "createdAt": "2025-01-15T09:30:00Z",
-      "updatedAt": "2025-01-15T10:00:00Z",
-      "latestVersion": 1,
-      "title": "Support answer style",
-      "description": "Prompt used by the support assistant."
-    }
-
-    {
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "support-answer-style",
-      "definition": {
-        "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",
-        "variables": [\
-          {\
-            "name": "customer_name"\
-          },\
-          {\
-            "name": "issue"\
-          }\
-        ]
-      },
-      "version": 1,
-      "notes": "Initial prompt version.",
-      "aliases": [\
-        "production"\
-      ],
-      "sharingScope": "workspace",
-      "createdAt": "2025-01-15T09:30:00Z",
-      "updatedAt": "2025-01-15T10:00:00Z",
-      "latestVersion": 1,
-      "title": "Support answer style",
-      "description": "Prompt used by the support assistant."
-    }
+### <b>GET</b> /v2/prompts/\{prompt\_id\}/versions \{#operation-prompts_list_versions\}
 
 _ListPromptVersions_
 
-**GET** /v2/prompts/{prompt\_id}/versions
-
----
-
 ListPromptVersions
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### prompt\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.prompts.listVersions({
+    promptId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.prompts.list_versions(prompt_id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v2/prompts/{prompt_id}/versions \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-prompts_list_versions_parameters\}
+
+###### prompt_id \{#operation-prompts_list_versions_parameters_prompt_id\}
+
+#### Responses Examples \{#operation-prompts_list_versions_responses-examples\}
+
+200
+
+```json
+{}
+```
+
+#### Responses \{#operation-prompts_list_versions_responses\}
 
 200
 
 Success
 
-##### data
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-[array](https://docs.mistral.ai/api/endpoint/beta/prompts#operation-prompts_list_versions_responses_200_application-json_data_promptversion)
-<[PromptVersion](https://docs.mistral.ai/api/endpoint/beta/prompts#operation-prompts_list_versions_responses_200_application-json_data_promptversion)
-\>
+###### data \{#operation-prompts_list_versions_responses_200_application-json_data\}
 
-#### Playground
+##### PromptVersion \{#operation-prompts_list_versions_responses_200_application-json_data_promptversion\}
 
-Test the endpoints **live**
+###### aliases \{#operation-prompts_list_versions_responses_200_application-json_data_promptversion_aliases\}
 
-TypeScript
+Aliases pointing to this version.
 
-Python
+###### createdAt \{#operation-prompts_list_versions_responses_200_application-json_data_promptversion_createdat\}
 
-cURL
+RFC 3339 timestamp.
 
-    import { Mistral } from "@mistralai/mistralai";
+_Examples:_
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+```
+1s
+```
 
-    async function run() {
-      const result = await mistral.beta.prompts.listVersions({
-        promptId: "<id>",
-      });
+```
+1.000340012s
+```
 
-      console.log(result);
-    }
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    run();
+###### definition \{#operation-prompts_list_versions_responses_200_application-json_data_promptversion_definition\}
 
-    import { Mistral } from "@mistralai/mistralai";
+Versioned prompt content.
 
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
+##### PromptDefinition \{#operation-prompts_list_versions_responses_200_application-json_data_promptversion_definition_promptdefinition\}
 
-    async function run() {
-      const result = await mistral.beta.prompts.listVersions({
-        promptId: "<id>",
-      });
+Versioned prompt content.
 
-      console.log(result);
-    }
+###### content \{#operation-prompts_list_versions_responses_200_application-json_data_promptversion_definition_promptdefinition_content\}
 
-    run();
+Prompt template content.
 
-V2
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-    from mistralai.client import Mistral
-    import os
+###### variables \{#operation-prompts_list_versions_responses_200_application-json_data_promptversion_definition_promptdefinition_variables\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+Variables used by the prompt.
 
-        res = mistral.beta.prompts.list_versions(prompt_id="<id>")
+##### PromptVariable \{#operation-prompts_list_versions_responses_200_application-json_data_promptversion_definition_promptdefinition_variables_promptvariable\}
 
-        # Handle response
-        print(res)
+###### name \{#operation-prompts_list_versions_responses_200_application-json_data_promptversion_definition_promptdefinition_variables_promptvariable_name\}
 
-    from mistralai.client import Mistral
-    import os
+Stable object name.
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### notes \{#operation-prompts_list_versions_responses_200_application-json_data_promptversion_notes\}
 
-        res = mistral.beta.prompts.list_versions(prompt_id="<id>")
+Notes for this version.
 
-        # Handle response
-        print(res)
+###### version \{#operation-prompts_list_versions_responses_200_application-json_data_promptversion_version\}
 
-    curl https://api.mistral.ai/v2/prompts/{prompt_id}/versions \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+_Example:_
 
-    curl https://api.mistral.ai/v2/prompts/{prompt_id}/versions \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+1
+```
 
-200
-
-    {
-      "data": [\
-        {\
-          "version": 1,\
-          "definition": {\
-            "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",\
-            "variables": [\
-              {\
-                "name": "customer_name"\
-              },\
-              {\
-                "name": "issue"\
-              }\
-            ]\
-          },\
-          "notes": "Initial prompt version.",\
-          "aliases": [\
-            "production"\
-          ],\
-          "createdAt": "2025-01-15T09:30:00Z"\
-        }\
-      ]
-    }
-
-    {
-      "data": [\
-        {\
-          "version": 1,\
-          "definition": {\
-            "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",\
-            "variables": [\
-              {\
-                "name": "customer_name"\
-              },\
-              {\
-                "name": "issue"\
-              }\
-            ]\
-          },\
-          "notes": "Initial prompt version.",\
-          "aliases": [\
-            "production"\
-          ],\
-          "createdAt": "2025-01-15T09:30:00Z"\
-        }\
-      ]
-    }
+### <b>POST</b> /v2/prompts/\{prompt\_id\}/versions \{#operation-prompts_create_version\}
 
 _CreatePromptVersion_
 
-**POST** /v2/prompts/{prompt\_id}/versions
-
----
-
 CreatePromptVersion
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### prompt\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.prompts.createVersion("<id>", {
+    definition: {
+      content: "<value>",
+    },
+  });
 
-### Request Body
+  console.log(result);
+}
 
-application/json
+run();
 
-##### aliases
+```
 
-array<string\>
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.prompts.create_version(prompt_id="<id>", definition={
+        "content": "<value>",
+    })
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v2/prompts/{prompt_id}/versions \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "definition": {
+    "content": "ipsum eiusmod"
+  }
+}'
+```
+
+#### Parameters \{#operation-prompts_create_version_parameters\}
+
+###### prompt_id \{#operation-prompts_create_version_parameters_prompt_id\}
+
+#### Request Example \{#operation-prompts_create_version_request-examples\}
+
+```json
+{
+  "definition": {
+    "content": "ipsum eiusmod"
+  }
+}
+```
+
+#### Request Body \{#operation-prompts_create_version_request\}
+
+###### aliases \{#operation-prompts_create_version_request_aliases\}
 
 Aliases pointing to this version.
 
-##### definition
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[PromptDefinition](https://docs.mistral.ai/api/endpoint/beta/prompts#operation-prompts_create_version_request_definition_promptdefinition)
+###### definition \{#operation-prompts_create_version_request_definition\}
 
 Versioned prompt content.
 
-##### notes
+##### PromptDefinition \{#operation-prompts_create_version_request_definition_promptdefinition\}
 
-string|null
+Versioned prompt content.
+
+###### content \{#operation-prompts_create_version_request_definition_promptdefinition_content\}
+
+Prompt template content.
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### variables \{#operation-prompts_create_version_request_definition_promptdefinition_variables\}
+
+Variables used by the prompt.
+
+##### PromptVariable \{#operation-prompts_create_version_request_definition_promptdefinition_variables_promptvariable\}
+
+###### name \{#operation-prompts_create_version_request_definition_promptdefinition_variables_promptvariable_name\}
+
+Stable object name.
+
+###### notes \{#operation-prompts_create_version_request_notes\}
 
 Notes for this version.
+
+#### Responses Examples \{#operation-prompts_create_version_responses-examples\}
+
+200
+
+```json
+{}
+```
+
+#### Responses \{#operation-prompts_create_version_responses\}
 
 200
 
 Success
 
-##### deduplicated
+###### deduplicated \{#operation-prompts_create_version_responses_200_application-json_deduplicated\}
 
-boolean
+_Example:_
 
-##### version
+```
+false
+```
 
-int32
+###### version \{#operation-prompts_create_version_responses_200_application-json_version\}
 
-#### Playground
+_Example:_
 
-Test the endpoints **live**
+```
+1
+```
 
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.createVersion("<id>", {
-        definition: {
-          content: "<value>",
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.createVersion("<id>", {
-        definition: {
-          content: "<value>",
-        },
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.create_version(prompt_id="<id>", definition={
-            "content": "<value>",
-        })
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.create_version(prompt_id="<id>", definition={
-            "content": "<value>",
-        })
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v2/prompts/{prompt_id}/versions \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "definition": {
-        "content": "Example content."
-      }
-    }'
-
-    curl https://api.mistral.ai/v2/prompts/{prompt_id}/versions \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "definition": {
-        "content": "Example content."
-      }
-    }'
-
-200
-
-    {
-      "version": 2,
-      "deduplicated": false
-    }
-
-    {
-      "version": 2,
-      "deduplicated": false
-    }
+### <b>GET</b> /v2/prompts/\{prompt\_id\}/versions/\{version\} \{#operation-prompts_get_version\}
 
 _GetPromptVersion_
 
-**GET** /v2/prompts/{prompt\_id}/versions/{version}
-
----
-
 GetPromptVersion
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### prompt\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.prompts.getVersion({
+    promptId: "<id>",
+    version: 1,
+  });
 
-##### version
+  console.log(result);
+}
 
-\*int32
+run();
 
-##### fields
+```
 
-array<string\>
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.prompts.get_version(prompt_id="<id>", version=1)
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v2/prompts/{prompt_id}/versions/{version} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-prompts_get_version_parameters\}
+
+###### prompt_id \{#operation-prompts_get_version_parameters_prompt_id\}
+
+###### version \{#operation-prompts_get_version_parameters_version\}
+
+###### fields \{#operation-prompts_get_version_parameters_fields\}
+
+#### Responses Examples \{#operation-prompts_get_version_responses-examples\}
+
+200
+
+```json
+{}
+```
+
+#### Responses \{#operation-prompts_get_version_responses\}
 
 200
 
 Success
 
-##### aliases
-
-array<string\>
+###### aliases \{#operation-prompts_get_version_responses_200_application-json_aliases\}
 
 Aliases pointing to this version.
 
-##### createdAt
-
-date-time
+###### createdAt \{#operation-prompts_get_version_responses_200_application-json_createdat\}
 
 RFC 3339 timestamp.
 
-##### createdBy
+_Examples:_
 
-string
+```
+1s
+```
 
-##### definition
+```
+1.000340012s
+```
 
-[PromptDefinition](https://docs.mistral.ai/api/endpoint/beta/prompts#operation-prompts_get_version_responses_200_application-json_definition_promptdefinition)
+###### createdBy \{#operation-prompts_get_version_responses_200_application-json_createdby\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### definition \{#operation-prompts_get_version_responses_200_application-json_definition\}
 
 Versioned prompt content.
 
-##### description
+##### PromptDefinition \{#operation-prompts_get_version_responses_200_application-json_definition_promptdefinition\}
 
-string
+Versioned prompt content.
 
-Display description.
+###### content \{#operation-prompts_get_version_responses_200_application-json_definition_promptdefinition_content\}
 
-##### id
+Prompt template content.
 
-string
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### latestVersion
+###### variables \{#operation-prompts_get_version_responses_200_application-json_definition_promptdefinition_variables\}
 
-int32
+Variables used by the prompt.
 
-Latest version number.
+##### PromptVariable \{#operation-prompts_get_version_responses_200_application-json_definition_promptdefinition_variables_promptvariable\}
 
-##### name
-
-string
+###### name \{#operation-prompts_get_version_responses_200_application-json_definition_promptdefinition_variables_promptvariable_name\}
 
 Stable object name.
 
-##### notes
+###### description \{#operation-prompts_get_version_responses_200_application-json_description\}
 
-string
+Display description.
+
+###### id \{#operation-prompts_get_version_responses_200_application-json_id\}
+
+###### latestVersion \{#operation-prompts_get_version_responses_200_application-json_latestversion\}
+
+Latest version number.
+
+_Example:_
+
+```
+1
+```
+
+###### name \{#operation-prompts_get_version_responses_200_application-json_name\}
+
+Stable object name.
+
+###### notes \{#operation-prompts_get_version_responses_200_application-json_notes\}
 
 Notes for this version.
 
-##### sharingScope
+###### sharingScope \{#operation-prompts_get_version_responses_200_application-json_sharingscope\}
 
-"sharing\_scope\_unspecified"|"private"|"workspace"
-
-##### title
-
-string
+###### title \{#operation-prompts_get_version_responses_200_application-json_title\}
 
 Display title.
 
-##### updatedAt
-
-date-time
+###### updatedAt \{#operation-prompts_get_version_responses_200_application-json_updatedat\}
 
 RFC 3339 timestamp.
 
-##### version
+_Examples:_
 
-int32
+```
+1s
+```
 
-##### versionCreatedAt
+```
+1.000340012s
+```
 
-date-time
+###### version \{#operation-prompts_get_version_responses_200_application-json_version\}
+
+_Example:_
+
+```
+1
+```
+
+###### versionCreatedAt \{#operation-prompts_get_version_responses_200_application-json_versioncreatedat\}
 
 RFC 3339 timestamp.
 
-#### Playground
+_Examples:_
 
-Test the endpoints **live**
+```
+1s
+```
 
-TypeScript
+```
+1.000340012s
+```
 
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.getVersion({
-        promptId: "<id>",
-        version: 1,
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.getVersion({
-        promptId: "<id>",
-        version: 1,
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.get_version(prompt_id="<id>", version=1)
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.get_version(prompt_id="<id>", version=1)
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v2/prompts/{prompt_id}/versions/{version} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v2/prompts/{prompt_id}/versions/{version} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "support-answer-style",
-      "definition": {
-        "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",
-        "variables": [\
-          {\
-            "name": "customer_name"\
-          },\
-          {\
-            "name": "issue"\
-          }\
-        ]
-      },
-      "version": 1,
-      "notes": "Initial prompt version.",
-      "aliases": [\
-        "production"\
-      ],
-      "sharingScope": "workspace",
-      "createdAt": "2025-01-15T09:30:00Z",
-      "updatedAt": "2025-01-15T10:00:00Z",
-      "latestVersion": 1,
-      "title": "Support answer style",
-      "description": "Prompt used by the support assistant."
-    }
-
-    {
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "support-answer-style",
-      "definition": {
-        "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",
-        "variables": [\
-          {\
-            "name": "customer_name"\
-          },\
-          {\
-            "name": "issue"\
-          }\
-        ]
-      },
-      "version": 1,
-      "notes": "Initial prompt version.",
-      "aliases": [\
-        "production"\
-      ],
-      "sharingScope": "workspace",
-      "createdAt": "2025-01-15T09:30:00Z",
-      "updatedAt": "2025-01-15T10:00:00Z",
-      "latestVersion": 1,
-      "title": "Support answer style",
-      "description": "Prompt used by the support assistant."
-    }
+### <b>PATCH</b> /v2/prompts/\{prompt\_id\}/versions/\{version\} \{#operation-prompts_update_version_metadata\}
 
 _UpdatePromptVersionMetadata_
 
-**PATCH** /v2/prompts/{prompt\_id}/versions/{version}
-
----
-
 UpdatePromptVersionMetadata
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### prompt\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.beta.prompts.updateVersionMetadata("<id>", 1, {});
 
-##### version
+  console.log(result);
+}
 
-\*int32
+run();
 
-### Request Body
+```
 
-application/json
+Python
 
-##### aliases
+```python
+from mistralai.client import Mistral
+import os
 
-[AliasList](https://docs.mistral.ai/api/endpoint/beta/prompts#operation-prompts_update_version_metadata_request_aliases_aliaslist)
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
 
-Presence wrapper for a set of alias labels on update RPCs. As a message field it carries presence, so callers can distinguish "leave aliases unchanged" (field omitted) from "clear all aliases" (field set, empty `values`).
+    res = mistral.beta.prompts.update_version_metadata(prompt_id="<id>", version=1)
 
-##### notes
+    # Handle response
+    print(res)
 
-string|null
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v2/prompts/{prompt_id}/versions/{version} \
+ -X PATCH \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
+
+#### Parameters \{#operation-prompts_update_version_metadata_parameters\}
+
+###### prompt_id \{#operation-prompts_update_version_metadata_parameters_prompt_id\}
+
+###### version \{#operation-prompts_update_version_metadata_parameters_version\}
+
+#### Request Example \{#operation-prompts_update_version_metadata_request-examples\}
+
+```json
+{}
+```
+
+#### Request Body \{#operation-prompts_update_version_metadata_request\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### aliases \{#operation-prompts_update_version_metadata_request_aliases\}
+
+Presence wrapper for a set of alias labels on update RPCs. As a message field it carries presence, so callers can distinguish "leave aliases unchanged" (field omitted) from "clear all aliases" (field set, empty ``values``).
+
+##### AliasList \{#operation-prompts_update_version_metadata_request_aliases_aliaslist\}
+
+Presence wrapper for a set of alias labels on update RPCs. As a message field it carries presence, so callers can distinguish "leave aliases unchanged" (field omitted) from "clear all aliases" (field set, empty ``values``).
+
+###### values \{#operation-prompts_update_version_metadata_request_aliases_aliaslist_values\}
+
+###### notes \{#operation-prompts_update_version_metadata_request_notes\}
 
 Notes for this version.
+
+#### Responses Examples \{#operation-prompts_update_version_metadata_responses-examples\}
+
+200
+
+```json
+{}
+```
+
+#### Responses \{#operation-prompts_update_version_metadata_responses\}
 
 200
 
 Success
 
-##### aliases
-
-array<string\>
+###### aliases \{#operation-prompts_update_version_metadata_responses_200_application-json_aliases\}
 
 Aliases pointing to this version.
 
-##### createdAt
-
-date-time
+###### createdAt \{#operation-prompts_update_version_metadata_responses_200_application-json_createdat\}
 
 RFC 3339 timestamp.
 
-##### createdBy
+_Examples:_
 
-string
+```
+1s
+```
 
-##### definition
+```
+1.000340012s
+```
 
-[PromptDefinition](https://docs.mistral.ai/api/endpoint/beta/prompts#operation-prompts_update_version_metadata_responses_200_application-json_definition_promptdefinition)
+###### createdBy \{#operation-prompts_update_version_metadata_responses_200_application-json_createdby\}
+
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### definition \{#operation-prompts_update_version_metadata_responses_200_application-json_definition\}
 
 Versioned prompt content.
 
-##### description
+##### PromptDefinition \{#operation-prompts_update_version_metadata_responses_200_application-json_definition_promptdefinition\}
 
-string
+Versioned prompt content.
 
-Display description.
+###### content \{#operation-prompts_update_version_metadata_responses_200_application-json_definition_promptdefinition_content\}
 
-##### id
+Prompt template content.
 
-string
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-##### latestVersion
+###### variables \{#operation-prompts_update_version_metadata_responses_200_application-json_definition_promptdefinition_variables\}
 
-int32
+Variables used by the prompt.
 
-Latest version number.
+##### PromptVariable \{#operation-prompts_update_version_metadata_responses_200_application-json_definition_promptdefinition_variables_promptvariable\}
 
-##### name
-
-string
+###### name \{#operation-prompts_update_version_metadata_responses_200_application-json_definition_promptdefinition_variables_promptvariable_name\}
 
 Stable object name.
 
-##### notes
+###### description \{#operation-prompts_update_version_metadata_responses_200_application-json_description\}
 
-string
+Display description.
+
+###### id \{#operation-prompts_update_version_metadata_responses_200_application-json_id\}
+
+###### latestVersion \{#operation-prompts_update_version_metadata_responses_200_application-json_latestversion\}
+
+Latest version number.
+
+_Example:_
+
+```
+1
+```
+
+###### name \{#operation-prompts_update_version_metadata_responses_200_application-json_name\}
+
+Stable object name.
+
+###### notes \{#operation-prompts_update_version_metadata_responses_200_application-json_notes\}
 
 Notes for this version.
 
-##### sharingScope
+###### sharingScope \{#operation-prompts_update_version_metadata_responses_200_application-json_sharingscope\}
 
-"sharing\_scope\_unspecified"|"private"|"workspace"
-
-##### title
-
-string
+###### title \{#operation-prompts_update_version_metadata_responses_200_application-json_title\}
 
 Display title.
 
-##### updatedAt
-
-date-time
+###### updatedAt \{#operation-prompts_update_version_metadata_responses_200_application-json_updatedat\}
 
 RFC 3339 timestamp.
 
-##### version
+_Examples:_
 
-int32
+```
+1s
+```
 
-##### versionCreatedAt
+```
+1.000340012s
+```
 
-date-time
+###### version \{#operation-prompts_update_version_metadata_responses_200_application-json_version\}
+
+_Example:_
+
+```
+1
+```
+
+###### versionCreatedAt \{#operation-prompts_update_version_metadata_responses_200_application-json_versioncreatedat\}
 
 RFC 3339 timestamp.
 
-#### Playground
+_Examples:_
 
-Test the endpoints **live**
+```
+1s
+```
 
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.updateVersionMetadata("<id>", 1, {});
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.beta.prompts.updateVersionMetadata("<id>", 1, {});
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.update_version_metadata(prompt_id="<id>", version=1)
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.prompts.update_version_metadata(prompt_id="<id>", version=1)
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v2/prompts/{prompt_id}/versions/{version} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-    curl https://api.mistral.ai/v2/prompts/{prompt_id}/versions/{version} \
-     -X PATCH \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
-
-200
-
-    {
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "support-answer-style",
-      "definition": {
-        "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",
-        "variables": [\
-          {\
-            "name": "customer_name"\
-          },\
-          {\
-            "name": "issue"\
-          }\
-        ]
-      },
-      "version": 1,
-      "notes": "Promote this version after support review.",
-      "aliases": [\
-        "production"\
-      ],
-      "sharingScope": "workspace",
-      "createdAt": "2025-01-15T09:30:00Z",
-      "updatedAt": "2025-01-15T10:00:00Z",
-      "latestVersion": 1,
-      "title": "Support answer style",
-      "description": "Prompt used by the support assistant."
-    }
-
-    {
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "name": "support-answer-style",
-      "definition": {
-        "content": "Write a concise support answer for {{customer_name}} about {{issue}}.",
-        "variables": [\
-          {\
-            "name": "customer_name"\
-          },\
-          {\
-            "name": "issue"\
-          }\
-        ]
-      },
-      "version": 1,
-      "notes": "Promote this version after support review.",
-      "aliases": [\
-        "production"\
-      ],
-      "sharingScope": "workspace",
-      "createdAt": "2025-01-15T09:30:00Z",
-      "updatedAt": "2025-01-15T10:00:00Z",
-      "latestVersion": 1,
-      "title": "Support answer style",
-      "description": "Prompt used by the support assistant."
-    }
+```
+1.000340012s
+```

@@ -1,39 +1,48 @@
 # Errors
 
+Source: /studio/agents/reference/errors
+
+> The errors the SDK raises, with their bases.
+
 The errors the SDK raises, with their bases. `except agents.AgentsError` catches every failure a stable call raises, from the SDK or from where the agent runs. Argument errors stay `ValueError` or `TypeError`, and a cancelled call raises `asyncio.CancelledError`.
 
-Reusing an `idempotency_key=` with other options raises [`SessionIdempotencyConflictError`](#SessionIdempotencyConflictError). Sending to a subagent's session raises an [`agents.UnsupportedSessionProcedureError`](#UnsupportedSessionProcedureError).
+A repeated `idempotency_key=` returns its first call's result, whatever the options, so use a new key for each call. A message the session refuses raises [`SessionMessageRejectedError`](#sessionmessagerejectederror). Sending to a subagent's session raises an [`agents.UnsupportedSessionProcedureError`](#unsupportedsessionprocedureerror).
+
+A failed turn's error is a [`ProtocolError`](/studio/agents/reference/turn-records#protocolerror), and a tool raises [`ToolError`](/studio/agents/reference/tools#toolerror) to fail its call.
 
 | Name | What it is |
 | --- | --- |
-| [`AgentsError`](#AgentsError) | The base of the errors the SDK raises. |
-| [`SdkError`](#SdkError) | A call the SDK refuses, such as one with a wrong argument value or one on a local runtime that has closed. |
-| [`SessionNotFoundError`](#SessionNotFoundError) | A call named a session that does not exist, or that you cannot read. |
-| [`TurnNotFoundError`](#TurnNotFoundError) | A turn handle named a turn its session does not have. |
-| [`InvalidCursorError`](#InvalidCursorError) | `after=` is not a position of the session it reads. |
-| [`ObservationLost`](#ObservationLost) | The session's events, or the open callbacks of its subagents, could not be read again after the connection was lost, or the events' stream ended. |
-| [`OutcomeUnknownError`](#OutcomeUnknownError) | The SDK could not confirm in time whether the session started or the request applied. |
-| [`SessionStartupTimeoutError`](#SessionStartupTimeoutError) | The session was created, but it was not ready before the deadline. |
-| [`SessionBusyError`](#SessionBusyError) | The session cannot take the message now, and nothing was applied. |
-| [`SessionConfigMismatchError`](#SessionConfigMismatchError) | The agent that continues a saved local session is not the agent that started it. |
-| [`SessionInUseError`](#SessionInUseError) | Another process has this saved local session open, so this one cannot continue it. |
-| [`SessionTerminatedError`](#SessionTerminatedError) | The session is closed or has ended, and takes no more calls. |
-| [`SessionIdempotencyConflictError`](#SessionIdempotencyConflictError) | An idempotency key was reused for a different request, or the requests cannot be compared. |
-| [`LegacySessionError`](#LegacySessionError) | This session was created by an older version of the platform, and this SDK cannot open it. |
-| [`RemoteAgentDeploymentNotFoundError`](#RemoteAgentDeploymentNotFoundError) | The deployed agent behind this handle no longer exists, for example after a shutdown. |
-| [`APIStatusError`](#APIStatusError) | Mistral answered an HTTP request with an error status. |
-| [`AuthenticationError`](#AuthenticationError) | Mistral refused the API key: HTTP 401. |
-| [`PermissionDeniedError`](#PermissionDeniedError) | The API key may not do this: HTTP 403. |
-| [`RateLimitError`](#RateLimitError) | Too many requests: HTTP 429. |
-| [`InternalServerError`](#InternalServerError) | Mistral failed: HTTP 500 or above. |
-| [`APIConnectionError`](#APIConnectionError) | An HTTP request got no answer: the connection failed, or the network dropped it. |
-| [`APITimeoutError`](#APITimeoutError) | An HTTP request timed out. |
-| [`UnsupportedAgentFeatureError`](#UnsupportedAgentFeatureError) | Where the agent runs does not support this Agents SDK feature. |
-| [`UnsupportedSessionProcedureError`](#UnsupportedSessionProcedureError) | Where the session runs does not support this call, and nothing was sent. |
-| [`ClientToolAnswerError`](#ClientToolAnswerError) | A client tool answer ran, but sending it to the session failed. |
-| [`MistralConnectorNotFoundError`](#MistralConnectorNotFoundError) | A connector name that matches no connector the user who runs the session can see. |
+| [`AgentsError`](#agentserror) | The base of the errors the SDK raises. |
+| [`SdkError`](#sdkerror) | A call the SDK refuses, such as one with a wrong argument value or one on a local runtime that has closed. |
+| [`SessionNotFoundError`](#sessionnotfounderror) | A call named a session that does not exist, or that you cannot read. |
+| [`TurnNotFoundError`](#turnnotfounderror) | A turn handle named a turn its session does not have. |
+| [`InvalidCursorError`](#invalidcursorerror) | `after=` is not a position of the session it reads. |
+| [`ObservationLost`](#observationlost) | The session's events, or the open callbacks of its subagents, could not be read again after the connection was lost, or the events' stream ended. |
+| [`OutcomeUnknownError`](#outcomeunknownerror) | The SDK could not confirm in time whether the session started or the request applied. |
+| [`SessionStartupTimeoutError`](#sessionstartuptimeouterror) | The session was created, but it was not ready before the deadline. |
+| [`SessionBusyError`](#sessionbusyerror) | The session cannot take the message now, and nothing was applied. |
+| [`SessionConfigMismatchError`](#sessionconfigmismatcherror) | The agent that continues a saved local session is not the agent that started it. |
+| [`SessionInUseError`](#sessioninuseerror) | Another process has this saved local session open, so this one cannot continue it. |
+| [`SessionTerminatedError`](#sessionterminatederror) | The session is closed or has ended, and takes no more calls. |
+| [`SessionIdempotencyConflictError`](#sessionidempotencyconflicterror) | The session refused a reused idempotency key. |
+| [`SessionMessageRejectedError`](#sessionmessagerejectederror) | The session refused this request, and nothing was applied. |
+| [`SessionInstructionsRejectedError`](#sessioninstructionsrejectederror) | The session refused these instructions, and nothing was applied. |
+| [`LegacySessionError`](#legacysessionerror) | This session was created by an older version of the platform, and this SDK cannot open it. |
+| [`RemoteAgentDeploymentNotFoundError`](#remoteagentdeploymentnotfounderror) | The deployed agent behind this handle no longer exists, for example after a shutdown. |
+| [`APIStatusError`](#apistatuserror) | Mistral answered an HTTP request with an error status. |
+| [`AuthenticationError`](#authenticationerror) | Mistral refused the API key: HTTP 401. |
+| [`PermissionDeniedError`](#permissiondeniederror) | The API key may not do this: HTTP 403. |
+| [`RateLimitError`](#ratelimiterror) | Too many requests: HTTP 429. |
+| [`InternalServerError`](#internalservererror) | Mistral failed: HTTP 500 or above. |
+| [`APIConnectionError`](#apiconnectionerror) | An HTTP request got no answer: the connection failed, or the network dropped it. |
+| [`APITimeoutError`](#apitimeouterror) | An HTTP request timed out. |
+| [`UnsupportedAgentFeatureError`](#unsupportedagentfeatureerror) | Where the agent runs does not support this Agents SDK feature. |
+| [`UnsupportedSessionProcedureError`](#unsupportedsessionprocedureerror) | Where the session runs does not support this call, and nothing was sent. |
+| [`ClientToolAnswerError`](#clienttoolanswererror) | A client tool answer ran, but sending it to the session failed. |
+| [`MistralConnectorNotFoundError`](#mistralconnectornotfounderror) | A connector name that matches no connector the user who runs the session can see. |
+| [`ExperimentalWarning`](#experimentalwarning) | A call was given an experimental keyword: a minor release may change or remove it. |
 
-## `AgentsError`
+### `AgentsError`
 
 ```python
 class AgentsError(Exception)
@@ -42,11 +51,11 @@ class AgentsError(Exception)
 The base of the errors the SDK raises.
 
 `except agents.AgentsError` catches a failed session or turn call for local and deployed sessions, including an
-HTTP error ([`APIStatusError`](#APIStatusError)), a connection error ([`APIConnectionError`](#APIConnectionError)) or an error the
-session reported, such as [`SessionBusyError`](#SessionBusyError). Argument errors stay `ValueError` or
+HTTP error ([`APIStatusError`](#apistatuserror)), a connection error ([`APIConnectionError`](#apiconnectionerror)) or an error the
+session reported, such as [`SessionBusyError`](#sessionbusyerror). Argument errors stay `ValueError` or
 `TypeError`, and a cancelled call raises `asyncio.CancelledError`.
 
-## `SdkError`
+### `SdkError`
 
 ```python
 class SdkError(AgentsError, ValueError)
@@ -55,9 +64,9 @@ class SdkError(AgentsError, ValueError)
 A call the SDK refuses, such as one with a wrong argument value or one on a local runtime that has
 closed.
 
-## Sessions and turns
+### Sessions and turns
 
-### `SessionNotFoundError`
+#### `SessionNotFoundError`
 
 ```python
 class SessionNotFoundError(AgentsError, LookupError)
@@ -67,7 +76,7 @@ A call named a session that does not exist, or that you cannot read.
 
 For a deployed agent, either no session has this ID, or the API key in use belongs to a
 workspace that cannot read it. For a local session, no session with this ID ran in this
-process, or an [`agents.local_runtime()`](/studio/agents/reference/listing-and-client#agents.local_runtime) block freed it and the event loop no longer remembers
+process, or an [`agents.local_runtime()`](/studio/agents/reference/listing-and-client#agents-local_runtime) block freed it and the event loop no longer remembers
 it: each loop remembers the newest 10,000. In both cases, `scope="tree"` of `list_sessions`
 also raises it for a subagent as the root.
 
@@ -75,7 +84,7 @@ also raises it for a subagent as the root.
 | --- | --- | --- |
 | `session_id` | `str` | The ID the call named. |
 
-### `TurnNotFoundError`
+#### `TurnNotFoundError`
 
 ```python
 class TurnNotFoundError(AgentsError, LookupError)
@@ -88,7 +97,7 @@ A turn handle named a turn its session does not have.
 | `session_id` | `str` | The ID of the session. |
 | `turn_id` | `str` | The ID the handle named. |
 
-### `InvalidCursorError`
+#### `InvalidCursorError`
 
 ```python
 class InvalidCursorError(SdkError)
@@ -116,7 +125,7 @@ except agents.InvalidCursorError:
 | --- | --- | --- |
 | `cursor` | `str \| None` | The cursor passed, or a record's `cursor` for a record. |
 
-### `ObservationLost`
+#### `ObservationLost`
 
 ```python
 class ObservationLost(AgentsError, RuntimeError)
@@ -133,7 +142,7 @@ or `None` when none was; continue reading after it: no event is missed.
 | `session_id` | `str` | The ID of the session. |
 | `cursor` | `str \| None` | The position up to which the events were given, or `None` when none was. |
 
-### `OutcomeUnknownError`
+#### `OutcomeUnknownError`
 
 ```python
 class OutcomeUnknownError(AgentsError, RuntimeError)
@@ -151,7 +160,7 @@ key.
 | --- | --- | --- |
 | `idempotency_key` | `str \| None` | The key to retry with, or the callback ID for a callback answer. `None` when the operation has no key, or when retrying with the key would be refused again. |
 
-### `SessionStartupTimeoutError`
+#### `SessionStartupTimeoutError`
 
 ```python
 class SessionStartupTimeoutError(OutcomeUnknownError)
@@ -160,7 +169,7 @@ class SessionStartupTimeoutError(OutcomeUnknownError)
 The session was created, but it was not ready before the deadline.
 
 The session is not cancelled. Use `agent.session(session_id)` (or
-[`Agent.load_from(agent_name=...).session(session_id)`](/studio/agents/reference/agent#Agent.load_from) elsewhere) to attach again
+[`Agent.load_from(agent_name=...).session(session_id)`](/studio/agents/reference/agent#agent-load_from) elsewhere) to attach again
 without starting another session.
 
 | Attribute | Type | Description |
@@ -168,7 +177,7 @@ without starting another session.
 | `session_id` | `str` | The ID of the created session, to attach again with `agent.session(session_id)`. |
 | `timeout_seconds` | `float` | How long the SDK waited for the session to be ready. |
 
-### `SessionBusyError`
+#### `SessionBusyError`
 
 ```python
 class SessionBusyError(AgentsError, RuntimeError)
@@ -176,13 +185,15 @@ class SessionBusyError(AgentsError, RuntimeError)
 
 The session cannot take the message now, and nothing was applied.
 
-It is raised after the request was retried for a while. Retry the same request later.
+It is also raised when a server-side service is briefly down, for example the upload storage
+when a message links an upload. It is raised after the request was retried for a while.
+Retry the same request later.
 
 | Attribute | Type | Description |
 | --- | --- | --- |
 | `retry_after` | `float \| None` | Seconds to wait before you retry, when the server said; else `None`. |
 
-### `SessionConfigMismatchError`
+#### `SessionConfigMismatchError`
 
 ```python
 class SessionConfigMismatchError(AgentsError, RuntimeError)
@@ -197,7 +208,7 @@ it was saved with. Continue it with that agent, or start a new session.
 | --- | --- | --- |
 | `session_id` | `str` | The ID of the saved session. |
 
-### `SessionInUseError`
+#### `SessionInUseError`
 
 ```python
 class SessionInUseError(AgentsError, RuntimeError)
@@ -205,15 +216,15 @@ class SessionInUseError(AgentsError, RuntimeError)
 
 Another process has this saved local session open, so this one cannot continue it.
 
-Saved local sessions (`journal_factory=` of [`agents.local_runtime()`](/studio/agents/reference/listing-and-client#agents.local_runtime)) take a lock on
+Saved local sessions (`journal_factory=` of [`agents.local_runtime()`](/studio/agents/reference/listing-and-client#agents-local_runtime)) take a lock on
 their journal while a process has them open. Retry once the other process has left its
-[`agents.local_runtime()`](/studio/agents/reference/listing-and-client#agents.local_runtime) block or exited.
+[`agents.local_runtime()`](/studio/agents/reference/listing-and-client#agents-local_runtime) block or exited.
 
 | Attribute | Type | Description |
 | --- | --- | --- |
 | `session_id` | `str` | The ID of the saved session. |
 
-### `SessionTerminatedError`
+#### `SessionTerminatedError`
 
 ```python
 class SessionTerminatedError(AgentsError, RuntimeError)
@@ -221,24 +232,56 @@ class SessionTerminatedError(AgentsError, RuntimeError)
 
 The session is closed or has ended, and takes no more calls.
 
-### `SessionIdempotencyConflictError`
+#### `SessionIdempotencyConflictError`
 
 ```python
 class SessionIdempotencyConflictError(AgentsError, RuntimeError)
 ```
 
-An idempotency key was reused for a different request, or the requests cannot be compared.
+The session refused a reused idempotency key.
 
-They cannot be compared when the first request is too old, or when a local call was cancelled
-after it applied the message but before it recorded the key. In both cases the key's first
-request was applied, so do not send that message again with a new key. This call applied nothing.
-Use a new key for a new request.
+A repeated key returns its first request's result, and a key reused with a different request gets an
+unspecified result. It is still raised by a deployed agent built with an older SDK, and by a start
+whose idempotency key another caller already used. Use a new key for a new request.
 
 | Attribute | Type | Description |
 | --- | --- | --- |
 | `idempotency_key` | `str` | The key that was reused. |
 
-### `LegacySessionError`
+#### `SessionMessageRejectedError`
+
+```python
+class SessionMessageRejectedError(AgentsError, RuntimeError)
+```
+
+The session refused this request, and nothing was applied.
+
+The error's message says why, such as a first message too large to start a turn, a session file or upload that is
+unknown or expired, or an `output_type` that a deployed agent refused. Correct what it names, then
+send the request with a new idempotency key: a deployed agent can keep a refused key and refuse a
+corrected request with it again. It is also a `RuntimeError`.
+
+| Attribute | Type | Description |
+| --- | --- | --- |
+| `code` | `str \| None` | A machine-readable reason, such as `upload_expired` or `session_file_not_found`, when the session gives one. Treat a code added after your SDK version like a missing one. |
+| `upload_id` | `UUID \| None` | The uploaded file the refusal concerns, when there is one. |
+
+#### `SessionInstructionsRejectedError`
+
+```python
+class SessionInstructionsRejectedError(AgentsError, RuntimeError)
+```
+
+The session refused these instructions, and nothing was applied.
+
+It refuses instructions that exceed the space the session keeps for instructions: send shorter instructions, or
+delete others first. It is also a `RuntimeError`.
+
+| Attribute | Type | Description |
+| --- | --- | --- |
+| `code` | `str \| None` | The session's refusal code, when it gives one. A deployed agent, or one `agents serve` runs, gives none. |
+
+#### `LegacySessionError`
 
 ```python
 class LegacySessionError(UnsupportedAgentFeatureError)
@@ -246,7 +289,7 @@ class LegacySessionError(UnsupportedAgentFeatureError)
 
 This session was created by an older version of the platform, and this SDK cannot open it.
 
-Every session that [`agents.Agent`](/studio/agents/reference/agent#Agent) starts can be opened. This SDK cannot read, follow or send
+Every session that [`agents.Agent`](/studio/agents/reference/agent#agent) starts can be opened. This SDK cannot read, follow or send
 to an older one: start a new session.
 
 | Attribute | Type | Description |
@@ -255,7 +298,7 @@ to an older one: start a new session.
 | `feature` | `str` | Always `"legacy task protocol"`, the value that marks a session an older version of the platform created. |
 | `reason` | `str` | Why this SDK cannot open the session. |
 
-### `RemoteAgentDeploymentNotFoundError`
+#### `RemoteAgentDeploymentNotFoundError`
 
 ```python
 class RemoteAgentDeploymentNotFoundError(AgentsError, RuntimeError)
@@ -263,9 +306,9 @@ class RemoteAgentDeploymentNotFoundError(AgentsError, RuntimeError)
 
 The deployed agent behind this handle no longer exists, for example after a shutdown.
 
-## HTTP errors
+### HTTP errors
 
-### `APIStatusError`
+#### `APIStatusError`
 
 ```python
 class APIStatusError(AgentsError, httpx.HTTPStatusError)
@@ -278,7 +321,7 @@ Mistral answered an HTTP request with an error status.
 | `response` | `httpx.Response` | The HTTP response, with its status, headers and body. |
 | `status_code` | `int` | The HTTP status of the response. |
 
-### `AuthenticationError`
+#### `AuthenticationError`
 
 ```python
 class AuthenticationError(APIStatusError)
@@ -286,7 +329,7 @@ class AuthenticationError(APIStatusError)
 
 Mistral refused the API key: HTTP 401.
 
-### `PermissionDeniedError`
+#### `PermissionDeniedError`
 
 ```python
 class PermissionDeniedError(APIStatusError)
@@ -294,7 +337,7 @@ class PermissionDeniedError(APIStatusError)
 
 The API key may not do this: HTTP 403.
 
-### `RateLimitError`
+#### `RateLimitError`
 
 ```python
 class RateLimitError(APIStatusError)
@@ -310,7 +353,7 @@ within 30 seconds of the start before it raises this error.
 | --- | --- | --- |
 | `retry_after` | `float \| None` | Seconds to wait before you retry, when the server said; else `None`. |
 
-### `InternalServerError`
+#### `InternalServerError`
 
 ```python
 class InternalServerError(APIStatusError)
@@ -318,7 +361,7 @@ class InternalServerError(APIStatusError)
 
 Mistral failed: HTTP 500 or above.
 
-### `APIConnectionError`
+#### `APIConnectionError`
 
 ```python
 class APIConnectionError(AgentsError, httpx.TransportError)
@@ -329,7 +372,7 @@ An HTTP request got no answer: the connection failed, or the network dropped it.
 It is also an instance of the httpx class that failed, such as `httpx.ConnectError`. It is
 not a builtin `ConnectionError`.
 
-### `APITimeoutError`
+#### `APITimeoutError`
 
 ```python
 class APITimeoutError(APIConnectionError, httpx.TimeoutException)
@@ -337,9 +380,9 @@ class APITimeoutError(APIConnectionError, httpx.TimeoutException)
 
 An HTTP request timed out. It is not a builtin `TimeoutError`.
 
-## Unsupported features
+### Unsupported features
 
-### `UnsupportedAgentFeatureError`
+#### `UnsupportedAgentFeatureError`
 
 ```python
 class UnsupportedAgentFeatureError(SdkError, RuntimeError)
@@ -352,7 +395,7 @@ Where the agent runs does not support this Agents SDK feature.
 | `feature` | `str` | The feature that is not supported. |
 | `reason` | `str` | Why it is not supported. |
 
-### `UnsupportedSessionProcedureError`
+#### `UnsupportedSessionProcedureError`
 
 ```python
 class UnsupportedSessionProcedureError(AgentsError, RuntimeError)
@@ -366,9 +409,9 @@ Where the session runs does not support this call, and nothing was sent.
 | `backend` | `str` | An internal name for where the session runs, for logs. |
 | `reason` | `str` | Why the call is not supported. |
 
-## Tools and connectors
+### Tools and connectors
 
-### `ClientToolAnswerError`
+#### `ClientToolAnswerError`
 
 ```python
 class ClientToolAnswerError(AgentsError, RuntimeError)
@@ -387,7 +430,7 @@ call fails at its callback timeout: the model gets a tool error. To follow the t
 | `session_id` | `str` | The ID of the session the call is in: a subagent's for a subagent's call. |
 | `turn_id` | `str` | The ID of the turn the call is in. |
 
-### `MistralConnectorNotFoundError`
+#### `MistralConnectorNotFoundError`
 
 ```python
 class MistralConnectorNotFoundError(AgentsError, LookupError)
@@ -396,7 +439,7 @@ class MistralConnectorNotFoundError(AgentsError, LookupError)
 A connector name that matches no connector the user who runs the session can see.
 
 No name in `connectors=` raises it: the session starts without that connector and sends an
-[`agents.Notice`](/studio/agents/reference/events-and-entries#Notice), whose `details["connector"]` is the name and `details["reason"]` names the
+[`agents.Notice`](/studio/agents/reference/events-and-entries#notice), whose `details["connector"]` is the name and `details["reason"]` names the
 close matches. `connector_name` is the name, and `close_matches` the names of visible
 connectors close to it.
 
@@ -404,3 +447,16 @@ connectors close to it.
 | --- | --- | --- |
 | `connector_name` | `str` | The authored connector name. |
 | `close_matches` | `Sequence[str]` | The names of visible connectors close to it, if any. |
+
+### Warnings
+
+#### `ExperimentalWarning`
+
+```python
+class ExperimentalWarning(UserWarning)
+```
+
+A call was given an experimental keyword: a minor release may change or remove it.
+
+Each keyword warns once per process. Hide them all with `AGENTS_SDK_EXPERIMENTAL_WARNINGS=0`,
+or in code with `warnings.filterwarnings("ignore", category=agents.ExperimentalWarning)`.

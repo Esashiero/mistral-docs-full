@@ -1,991 +1,735 @@
-# Batch Endpoints
+# Batch
+
+Source: /api/endpoint/batch
+
+> Batch API
+
+## Batch Endpoints
 
 Batch API
 
-### Examples
-
-Real world code examples
+### <b>GET</b> /v1/batch/jobs \{#operation-jobs_api_routes_batch_get_batch_jobs\}
 
 _Get Batch Jobs_
 
-**GET** /v1/batch/jobs
-
----
-
 Get a list of batch jobs for your organization and user.
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### page
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-integer
+async function run() {
+  const result = await mistral.batch.jobs.list({});
 
-##### page\_size
+  console.log(result);
+}
 
-integer
+run();
 
-##### model
+```
 
-string|null
+Python
 
-##### agent\_id
+```python
+from mistralai.client import Mistral
+import os
 
-string|null
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
 
-##### metadata
+    res = mistral.batch.jobs.list(page=0, page_size=100, created_by_me=False, order_by="-created")
 
-map<any\>|null
+    # Handle response
+    print(res)
 
-##### created\_after
+```
 
-date-time|null
+cURL
 
-##### created\_by\_me
+```curl
+curl https://api.mistral.ai/v1/batch/jobs \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
 
-boolean
+#### Parameters \{#operation-jobs_api_routes_batch_get_batch_jobs_parameters\}
 
-##### status
+###### page \{#operation-jobs_api_routes_batch_get_batch_jobs_parameters_page\}
 
-array<"QUEUED"|"RUNNING"|"SUCCESS"|"FAILED"|"TIMEOUT\_EXCEEDED"|"CANCELLATION\_REQUESTED"|"CANCELLED"\>|null
+###### page_size \{#operation-jobs_api_routes_batch_get_batch_jobs_parameters_page_size\}
 
-##### order\_by
+###### model \{#operation-jobs_api_routes_batch_get_batch_jobs_parameters_model\}
 
-"created"|"-created"
+###### agent_id \{#operation-jobs_api_routes_batch_get_batch_jobs_parameters_agent_id\}
+
+###### metadata \{#operation-jobs_api_routes_batch_get_batch_jobs_parameters_metadata\}
+
+###### created_after \{#operation-jobs_api_routes_batch_get_batch_jobs_parameters_created_after\}
+
+###### created_by_me \{#operation-jobs_api_routes_batch_get_batch_jobs_parameters_created_by_me\}
+
+###### status \{#operation-jobs_api_routes_batch_get_batch_jobs_parameters_status\}
+
+###### order_by \{#operation-jobs_api_routes_batch_get_batch_jobs_parameters_order_by\}
+
+#### Responses Examples \{#operation-jobs_api_routes_batch_get_batch_jobs_responses-examples\}
+
+200
+
+```json
+{
+  "total": 87
+}
+```
+
+#### Responses \{#operation-jobs_api_routes_batch_get_batch_jobs_responses\}
 
 200
 
 OK
 
-##### data
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-[array](https://docs.mistral.ai/api/endpoint/batch#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob)
-<[BatchJob](https://docs.mistral.ai/api/endpoint/batch#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob)
-\>
+###### data \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data\}
 
-##### object
+##### BatchJob \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob\}
 
-string
+###### agent_id \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_agent_id\}
+
+###### completed_at \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_completed_at\}
+
+###### completed_requests \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_completed_requests\}
+
+###### created_at \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_created_at\}
+
+###### endpoint \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_endpoint\}
+
+###### error_file \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_error_file\}
+
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
+
+###### errors \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_errors\}
+
+##### BatchError \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_errors_batcherror\}
+
+###### count \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_errors_batcherror_count\}
+
+_Default Value:_ `1`
+
+###### message \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_errors_batcherror_message\}
+
+###### failed_requests \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_failed_requests\}
+
+###### id \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_id\}
+
+###### input_files \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_input_files\}
+
+###### metadata \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_metadata\}
+
+###### model \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_model\}
+
+###### object \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_object\}
+
+_Default Value:_ `"batch"`
+
+###### output_file \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_output_file\}
+
+###### outputs \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_outputs\}
+
+###### started_at \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_started_at\}
+
+###### status \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_status\}
+
+###### succeeded_requests \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_succeeded_requests\}
+
+###### total_requests \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_data_batchjob_total_requests\}
+
+###### object \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_object\}
 
 _Default Value:_ `"list"`
 
-##### total
+###### total \{#operation-jobs_api_routes_batch_get_batch_jobs_responses_200_application-json_total\}
 
-\*integer
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.batch.jobs.list({});
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.batch.jobs.list({});
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.batch.jobs.list(page=0, page_size=100, created_by_me=False, order_by="-created")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.batch.jobs.list(page=0, page_size=100, created_by_me=False, order_by="-created")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/batch/jobs \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/batch/jobs \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "total": 87
-    }
-
-    {
-      "total": 87
-    }
+### <b>POST</b> /v1/batch/jobs \{#operation-jobs_api_routes_batch_create_batch_job\}
 
 _Create Batch Job_
 
-**POST** /v1/batch/jobs
-
----
-
 Create a new batch job, it will be queued for processing.
 
-### Request Body
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### agent\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-string|null
+async function run() {
+  const result = await mistral.batch.jobs.create({
+    endpoint: "/v1/moderations",
+    model: "mistral-small-latest",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.batch.jobs.create(endpoint="/v1/moderations", model="mistral-small-latest", timeout_hours=24)
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/batch/jobs \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{
+  "endpoint": "/v1/chat/completions"
+}'
+```
+
+#### Request Example \{#operation-jobs_api_routes_batch_create_batch_job_request-examples\}
+
+```json
+{
+  "endpoint": "/v1/chat/completions"
+}
+```
+
+#### Request Body \{#operation-jobs_api_routes_batch_create_batch_job_request\}
+
+###### agent_id \{#operation-jobs_api_routes_batch_create_batch_job_request_agent_id\}
 
 In case you want to use a specific agent from the **deprecated** agents api for batch inference, you can specify the agent ID here.
 
-##### endpoint
+###### endpoint \{#operation-jobs_api_routes_batch_create_batch_job_request_endpoint\}
 
-\*"/v1/chat/completions"|"/v1/embeddings"|"/v1/fim/completions"|"/v1/moderations"|"/v1/chat/moderations"|"/v1/ocr"|"/v1/classifications"|"/v1/chat/classifications"|"/v1/conversations"|"/v1/audio/transcriptions"
+###### input_files \{#operation-jobs_api_routes_batch_create_batch_job_request_input_files\}
 
-##### input\_files
+A list of `.jsonl` files for batch inference.
+Each line must be a JSON object with a `body` field containing the request payload:
+```json
+\{"custom_id": "0", "body": \{"max_tokens": 100, "messages": [\{"role": "user", "content": "What is the best French cheese?"\}]\}\}
+\{"custom_id": "1", "body": \{"max_tokens": 100, "messages": [\{"role": "user", "content": "What is the best French wine?"\}]\}\}
+```
 
-array<string\>|null
-
-A list of `.jsonl` files for batch inference. Each line must be a JSON object with a `body` field containing the request payload:
-
-    \{"custom_id": "0", "body": \{"max_tokens": 100, "messages": [\{"role": "user", "content": "What is the best French cheese?"\}]\}\}
-    \{"custom_id": "1", "body": \{"max_tokens": 100, "messages": [\{"role": "user", "content": "What is the best French wine?"\}]\}\}
-
-    \{"custom_id": "0", "body": \{"max_tokens": 100, "messages": [\{"role": "user", "content": "What is the best French cheese?"\}]\}\}
-    \{"custom_id": "1", "body": \{"max_tokens": 100, "messages": [\{"role": "user", "content": "What is the best French wine?"\}]\}\}
-
-##### metadata
-
-map<string\>|null
+###### metadata \{#operation-jobs_api_routes_batch_create_batch_job_request_metadata\}
 
 The metadata of your choice to be associated with the batch inference job.
 
-##### model
-
-string|null
+###### model \{#operation-jobs_api_routes_batch_create_batch_job_request_model\}
 
 The model to be used for batch inference.
 
-##### requests
+_Examples:_
 
-[array](https://docs.mistral.ai/api/endpoint/batch#operation-jobs_api_routes_batch_create_batch_job_request_requests_batchrequest)
-<[BatchRequest](https://docs.mistral.ai/api/endpoint/batch#operation-jobs_api_routes_batch_create_batch_job_request_requests_batchrequest)
-\>|null
+```
+mistral-small-latest
+```
 
-##### timeout\_hours
+```
+mistral-medium-latest
+```
 
-integer
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-_Default Value:_ `24`
+###### requests \{#operation-jobs_api_routes_batch_create_batch_job_request_requests\}
+
+##### BatchRequest \{#operation-jobs_api_routes_batch_create_batch_job_request_requests_batchrequest\}
+
+###### body \{#operation-jobs_api_routes_batch_create_batch_job_request_requests_batchrequest_body\}
+
+###### custom_id \{#operation-jobs_api_routes_batch_create_batch_job_request_requests_batchrequest_custom_id\}
+
+###### timeout_hours \{#operation-jobs_api_routes_batch_create_batch_job_request_timeout_hours\}
 
 The timeout in hours for the batch inference job.
 
+_Default Value:_ `24`
+
+#### Responses Examples \{#operation-jobs_api_routes_batch_create_batch_job_responses-examples\}
+
+200
+
+```json
+{
+  "completed_requests": 87,
+  "created_at": 14,
+  "endpoint": "ipsum eiusmod",
+  "errors": [
+    {
+      "message": "consequat do"
+    }
+  ],
+  "failed_requests": 56,
+  "id": "reprehenderit ut dolore",
+  "input_files": [
+    "occaecat dolor sit"
+  ],
+  "status": "QUEUED",
+  "succeeded_requests": 91,
+  "total_requests": 32
+}
+```
+
+#### Responses \{#operation-jobs_api_routes_batch_create_batch_job_responses\}
+
 200
 
 OK
 
-##### agent\_id
+###### agent_id \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_agent_id\}
 
-string|null
+###### completed_at \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_completed_at\}
 
-##### completed\_at
+###### completed_requests \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_completed_requests\}
 
-integer|null
+###### created_at \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_created_at\}
 
-##### completed\_requests
+###### endpoint \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_endpoint\}
 
-\*integer
+###### error_file \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_error_file\}
 
-##### created\_at
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*integer
+###### errors \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_errors\}
 
-##### endpoint
+##### BatchError \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_errors_batcherror\}
 
-\*string
+###### count \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_errors_batcherror_count\}
 
-##### error\_file
+_Default Value:_ `1`
 
-string|null
+###### message \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_errors_batcherror_message\}
 
-##### errors
+###### failed_requests \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_failed_requests\}
 
-\*[array](https://docs.mistral.ai/api/endpoint/batch#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_errors_batcherror)
-<[BatchError](https://docs.mistral.ai/api/endpoint/batch#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_errors_batcherror)
-\>
+###### id \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_id\}
 
-##### failed\_requests
+###### input_files \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_input_files\}
 
-\*integer
+###### metadata \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_metadata\}
 
-##### id
+###### model \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_model\}
 
-\*string
-
-##### input\_files
-
-\*array<string\>
-
-##### metadata
-
-map<any\>|null
-
-##### model
-
-string|null
-
-##### object
-
-string
+###### object \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_object\}
 
 _Default Value:_ `"batch"`
 
-##### output\_file
+###### output_file \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_output_file\}
 
-string|null
+###### outputs \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_outputs\}
 
-##### outputs
+###### started_at \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_started_at\}
 
-array<map<any\>\>|null
+###### status \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_status\}
 
-##### started\_at
+###### succeeded_requests \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_succeeded_requests\}
 
-integer|null
+###### total_requests \{#operation-jobs_api_routes_batch_create_batch_job_responses_200_application-json_total_requests\}
 
-##### status
-
-\*"QUEUED"|"RUNNING"|"SUCCESS"|"FAILED"|"TIMEOUT\_EXCEEDED"|"CANCELLATION\_REQUESTED"|"CANCELLED"
-
-##### succeeded\_requests
-
-\*integer
-
-##### total\_requests
-
-\*integer
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.batch.jobs.create({
-        endpoint: "/v1/moderations",
-        model: "mistral-small-latest",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.batch.jobs.create({
-        endpoint: "/v1/moderations",
-        model: "mistral-small-latest",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.batch.jobs.create(endpoint="/v1/moderations", model="mistral-small-latest", timeout_hours=24)
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.batch.jobs.create(endpoint="/v1/moderations", model="mistral-small-latest", timeout_hours=24)
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/batch/jobs \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "endpoint": "/v1/chat/completions"
-    }'
-
-    curl https://api.mistral.ai/v1/batch/jobs \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{
-      "endpoint": "/v1/chat/completions"
-    }'
-
-200
-
-    {
-      "completed_requests": "10",
-      "created_at": 14,
-      "endpoint": "/v1/chat/completions",
-      "errors": [\
-        {\
-          "message": "Example message."\
-        }\
-      ],
-      "failed_requests": "0",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "input_files": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ],
-      "status": "QUEUED",
-      "succeeded_requests": "10",
-      "total_requests": "10"
-    }
-
-    {
-      "completed_requests": "10",
-      "created_at": 14,
-      "endpoint": "/v1/chat/completions",
-      "errors": [\
-        {\
-          "message": "Example message."\
-        }\
-      ],
-      "failed_requests": "0",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "input_files": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ],
-      "status": "QUEUED",
-      "succeeded_requests": "10",
-      "total_requests": "10"
-    }
+### <b>GET</b> /v1/batch/jobs/\{job\_id\} \{#operation-jobs_api_routes_batch_get_batch_job\}
 
 _Get Batch Job_
 
-**GET** /v1/batch/jobs/{job\_id}
-
----
-
 Get a batch job details by its UUID.
 
-Args: inline: If True, return results inline in the response.
+Args:
+inline: If True, return results inline in the response.
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### job\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.batch.jobs.get({
+    jobId: "4017dc9f-b629-42f4-9700-8c681b9e7f0f",
+  });
 
-##### inline
+  console.log(result);
+}
 
-boolean|null
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.batch.jobs.get(job_id="4017dc9f-b629-42f4-9700-8c681b9e7f0f")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/batch/jobs/{job_id} \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-jobs_api_routes_batch_get_batch_job_parameters\}
+
+###### job_id \{#operation-jobs_api_routes_batch_get_batch_job_parameters_job_id\}
+
+###### inline \{#operation-jobs_api_routes_batch_get_batch_job_parameters_inline\}
+
+#### Responses Examples \{#operation-jobs_api_routes_batch_get_batch_job_responses-examples\}
+
+200
+
+```json
+{
+  "completed_requests": 87,
+  "created_at": 14,
+  "endpoint": "ipsum eiusmod",
+  "errors": [
+    {
+      "message": "consequat do"
+    }
+  ],
+  "failed_requests": 56,
+  "id": "reprehenderit ut dolore",
+  "input_files": [
+    "occaecat dolor sit"
+  ],
+  "status": "QUEUED",
+  "succeeded_requests": 91,
+  "total_requests": 32
+}
+```
+
+#### Responses \{#operation-jobs_api_routes_batch_get_batch_job_responses\}
 
 200
 
 OK
 
-##### agent\_id
+###### agent_id \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_agent_id\}
 
-string|null
+###### completed_at \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_completed_at\}
 
-##### completed\_at
+###### completed_requests \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_completed_requests\}
 
-integer|null
+###### created_at \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_created_at\}
 
-##### completed\_requests
+###### endpoint \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_endpoint\}
 
-\*integer
+###### error_file \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_error_file\}
 
-##### created\_at
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*integer
+###### errors \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_errors\}
 
-##### endpoint
+##### BatchError \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_errors_batcherror\}
 
-\*string
+###### count \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_errors_batcherror_count\}
 
-##### error\_file
+_Default Value:_ `1`
 
-string|null
+###### message \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_errors_batcherror_message\}
 
-##### errors
+###### failed_requests \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_failed_requests\}
 
-\*[array](https://docs.mistral.ai/api/endpoint/batch#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_errors_batcherror)
-<[BatchError](https://docs.mistral.ai/api/endpoint/batch#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_errors_batcherror)
-\>
+###### id \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_id\}
 
-##### failed\_requests
+###### input_files \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_input_files\}
 
-\*integer
+###### metadata \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_metadata\}
 
-##### id
+###### model \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_model\}
 
-\*string
-
-##### input\_files
-
-\*array<string\>
-
-##### metadata
-
-map<any\>|null
-
-##### model
-
-string|null
-
-##### object
-
-string
+###### object \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_object\}
 
 _Default Value:_ `"batch"`
 
-##### output\_file
+###### output_file \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_output_file\}
 
-string|null
+###### outputs \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_outputs\}
 
-##### outputs
+###### started_at \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_started_at\}
 
-array<map<any\>\>|null
+###### status \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_status\}
 
-##### started\_at
+###### succeeded_requests \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_succeeded_requests\}
 
-integer|null
+###### total_requests \{#operation-jobs_api_routes_batch_get_batch_job_responses_200_application-json_total_requests\}
 
-##### status
-
-\*"QUEUED"|"RUNNING"|"SUCCESS"|"FAILED"|"TIMEOUT\_EXCEEDED"|"CANCELLATION\_REQUESTED"|"CANCELLED"
-
-##### succeeded\_requests
-
-\*integer
-
-##### total\_requests
-
-\*integer
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.batch.jobs.get({
-        jobId: "4017dc9f-b629-42f4-9700-8c681b9e7f0f",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.batch.jobs.get({
-        jobId: "4017dc9f-b629-42f4-9700-8c681b9e7f0f",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.batch.jobs.get(job_id="4017dc9f-b629-42f4-9700-8c681b9e7f0f")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.batch.jobs.get(job_id="4017dc9f-b629-42f4-9700-8c681b9e7f0f")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/batch/jobs/{job_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/batch/jobs/{job_id} \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-200
-
-    {
-      "completed_requests": "10",
-      "created_at": 14,
-      "endpoint": "/v1/chat/completions",
-      "errors": [\
-        {\
-          "message": "Example message."\
-        }\
-      ],
-      "failed_requests": "0",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "input_files": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ],
-      "status": "QUEUED",
-      "succeeded_requests": "10",
-      "total_requests": "10"
-    }
-
-    {
-      "completed_requests": "10",
-      "created_at": 14,
-      "endpoint": "/v1/chat/completions",
-      "errors": [\
-        {\
-          "message": "Example message."\
-        }\
-      ],
-      "failed_requests": "0",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "input_files": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ],
-      "status": "QUEUED",
-      "succeeded_requests": "10",
-      "total_requests": "10"
-    }
+### <b>DELETE</b> /v1/batch/jobs/\{job\_id\} \{#operation-jobs_api_routes_batch_delete_batch_job\}
 
 _Delete Batch Job_
 
-**DELETE** /v1/batch/jobs/{job\_id}
-
----
-
 Request the deletion of a batch job.
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### job\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.batch.jobs.delete({
+    jobId: "d9e71426-5791-49ad-b8d1-cf0d90d1b7d0",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.batch.jobs.delete(job_id="d9e71426-5791-49ad-b8d1-cf0d90d1b7d0")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/batch/jobs/{job_id} \
+ -X DELETE \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
+
+#### Parameters \{#operation-jobs_api_routes_batch_delete_batch_job_parameters\}
+
+###### job_id \{#operation-jobs_api_routes_batch_delete_batch_job_parameters_job_id\}
+
+#### Responses Examples \{#operation-jobs_api_routes_batch_delete_batch_job_responses-examples\}
+
+200
+
+```json
+{
+  "id": "ipsum eiusmod"
+}
+```
+
+#### Responses \{#operation-jobs_api_routes_batch_delete_batch_job_responses\}
 
 200
 
 OK
 
-##### deleted
-
-boolean
+###### deleted \{#operation-jobs_api_routes_batch_delete_batch_job_responses_200_application-json_deleted\}
 
 _Default Value:_ `true`
 
-##### id
+###### id \{#operation-jobs_api_routes_batch_delete_batch_job_responses_200_application-json_id\}
 
-\*string
-
-##### object
-
-string
+###### object \{#operation-jobs_api_routes_batch_delete_batch_job_responses_200_application-json_object\}
 
 _Default Value:_ `"batch"`
 
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.batch.jobs.delete({
-        jobId: "d9e71426-5791-49ad-b8d1-cf0d90d1b7d0",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.batch.jobs.delete({
-        jobId: "d9e71426-5791-49ad-b8d1-cf0d90d1b7d0",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.batch.jobs.delete(job_id="d9e71426-5791-49ad-b8d1-cf0d90d1b7d0")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.batch.jobs.delete(job_id="d9e71426-5791-49ad-b8d1-cf0d90d1b7d0")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/batch/jobs/{job_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-    curl https://api.mistral.ai/v1/batch/jobs/{job_id} \
-     -X DELETE \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-200
-
-    {
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
-
-    {
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088"
-    }
+### <b>POST</b> /v1/batch/jobs/\{job\_id\}/cancel \{#operation-jobs_api_routes_batch_cancel_batch_job\}
 
 _Cancel Batch Job_
 
-**POST** /v1/batch/jobs/{job\_id}/cancel
-
----
-
 Request the cancellation of a batch job.
 
-### Parameters
+TypeScript
 
-application/json
+```typescript
+import { Mistral } from "@mistralai/mistralai";
 
-##### job\_id
+const mistral = new Mistral({
+  apiKey: "MISTRAL_API_KEY",
+});
 
-\*string
+async function run() {
+  const result = await mistral.batch.jobs.cancel({
+    jobId: "4fb29d1c-535b-4f0a-a1cb-2167f86da569",
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.batch.jobs.cancel(job_id="4fb29d1c-535b-4f0a-a1cb-2167f86da569")
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/batch/jobs/{job_id}/cancel \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json'
+```
+
+#### Parameters \{#operation-jobs_api_routes_batch_cancel_batch_job_parameters\}
+
+###### job_id \{#operation-jobs_api_routes_batch_cancel_batch_job_parameters_job_id\}
+
+#### Responses Examples \{#operation-jobs_api_routes_batch_cancel_batch_job_responses-examples\}
+
+200
+
+```json
+{
+  "completed_requests": 87,
+  "created_at": 14,
+  "endpoint": "ipsum eiusmod",
+  "errors": [
+    {
+      "message": "consequat do"
+    }
+  ],
+  "failed_requests": 56,
+  "id": "reprehenderit ut dolore",
+  "input_files": [
+    "occaecat dolor sit"
+  ],
+  "status": "QUEUED",
+  "succeeded_requests": 91,
+  "total_requests": 32
+}
+```
+
+#### Responses \{#operation-jobs_api_routes_batch_cancel_batch_job_responses\}
 
 200
 
 OK
 
-##### agent\_id
+###### agent_id \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_agent_id\}
 
-string|null
+###### completed_at \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_completed_at\}
 
-##### completed\_at
+###### completed_requests \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_completed_requests\}
 
-integer|null
+###### created_at \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_created_at\}
 
-##### completed\_requests
+###### endpoint \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_endpoint\}
 
-\*integer
+###### error_file \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_error_file\}
 
-##### created\_at
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*integer
+###### errors \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_errors\}
 
-##### endpoint
+##### BatchError \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_errors_batcherror\}
 
-\*string
+###### count \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_errors_batcherror_count\}
 
-##### error\_file
+_Default Value:_ `1`
 
-string|null
+###### message \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_errors_batcherror_message\}
 
-##### errors
+###### failed_requests \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_failed_requests\}
 
-\*[array](https://docs.mistral.ai/api/endpoint/batch#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_errors_batcherror)
-<[BatchError](https://docs.mistral.ai/api/endpoint/batch#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_errors_batcherror)
-\>
+###### id \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_id\}
 
-##### failed\_requests
+###### input_files \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_input_files\}
 
-\*integer
+###### metadata \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_metadata\}
 
-##### id
+###### model \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_model\}
 
-\*string
-
-##### input\_files
-
-\*array<string\>
-
-##### metadata
-
-map<any\>|null
-
-##### model
-
-string|null
-
-##### object
-
-string
+###### object \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_object\}
 
 _Default Value:_ `"batch"`
 
-##### output\_file
+###### output_file \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_output_file\}
 
-string|null
+###### outputs \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_outputs\}
 
-##### outputs
+###### started_at \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_started_at\}
 
-array<map<any\>\>|null
+###### status \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_status\}
 
-##### started\_at
+###### succeeded_requests \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_succeeded_requests\}
 
-integer|null
-
-##### status
-
-\*"QUEUED"|"RUNNING"|"SUCCESS"|"FAILED"|"TIMEOUT\_EXCEEDED"|"CANCELLATION\_REQUESTED"|"CANCELLED"
-
-##### succeeded\_requests
-
-\*integer
-
-##### total\_requests
-
-\*integer
-
-#### Playground
-
-Test the endpoints **live**
-
-TypeScript
-
-Python
-
-cURL
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.batch.jobs.cancel({
-        jobId: "4fb29d1c-535b-4f0a-a1cb-2167f86da569",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const mistral = new Mistral({
-      apiKey: "MISTRAL_API_KEY",
-    });
-
-    async function run() {
-      const result = await mistral.batch.jobs.cancel({
-        jobId: "4fb29d1c-535b-4f0a-a1cb-2167f86da569",
-      });
-
-      console.log(result);
-    }
-
-    run();
-
-V2V1
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.batch.jobs.cancel(job_id="4fb29d1c-535b-4f0a-a1cb-2167f86da569")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.batch.jobs.cancel(job_id="4fb29d1c-535b-4f0a-a1cb-2167f86da569")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/batch/jobs/{job_id}/cancel \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-    curl https://api.mistral.ai/v1/batch/jobs/{job_id}/cancel \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json'
-
-200
-
-    {
-      "completed_requests": "10",
-      "created_at": 14,
-      "endpoint": "/v1/chat/completions",
-      "errors": [\
-        {\
-          "message": "Example message."\
-        }\
-      ],
-      "failed_requests": "0",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "input_files": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ],
-      "status": "QUEUED",
-      "succeeded_requests": "10",
-      "total_requests": "10"
-    }
-
-    {
-      "completed_requests": "10",
-      "created_at": 14,
-      "endpoint": "/v1/chat/completions",
-      "errors": [\
-        {\
-          "message": "Example message."\
-        }\
-      ],
-      "failed_requests": "0",
-      "id": "019b2bd7-96e7-7219-8c0b-45a73da50088",
-      "input_files": [\
-        "019b2bd7-96e7-7219-8c0b-45a73da50088"\
-      ],
-      "status": "QUEUED",
-      "succeeded_requests": "10",
-      "total_requests": "10"
-    }
+###### total_requests \{#operation-jobs_api_routes_batch_cancel_batch_job_responses_200_application-json_total_requests\}

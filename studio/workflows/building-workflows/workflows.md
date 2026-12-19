@@ -1,8 +1,12 @@
 # Workflows
 
+Source: /studio/workflows/building-workflows/workflows
+
+> Decide what belongs in a workflow versus an activity, define workflow inputs and execution timeouts, and use signals and queries.
+
 This page covers the practical patterns for building workflows. For the underlying model (durability, replay, history, determinism), see [Core Concepts > Workflows](/studio/workflows/concepts/workflows).
 
-## Workflow versus activity
+### Workflow versus activity
 
 When sketching the orchestration of your application, the first decision is what belongs in a workflow versus an activity.
 
@@ -14,7 +18,7 @@ For example, a workflow that processes incoming invoices might call a `fetch_inv
 
 For the activity counterpart of this page, see [Activities](/studio/workflows/building-workflows/activities).
 
-## Defining a workflow
+### Defining a workflow
 
 To define a workflow, use the `@workflow.define` decorator on a class and mark the entry function with `@workflow.entrypoint`:
 
@@ -30,11 +34,11 @@ class ReportWorkflow:
         ...
 ```
 
-## Workflow input
+### Workflow input
 
 The `run` method accepts any JSON-serializable type — Pydantic models, plain dicts, or primitives all work. The platform validates inputs and generates Console UI schemas in every case. For the conceptual overview, see [Core Concepts > Workflow input](/studio/workflows/concepts/workflows#workflow-input).
 
-### Primitive and multi-parameter inputs
+#### Primitive and multi-parameter inputs
 
 ```python
 @workflow.define(name="report_workflow")
@@ -49,7 +53,7 @@ Input:
 {"report_type": "daily", "include_details": false}
 ```
 
-### Single Pydantic model
+#### Single Pydantic model
 
 When the entrypoint takes a single Pydantic `BaseModel`, its fields become the top-level input keys; there is no wrapper object:
 
@@ -72,7 +76,7 @@ Input:
 {"report_type": "daily", "include_details": true}
 ```
 
-### Union of Pydantic models
+#### Union of Pydantic models
 
 When a workflow can be triggered with different input shapes, use a union of `BaseModel` subclasses:
 
@@ -104,11 +108,11 @@ The SDK validates the input against each member in order and passes the first ma
 {"count": 42, "extra": "field"}  → ValidationError
 ```
 
-:::tip
-Use `extra="forbid"` on each member model. It produces precise discrimination and clear error messages when the input doesn't match any expected shape.
-:::
+> **Tip:**
+>
+> Use `extra="forbid"` on each member model. It produces precise discrimination and clear error messages when the input doesn't match any expected shape.
 
-### Optional union (`| None`)
+#### Optional union (| None)
 
 Append `| None` (or use `Optional` from `typing`) to make the input optional:
 
@@ -124,7 +128,7 @@ class OptionalWorkflow:
         return f"count: {params.count}"
 ```
 
-### Mixing BaseModel with primitive types
+#### Mixing BaseModel with primitive types
 
 Unions that combine a `BaseModel` with a non-model type (such as `str` or `int`) are not supported and fail when the `@workflow.entrypoint` decorator is applied:
 
@@ -165,7 +169,7 @@ class MyWorkflow:
 
 The named subclass also produces a cleaner generated JSON schema.
 
-## Execution timeout
+### Execution timeout
 
 For the role and default of `execution_timeout`, see [Core Concepts > Execution timeout](/studio/workflows/concepts/workflows#execution-timeout). To override the 1-hour default, pass a `timedelta` to the decorator:
 
@@ -180,15 +184,15 @@ class LongRunningWorkflow:
         ...
 ```
 
-A workflow still running after `execution_timeout` is canceled with a `WORKFLOW_EXECUTION_TIMED_OUT` error.
+A workflow still running after `execution_timeout` ends with status `TIMED_OUT`, and a caller waiting for its result gets a timeout error. The run is not canceled: the workflow code never receives a cancellation, so cleanup you wrote for cancellation does not run.
 
-:::note
-`execution_timeout` is a *total* wall-clock limit, not an activity timeout. Individual activity timeouts are controlled by `start_to_close_timeout` or `schedule_to_close_timeout` on each activity call.
-:::
+> **Note:**
+>
+> `execution_timeout` is a *total* wall-clock limit, not an activity timeout. Set an activity's timeouts on its decorator, for example `@workflows.activity(start_to_close_timeout=timedelta(minutes=10))`.
 
-## Core workflow features
+### Core workflow features
 
-### Signals
+#### Signals
 
 A signal is a fire-and-forget message delivered to a running workflow. The caller doesn't wait for a response — the workflow handles the signal asynchronously and updates its own state. Use signals for human approvals, external system callbacks, or any event that should nudge a workflow without expecting a return value.
 
@@ -202,7 +206,7 @@ async def approve_signal(self, data: ApprovalData) -> None:
 
 [Learn more about signals](/studio/workflows/interacting-with-workflows/signals)
 
-### Queries
+#### Queries
 
 A query reads workflow state without modifying it. Use queries to expose progress, current status, or computed values to external clients — for example, a dashboard polling for the percentage of items processed.
 
@@ -217,7 +221,7 @@ def get_status(self) -> WorkflowStatus:
 
 [Learn more about queries](/studio/workflows/interacting-with-workflows/queries)
 
-### Updates
+#### Updates
 
 An update is like a signal, but the caller waits for the workflow to process the message and reply. Use updates when the caller needs confirmation or a computed result — for example, adjusting a workflow's configuration mid-run and getting the new state back, or submitting a value and receiving the validated, persisted version.
 
@@ -230,9 +234,27 @@ async def update_config(self, config: UpdateConfig) -> UpdateResult:
 
 [Learn more about updates](/studio/workflows/interacting-with-workflows/updates)
 
-### Schedules
+#### Schedules
 
-Define scheduled workflow executions using cron expressions:
+Schedules are not declared in workflow code: Workflows SDK v4 removes the `schedules=` argument of `@workflow.define`. Once a worker has registered the workflow, create a schedule with the schedules API or in AI Studio:
+
+**SDK v4**
+
+```python
+from mistralai.client import Mistral, models
+
+client = Mistral()
+
+await client.workflows.schedules.schedule_workflow_async(
+    workflow_identifier="report_workflow",
+    schedule=models.ScheduleDefinition(
+        input={"report_type": "daily", "include_details": False},  # Input parameters for scheduled runs
+        cron_expressions=["0 0 * * *"],  # Run daily at midnight
+    ),
+)
+```
+
+**SDK v3**
 
 ```python
 from mistralai.workflows.models import ScheduleDefinition
@@ -252,13 +274,13 @@ class ReportWorkflow:
 
 Key schedule features:
 
-- Cron-based scheduling with standard cron expressions
+- Cron, interval, and calendar specifications
 - Input parameters for scheduled executions
-- Specify multiple cron expressions
+- Changes take effect without restarting workers
 
 [Learn more about scheduling](/studio/workflows/building-workflows/scheduling)
 
-### Child workflows
+#### Child workflows
 
 Run other workflows as children:
 
@@ -300,7 +322,7 @@ handle = await workflow.execute_workflow(
 )
 ```
 
-### Waiting for conditions
+#### Waiting for conditions
 
 Pause the workflow until a condition becomes true (typically set by an incoming signal or update). The workflow sleeps without consuming resources. If the condition is not met within the `timeout`, a `TimeoutError` is raised.
 
@@ -312,15 +334,15 @@ await workflow.wait_condition(
 )
 ```
 
-### Continue-as-new
+#### Continue-as-new
 
 Reset a workflow's history while keeping it logically alive — useful for indefinitely iterating workflows or runs that approach the 50K-event history limit.
 
-For the full pattern (state parameters, when to trigger, determinism implications), see [Continue-as-new](/studio/workflows/building-workflows/continue_as_new).
+For the full pattern (state parameters, when to trigger, determinism implications), see [Continue-as-new](/studio/workflows/building-workflows/continue-as-new).
 
-## Advanced features
+### Advanced features
 
-### Reset mechanism
+#### Reset mechanism
 
 You can "reset" a workflow execution to restart it from a specific point in its history. This is useful if your workflow gets stuck (for example, because of a non-deterministic error) or cannot complete. When you reset, the workflow ends its current run and starts again from the event you pick in the event history.
 
@@ -342,7 +364,7 @@ client.workflows.executions.reset_workflow(
 )
 ```
 
-### Workflow execution context
+#### Workflow execution context
 
 Retrieve the current execution's unique identifier at runtime. This is useful for logging, correlating events across services, or passing the execution ID to external systems so they can send signals back.
 

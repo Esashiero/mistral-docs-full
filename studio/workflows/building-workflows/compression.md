@@ -1,5 +1,9 @@
 # Compression
 
+Source: /studio/workflows/building-workflows/compression
+
+> Compress workflow inputs, activity I/O, and signal data on your workers to cut network bytes and stay under the 2MB payload limit.
+
 Compress all payloads (workflow inputs, activity I/O, signal data) before they leave your worker. The platform stores the compressed bytes, and your workers decompress them transparently on the way back in.
 
 | Mode | Workflow input | Activity I/O |
@@ -7,13 +11,13 @@ Compress all payloads (workflow inputs, activity I/O, signal data) before they l
 | Default | uncompressed | uncompressed |
 | Compression | compressed | compressed |
 
-Compression reduces the bytes that cross the network and count against the **2MB limit** on workflow inputs, activity inputs, and activity outputs. A payload that compresses under 2MB no longer needs [payload offloading](/studio/workflows/building-workflows/payload_offloading), which removes the blob-storage round trip and its replay cost.
+Compression reduces the bytes that cross the network and count against the **2MB limit** on workflow inputs, activity inputs, and activity outputs. A payload that compresses under 2MB no longer needs [payload offloading](/studio/workflows/building-workflows/payload-offloading), which removes the blob-storage round trip and its replay cost.
 
-:::info
-Compression composes with [encryption](/studio/workflows/building-workflows/encryption) and [payload offloading](/studio/workflows/building-workflows/payload_offloading). Each payload is compressed first, then offloaded if it is still above the offloading threshold, then encrypted. Decoding reverses that order automatically.
-:::
+> **Info:**
+>
+> Compression composes with [encryption](/studio/workflows/building-workflows/encryption) and [payload offloading](/studio/workflows/building-workflows/payload-offloading). Each payload is compressed first, then offloaded if it is still above the offloading threshold, then encrypted. Decoding reverses that order automatically.
 
-## Prerequisites
+### Prerequisites
 
 Install the compression extra:
 
@@ -23,7 +27,7 @@ uv add "mistralai[workflow-payload-compression]"
 
 This pulls in `zstandard`, which the SDK uses for compression, and `msgpack`, which stores the algorithm settings next to the compressed bytes.
 
-## How it works
+### How it works
 
 A payload is compressed only when it is worth it:
 
@@ -32,13 +36,13 @@ A payload is compressed only when it is worth it:
 
 When a payload is compressed, the SDK records the algorithm and level used with the compressed bytes. Decoding reads those settings from the payload itself, so a worker can decompress a payload even if its own configured level differs, or if compression is not configured at all. You never need to keep the encode-time and decode-time configuration in sync.
 
-## Configuration
+### Configuration
 
 Compression requires configuration on **both the client and the worker** since payloads can be compressed when starting a workflow (client-side) and when passing data between activities (worker-side).
 
-### Worker configuration
+#### Worker configuration
 
-Set these env vars on your workers. Providing the compression block enables the feature. There is no separate `ENABLED` flag. The default minimum size is 1MB and the default level is 3. Tune them with `MIN_SIZE_BYTES` and `ALGORITHM_CONFIG__LEVEL`.
+Set these env vars on your workers. Providing the compression block enables the feature. There is no separate `ENABLED` flag. The default minimum size is 1MB and the default level is 3. Tune them with `TEMPORAL_PAYLOAD_COMPRESSION__MIN_SIZE_BYTES` and `TEMPORAL_PAYLOAD_COMPRESSION__ALGORITHM_CONFIG__LEVEL`. When you set `LEVEL`, also set `TEMPORAL_PAYLOAD_COMPRESSION__ALGORITHM_CONFIG__ALGORITHM=zstd`: a worker with `LEVEL` alone fails configuration validation. Workflows SDK v4 reads only these nested names: a bare `MIN_SIZE_BYTES` is ignored.
 
 ```bash
 TEMPORAL_PAYLOAD_COMPRESSION__MIN_SIZE_BYTES=1048576             # 1MB (default)
@@ -48,12 +52,11 @@ TEMPORAL_PAYLOAD_COMPRESSION__ALGORITHM_CONFIG__LEVEL=3          # 1-22 (default
 
 `level` accepts a zstd compression level from `1` to `22`. Higher levels compress more at the cost of more CPU time. Level 3 is a good default for most workloads.
 
-### Client configuration
+#### Client configuration
 
 When using the Mistral Python SDK to start workflows whose input may be large, configure compression on the client too. Call `configure_workflow_encoding` before starting a workflow:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import asyncio
@@ -87,15 +90,11 @@ async def main():
     )
     print(execution)
 
-
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-  </TabItem>
-</Tabs>
-
-## Combining with offloading and encryption
+### Combining with offloading and encryption
 
 Compression, offloading, and encryption are independent. Enable any combination. When more than one is active, the SDK applies them in a fixed order so payloads always round-trip correctly:
 
@@ -105,8 +104,7 @@ Compression, offloading, and encryption are independent. Enable any combination.
 
 Because compression runs first, it can pull a payload back under the 2MB limit and skip offloading entirely. This avoids the blob-storage upload and the replay-time download that offloading would otherwise require.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 from mistralai.extra.workflows import WorkflowEncodingConfig
@@ -132,20 +130,3 @@ config = WorkflowEncodingConfig(
     ),
 )
 ```
-
-  </TabItem>
-</Tabs>
-
-## Troubleshooting
-
-**`WorkflowPayloadCompressionException: Payload compression requires installing mistralai[workflow_payload_compression]`**
-
-The compression extra is not installed. Install it on every worker and client that encodes or decodes payloads:
-
-```bash
-uv add "mistralai[workflow-payload-compression]"
-```
-
-**A payload larger than `min_size_bytes` is not compressed.**
-
-zstd could not make the payload smaller. Already-compressed data, such as images, video, and archives, does not shrink further. The SDK sends the original bytes in this case, which is expected.

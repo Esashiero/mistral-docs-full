@@ -1,19 +1,29 @@
 # Voxtral Mini Transcribe
 
-An efficient audio input model, pre-trained and optimized for transcription purposes only.
+Source: /models/voxtral-mini-transcribe-25-07
 
-- API names: `voxtral-mini-2507`
-- Status: Deprecated
-- Type: Premier, Specialist
-- Release date: 2025-07-15
-- Version: 25.07
-- Context length: 32k
-- Input: audio
-- Output: text
-- Features: timestamps, transcriptions
-- Speed rating: 4/5
-- Performance rating: 3/5
-- Pricing: Input $0.002 /Min
-- Deprecation date: 2026-02-27
-- Retirement date: 2026-05-31
-- Replacement: [Voxtral Mini Transcribe 2](/models/voxtral-mini-transcribe-26-02)
+> An efficient audio input model, pre-trained and optimized for transcription purposes only.
+
+> **Important:** This model is deprecated (2026-02-27). Use [Voxtral Mini Transcribe 2](/llms/models/voxtral-mini-transcribe-26-02/llms.txt) for new integrations.
+
+## Overview
+
+- **Version:** `v25.07`
+- **Status:** Deprecated
+- **License:** Premier
+- **API model IDs:** `voxtral-mini-2507`
+- **Aliases:** `voxtral-mini-2507`
+- **Released:** 2025-07-15
+- **Deprecated:** 2026-02-27
+- **Retired:** 2026-05-31
+- **Replacement:** [Voxtral Mini Transcribe 2](/llms/models/voxtral-mini-transcribe-26-02/llms.txt)
+- **Context window:** 32K tokens
+- **Input modalities:** Audio
+- **Output modalities:** Text
+- **Ratings:** Speed: 4/4, Performance: 3/4
+- **Links:** [Blog](https://mistral.ai/news/voxtral)
+
+## Features
+
+- Timestamps
+- Transcriptions

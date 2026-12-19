@@ -1,8 +1,12 @@
 # Deploy apps with managed deployments
 
+Source: /studio/deployments/managed/apps
+
+> Build and deploy an app from a pushed Git commit with mistral deploy.
+
 `mistral deploy` builds an app from a pushed Git commit and runs it on Mistral's managed infrastructure. The platform clones the commit and builds the modules declared in `mistral.json`. This page describes how a managed app deployment works. For the step-by-step procedure, see [Deploy an app](/studio/apps/deploy).
 
-## Before deploying
+### Before deploying
 
 - Sign in with `mistral login`. Without a login session, `mistral deploy` uses `MISTRAL_API_KEY`, as [Deploy with an API key](#deploy-with-an-api-key) describes.
 - Configure a GitHub repository as a Git remote named `origin`, and commit and push the app. The working tree must be clean, including untracked files.
@@ -11,7 +15,7 @@
 
 If the commit was pushed from another machine, run `git fetch origin` so the CLI can see a remote branch containing it. To deploy code that isn't on GitHub, use `mistral deploy --from-disk`, as [Deploy from disk](/studio/apps/deploy#deploy-from-disk) describes.
 
-## Deployment target and app name
+### Deployment target and app name
 
 On a terminal, the CLI prompts for the organization and workspace, starting on the ones `mistral login` selected. It skips a prompt when you have only one choice. `--organization` and `--workspace` take an ID or a name.
 
@@ -21,7 +25,7 @@ Before it creates or builds anything, the CLI prints the organization and worksp
 
 When it finishes, it prints the app's URL, any MCP server URLs, the organization and workspace, and a link to the app in Studio, which switches Studio to that organization and workspace.
 
-## Saved deployment target
+### Saved deployment target
 
 The first deployment writes a `deployment` block to `mistral.json` with the organization, optional workspace, and app IDs, so other clones and CI deploy to the same app. On a terminal, the CLI offers to commit `mistral.json` and push it to your branch, then builds that commit. `--yes` does this without asking, for example from CI or an agent. Without a terminal or `--yes`, commit and push it yourself: the next deployment refuses a checkout with uncommitted changes.
 
@@ -29,13 +33,13 @@ The binding is saved as soon as the app is created, even if a later build fails.
 
 Later deployments reuse the saved target. Organization or workspace flags that conflict with it are rejected. To create a separate app, remove the `deployment` block, commit and push that change, then deploy to the new destination.
 
-## Workers
+### Workers
 
 `mistral deploy` also deploys the worker the `workflows` capability adds, as a managed workflows deployment, and points the API at it. An app can have one worker. The worker deploys at the same time as the other modules, so a worker that fails doesn't stop them going out, but the command still exits with an error.
 
 The first deploy creates the workflows deployment hardened, so only its own managed worker can register on it and its workflows can act on behalf of the user who runs them. A deployment created by an earlier version of the CLI stays unhardened. To harden it, stop it in Studio, harden it from its settings, then deploy again.
 
-## Scripted deployments
+### Scripted deployments
 
 `--json` disables interactive prompts and writes a single JSON report to stdout, with progress on stderr:
 
@@ -49,7 +53,7 @@ Without a login session, the command uses an API key, as [Deploy with an API key
 
 The report includes the commit, the organization and workspace IDs and names, the app's URL, its MCP server URLs, a `studioUrl` linking to the app in Studio, and each module's outcome. A failure can occur after other modules have deployed; inspect the reported outcomes before retrying.
 
-## Deploy with an API key
+### Deploy with an API key
 
 Without a `mistral login` session, `mistral deploy` uses the API key in `MISTRAL_API_KEY`, or one saved with `mistral login --api-key`. A key belongs to one workspace, so the command deploys there and needs neither `--organization` nor `--workspace`. It fails when a flag or the target saved in `mistral.json` names another organization or workspace. When you're signed in, the CLI uses your session even if `MISTRAL_API_KEY` is set.
 
@@ -62,7 +66,7 @@ To deploy from CI:
 
 `mistral apps publish` and `mistral apps unpublish` don't accept an API key. Run them after `mistral login`.
 
-## Plan limits
+### Plan limits
 
 Your organization's plan sets how many apps it can have:
 
@@ -77,7 +81,7 @@ Apps in every workspace of the organization count toward the limit; deleted apps
 
 Each app can have up to three frontends and backends in total. Workers don't count toward this limit.
 
-## Current limitations
+### Current limitations
 
 - An app can have one managed database, Postgres 17. The first deploy creates it, and every service gets its connection settings.
 - Container modules are rejected because this command builds from Git. Deploy those through CI.
@@ -85,11 +89,4 @@ Each app can have up to three frontends and backends in total. Workers don't cou
 
 For the complete command and flag list, see the [CLI reference](/studio/mistral-cli/cli-reference#mistral-deploy).
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/apps/deploy" title="Deploy an app" />
-  <LinkCard href="/studio/apps/local-development" title="Develop locally" />
-  <LinkCard href="/studio/apps/publish-to-vibe" title="Publish to Vibe" />
-  <LinkCard href="/studio/mistral-cli/cli-reference" title="CLI reference" />
-</UsefullLinkContainer>
+### Going further

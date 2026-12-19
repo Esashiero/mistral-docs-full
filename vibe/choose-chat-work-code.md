@@ -1,18 +1,20 @@
 # Choose Work or Code
 
-A closer look at each Vibe mode: when to use it, what it does, and where to start.
+Source: /vibe/choose-chat-work-code
 
-## Work
+> A closer look at each Vibe mode: when to use it, what it does, and where to start.
+
+### Work
 
 **Pick Work for conversations and multi-step work alike.** Available in the Vibe web and mobile apps with a chat interface, Work is the unified experience: use the **fast/think toggle** to switch between quick conversational responses and deeper, agentic workflows in the same conversation. It's the right mode when your task needs multiple steps, several sources, or actions in connected tools, and when you want to review the result before using it.
 
 Typical tasks:
 
-- *"Catch me up on what happened in the Q4 launch Project this week."*
-- *"Summarize this 80-page contract and flag the renewal risks."*
-- *"Draft replies to my unread emails from the legal team."*
-- *"Research the top 5 competitors in our space and create a one-page brief."*
-- *"Find the latest customer feedback in Notion, group it by theme, and prepare a slide deck."*
+- _"Catch me up on what happened in the Q4 launch Project this week."_
+- _"Summarize this 80-page contract and flag the renewal risks."_
+- _"Draft replies to my unread emails from the legal team."_
+- _"Research the top 5 competitors in our space and create a one-page brief."_
+- _"Find the latest customer feedback in Notion, group it by theme, and prepare a slide deck."_
 
 What Work gives you:
 
@@ -23,37 +25,26 @@ What Work gives you:
 - [Schedule tasks](/vibe/work/web/scheduled-tasks) to run a prompt automatically, once or on a daily, weekly, monthly, or yearly cadence.
 - **Temporary Chat**: conversations excluded from your history, search, memory, and model training.
 
-<UsefullLinkContainer>
-  <LinkCard href="/vibe/work/web/get-started" title="Get started with Vibe Work" description="Run your first multi-step task in Work." />
-</UsefullLinkContainer>
-
-## Code
+### Code
 
 **Pick Code when the task depends on a codebase, terminal, IDE, or coding session.** Available as a CLI, a VS Code extension, a desktop app, or remote web sessions, Code is the developer mode where Vibe reads files, edits code, runs commands, and opens pull requests.
 
 Typical tasks:
 
-- *"Explain how authentication works in this repo."*
-- *"Refactor `src/api/handlers/` to use the new error handler pattern."*
-- *"Add unit tests for the `parseInvoice` function."*
-- *"Run the test suite, fix what fails, and open a PR."*
-- *"Continue the session I started in the CLI on the web."*
+- _"Explain how authentication works in this repo."_
+- _"Refactor `src/api/handlers/` to use the new error handler pattern."_
+- _"Add unit tests for the `parseInvoice` function."_
+- _"Run the test suite, fix what fails, and open a PR."_
+- _"Continue the session I started in the CLI on the web."_
 
 What Code gives you:
 
 - **CLI**: terminal-native, scriptable, ideal for local repos and automation.
 - **VS Code extension**: inline help, file editing, and chat right in your editor.
-- **Vibe Desktop**: a desktop app for macOS and Windows that runs cloud sessions and CLI-powered local sessions.
+- **Vibe Desktop**: Run coding sessions locally or in the cloud on macOS, Windows, and Linux.
 - **Remote sessions**: cloud sandbox you can launch from any surface (web, mobile, desktop, IDE, CLI) against a GitHub repo.
 
-<UsefullLinkContainer>
-  <LinkCard href="/vibe/code/cli/install-setup" title="Vibe Code CLI" description="Install Vibe in your terminal." />
-  <LinkCard href="/vibe/code/vs-code-extension/install-authenticate" title="VS Code extension" description="Install Vibe in VS Code." />
-  <LinkCard href="/vibe/code/desktop/overview" title="Vibe Desktop" description="Run cloud and local sessions on macOS or Windows." />
-  <LinkCard href="/vibe/code/web/get-started" title="Vibe Code Web" description="Start a remote coding session against a GitHub repo." />
-</UsefullLinkContainer>
-
-## Chat (legacy)
+### Chat (legacy)
 
 The **Chat** tab was the turn-based mode for quick conversations and the features that predate the unification: Agents, Think mode, Code Interpreter, and Memories. Merging it into Work makes Vibe simpler to use: one surface for everything, with the **fast/think toggle** setting the depth instead of a tab choice. It's being removed progressively: self-serve Free, Pro, and Teams accounts migrate to the unified experience first, and Enterprise organizations may still see the Chat tab during a six-month migration window — administrators pick the migration date in the admin panel or trigger the merge immediately.
 

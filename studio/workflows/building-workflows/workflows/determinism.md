@@ -1,16 +1,20 @@
 # Workflow Determinism
 
+Source: /studio/workflows/building-workflows/workflows/determinism
+
+> Keep workflow code deterministic so replay works, move non-deterministic work to activities, and configure the sandbox.
+
 Workflows must be **deterministic**: given the same inputs, they must always produce the same
 sequence of commands. This is fundamental to the replay mechanism:
 when a worker restarts or a workflow is recovered, the system re-executes the workflow code
 from the beginning, matching each command against the recorded event history.
 If the code produces different commands on replay, the workflow fails with a non-determinism error.
 
-:::note
-Determinism is **enforced by default**. Workflow code runs inside a sandbox that intercepts non-deterministic calls and raises errors at runtime. You can opt out per-workflow with `enforce_determinism=False` or worker-wide with `DEFAULT_ENFORCE_DETERMINISM=0`. See [Determinism Enforcement](#determinism-enforcement-sandbox) below for details.
-:::
+> **Note:**
+>
+> Determinism is **enforced by default**. Workflow code runs inside a sandbox that intercepts non-deterministic calls and raises errors at runtime. You can opt out per-workflow with `enforce_determinism=False` or worker-wide with `DEFAULT_ENFORCE_DETERMINISM=0`. See [Determinism Enforcement](#determinism-enforcement-sandbox) below for details.
 
-## Correct: Use Deterministic APIs
+### Correct: Use Deterministic APIs
 
 Always use these in workflow code:
 
@@ -27,7 +31,7 @@ request_id = workflow.uuid4()
 random_value = workflow.random()
 ```
 
-## Dangerous: Standard Library Equivalents
+### Dangerous: Standard Library Equivalents
 
 Don't use these directly in workflow code:
 
@@ -51,7 +55,7 @@ Also dangerous in workflows:
 - Modifying global variables
 - System calls (`os.environ`, `os.getcwd()`, etc.)
 
-## Move Non-Deterministic Work to Activities
+### Move Non-Deterministic Work to Activities
 
 For operations like external API calls, database queries, or file I/O, use activities:
 
@@ -75,7 +79,7 @@ class MyWorkflow:
         return MyResult(data=data)
 ```
 
-## Determinism Enforcement (Sandbox)
+### Determinism Enforcement (Sandbox)
 
 When determinism enforcement is enabled, your workflow code runs inside a sandbox. The sandbox:
 
@@ -88,11 +92,11 @@ When determinism enforcement is enabled, your workflow code runs inside a sandbo
 If your workflow code attempts any of these operations, the sandbox raises an error at runtime
 rather than silently producing a non-determinism bug that surfaces only on replay.
 
-:::info
-If you disable the sandbox, determinism is your responsibility. Your code will still break on replay if it's non-deterministic, you just won't get an immediate error telling you so.
-:::
+> **Info:**
+>
+> If you disable the sandbox, determinism is your responsibility. Your code will still break on replay if it's non-deterministic, you just won't get an immediate error telling you so.
 
-### Disabling Per-Workflow
+#### Disabling Per-Workflow
 
 Determinism enforcement is enabled by default. To opt out for a specific workflow, pass
 `enforce_determinism=False` to the `@workflow.define` decorator:
@@ -109,7 +113,7 @@ class MyWorkflow:
         return f"Processed: {input}"
 ```
 
-### Disabling Worker-Wide
+#### Disabling Worker-Wide
 
 Set the `DEFAULT_ENFORCE_DETERMINISM` environment variable to disable sandboxing for all
 workflows on a worker by default:
@@ -120,7 +124,7 @@ DEFAULT_ENFORCE_DETERMINISM=0
 
 This sets `config.worker.default_enforce_determinism` to `False`.
 
-### Precedence
+#### Precedence
 
 The decorator-level setting takes priority over the environment variable:
 
@@ -131,12 +135,12 @@ The decorator-level setting takes priority over the environment variable:
 | not set (default) | `1` / `True` (default) | sandboxed |
 | not set (default) | `0` / `False` | **not** sandboxed |
 
-### Temporarily Bypassing the Sandbox
+#### Temporarily Bypassing the Sandbox
 
-:::warning
-These escape hatches defeat the purpose of determinism enforcement.
-Use them only when you understand the implications and have no alternative.
-:::
+> **Warning:**
+>
+> These escape hatches defeat the purpose of determinism enforcement.
+> Use them only when you understand the implications and have no alternative.
 
 When determinism enforcement is enabled, you may occasionally need to perform an operation
 that the sandbox blocks, for example importing a module that has non-deterministic side
@@ -179,7 +183,7 @@ class MyWorkflow:
         return f"Processed: {input} with {value}"
 ```
 
-### Recommendations
+#### Recommendations
 
 1. **Keep enforcement enabled.** Determinism enforcement is on by default. Catching
    non-determinism at development time is far cheaper than debugging replay failures

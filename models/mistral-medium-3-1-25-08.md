@@ -1,19 +1,36 @@
 # Mistral Medium 3.1
 
-Our frontier-class multimodal model released August 2025. Improving tone and performance.
+Source: /models/mistral-medium-3-1-25-08
 
-- API names: `mistral-medium-2508`
-- Status: Deprecated
-- Type: Premier, Generalist
-- Release date: 2025-08-12
-- Version: 25.08
-- Context length: 128k
-- Input: text, image
-- Output: text
-- Features: structured-outputs, function-calling, predicted-outputs, document-qna, prefix, batching, agents-conversations, chat-completions, connectors
-- Speed rating: 2/5
-- Performance rating: 4/5
-- Pricing: Input $0.4 /M Tokens; Output $2 /M Tokens
-- Deprecation date: 2026-05-22
-- Retirement date: 2026-08-31
-- Replacement: [Mistral Medium 3.5](/models/mistral-medium-3-5-26-04)
+> Our frontier-class multimodal model released August 2025. Improving tone and performance.
+
+> **Important:** This model is deprecated (2026-05-22). Use [Mistral Medium 3.5](/llms/models/mistral-medium-3-5-26-04/llms.txt) for new integrations.
+
+## Overview
+
+- **Version:** `v25.08`
+- **Status:** Deprecated
+- **License:** Premier
+- **API model IDs:** `mistral-medium-2508`
+- **Aliases:** `mistral-medium-2508`
+- **Released:** 2025-08-12
+- **Deprecated:** 2026-05-22
+- **Retired:** 2026-08-31
+- **Replacement:** [Mistral Medium 3.5](/llms/models/mistral-medium-3-5-26-04/llms.txt)
+- **Context window:** 128K tokens
+- **Input modalities:** Text, Image
+- **Output modalities:** Text
+- **Ratings:** Speed: 2/4, Performance: 4/4
+- **Links:** [Playground](https://console.mistral.ai/build/playground)
+
+## Features
+
+- Structured Outputs
+- Function Calling
+- Predicted Outputs
+- Document QnA
+- Prefix
+- Batching
+- Agents & Conversations
+- Chat Completions
+- Built-In Tools (Connectors)

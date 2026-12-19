@@ -1,16 +1,20 @@
 # Vision
 
+Source: /inference/conversations/vision
+
+> Send images to vision-capable models through the Chat Completions API and analyze visual content alongside text.
+
 Vision capabilities enable models to **analyze images and provide insights based on visual content** in addition to text. This multimodal approach opens up new possibilities for applications that require both textual and visual understanding.
 
 We provide a variety of models with vision capabilities, all available via the Chat Completions API.
 
-:::tip
-For document parsing, OCR, and data extraction, see [Document AI](/studio/document-processing/overview).
-:::
+> **Tip:**
+>
+> For document parsing, OCR, and data extraction, see [Document AI](/studio/document-processing).
 
-## Before You Start
+### Before You Start
 
-### Recommended Models with Vision Capabilities
+#### Recommended Models with Vision Capabilities
 
 - **Mistral Large 4** via `mistral-large-4-0`
 - **Mistral Large 3** via `mistral-large-2512`
@@ -21,24 +25,23 @@ For document parsing, OCR, and data extraction, see [Document AI](/studio/docume
   - Ministral 3 8B via `ministral-8b-2512`
   - Ministral 3 3B via `ministral-3b-2512`
 
-## Sending an Image
+### Sending an Image
 
-### Use Vision Models
+#### Use Vision Models
 
 There are two ways to send an image to the Chat Completions API, either by passing a URL or by passing a base64 encoded image.
 
-:::tip
-Before continuing, we recommend reading the [Chat Completions](/inference/conversations/chat-completion) documentation to learn more about the chat completions API and how to use it before proceeding.
-:::
+> **Tip:**
+>
+> Before continuing, we recommend reading the [Chat Completions](/inference/conversations/chat-completion) documentation to learn more about the chat completions API and how to use it before proceeding.
 
-<ExplorerTabs id="passing-an-image">
-  <ExplorerTab value="passing-an-image-url" label="Passing an Image URL">
-    If the image is hosted online, you can simply provide the **publicaly accessible URL of the image** in the request. This method is straightforward and does not require any encoding.
+**Passing an Image URL**
 
-<Tabs groupId="code">
-    <TabItem value="python" label="python" default>
-        <Tabs groupId="sdk-version">
-            <TabItem value="v1" label="V1">
+If the image is hosted online, you can simply provide the **publicly accessible URL of the image** in the request. This method is straightforward and does not require any encoding.
+
+**python**
+
+**V1**
 
 ```python
 import os
@@ -59,7 +62,7 @@ messages = [
             },
             {
                 "type": "image_url",
-                "image_url": "https://docs.mistral.ai/img/eiffel-tower-paris.jpg"
+                "image_url": "/images/eiffel-tower-paris.jpg"
             }
         ]
     }
@@ -71,8 +74,7 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-            <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -93,7 +95,7 @@ messages = [
             },
             {
                 "type": "image_url",
-                "image_url": "https://docs.mistral.ai/img/eiffel-tower-paris.jpg"
+                "image_url": "/images/eiffel-tower-paris.jpg"
             }
         ]
     }
@@ -105,10 +107,7 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-        </Tabs>
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from '@mistralai/mistralai';
@@ -127,7 +126,7 @@ const chatResponse = await client.chat.complete({
         {
           type: 'image_url',
           imageUrl:
-            'https://docs.mistral.ai/img/eiffel-tower-paris.jpg',
+            '/images/eiffel-tower-paris.jpg',
         },
       ],
     },
@@ -135,8 +134,7 @@ const chatResponse = await client.chat.complete({
 });
 ```
 
-    </TabItem>
-    <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/chat/completions \
@@ -154,7 +152,7 @@ curl https://api.mistral.ai/v1/chat/completions \
           },
           {
             "type": "image_url",
-            "image_url": "https://docs.mistral.ai/img/eiffel-tower-paris.jpg"
+            "image_url": "/images/eiffel-tower-paris.jpg"
           }
         ]
       }
@@ -162,8 +160,7 @@ curl https://api.mistral.ai/v1/chat/completions \
   }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -189,18 +186,16 @@ curl https://api.mistral.ai/v1/chat/completions \
     ]
 }
 ```
-    </TabItem>
-</Tabs>
-  </ExplorerTab>
-  <ExplorerTab value="passing-a-base64-encoded-image" label="Passing a Base64 Encoded Image">
-    If you have an image or a set of images stored locally, you can pass them to the model in **base64 encoded format**. Base64 encoding is a common method for converting binary data into a text format that can be easily transmitted over the internet. This is particularly useful when you need to include images in API requests.
 
-<Tabs groupId="code">
-    <TabItem value="python" label="python" default>
-        <Tabs groupId="sdk-version">
-            <TabItem value="v1" label="V1">
+**Passing a Base64 Encoded Image**
 
-```py
+If you have an image or a set of images stored locally, you can pass them to the model in **base64 encoded format**. Base64 encoding is a common method for converting binary data into a text format that can be easily transmitted over the internet. This is particularly useful when you need to include images in API requests.
+
+**python**
+
+**V1**
+
+```python
 import base64
 import requests
 import os
@@ -240,10 +235,9 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-            <TabItem value="v2" label="V2" default>
+**V2**
 
-```py
+```python
 import base64
 import requests
 import os
@@ -283,12 +277,9 @@ chat_response = client.chat.complete(
 )
 ```
 
-            </TabItem>
-        </Tabs>
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
-```ts
+```typescript
 import { Mistral } from "@mistralai/mistralai";
 import fs from 'fs';
 
@@ -322,8 +313,7 @@ const chatResponse = await client.chat.complete({
 });
 ```
 
-    </TabItem>
-    <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/chat/completions \
@@ -349,8 +339,7 @@ curl https://api.mistral.ai/v1/chat/completions \
   }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -376,25 +365,35 @@ curl https://api.mistral.ai/v1/chat/completions \
   ]
 }
 ```
-    </TabItem>
-</Tabs>
-  </ExplorerTab>
-</ExplorerTabs>
 
-## Use cases
+### Image size and token usage
+
+The number of tokens an image uses depends on the model and the image resolution. Each model has a maximum resolution and token count:
+
+| Model | Maximum resolution (pixels) | Token formula (approximate) | Maximum tokens (approximate) |
+| --- | --- | --- | --- |
+| Mistral Large 3   | 1540x1540      | `(ResolutionX * ResolutionY) / 784` | 3025 |
+| Mistral Small 3.2 | 1540x1540      | `(ResolutionX * ResolutionY) / 784` | 3025 |
+| Mistral Medium 3  | 1540x1540      | `(ResolutionX * ResolutionY) / 784` | 3025 |
+| Ministral 3       | 1540x1540      | `(ResolutionX * ResolutionY) / 784` | 3025 |
+| Pixtral Large     | 1024x1024      | `(ResolutionX * ResolutionY) / 256` | 4096 |
+| Pixtral 12B       | 1024x1024      | `(ResolutionX * ResolutionY) / 256` | 4096 |
+
+If the image resolution is higher than the model's maximum, the API downscales the image to that maximum. If the resolution is higher than 10000x10000 pixels, the API returns an error.
+
+### Use cases
 
 Below you can find a few examples of use cases leveraging our models vision, from understanding graphs to extract data, the use cases are diverse.
 
-:::note
-These are simple examples you can use as inspiration to build your own use cases. For OCR and structured outputs, see [Document AI](/studio/document-processing).
-:::
+> **Note:**
+>
+> These are simple examples you can use as inspiration to build your own use cases. For OCR and structured outputs, see [Document AI](/studio/document-processing).
 
-<ExplorerTabs id="use-cases" mode="close">
-  <ExplorerTab value="understand-charts" label="Charts">
-    ![](https://cdn.statcdn.com/Infographic/images/normal/30322.jpeg)
+**Charts**
 
-<Tabs groupId="code">
-  <TabItem value="curl" label="curl" default>
+![](https://cdn.statcdn.com/Infographic/images/normal/30322.jpeg)
+
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/chat/completions \
@@ -421,33 +420,19 @@ curl https://api.mistral.ai/v1/chat/completions \
   }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```
 The chart is a bar chart titled 'France's Social Divide,' comparing socio-economic indicators between disadvantaged areas and the whole of France. It comprises two sections: the first section includes three bar groups representing the percentage of people part of the working-class, unemployment rate, and percentage of 16-25-year-olds not in school and unemployed. The second section includes three bar groups representing median monthly income, poverty rate, and households living in overcrowded housing. Each bar group contains two bars: one for disadvantaged areas (red) and one for the whole of France (blue). The data indicate that disadvantaged areas have higher percentages of working-class individuals (33.5% vs. 14.5%), unemployment (18.1% vs. 7.3%), and young people not in school and unemployed (25.2% vs. 12.9%). They also show a lower median monthly income (€1,168 vs. €1,822), a higher poverty rate (43.3% vs. 15.5%), and a higher percentage of households living in overcrowded housing (22.0% vs. 8.7%). The chart highlights significant disparities in socio-economic conditions between disadvantaged areas and the rest of France, emphasizing the challenges faced by these communities.
 ```
 
-    </TabItem>
-</Tabs>
-  </ExplorerTab>
-  <ExplorerTab value="compare-images" label="Compare images">
-    <Image
-  url='/img/eiffel-tower-paris.jpg'
-  alt="chat_completions_graph"
-  width="500px"
-  centered
-/>
+**Compare images**
 
-<Image
-  url='/img/stadium-paris.jpeg'
-  alt="chat_completions_graph"
-  width="500px"
-  centered
-/>
+![chat_completions_graph](/images/eiffel-tower-paris.jpg)
 
-<Tabs groupId="code">
-  <TabItem value="curl" label="curl" default>
+![chat_completions_graph](/images/stadium-paris.jpeg)
+
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/chat/completions \
@@ -465,11 +450,11 @@ curl https://api.mistral.ai/v1/chat/completions \
           },
           {
             "type": "image_url",
-            "image_url": "https://docs.mistral.ai/img/eiffel-tower-paris.jpg"
+            "image_url": "/images/eiffel-tower-paris.jpg"
           },
           {
             "type": "image_url",
-            "image_url": "https://docs.mistral.ai/img/stadium-paris.jpeg"
+            "image_url": "/images/stadium-paris.jpeg"
           }
         ]
       }
@@ -478,8 +463,7 @@ curl https://api.mistral.ai/v1/chat/completions \
   }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```
 {
@@ -505,8 +489,6 @@ curl https://api.mistral.ai/v1/chat/completions \
   ]
 }
 ```
-    </TabItem>
-</Tabs>
 
 The two images you provided both feature the Eiffel Tower, but they depict different scenes and perspectives:
 
@@ -522,22 +504,17 @@ The two images you provided both feature the Eiffel Tower, but they depict diffe
   - The sky is partly cloudy, and the stadium is bustling with activity, contrasting with the serene and solitary depiction of the Eiffel Tower in the first image.
 
 In summary, the first image focuses on the architectural details of the Eiffel Tower, while the second image situates the Eiffel Tower within a lively, crowded sports event setting.
-  </ExplorerTab>
-  <ExplorerTab value="transcribe-receipts" label="Transcribe">
-    <Image
-  url={['/img/food-receipt.jpg']}
-  alt="chat_completions_graph"
-  width="500px"
-  centered
-/>
 
-<Tabs groupId="code">
-    <TabItem value="curl" label="curl" default>
+**Transcribe**
+
+![chat_completions_graph](/images/food-receipt.jpg)
+
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer nSiQfu0VopsTZA9OS7axszGjOVcwOqCt" \
+  -H "Authorization: Bearer YOUR_APIKEY_HERE" \
   -d '{
     "model": "ministral-14b-2512",
     "messages": [
@@ -550,7 +527,7 @@ curl https://api.mistral.ai/v1/chat/completions \
           },
           {
             "type": "image_url",
-            "image_url": "https://docs.mistral.ai/img/food-receipt.jpg"
+            "image_url": "/images/food-receipt.jpg"
           }
         ]
       }
@@ -558,8 +535,7 @@ curl https://api.mistral.ai/v1/chat/completions \
   }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```
 {
@@ -586,27 +562,25 @@ curl https://api.mistral.ai/v1/chat/completions \
 }
 ```
 
-    </TabItem>
-</Tabs>
-
 Sure, here is the transcription of the receipt:
 
 ---
+
 **Dine-In**
 
 Cashier: Raul
 02-Apr-2022 5:01:56P
 
-1 EMPANADA - BEEF                     $3.00
-1 EMPANADA - CHEESE                   $3.00
-1 EMPANADA - CHICKEN                  $3.00
-1 Tallarin Huancaina Lomo Saltado      $19.99
-1 1/2 Pisco Sour                      $15.00
+1 EMPANADA - BEEF $3.00
+1 EMPANADA - CHEESE $3.00
+1 EMPANADA - CHICKEN $3.00
+1 Tallarin Huancaina Lomo Saltado $19.99
+1 1/2 Pisco Sour $15.00
 
-Subtotal                             $43.99
-Local Taxes 5.5%                      $2.42
+Subtotal $43.99
+Local Taxes 5.5% $2.42
 
-Total                                 $46.41
+Total $46.41
 
 IMMIGRANTS MAKE AMERICA GREAT THEY ALSO COOKED YOUR FOOD AND SERVED YOU TODAY
 GOD BLESS YOU
@@ -617,18 +591,14 @@ Order D0BQZ3R656MDC
 
 Clover Privacy Policy
 https://clover.com/privacy
----
-  </ExplorerTab>
-  <ExplorerTab value="ocr-old-documents" label="OCR Old Documents">
-    <Image
-  url='/img/old-page.jpg'
-  alt="chat_completions_graph"
-  width="500px"
-  centered
-/>
 
-<Tabs groupId="code">
-    <TabItem value="curl" label="curl" default>
+---
+
+**OCR Old Documents**
+
+![chat_completions_graph](/images/old-page.jpg)
+
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/chat/completions \
@@ -646,7 +616,7 @@ curl https://api.mistral.ai/v1/chat/completions \
           },
           {
             "type": "image_url",
-            "image_url": "https://docs.mistral.ai/img/old-page.jpg"
+            "image_url": "/images/old-page.jpg"
           }
         ]
       }
@@ -654,8 +624,7 @@ curl https://api.mistral.ai/v1/chat/completions \
   }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```
 {
@@ -682,9 +651,6 @@ curl https://api.mistral.ai/v1/chat/completions \
 }
 ```
 
-    </TabItem>
-</Tabs>
-
 300. Letters Orders and Instructions, December 1855.
 
 Hogg's Company if any opportunity offers,
@@ -694,17 +660,12 @@ You are to be particularly exact and careful in these payments, seeing that ther
 Jam & Co.
 
 J.F.
-  </ExplorerTab>
-  <ExplorerTab value="ocr-with-structured-output" label="OCR with Structured output">
-    <Image
-  url='/img/food-receipt.jpg'
-  alt="chat_completions_graph"
-  width="500px"
-  centered
-/>
 
-<Tabs groupId="code">
-    <TabItem value="curl" label="curl" default>
+**OCR with Structured output**
+
+![chat_completions_graph](/images/food-receipt.jpg)
+
+**curl**
 
 ```bash
 curl https://api.mistral.ai/v1/chat/completions \
@@ -730,7 +691,7 @@ curl https://api.mistral.ai/v1/chat/completions \
                     },
                     {
                         "type": "image_url",
-                        "image_url": "https://docs.mistral.ai/img/food-receipt.jpg"
+                        "image_url": "/images/food-receipt.jpg"
                     }
                 ]
             }
@@ -743,8 +704,7 @@ curl https://api.mistral.ai/v1/chat/completions \
 
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -770,9 +730,6 @@ curl https://api.mistral.ai/v1/chat/completions \
   ]
 }
 ```
-
-    </TabItem>
-</Tabs>
 
 ```json
 {
@@ -800,63 +757,3 @@ curl https://api.mistral.ai/v1/chat/completions \
   ]
 }
 ```
-  </ExplorerTab>
-</ExplorerTabs>
-
-## FAQ
-
-<Faq defaultValue={['price-per-image', 'tokens-per-image']}>
-  <FaqItem question="What is the price per image?">
-
-    The price is calculated using the same pricing as input tokens per image, with each image being tokenized.
-
-  </FaqItem>
-  <FaqItem question="How many tokens correspond to an image and/or what is the maximum resolution?">
-
-    Depending on the model and resolution, an image will be tokenized differently. Below is a summary.
-
-    | Model             | Max Resolution | ≈ Formula                             | ≈ N Max Tokens |
-    | ----------------- | -------------- | ------------------------------------- | -------------- |
-    | Mistral Large 3   | 1540x1540      | `≈ (ResolutionX * ResolutionY) / 784` | ≈ 3025         |
-    | Mistral Small 3.2 | 1540x1540      | `≈ (ResolutionX * ResolutionY) / 784` | ≈ 3025         |
-    | Mistral Medium 3  | 1540x1540      | `≈ (ResolutionX * ResolutionY) / 784` | ≈ 3025         |
-    | Ministral 3       | 1540x1540      | `≈ (ResolutionX * ResolutionY) / 784` | ≈ 3025         |
-    | Pixtral Large     | 1024x1024      | `≈ (ResolutionX * ResolutionY) / 256` | ≈ 4096         |
-    | Pixtral 12B       | 1024x1024      | `≈ (ResolutionX * ResolutionY) / 256` | ≈ 4096         |
-
-    If the resolution of the image sent is higher than the maximum resolution of the model, the image will be downscaled to its maximum resolution. An error will be sent if the resolution is higher than **10000x10000**.
-
-  </FaqItem>
-  
-  <FaqItem question="Can I use them to generate images?">
-
-    No, they are designed to understand and analyze images, not to generate them.
-
-  </FaqItem>
-  <FaqItem question="What types of image files are supported?">
-
-    We currently support the following image formats:
-
-    - PNG (.png)
-    - JPEG (.jpeg and .jpg)
-    - WEBP (.webp)
-    - Non-animated GIF with only one frame (.gif)
-
-  </FaqItem>
-
-  <FaqItem question="Is there a limit to the size of the image?">
-
-    The current file size limit is 10Mb.
-
-  </FaqItem>
-  <FaqItem question="What's the maximum number images per request?">
-
-    The maximum number images per request via API is 8.
-
-  </FaqItem>
-  <FaqItem question="What is the rate limit?">
-
-    For information on rate limits, visit <AppLink href="https://console.mistral.ai/limits/" app="studio">Limits</AppLink>.
-
-  </FaqItem>
-</Faq>

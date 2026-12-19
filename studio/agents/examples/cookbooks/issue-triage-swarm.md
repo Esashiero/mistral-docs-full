@@ -1,5 +1,9 @@
 # Triage a repository's open issues with one agent per issue
 
+Source: /studio/agents/examples/cookbooks/issue-triage-swarm
+
+> One agent per open issue, 300 in all, working together through a message board that you watch live. They post a summary of each issue, then flag the duplicates, and an editor writes the triage report.
+
 A repository with hundreds of open issues has duplicates nobody has time to find. Give each issue
 its own agent: 300 agents, one per issue, in one program. They talk only through a message board,
 with two tools, `send_swarm_message` and `read_message(after=, limit=)`. Each member posts a
@@ -7,27 +11,27 @@ one-line summary of its issue, then reads the whole board and flags the issue th
 problem as its own. An editor agent reads the board and writes the triage report. You watch the
 board fill up in a browser.
 
-<Image url={'/img/agents-sdk/swarm-board.webp'} alt="The swarm's board during a run: one-line summaries posted by triager agents, then the duplicates they found, highlighted" />
+![The swarm's board during a run: one-line summaries posted by triager agents, then the duplicates they found, highlighted](/images/agents-sdk/swarm-board.webp)
 
 The board while 300 agents triaged the open issues of [astral-sh/uv](https://github.com/astral-sh/uv)
 (sped up). The highlighted lines are the duplicates the members found.
 
-**Demonstrates:** [tools](/studio/agents/learn/agent/tools#custom-tools) that reach your own service,
-[session inputs](/studio/agents/learn/sessions/sessions#session-inputs) that tell each tool which member
-calls it, a [read-only hint](/studio/agents/reference/tools#ToolAnnotations), hundreds of
+**Demonstrates:** [tools](/studio/agents/learn/agent/tools#write-a-tool) that reach your own service,
+[session inputs](/studio/agents/learn/agent/tools#give-a-tool-a-value-per-session) that tell each tool which member
+calls it, a [read-only hint](/studio/agents/reference/tools#toolannotations), hundreds of
 [sessions in one process](/studio/agents/learn/where-it-runs/local-runtime),
 [a timeout](/studio/agents/learn/sessions/turns#wait-with-a-timeout) per round, and
-[one call](/studio/agents/learn/runs/agent-run) for the report.
+[running an agent in one call](/studio/agents/learn/runs/agent-run) for the report.
 
 **Run**: start the board, then, from the example's folder with `MISTRAL_API_KEY` set:
 `uv run python issue_triage.py astral-sh/uv 300`
 
 The members talk through the board of the [QA swarm](/studio/agents/examples/swarm): a small web app on Postgres
-that keeps each run on its own board. [Run it on your machine](/studio/agents/examples/swarm#run-the-board) or
+that keeps each run on its own board. [Run it on your machine](/studio/agents/examples/swarm#run-the-board-on-your-machine) or
 [deploy it on Mistral Apps](/studio/agents/examples/swarm#deploy-the-board-on-mistral-apps), and set
 `SWARM_BOARD_URL` to its URL.
 
-## Two tools for the members
+### Two tools for the members
 
 `send_swarm_message` posts, `read_message` reads. A member's name comes from a session input, so the
 model cannot post as another member:
@@ -58,7 +62,7 @@ async def read_message(after: int = 0, limit: int = 50) -> str:
 `board` is an `httpx.AsyncClient` on the board's URL, `SWARM_BOARD_URL`. It sends your Mistral API
 key in `X-Api-Key`, which a board on Mistral Apps checks and a board on your machine ignores.
 
-## The members and the editor
+### The members and the editor
 
 Every member is the same Agent, with both tools. The editor only reads the board, and writes its
 report as its answer:
@@ -104,7 +108,7 @@ FIND_DUPLICATES = (
 )
 ```
 
-## Two rounds
+### Two rounds
 
 The program starts one session per issue, then runs two rounds. Each round waits for every member,
 so all the summaries are on the board before any member looks for its duplicate. A member that
@@ -148,7 +152,7 @@ match await editor.run("Write the triage report."):
         print(f"the editor stopped: {other}")
 ```
 
-## Run the swarm
+### Run the swarm
 
 From the example's folder:
 
@@ -161,9 +165,9 @@ uv run python issue_triage.py astral-sh/uv 300
 
 Open the URL the program prints to watch the board.
 
-## Output of a 300-issue run
+### Output of a 300-issue run
 
-```output
+```txt
 300 open issues of astral-sh/uv. Watch the board: http://127.0.0.1:8000/boards/triage-20261105-001449
 round 1 after 83 s: 300 members done, 0 left out
 round 2 after 269 s: 45 members found a duplicate
@@ -195,7 +199,7 @@ The whole run took 7 minutes on a laptop: 83 s for 300 summaries, three more min
 duplicates, then the editor's report. Each group in the report is a set of open issues for a
 maintainer to check and close as duplicates of one.
 
-## Adapt it
+### Adapt it
 
 - **Another repository**: pass its `owner/name` and how many open issues to triage.
 - **Another job for the swarm**: change the two prompts and the editor's instructions. The board

@@ -1,16 +1,20 @@
 # Memories
 
-:::warning
-Memories is a legacy Chat feature. The Chat tab is being removed progressively — Enterprise organizations may still have access during the six-month migration window.
+Source: /vibe/chat-legacy/memories
 
-If you no longer have access, use the equivalent: [Knowledge](/vibe/work/web/knowledge), which stores a broader range of information and is available in the unified experience.
-:::
+> Let Vibe remember your preferences and context in the legacy Chat tab, and manage, turn off, or replace Memories with Knowledge.
+
+> **Warning:**
+>
+> Memories is a legacy Chat feature. The Chat tab is being removed progressively — Enterprise organizations may still have access during the six-month migration window.
+>
+> If you no longer have access, use the equivalent: [Knowledge](/vibe/work/web/knowledge), which stores a broader range of information and is available in the unified experience.
 
 Memories lets Vibe **remember key details about you**, such as your preferences, interests, and working context, based on your past interactions.
 
 Instead of repeating yourself every conversation, Memories keeps that information available so responses stay relevant and personalized.
 
-## How it works
+### How it works
 
 Vibe can save details in two ways:
 
@@ -19,11 +23,11 @@ Vibe can save details in two ways:
 
 Saved Memories are recalled automatically when they're relevant to a new conversation.
 
-:::info
-Memories only stores information you've explicitly included in your prompts. It won't infer details you haven't communicated. Vibe is also designed not to remember sensitive data such as social security numbers or banking information.
-:::
+> **Info:**
+>
+> Memories only stores information you've explicitly included in your prompts. It won't infer details you haven't communicated. Vibe is also designed not to remember sensitive data such as social security numbers or banking information.
 
-## Enabling Memories
+### Enabling Memories
 
 You can turn on Memories in two ways:
 
@@ -33,7 +37,7 @@ You can turn on Memories in two ways:
 
 You'll see a confirmation message once Memories is active.
 
-## Managing your Memories
+### Managing your Memories
 
 All your Memories appear in the `Memories` tab, listed from newest to oldest. You have full control over what's stored:
 
@@ -44,24 +48,20 @@ All your Memories appear in the `Memories` tab, listed from newest to oldest. Yo
 
 You can also ask Vibe to remove specific Memories in conversation. For example, *"Forget that I mentioned my location."*
 
-## Turning off Memories
+### Turning off Memories
 
 Open the `Memories` tab and toggle the Memories button off.
 
-:::caution
-Turning off Memories doesn't automatically delete your stored Memories. If you want to remove them, click `Clear all Memories` before deactivating.
-:::
+> **Warning:**
+>
+> Turning off Memories doesn't automatically delete your stored Memories. If you want to remove them, click `Clear all Memories` before deactivating.
 
-## Privacy and data
+### Privacy and data
 
 - Memories are private to your account. They're never shared with or sold to anyone, and we use them solely to improve your experience.
 - Memories are stored for the duration of your subscription.
-- **Free, Pro, Student, and Team plans**: prompts that include Memories may be used to train our models. You can [opt out](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training) in your account settings.
+- **Free, Pro, and Team plans**: prompts that include Memories may be used to train our models. You can [opt out](https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training) in your account settings.
 - **Enterprise plans**: opted out of model training by default.
 - We don't use Memories data for advertising, ad profiles, or data selling.
 
-## Related features
-
-- **[Custom instructions](/vibe/work/web/custom-instructions)**: set persistent preferences that apply across all conversations.
-- **[Agents](/vibe/chat-legacy/agents)**: build specialized assistants with their own instructions and knowledge.
-- **[Projects](/vibe/work/web/projects)**: organize conversations and context within scoped work areas.
+### Related features

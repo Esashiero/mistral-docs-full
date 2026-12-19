@@ -1,10 +1,14 @@
 # API keys
 
+Source: /admin/identity-access/api-keys
+
+> Create, review, rotate, and delete API keys across Workspaces, and understand API key types and scope.
+
 API keys authenticate requests to the Mistral API and other Mistral tools. In Admin, Organization Admins can create, review, rotate, and delete API keys across Workspaces.
 
 Developers can create and manage their own API keys from their User Profile modal in Studio. Vibe-only users usually do not need API keys unless they also use Studio, the API, Vibe Code, or another developer tool.
 
-## API key types
+### API key types
 
 API keys can be associated with different product areas:
 
@@ -14,9 +18,9 @@ API keys can be associated with different product areas:
 | **Vibe** | Keys used by Vibe Code. |
 | **Mistral Code** | Legacy keys for earlier Mistral Code usage. |
 
-## Create an API key as an admin
+### Create an API key as an admin
 
-1. Open <AppLink href="https://admin.mistral.ai/organization/api-keys" path={["Admin Panel", "API", "API Keys"]} />.
+1. Open [Admin Panel › API › API Keys](https://admin.mistral.ai/organization/api-keys).
 2. Select `Create new key`.
 3. Optionally enter a `Key name`.
 4. Select the `Workspace` the key belongs to.
@@ -27,13 +31,13 @@ API keys can be associated with different product areas:
 
 After you create a key, you cannot change its Workspace, Connector access scope, or expiration date. To change those settings, create a new key and delete the old one.
 
-:::warning
-API keys are confidential and are not shared within your Organization. The full key is shown only once. After you close the dialog, you cannot retrieve it. Store it in a password manager or secrets vault. Do not share it or commit it to version control.
-:::
+> **Warning:**
+>
+> API keys are confidential and are not shared within your Organization. The full key is shown only once. After you close the dialog, you cannot retrieve it. Store it in a password manager or secrets vault. Do not share it or commit it to version control.
 
-## Manage API keys
+### Manage API keys
 
-Open <AppLink href="https://admin.mistral.ai/organization/api-keys" path={["Admin Panel", "API", "API Keys"]} /> to review API keys across the Organization.
+Open [Admin Panel › API › API Keys](https://admin.mistral.ai/organization/api-keys) to review API keys across the Organization.
 
 The key list shows:
 
@@ -49,7 +53,7 @@ From the key list, admins can:
 - delete a key;
 - identify unused or expired keys.
 
-## API key expiration policy
+### API key expiration policy
 
 An API key expiration policy sets the maximum validity period for newly created API keys. Policies are off by default. Existing keys, including non-expiring keys, keep working until they are revoked or reach their original expiry.
 
@@ -57,24 +61,24 @@ Organization Admins can set an Organization-wide maximum. Workspace Admins can s
 
 For policy behavior and hierarchy, see [API key expiration policy](/admin/identity-access/api-key-policy).
 
-## Manage your own API keys
+### Manage your own API keys
 
 Admins and developers can manage their own API keys from the User Profile modal:
 
-- In Studio, open <AppLink href="https://console.mistral.ai/home?profile_dialog=api-keys" path={["Studio", "API keys"]} />.
+- In Studio, open [Studio › API keys](https://console.mistral.ai/home?profile_dialog=api-keys).
 - Or open your user profile menu and select `API Keys`.
 
 Use this flow for keys you own. Use the Admin Panel flow when you need to manage keys across the Organization.
 
-:::tip
-Admins can also review API keys from a member's `User Details` panel. The `API Keys` tab shows the member's keys, their type, the Workspace each key belongs to, when each key was last used, and when each key expires. See [User management](/admin/identity-access/user-management#api-keys).
-:::
+> **Tip:**
+>
+> Admins can also review API keys from a member's `User Details` panel. The `API Keys` tab shows the member's keys, their type, the Workspace each key belongs to, when each key was last used, and when each key expires. See [User management](/admin/identity-access/user-management#review-member-api-keys).
 
-## API key scope
+### API key scope
 
-API keys are scoped to the Workspace where they were created. Requests made with a key use that Workspace's quota, rate limits, and resources.
+API keys are scoped to the Workspace where they were created. Requests made with a key use that Workspace's resources and count against the Organization's [rate limits](/admin/workspaces/usage-limits#understand-rate-limits), except Vibe and Mistral Code keys, which are rate-limited per user. A key can also have its own [spending limit](/admin/billing-usage/limits#limits-for-every-api-key-or-one-key).
 
-To use different keys for different environments, such as development, staging, and production, create separate [Workspaces](/admin/workspaces/your-first-workspace) and create a dedicated API key in each Workspace.
+To use different keys for different environments, such as development, staging, and production, create separate [Workspaces](/admin/workspaces) and create a dedicated API key in each Workspace.
 
 Connector access scope controls which Workspace Connectors the key can use.
 
@@ -87,6 +91,6 @@ The default scope is `Shared connectors only`. Use it for automation. Choose `Pr
 
 For Connector administration, see [Connectors](/admin/identity-access/connectors).
 
-:::note
-API keys are not scoped to plans. You cannot create a Free mode API key or a pay-as-you-go API key. Each key automatically uses your Organization's Mistral plan and pay-as-you-go settings. See [Subscriptions](/admin/billing-usage/subscriptions).
-:::
+> **Note:**
+>
+> API keys are not scoped to plans. You cannot create a Free mode API key or a pay-as-you-go API key. Each key automatically uses your Organization's Mistral plan and pay-as-you-go settings. See [Subscriptions](/admin/billing-usage/subscriptions).

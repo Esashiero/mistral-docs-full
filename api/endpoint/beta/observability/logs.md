@@ -1,359 +1,289 @@
-# Beta Observability Logs Endpoints
+# Beta Observability Logs
+
+Source: /api/endpoint/beta/observability/logs
+
+> (beta) Observability API - logs.
+
+## Beta Observability Logs Endpoints
 
 (beta) Observability API - logs.
 
-### Examples
-
-Real world code examples
+### <b>POST</b> /v1/observability/logs/search \{#operation-search_logs_v1_observability_logs_search_post\}
 
 _Search logs_
 
-**POST** /v1/observability/logs/search
-
----
-
 Search logs
 
-### Parameters
+Python
 
-application/json
+```python
+from mistralai.client import Mistral
+import os
 
-##### from
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
 
-date-time|null
+    res = mistral.beta.observability.logs.search(page_size=50, order="desc")
 
-##### to
+    # Handle response
+    print(res)
 
-date-time|null
+```
 
-##### page\_size
+cURL
 
-integer
+```curl
+curl https://api.mistral.ai/v1/observability/logs/search \
+ -X POST \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
+ -H 'Content-Type: application/json' \
+ -d '{}'
+```
 
-##### cursor
+#### Parameters \{#operation-search_logs_v1_observability_logs_search_post_parameters\}
 
-string|null
+###### from \{#operation-search_logs_v1_observability_logs_search_post_parameters_from\}
 
-### Request Body
+###### to \{#operation-search_logs_v1_observability_logs_search_post_parameters_to\}
 
-application/json
+###### page_size \{#operation-search_logs_v1_observability_logs_search_post_parameters_page_size\}
 
-##### order
+###### cursor \{#operation-search_logs_v1_observability_logs_search_post_parameters_cursor\}
 
-"asc"|"desc"
+#### Request Example \{#operation-search_logs_v1_observability_logs_search_post_request-examples\}
+
+```json
+{}
+```
+
+#### Request Body \{#operation-search_logs_v1_observability_logs_search_post_request\}
+
+###### order \{#operation-search_logs_v1_observability_logs_search_post_request_order\}
 
 _Default Value:_ `"desc"`
 
-##### search\_expression
+###### search_expression \{#operation-search_logs_v1_observability_logs_search_post_request_search_expression\}
 
-string|null
+#### Responses Examples \{#operation-search_logs_v1_observability_logs_search_post_responses-examples\}
+
+200
+
+```json
+{
+  "logs": {}
+}
+```
+
+#### Responses \{#operation-search_logs_v1_observability_logs_search_post_responses\}
 
 200
 
 Successful Response
 
-##### logs
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[FeedResultGetLog](https://docs.mistral.ai/api/endpoint/beta/observability/logs#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog)
+###### logs \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs\}
 
-#### Playground
+##### FeedResultGetLog \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog\}
 
-Test the endpoints **live**
+###### cursor \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_cursor\}
 
-Python
+###### next \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_next\}
 
-cURL
+<ExpandableProperty
+typeAnnotations={[]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-TypeScript
+###### results \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results\}
 
-V2
+##### GetLog \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog\}
 
-    from mistralai.client import Mistral
-    import os
+###### body \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_body\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### customer_id \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_customer_id\}
 
-        res = mistral.beta.observability.logs.search(page_size=50, order="desc")
+###### event_name \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_event_name\}
 
-        # Handle response
-        print(res)
+###### log_attributes \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_log_attributes\}
 
-    from mistralai.client import Mistral
-    import os
+###### organization_id \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_organization_id\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### resource_attributes \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_resource_attributes\}
 
-        res = mistral.beta.observability.logs.search(page_size=50, order="desc")
+###### resource_schema_url \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_resource_schema_url\}
 
-        # Handle response
-        print(res)
+###### scope_attributes \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_scope_attributes\}
 
-    curl https://api.mistral.ai/v1/observability/logs/search \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+###### scope_name \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_scope_name\}
 
-    curl https://api.mistral.ai/v1/observability/logs/search \
-     -X POST \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE' \
-     -H 'Content-Type: application/json' \
-     -d '{}'
+###### scope_schema_url \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_scope_schema_url\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### scope_version \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_scope_version\}
 
-    const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
+###### service_account_id \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_service_account_id\}
 
-    const result = await client.beta.observability.logs.search({
-      pageSize: 50,
-      logsRequest: {
-        order: "desc",
-      },
-    });
+_Default Value:_ `""`
 
-    console.log(result.logs);
+###### service_name \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_service_name\}
 
-    import { Mistral } from "@mistralai/mistralai";
+###### severity_number \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_severity_number\}
 
-    const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
+###### severity_text \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_severity_text\}
 
-    const result = await client.beta.observability.logs.search({
-      pageSize: 50,
-      logsRequest: {
-        order: "desc",
-      },
-    });
+###### span_id \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_span_id\}
 
-    console.log(result.logs);
+###### timestamp \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_timestamp\}
 
-200
+###### trace_flags \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_trace_flags\}
 
-    {
-      "logs": {}
-    }
+###### trace_id \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_trace_id\}
 
-    {
-      "logs": {}
-    }
+###### user_id \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_user_id\}
+
+###### workspace_id \{#operation-search_logs_v1_observability_logs_search_post_responses_200_application-json_logs_feedresultgetlog_results_getlog_workspace_id\}
+
+### <b>GET</b> /v1/observability/logs/fields \{#operation-get_log_fields_v1_observability_logs_fields_get\}
 
 _Get log field definitions_
 
-**GET** /v1/observability/logs/fields
-
----
-
 Get log field definitions
+
+Python
+
+```python
+from mistralai.client import Mistral
+import os
+
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
+
+    res = mistral.beta.observability.logs.list()
+
+    # Handle response
+    print(res)
+
+```
+
+cURL
+
+```curl
+curl https://api.mistral.ai/v1/observability/logs/fields \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Responses Examples \{#operation-get_log_fields_v1_observability_logs_fields_get_responses-examples\}
+
+200
+
+```json
+{
+  "field_definitions": [
+    {
+      "label": "ipsum eiusmod",
+      "name": "consequat do",
+      "supported_aggregations": [
+        "count"
+      ],
+      "supported_operators": [
+        "eq"
+      ],
+      "type": "ENUM"
+    }
+  ]
+}
+```
+
+#### Responses \{#operation-get_log_fields_v1_observability_logs_fields_get_responses\}
 
 200
 
 Successful Response
 
-##### field\_definitions
+<ExpandableProperty
+typeAnnotations={[{"title":"required","variant":"warning"}]}
+hasExpandableContent={true}
+expandByDefault={false}
 
-\*[array](https://docs.mistral.ai/api/endpoint/beta/observability/logs#operation-get_log_fields_v1_observability_logs_fields_get_responses_200_application-json_field_definitions_otelfielddefinition)
-<[OtelFieldDefinition](https://docs.mistral.ai/api/endpoint/beta/observability/logs#operation-get_log_fields_v1_observability_logs_fields_get_responses_200_application-json_field_definitions_otelfielddefinition)
-\>
+###### field_definitions \{#operation-get_log_fields_v1_observability_logs_fields_get_responses_200_application-json_field_definitions\}
 
-#### Playground
+##### OtelFieldDefinition \{#operation-get_log_fields_v1_observability_logs_fields_get_responses_200_application-json_field_definitions_otelfielddefinition\}
 
-Test the endpoints **live**
+###### group \{#operation-get_log_fields_v1_observability_logs_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_group\}
 
-Python
+###### label \{#operation-get_log_fields_v1_observability_logs_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_label\}
 
-cURL
+###### name \{#operation-get_log_fields_v1_observability_logs_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_name\}
 
-TypeScript
+###### source_attribute_key \{#operation-get_log_fields_v1_observability_logs_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_source_attribute_key\}
 
-V2
+Raw OpenTelemetry attribute key this field is projected from, whether a span attribute (e.g. `gen_ai.request.model` for `request_model`) or a resource attribute (e.g. `service.name` for `service_name`). None when the field is a native OTLP field (like `span_name` or `trace_id`) or a nested attribute map (like `span_attributes`).
 
-    from mistralai.client import Mistral
-    import os
+###### supported_aggregations \{#operation-get_log_fields_v1_observability_logs_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_supported_aggregations\}
 
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
+###### supported_operators \{#operation-get_log_fields_v1_observability_logs_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_supported_operators\}
 
-        res = mistral.beta.observability.logs.list()
+###### type \{#operation-get_log_fields_v1_observability_logs_fields_get_responses_200_application-json_field_definitions_otelfielddefinition_type\}
 
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.logs.list()
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/logs/fields \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/observability/logs/fields \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
-
-    const result = await client.beta.observability.logs.list();
-
-    console.log(result.fieldDefinitions);
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
-
-    const result = await client.beta.observability.logs.list();
-
-    console.log(result.fieldDefinitions);
-
-200
-
-    {
-      "field_definitions": [\
-        {\
-          "label": "approved",\
-          "name": "My resource",\
-          "supported_aggregations": [\
-            "count"\
-          ],\
-          "supported_operators": [\
-            "eq"\
-          ],\
-          "type": "ENUM"\
-        }\
-      ]
-    }
-
-    {
-      "field_definitions": [\
-        {\
-          "label": "approved",\
-          "name": "My resource",\
-          "supported_aggregations": [\
-            "count"\
-          ],\
-          "supported_operators": [\
-            "eq"\
-          ],\
-          "type": "ENUM"\
-        }\
-      ]
-    }
+### <b>GET</b> /v1/observability/logs/fields/\{field\_name\}/options \{#operation-get_log_field_options_v1_observability_logs_fields_field_name_options_get\}
 
 _Get options for a log field_
 
-**GET** /v1/observability/logs/fields/{field\_name}/options
-
----
-
 Get options for a log field
 
-### Parameters
+Python
 
-application/json
+```python
+from mistralai.client import Mistral
+import os
 
-##### field\_name
+with Mistral(
+    api_key=os.getenv("MISTRAL_API_KEY", ""),
+) as mistral:
 
-\*string
+    res = mistral.beta.observability.logs.fetch_options(field_name="<value>")
 
-##### from
+    # Handle response
+    print(res)
 
-date-time|null
+```
 
-##### to
+cURL
 
-date-time|null
+```curl
+curl https://api.mistral.ai/v1/observability/logs/fields/{field_name}/options \
+ -X GET \
+ -H 'Authorization: Bearer YOUR_APIKEY_HERE'
+```
+
+#### Parameters \{#operation-get_log_field_options_v1_observability_logs_fields_field_name_options_get_parameters\}
+
+###### field_name \{#operation-get_log_field_options_v1_observability_logs_fields_field_name_options_get_parameters_field_name\}
+
+###### from \{#operation-get_log_field_options_v1_observability_logs_fields_field_name_options_get_parameters_from\}
+
+###### to \{#operation-get_log_field_options_v1_observability_logs_fields_field_name_options_get_parameters_to\}
+
+#### Responses Examples \{#operation-get_log_field_options_v1_observability_logs_fields_field_name_options_get_responses-examples\}
+
+200
+
+```json
+{
+  "options": null
+}
+```
+
+#### Responses \{#operation-get_log_field_options_v1_observability_logs_fields_field_name_options_get_responses\}
 
 200
 
 Successful Response
 
-##### options
-
-\*array<string\>|null
-
-#### Playground
-
-Test the endpoints **live**
-
-Python
-
-cURL
-
-TypeScript
-
-V2
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.logs.fetch_options(field_name="<value>")
-
-        # Handle response
-        print(res)
-
-    from mistralai.client import Mistral
-    import os
-
-    with Mistral(
-        api_key=os.getenv("MISTRAL_API_KEY", ""),
-    ) as mistral:
-
-        res = mistral.beta.observability.logs.fetch_options(field_name="<value>")
-
-        # Handle response
-        print(res)
-
-    curl https://api.mistral.ai/v1/observability/logs/fields/{field_name}/options \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    curl https://api.mistral.ai/v1/observability/logs/fields/{field_name}/options \
-     -X GET \
-     -H 'Authorization: Bearer YOUR_APIKEY_HERE'
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
-
-    const result = await client.beta.observability.logs.fetchOptions({
-      fieldName: "service_name",
-    });
-
-    console.log(result.options);
-
-    import { Mistral } from "@mistralai/mistralai";
-
-    const client = new Mistral({ apiKey: process.env.MISTRAL_API_KEY });
-
-    const result = await client.beta.observability.logs.fetchOptions({
-      fieldName: "service_name",
-    });
-
-    console.log(result.options);
-
-200
-
-    {
-      "options": null
-    }
-
-    {
-      "options": null
-    }
+###### options \{#operation-get_log_field_options_v1_observability_logs_fields_field_name_options_get_responses_200_application-json_options\}

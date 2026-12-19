@@ -1,15 +1,32 @@
 # OCR 4.1
 
-Our latest OCR service powering our Document AI stack, with native paragraph-level bounding box extraction, structural block labels, and block-level confidence scores.
+Source: /models/ocr-4-1
 
-- API names: `mistral-ocr-4-1`, `mistral-ocr-4`, `mistral-ocr-latest`
-- Status: GA
-- Type: Premier, Specialist
-- Release date: 2026-07-16
-- Version: 4.1
-- Input: image, document
-- Output: text, image
-- Features: bbox-extraction, ocr, annotations-structured-ocr, batching
-- Speed rating: 4/5
-- Performance rating: 4/5
-- Pricing: Input $4 /1000 Pages; Input $5 /1000 Annotated Pages
+> Our latest OCR service with paragraph-level bounding boxes, structural block labels, and block-level confidence scores.
+
+## Overview
+
+- **Version:** `v4.1`
+- **Status:** GA
+- **License:** Premier
+- **API model IDs:** `mistral-ocr-4-1`, `mistral-ocr-4`, `mistral-ocr-latest`
+- **Aliases:** `ocr`, `mistral-ocr-4-1`, `mistral-ocr-4`, `mistral-ocr-latest`
+- **Released:** 2026-07-16
+- **Input modalities:** Image, Document
+- **Output modalities:** Text, Image
+- **Ratings:** Speed: 4/4, Performance: 4/4
+- **Links:** [Playground](https://console.mistral.ai/build/document-ai/ocr-playground)
+
+## Pricing
+
+| Type | USD | EUR | Unit |
+| --- | --- | --- | --- |
+| Input | $4 | 3.4€ | /1000 Pages |
+| Input | $5 | 4.25€ | /1000 Annotated Pages |
+
+## Features
+
+- BBox Extraction
+- OCR
+- Annotations - Structured
+- Batching

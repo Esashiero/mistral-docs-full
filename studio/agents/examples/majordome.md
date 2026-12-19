@@ -1,5 +1,9 @@
 # Majordome: a personal assistant that messages you first
 
+Source: /studio/agents/examples/majordome
+
+> An always-on assistant on Telegram or in your terminal. Five times a day it reads your mail and calendar, speaks only when something needs you, and each write waits for your tap.
+
 Most assistants wait for you to ask. Majordome looks on its own: five times a day it reads your
 mail and your calendar, and when something needs you, it tells you in a sentence and proposes the
 fix. The fix waits for your tap on **Allow**. When nothing is new, it stays silent. You talk to it
@@ -9,24 +13,24 @@ a voice note.
 The demo needs only a Mistral API key. Its in-memory mailbox and calendar hold one clash: a client
 moved a review onto your dentist appointment.
 
-```text
+```txt
 Telegram chat ─┐                                          ┌─ reads: run at once
 terminal  ─────┼→ majordome.py → one session per person ──┤
 check-in clock ┘     ↑ follow(): every event, once        └─ writes: wait for your tap
 ```
 
 **Demonstrates:** a check-in that [starts a turn](/studio/agents/learn/sessions/turns#start-a-turn), and is
-skipped [when a turn already runs](/studio/agents/learn/sessions/turns#busy),
-[`permission_mode="ask"`](/studio/agents/learn/agent/approvals#permission-mode) with reads allowed by their
-[read-only hint](/studio/agents/reference/tools#ToolAnnotations), writes [answered by id](/studio/agents/learn/agent/approvals#answer-by-id)
-from a button, one reader of the session's events that [continues from a cursor](/studio/agents/learn/sessions/events#cursors)
-after a restart, [tool errors](/studio/agents/learn/agent/tools#tool-errors), [session limits](/studio/agents/learn/where-it-runs/session-lifecycle#session-limits),
+skipped [when a turn already runs](/studio/agents/learn/sessions/turns#when-a-turn-already-runs),
+[`permission_mode="ask"`](/studio/agents/reference/agent#Agent.permission_mode) with reads allowed by their
+[read-only hint](/studio/agents/reference/tools#toolannotations), writes [answered by id](/studio/agents/learn/agent/approvals#answer-by-id)
+from a button, one reader of the session's events that [continues from a cursor](/studio/agents/learn/sessions/events#continue-from-a-cursor)
+after a restart, [tool errors](/studio/agents/learn/agent/tools#report-a-failure-to-the-model), [session limits](/studio/agents/learn/where-it-runs/session-lifecycle#session-limits),
 and Voxtral for voice notes.
 
 **Run** (after you [serve the agent](#run-it)), from the example's folder:
 `uv run --frozen --env-file .env python terminal.py`
 
-## Check in, or stay silent
+### Check in, or stay silent
 
 A check-in is a turn that nobody asked for. Its prompt tells the agent to look, and to answer
 `NO_REPLY` when it has nothing new to say:
@@ -75,7 +79,7 @@ async def start(application: Application) -> None:
         application.job_queue.run_daily(scheduled_check_in, time=at)
 ```
 
-## Reads run, writes wait for your tap
+### Reads run, writes wait for your tap
 
 With `permission_mode="ask"`, every tool call asks for approval:
 
@@ -142,7 +146,7 @@ you signed in to in Studio, such as Gmail and Google Calendar, and each tool car
 server declares. A check-in runs with nobody watching, so `auto_auth=False` never stops it to ask
 you to sign in.
 
-## Every event, once
+### Every event, once
 
 Replies, buttons and read approvals all come from one place. `follow()` reads the session's events
 after a stored cursor and saves the cursor after each one it handles:
@@ -163,7 +167,7 @@ async def follow(self) -> None:
                 # The stream ends when the session does, at its idle or total time limit.
                 await self.next_session(session)
         except SESSION_ENDED:
-            await self.next_session(session)  # the host no longer has the session
+            await self.next_session(session)  # the session no longer exists
         except Exception:
             # The connection dropped (ObservationLost), or the inbox failed. Nothing is missed:
             # read again after the last event handled, and handle the failed one again.
@@ -192,11 +196,11 @@ async def handle(self, event: agents.Event) -> None:
   handled. It posts the replies it missed and allows the reads that arrived while it was down.
   `open()` asks again for the writes that still wait for your tap.
 - **A dropped connection loses nothing.** When `iter_events` raises `ObservationLost`, or a message
-  to the chat fails, `follow()` logs it and reads again from the same cursor. When the host no
-  longer has the session, `follow()` starts the next one.
+  to the chat fails, `follow()` logs it and reads again from the same cursor. When the session no
+  longer exists, `follow()` starts the next one.
 - **The session ends at its time limit,** and `follow()` starts the next one. A message or a
   check-in that finds the session ended first starts the next one itself, in `send()`. See
-  [Keep the session for a week](#session-limits).
+  [Keep the session for a week](#keep-the-session-for-a-week).
 
 `on_message` sends the message and returns. The reply arrives through `follow()`. The message id
 is the idempotency key, so a Telegram message delivered twice after a restart is sent once. A
@@ -205,16 +209,17 @@ turn reads the message once you answer, and Majordome says so:
 
 ```python title="majordome.py"
 async def on_message(self, text: str, message_id: str, *, voice: bool = False) -> agents.Turn:
-    self.save(voice=voice)  # a voice note gets a voice reply
+    self.save(voice=voice)  # replies are voice notes until the next typed message or check-in
+    # The same message, delivered again after a restart, is sent once. A message sent while
+    # the agent works steers that turn.
+    turn = await self.send(lambda session: session.send_message(text, idempotency_key=f"message:{message_id}"))
     if self.state["writes"]:
         # The turn waits for the tap, and reads the message once the write is answered.
         await self.inbox.say("A write above waits for your tap. I read your message after it.", voice=False)
-    # The same message, delivered again after a restart, is sent once. A message sent while
-    # the agent works steers that turn.
-    return await self.send(lambda session: session.send_message(text, idempotency_key=f"message:{message_id}"))
+    return turn
 ```
 
-## Answer a write from a button
+### Answer a write from a button
 
 The bot puts each write in a message with two buttons. Telegram limits a button's `callback_data`
 to 64 bytes. The verb and the approval's id fit, and `follow()` already stored the approval's turn
@@ -232,8 +237,8 @@ async def ask(self, write: agents.OpenApproval) -> None:
     self.questions[write.id] = message
 ```
 
-A tap answers the approval by its id. A second tap, or a tap on another device that holds the same
-chat, gets a note instead:
+A tap answers the approval by its id. A second tap, a tap on another device that holds the same
+chat, or a tap on a write whose session has ended, gets a note instead:
 
 ```python title="majordome.py"
 async def on_tap(self, callback_id: str, allow: bool) -> str | None:
@@ -242,8 +247,14 @@ async def on_tap(self, callback_id: str, allow: bool) -> str | None:
     if turn_id is None:
         return "Already answered."
     answer = agents.AllowApproval() if allow else agents.DenyApproval()
-    match await self.session.turn(turn_id).answer(callback_id, answer):
-        case agents.Answered(answer=applied) if applied is not None and applied != answer:
+    try:
+        result = await self.session.turn(turn_id).answer(callback_id, answer)
+    except SESSION_ENDED:
+        return "This write ended with its session."
+    match result:
+        case agents.Answered(answer=None):
+            return "Answered. The reply shows which answer counted."
+        case agents.Answered(answer=applied) if applied != answer:
             return "Answered first on another device."
         case agents.AlreadySettled() | agents.NotFound():
             return "Already answered."
@@ -252,34 +263,35 @@ async def on_tap(self, callback_id: str, allow: bool) -> str | None:
 
 When the approval resolves, `follow()` gets `CallbackResolved` and the bot takes the buttons away.
 
-## Voice notes
+### Voice notes
 
 Telegram records voice notes as OGG/Opus, which
-[Voxtral transcription](https://docs.mistral.ai/studio/audio/speech-to-text/overview) takes as it
+[Voxtral transcription](/studio/audio/speech-to-text) takes as it
 is. A reply to a voice note comes back as one, from
-[Voxtral text to speech](https://docs.mistral.ai/studio/audio/text-to-speech/overview):
+[Voxtral text to speech](/studio/audio/text-to-speech):
 
 ```python title="voxtral.py"
 async def transcribe(audio: bytes) -> str:
     """A voice note's words. Telegram's OGG/Opus goes to Voxtral as it is."""
-    response = await client.audio.transcriptions.complete_async(
+    response = await client().audio.transcriptions.complete_async(
         model="voxtral-mini-latest", file={"file_name": "voice.ogg", "content": audio}
     )
     return response.text
 
 async def speak(text: str) -> bytes:
     """The text as an OGG/Opus voice note, the format Telegram plays as one."""
-    response = await client.audio.speech.complete_async(
-        model="voxtral-mini-tts-3", voice_id=VOICE, input=text, response_format="opus"
+    voice = os.environ.get("MAJORDOME_VOICE", DEFAULT_VOICE)
+    response = await client().audio.speech.complete_async(
+        model="voxtral-mini-tts-3", voice_id=voice, input=text, response_format="opus"
     )
     return base64.b64decode(response.audio_data)
 ```
 
-## Keep the session for a week
+### Keep the session for a week
 
-A session ends after 4 hours idle by default, and the night between the 20\:00 and the 08\:00
-check-ins lasts 12. `agent/.env.example` sets the limits to 24 hours idle and a week in total, the
-most a Mistral-managed deployment allows. With `agents serve`, they go up to a year. A write waits
+By default, a session ends after 24 hours idle or 24 hours after its first run, too short for a
+week of check-ins. `agent/.env.example` keeps the 24-hour idle limit and raises the total to a week, the
+most a Mistral-managed deployment allows. With `mistral agents serve`, they go up to a year. A write waits
 an hour for your tap by default, and the file makes it a day, so the 20\:00 check-in's write still
 waits in the morning:
 
@@ -287,18 +299,19 @@ waits in the morning:
 AGENTS_SDK_IDLE_TIMEOUT_SECONDS=86400
 AGENTS_SDK_LIFETIME_LIMIT_SECONDS=604800
 AGENTS_SDK_EXECUTION_TIMEOUT_SECONDS=691200
-# A write waits a day for your tap, not the default hour: the 20:00 check-in's waits until the morning.
+# A write waits a day for your tap, not the default hour: one proposed at the 20:00 check-in waits until the morning.
 AGENTS_SDK_CALLBACK_TIMEOUT_SECONDS=86400
 ```
 
 The execution timeout must stay above the total limit plus 5 minutes, and above the wait for a tap.
-`agents serve` reads the four values from `agent/.env`, as in step 1 of [Run it](#run-it). When you deploy with Studio
-(self-hosted or Mistral-managed), set them with `ENV` in the Dockerfile.
+`mistral agents serve` in step 1 of [Run it](#run-it) passes the four
+values from `agent/.env`. When you deploy with Studio (Mistral-managed, `mistral agents deploy`), set them
+with `ENV` in the Dockerfile, up to its [session limits](/studio/agents/learn/where-it-runs/deploy#session-limits).
 
 The next session starts with an empty history, and the agent reads your mail and calendar again
 at its first check-in.
 
-## Majordome and the Telegram weather bot
+### Majordome and the Telegram weather bot
 
 The [Telegram weather bot](/studio/agents/examples/telegram-weather-bot) is the place to start with a bot: one tool, a
 reply to each message, and the steps to serve the agent and then deploy it. Majordome builds on the
@@ -312,7 +325,7 @@ same setup:
 | The session | One per chat, until `/new` | One per person, until its limit, then the next |
 | Messages | Text | Text and voice notes |
 
-## Majordome's code
+### Majordome's code
 
 The example has two projects: the agent in `agent/`, and the fronts at the root.
 
@@ -326,40 +339,40 @@ The example has two projects: the agent in `agent/`, and the fronts at the root.
 | `agent/main.py` | The agent: the demo data, or your Studio connectors |
 | `agent/demo_data.py` | The in-memory mailbox and calendar, and their tools |
 
-## Run it
+### Run it
 
-You need Python 3.12, [`uv`](https://docs.astral.sh/uv/), and a Mistral API key. `agents serve`
+You need Python 3.12, `uv`, the [Mistral CLI](/studio/mistral-cli#install), and a Mistral API key. `mistral agents serve`
 needs the key's user to have a workspace role with Workflows access, such as Developer: see
-[Deploy](/studio/agents/learn/where-it-runs/deploy).
+[the roles that have it](/studio/agents/learn/where-it-runs/serve#how-it-works).
 
 1. **Serve the agent**, and keep it running. Replace `alice` in `agent/main.py` with your own
    identifier first, such as your GitHub handle:
 
-   ```bash
-   cd agent
-   cp .env.example .env   # then set MISTRAL_API_KEY
-   uv sync
-   uv run --frozen --env-file .env agents serve
-   ```
+```bash
+cd agent
+cp .env.example .env   # then set MISTRAL_API_KEY
+uv sync
+mistral agents serve
+```
 
 2. **Talk to it in your terminal**, from the example's folder in a second terminal. Copy
    `.env.example` to `.env`, set `MISTRAL_API_KEY`, and set `AGENT_NAME` to the name you served:
 
-   ```bash
-   uv sync
-   uv run --frozen --env-file .env python terminal.py
-   ```
+```bash
+uv sync
+uv run --frozen --env-file .env python terminal.py
+```
 
    `/checkin` runs a check-in now, `y` or `n` answers a write, and `/voice note.ogg` sends
-   `note.ogg`, a voice note you recorded as an OGG file. Ctrl-D quits; run it again and the conversation continues where it stopped.
+   `note.ogg`, a voice note you recorded as an OGG file. Ctrl-D quits; run it again and the session continues where it stopped.
 
 3. **Talk to it on Telegram.** Create a bot with `@BotFather` as in
-   [the Telegram weather bot](/studio/agents/examples/telegram-weather-bot#3-run-the-bot), fill in the rest of
+   [the Telegram weather bot](/studio/agents/examples/telegram-weather-bot#n3-run-the-bot), fill in the rest of
    `.env`, then:
 
-   ```bash
-   uv run --frozen --env-file .env python bot.py
-   ```
+```bash
+uv run --frozen --env-file .env python bot.py
+```
 
    In your direct chat with the bot, send `/id`, put the number in `TELEGRAM_ALLOWED_USER_ID`, and
    restart the bot. `/checkin` runs a check-in now.
@@ -367,9 +380,9 @@ needs the key's user to have a workspace role with Workflows access, such as Dev
 4. **Use your own mail and calendar.** Sign in to your connectors in Studio, set
    `MAJORDOME_DATA=connectors` in `agent/.env`, and serve the agent again.
 
-When you deploy with Studio (self-hosted or Mistral-managed), the bot stays on your computer and
-`AGENT_NAME` names the deployment: see [Deploy](/studio/agents/learn/where-it-runs/deploy), and its
-[session limits](/studio/agents/learn/where-it-runs/deploy#session-limits).
+When you deploy the agent with Studio (Mistral-managed), the bot stays on your computer and
+`AGENT_NAME` names the deployment: see [Mistral-managed: `mistral agents deploy`](/studio/agents/learn/where-it-runs/deploy)
+and its [session limits](/studio/agents/learn/where-it-runs/deploy#session-limits).
 
 The tests need no API key. From the example's folder:
 
@@ -377,12 +390,12 @@ The tests need no API key. From the example's folder:
 uv run --frozen pytest
 ```
 
-## Output
+### Output
 
 A run in the terminal against the demo data, with `mistral-large-4`. The first check-in finds the
 clash and proposes a move, which waits for `y`:
 
-```output
+```txt
 $ uv run --frozen --env-file .env python terminal.py
 session 01a1aae3-ed01-74f5-94aa-0f5d20270f43
 > /checkin
@@ -398,7 +411,7 @@ majordome › Claire's email moved today's Acme review to 16:00–17:00, which c
 
 A voice note changes the plan. The agent proposes the new move, and answers with a voice note:
 
-```output
+```txt
 > /voice /tmp/majordome-note.ogg
 (you said: Actually, can you move the dentist to Friday at 9 instead?)
 majordome › You asked to move the dentist (Dr. Laurent) from today 16:30 to Friday at 09:00; Friday morning is free on your calendar.
@@ -414,7 +427,7 @@ A second check-in finds nothing new, and Majordome stays silent. Then comes a qu
 killed before the reply arrives. Started again, it opens the same session and shows the reply it
 missed:
 
-```output
+```txt
 > /checkin
 (checking your mail and calendar)
 > What do I have tomorrow?
@@ -423,7 +436,7 @@ session 01a1aae3-ed01-74f5-94aa-0f5d20270f43
 majordome › Tomorrow (Friday) you have two things: the dentist with Dr. Laurent at 09:00–09:45, and your 1:1 with Paul at 14:00–14:30.
 ```
 
-## Adapt it
+### Adapt it
 
 - **Change when it checks in:** edit `CHECK_IN_TIMES`, or what it looks at in `CHECK_IN`.
 - **Give it more writes,** such as accepting an invitation: add a tool with a `why` argument and no

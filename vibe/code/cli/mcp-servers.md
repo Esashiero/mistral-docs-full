@@ -1,14 +1,18 @@
 # MCP servers
 
+Source: /vibe/code/cli/mcp-servers
+
+> Add MCP servers to the Vibe Code CLI from the command line or config.toml, sign in to OAuth servers, and control their tool permissions.
+
 MCP servers extend the Vibe Code CLI with **external tools** through the [Model Context Protocol](https://modelcontextprotocol.io). You add them with the `vibe mcp add` command, the `/mcp add` slash command, or directly in `config.toml` under `mcp_servers`. Their tools then become available to Vibe like any built-in tool.
 
 MCP servers are **user-configured**. For Mistral-managed integrations, see [Connectors](/vibe/code/cli/connectors) instead.
 
-:::info
-Your administrator can block MCP servers with `enable_mcp = false` in [admin config](/vibe/code/cli/admin-config#block-mcp). In that case, Vibe refuses to add, remove, enable, or sign in to MCP servers, and loads no MCP tools.
-:::
+> **Info:**
+>
+> Your administrator can block MCP servers with `enable_mcp = false` in [admin config](/vibe/code/cli/admin-config#block-mcp-servers). In that case, Vibe refuses to add, remove, enable, or sign in to MCP servers, and loads no MCP tools.
 
-## Supported transports
+### Supported transports
 
 | Transport | Use it when |
 |---|---|
@@ -16,7 +20,7 @@ Your administrator can block MCP servers with `enable_mcp = false` in [admin con
 | `streamable-http` | The server is reachable over HTTP and supports streaming responses. |
 | `stdio` | The server is a local process you start from a command. |
 
-## Add an MCP server from the command line
+### Add an MCP server from the command line
 
 `vibe mcp add` writes the server to your user `config.toml` without starting a session. For a remote server that uses OAuth, pass its name and URL. Vibe opens your browser to sign in:
 
@@ -44,16 +48,15 @@ Remove a server with `vibe mcp remove <name>`. Removing an OAuth server also del
 
 You can also add an OAuth server from inside a session with `/mcp add <url>`. It accepts the same `--name`, `--scope`, `--transport`, and `--no-login` options:
 
-```text
+```txt
 /mcp add https://mcp.linear.app/mcp
 ```
 
-## Add an MCP server in `config.toml`
+### Add an MCP server in `config.toml`
 
 Append a `[[mcp_servers]]` table to `config.toml`. Required fields depend on the transport.
 
-<ExplorerTabs>
-<ExplorerTab value="http" label="HTTP" default>
+**HTTP**
 
 ```toml
 [[mcp_servers]]
@@ -69,8 +72,7 @@ api_key_header = "Authorization"
 api_key_format = "Bearer {token}"
 ```
 
-</ExplorerTab>
-<ExplorerTab value="streamable" label="Streamable HTTP">
+**Streamable HTTP**
 
 ```toml
 [[mcp_servers]]
@@ -85,8 +87,7 @@ api_key_header = "X-API-Key"
 api_key_format = "{token}"
 ```
 
-</ExplorerTab>
-<ExplorerTab value="oauth" label="OAuth">
+**OAuth**
 
 ```toml
 [[mcp_servers]]
@@ -99,10 +100,9 @@ type = "oauth"
 scopes = []
 ```
 
-Sign in with `/mcp login linear` from a session. An empty `scopes` list accepts the server's default scopes. See [Sign in to OAuth servers](#oauth-sign-in) for how sign-in works.
+Sign in with `/mcp login linear` from a session. An empty or missing `scopes` list accepts the server's default scopes. Add `offline_access` if the server needs it to issue refresh tokens. See [Sign in to OAuth servers](#sign-in-to-oauth-servers) for how sign-in works.
 
-</ExplorerTab>
-<ExplorerTab value="stdio" label="Local process (stdio)">
+**Local process (stdio)**
 
 ```toml
 [[mcp_servers]]
@@ -113,10 +113,7 @@ args = ["mcp-server-fetch"]
 env = { "DEBUG" = "1", "LOG_LEVEL" = "info" }
 ```
 
-</ExplorerTab>
-</ExplorerTabs>
-
-## Common fields
+### Common fields
 
 | Field | Purpose |
 |---|---|
@@ -125,13 +122,14 @@ env = { "DEBUG" = "1", "LOG_LEVEL" = "info" }
 | `url` | Base URL for HTTP transports. |
 | `command` / `args` | Command and arguments for the stdio transport. |
 | `env` | Environment variables passed to the server process (stdio). |
+| `prompt` | What the server is for, in the words you use to ask for it, for example `"Incidents, on-call schedules and paging"`. The agent finds a server's tools through tool search, which matches this text. |
 | `startup_timeout_sec` | How long to wait for the server to start. Default: `10` seconds. |
 | `tool_timeout_sec` | How long to wait for a tool call to complete. Default: `60` seconds. |
-| `[mcp_servers.auth]` | Authentication for HTTP transports: `type = "static"` with `headers` or `api_key_env`, or `type = "oauth"` with `scopes`. |
+| `[mcp_servers.auth]` | Authentication for HTTP transports: `type = "static"` with `headers` or `api_key_env`, or `type = "oauth"` (with optional `scopes`). |
 
-Vibe still accepts `headers`, `api_key_env`, `api_key_header`, and `api_key_format` directly in `[[mcp_servers]]`, and treats them as static authentication. Don't combine them with an `[mcp_servers.auth]` table. See the [configuration reference](/vibe/code/cli/configuration-reference#mcp-servers) for every field.
+Vibe still accepts `headers`, `api_key_env`, `api_key_header`, and `api_key_format` directly in `[[mcp_servers]]`, and treats them as static authentication. Don't combine them with an `[mcp_servers.auth]` table. See the [configuration reference](/vibe/code/cli/configuration-reference#mcp-servers-mcp_servers) for every field.
 
-## Sign in to OAuth servers
+### Sign in to OAuth servers
 
 OAuth works with the `http` and `streamable-http` transports. `stdio` servers run locally and don't use OAuth.
 
@@ -139,7 +137,7 @@ OAuth works with the `http` and `streamable-http` transports. `stdio` servers ru
 
 During sign-in, Vibe gives you the authorization URL and can open it in your browser. After you approve access, the browser redirects to `http://127.0.0.1:<redirect_port>/callback`, which is `http://127.0.0.1:47823/callback` by default. This address must reach the machine where Vibe runs. If Vibe runs on a remote machine over SSH, forward the callback port before you sign in, then open the URL in your local browser: `ssh -L 47823:127.0.0.1:47823 <host>`. Use your `redirect_port` instead of `47823` if you changed it.
 
-Vibe stores the tokens in your OS keyring, not in `config.toml`. `/mcp logout <name>` deletes them. If you change the server's `url`, `scopes`, `client_id`, or `client_metadata_url`, Vibe stops using the stored tokens, and you need to run `/mcp login <name>` again.
+Vibe stores the tokens in your OS keyring, not in `config.toml`. Without a usable keyring, such as on a headless Linux machine or in a container, it stores them in `~/.vibe/mcp_oauth_tokens.json`, readable only by you. `/mcp logout <name>` deletes them.
 
 These optional fields in `[mcp_servers.auth]` control the OAuth client:
 
@@ -149,9 +147,9 @@ These optional fields in `[mcp_servers.auth]` control the OAuth client:
 | `client_metadata_url` | HTTPS URL of a client metadata document, with a path other than `/`. The document must list `http://127.0.0.1:<redirect_port>/callback` in `redirect_uris`. Used only if the server advertises `client_id_metadata_document_supported`. Otherwise, Vibe registers a client dynamically. Can't be combined with `client_id`. |
 | `redirect_port` | Local port for the sign-in callback. Default: `47823`. Change it if `47823` is already in use on your machine. |
 
-In headless environments without an OS keyring, such as CI, Vibe can't store OAuth tokens. Use static authentication with `api_key_env` instead.
+To choose where Vibe stores the tokens, set `VIBE_TOKEN_STORE` to `keyring`, `file`, or `memory`. With `memory`, Vibe keeps the tokens only until it exits. In CI, prefer static authentication with `api_key_env`.
 
-## Tool naming and permissions
+### Tool naming and permissions
 
 MCP tools are exposed under the pattern `{server_name}_{tool_name}`. Configure permissions per tool just like built-in tools:
 
@@ -175,33 +173,35 @@ disabled_tools = ["fetch_server_*"]
 
 Filters support **exact names**, **glob patterns**, and **regex** with the `re:` prefix.
 
-## How Vibe loads MCP servers
+### How Vibe loads MCP servers
 
 Vibe keeps the tools of MCP servers and connectors from their last load and refreshes them in the background, so your messages don't wait for servers to start. If a server can't load or needs a sign-in, Vibe shows a warning that names it.
 
-## Browse MCP servers from the CLI
+### Browse MCP servers from the CLI
 
 From a CLI session:
 
-```text
+```txt
 /mcp
 ```
 
 Pass a server name to list its tools:
 
-```text
+```txt
 /mcp fetch_server
 ```
+
+The tool list has its own search field, which filters the tools by name and description.
 
 `/mcp` also accepts these subcommands:
 
 | Subcommand | Action |
 |---|---|
-| `/mcp add <url>` | Add an OAuth server and sign in. See [Add an MCP server from the command line](#add-command). |
+| `/mcp add <url>` | Add an OAuth server and sign in. See [Add an MCP server from the command line](#add-an-mcp-server-from-the-command-line). |
 | `/mcp status` | Show the status of each server. |
 | `/mcp login <name>` | Sign in to an OAuth server. |
 | `/mcp logout <name>` | Sign out of an OAuth server. |
 
-:::note
-`/connectors` is an alias for `/mcp`.
-:::
+> **Note:**
+>
+> `/connectors` is an alias for `/mcp`.

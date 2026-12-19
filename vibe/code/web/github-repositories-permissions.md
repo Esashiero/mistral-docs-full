@@ -1,10 +1,14 @@
 # GitHub repositories and permissions
 
+Source: /vibe/code/web/github-repositories-permissions
+
+> How the Mistral GitHub App authenticates for Vibe Code Web, which repository actions it can perform, and how to revoke its access.
+
 Vibe Code Web works on GitHub repositories from a managed cloud sandbox. To do that, it relies on the **Mistral GitHub App**, which clones repositories, pushes branches, and opens pull requests on your behalf.
 
 This page explains how authentication works, what the agent can and cannot do, and how to revoke access.
 
-## Authentication model
+### Authentication model
 
 The Mistral GitHub App authenticates with GitHub in two distinct ways:
 
@@ -13,7 +17,7 @@ The Mistral GitHub App authenticates with GitHub in two distinct ways:
 | **User access token** | Repository read and write work on your behalf (clone, branch, commit, push, open pull request). | Restricted by **both** your GitHub permissions on the repository **and** the App's granted scopes. The narrower of the two wins. |
 | **Installation access token** | App-level or bot-level actions, when those actions are live. | Limited to the scopes the App was granted at install time, scoped to the repositories the installation covers. |
 
-### Attribution
+#### Attribution
 
 Code changes (commits, branches, pull requests) are authored via **your user access token**. The exact attribution shown in GitHub depends on your GitHub and Git configuration:
 
@@ -23,7 +27,7 @@ Code changes (commits, branches, pull requests) are authored via **your user acc
 | **Commit committer** | Can differ from the author depending on Git settings (for example, GitHub web edits or merge commits). |
 | **Pull request author** | Your GitHub user. |
 
-## Connect GitHub
+### Connect GitHub
 
 The first time you create a project in Vibe Code Web, you're prompted to **install the Mistral GitHub App** and authorize it on your account or organization.
 
@@ -37,13 +41,13 @@ A typical setup:
 
 Repeat this for each organization that should be reachable from Vibe Code Web.
 
-:::info
-A Vibe Code Web project can include multiple repositories, but they must all belong to the **same GitHub owner** (user account or organization). To work across different owners, create separate projects.
+> **Info:**
+>
+> A Vibe Code Web project can include multiple repositories, but they must all belong to the **same GitHub owner** (user account or organization). To work across different owners, create separate projects.
+>
+> Organization owners may need to approve the installation before members can use Vibe Code Web on organization repositories.
 
-Organization owners may need to approve the installation before members can use Vibe Code Web on organization repositories.
-:::
-
-## Repository access
+### Repository access
 
 Grant the **narrowest repository access** that fits your workflow.
 
@@ -54,7 +58,7 @@ Grant the **narrowest repository access** that fits your workflow.
 
 Repository access can be changed later from GitHub settings.
 
-## What Vibe Code Web can do
+### What Vibe Code Web can do
 
 Inside a Vibe Code Web session, the agent **can**:
 
@@ -72,11 +76,11 @@ Vibe Code Web **cannot**:
 - Bypass branch protections, required reviews, `CODEOWNERS`, or required status checks.
 - Persist files outside the repository after the sandbox is deleted.
 
-:::tip
-Use **GitHub branch protections, `CODEOWNERS`, required reviews, and required status checks** to gate sensitive branches. Vibe Code Web follows the same repository rules as any other contributor.
-:::
+> **Tip:**
+>
+> Use **GitHub branch protections, `CODEOWNERS`, required reviews, and required status checks** to gate sensitive branches. Vibe Code Web follows the same repository rules as any other contributor.
 
-## Manage and revoke access
+### Manage and revoke access
 
 Review or revoke access from GitHub at any time:
 
@@ -86,7 +90,7 @@ Review or revoke access from GitHub at any time:
 
 Revoking access stops **new Vibe Code Web sessions** from reaching the affected repositories. Branches, commits, and pull requests already pushed remain in GitHub.
 
-## Common access issues
+### Common access issues
 
 | Issue | Check |
 |---|---|

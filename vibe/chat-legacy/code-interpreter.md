@@ -1,20 +1,24 @@
 # Code Interpreter
 
-:::warning
-Code Interpreter is a legacy Chat feature. The Chat tab is being removed progressively — Enterprise organizations may still have access during the six-month migration window.
+Source: /vibe/chat-legacy/code-interpreter
 
-Code Interpreter has been replaced by a native code interpreter in [Work](/vibe/work/web/code-interpreter), available to paid users with the same capabilities.
-:::
+> Run Python and TypeScript code inside the legacy Chat tab, work with files, and find the native code interpreter that replaces it in Work.
+
+> **Warning:**
+>
+> Code Interpreter is a legacy Chat feature. The Chat tab is being removed progressively — Enterprise organizations may still have access during the six-month migration window.
+>
+> Code Interpreter has been replaced by a native code interpreter in [Work](/vibe/work/web/code-interpreter), available to paid users with the same capabilities.
 
 Code Interpreter lets you **run Python and TypeScript directly inside Vibe**.
 
 Not a developer? No problem. Describe what you want in plain language, and Vibe generates and executes the code for you.
 
-:::info
-Code runs in a **secure, isolated environment** with no internet access. It cannot reach your system or external services. Common data-analysis packages are preinstalled (pandas, numpy, matplotlib). Uploaded files are available for the current conversation only.
-:::
+> **Info:**
+>
+> Code runs in a **secure, isolated environment** with no internet access. It cannot reach your system or external services. Common data-analysis packages are preinstalled (pandas, numpy, matplotlib). Uploaded files are available for the current conversation only.
 
-## Common use cases
+### Common use cases
 
 Code Interpreter combines the versatility of Vibe with the precision of Python. It's perfect for:
 
@@ -23,7 +27,7 @@ Code Interpreter combines the versatility of Vibe with the precision of Python. 
 - **Calculations**: work through formulas, financial models, or unit conversions with verified accuracy.
 - **File transformations**: convert formats, merge datasets, or export processed results as downloadable files.
 
-## Activation
+### Activation
 
 Code Interpreter must be enabled before Vibe can use it.
 
@@ -33,25 +37,25 @@ Code Interpreter must be enabled before Vibe can use it.
 
 The tool stays active for the duration of the conversation and subsequent chats.
 
-:::note
-Code Interpreter usage is **subject to rate limits** based on your plan. For details, visit our [pricing page](https://mistral.ai/pricing).
-:::
+> **Note:**
+>
+> Code Interpreter usage is **subject to rate limits** based on your plan. For details, visit our [pricing page](https://mistral.ai/pricing).
 
-## Running code
+### Running code
 
 Describe what you want **in plain language** and Vibe writes and executes the Python code for you.
 
-```text
+```txt
 Load this CSV and show the top 5 rows, then plot sales by month.
 ```
 
 The code runs in the sandbox and returns tables, figures, or files inline. You can follow up to refine results, adjust filters, or ask for explanations of what the code does.
 
-:::info
-Code Interpreter cannot fetch files directly from URLs. If your data is online, download it locally and upload the file. Alternatively, enable [Web search](/vibe/work/web/web-search-open-url) and ask Vibe to fetch the data before running code.
-:::
+> **Info:**
+>
+> Code Interpreter cannot fetch files directly from URLs. If your data is online, download it locally and upload the file. Alternatively, enable [Web search](/vibe/work/web/web-search-open-url) and ask Vibe to fetch the data before running code.
 
-## Working with files
+### Working with files
 
 Upload files using the `+` button in the chat toolbar. Supported formats include:
 
@@ -69,11 +73,11 @@ Typical prompts:
 - *"Clean this CSV, fix missing values, and export a new file."*
 - *"Extract all emails from this PDF and give me a CSV."*
 
-:::note
-For details and advanced workflows, see the [Files and Canvas](/vibe/work/web/files-and-canvas) article.
-:::
+> **Note:**
+>
+> For details and advanced workflows, see the [Files and Canvas](/vibe/work/web/files-and-canvas) article.
 
-## Tips for better results
+### Tips for better results
 
 - **Be specific.** For charts or tables, specify column names, filters, and the desired output format.
 - **Ask for explanations.** Try *"Explain the steps and show the code"* to understand what's happening.
@@ -81,6 +85,6 @@ For details and advanced workflows, see the [Files and Canvas](/vibe/work/web/fi
 - **Prototype with smaller files.** If you hit a limit, upload a sample to test your approach, then scale up.
 - **Avoid sharing secrets.** Never share API keys or credentials in the chat or in code.
 
-## Related features
+### Related features
 
 - **[Files and Canvas](/vibe/work/web/files-and-canvas)**: edit and refine code, data, and text, and import documents, spreadsheets, and images into your conversation.

@@ -1,28 +1,31 @@
-## Citations & References
+# Citations & References
+
+Source: /inference/conversations/citations
+
+> Make models ground their answers in documents or tool results and return citations and references for RAG and agentic applications.
 
 Citations enable models to ground their responses and provide references, making them a powerful feature for Retrieval-Augmented Generation (RAG) and agentic applications. This feature allows the model to provide the source of the information extracted from a document or chunk of data from a tool call.
 
 Our models have been deeply trained to ground on documents and provide sources, with a built-in feature to extract references and citations.
 
-:::tip
-Before continuing, we recommend reading the [Chat Completions](/inference/conversations/chat-completion) documentation to learn more about the chat completions API and how to use it before proceeding.
-:::
+> **Tip:**
+>
+> Before continuing, we recommend reading the [Chat Completions](/inference/conversations/chat-completion) documentation to learn more about the chat completions API and how to use it before proceeding.
 
-## Usage
+### Usage
 
-### How to use Citations and References
+#### How to use Citations and References
 
-To provide documents to the model, you can include the sources as a function call response.  
+To provide documents to the model, you can include the sources as a function call response.
 Below is an example of references, in this case from Wikipedia, using tool calls.
 
-### Setup Tool
+#### Setup Tool
 
 To use citations and references, you need to set up a tool call that will return the references.
 
 **References Example**
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 references = {
@@ -65,14 +68,11 @@ references = {
   }
 }
 ```
-  </TabItem>
-</Tabs>
 
 Next, you need to define the tool that will be used to retrieve information from the external source.
 In this case, we will create a `get_information` tool that will return the references mentioned previously.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 get_information_tool = {
@@ -93,17 +93,13 @@ def get_information():
     return json.dumps(references)
 ```
 
-  </TabItem>
-</Tabs>
-
-### Initialize Client
+#### Initialize Client
 
 To get started, you need to initialize the client with your API key like usual.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python">
-    <Tabs groupId="sdk-version">
-      <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 import os
@@ -117,8 +113,7 @@ model = "mistral-small-latest"
 client = Mistral(api_key=api_key)
 ```
 
-      </TabItem>
-      <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -131,17 +126,11 @@ model = "mistral-small-latest"
 client = Mistral(api_key=api_key)
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-</Tabs>
-
-### Set Up Chat History
+#### Set Up Chat History
 
 You can set up the chat history with the initial user message and the optional system message.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 chat_history = [
@@ -156,15 +145,11 @@ chat_history = [
 ]
 ```
 
-  </TabItem>
-</Tabs>
-
-### Make Initial Chat Request
+#### Make Initial Chat Request
 
 You can make the initial chat request to the model with the chat history and the tool.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 chat_response = client.chat.complete(
@@ -177,8 +162,7 @@ tool_call = chat_response.choices[0].message.tool_calls[0]
 chat_history.append(chat_response.choices[0].message)
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/chat/completions" \
@@ -216,8 +200,7 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
 }'
 ```
 
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -253,15 +236,11 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
 }
 ```
 
-  </TabItem>
-</Tabs>
-
 The model desires to call the `get_information` tool to retrieve the information from the external source.
 
 Now, on our end we can handle the tool call and append the result to the chat history.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 result = get_information()
@@ -276,15 +255,11 @@ tool_call_result = ToolMessage(
 chat_history.append(tool_call_result)
 ```
 
-  </TabItem>
-</Tabs>
-
-### Make Final Chat Request
+#### Make Final Chat Request
 
 Finally, you can make the final chat request to the model with the updated chat history, providing the **original query**, the models **tool call** and the **tool result**.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python">
+**python**
 
 ```python
 chat_response = client.chat.complete(
@@ -293,8 +268,8 @@ chat_response = client.chat.complete(
     tools=[get_information_tool],
 )
 ```
-  </TabItem>
-  <TabItem value="curl" label="curl">
+
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/chat/completions" \
@@ -353,8 +328,7 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
 }'
 ```
 
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -381,9 +355,7 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
           },
           {
             "type": "reference",
-            "reference_ids": [
-              0
-            ]
+            "reference_ids": [0]
           },
           {
             "type": "text",
@@ -396,17 +368,13 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
 }
 ```
 
-  </TabItem>
-</Tabs>
-
 As you can see, the model has provided the answer to the user's query and the reference to the source of the information.
 
 You can extract and print these references from the response as you like.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python">
-    <Tabs groupId="sdk-version">
-      <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 from mistralai.models import TextChunk, ReferenceChunk
@@ -428,8 +396,7 @@ if refs_used:
         print(f"\n{i}. {reference['title']}: {reference['url']}")
 ```
 
-      </TabItem>
-      <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 from mistralai.client.models import TextChunk, ReferenceChunk
@@ -451,10 +418,7 @@ if refs_used:
         print(f"\n{i}. {reference['title']}: {reference['url']}")
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 The 2024 Nobel Peace Prize was awarded to Nihon Hidankyo (the Japan Confederation of A- and H-Bomb Sufferers Organizations) for their activism against nuclear weapons, with assistance from the Hibakusha, survivors of the atomic bombings of Hiroshima and Nagasaki in 1945. The award ceremony will take place on December 10, 2024, in Oslo, Norway .
@@ -464,10 +428,7 @@ Sources:
 1. 2024 Nobel Peace Prize: https://en.wikipedia.org/wiki/2024_Nobel_Peace_Prize
 ```
 
-  </TabItem>
-</Tabs>
+### Cookbooks
 
-## Cookbooks
-
-You can find a comprehensive cookbook exploring Citations and References leveraging RAG with Wikipedia [here](https://colab.research.google.com/github/mistralai/cookbook/blob/main/mistral/rag/mistral-reference-rag.ipynb).  
+You can find a comprehensive cookbook exploring Citations and References leveraging RAG with Wikipedia [here](https://colab.research.google.com/github/mistralai/cookbook/blob/main/mistral/rag/mistral-reference-rag.ipynb).
 This template will help get started with web search and document grounding with citations.

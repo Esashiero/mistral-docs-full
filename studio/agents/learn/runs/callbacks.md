@@ -1,12 +1,16 @@
-# Callbacks
+# Callbacks: answer approvals, client tools and sign-ins
+
+Source: /studio/agents/learn/runs/callbacks
+
+> Answer the questions a turn asks your program, approvals, client tool calls and sign-ins, from a run or from a session app.
 
 A **callback** is a question a turn asks your program and waits for. The turn stops at the callback and continues once it has an answer. A turn asks three kinds:
 
 | Callback | The turn asks when | You answer with |
 | --- | --- | --- |
-| [Approval](/studio/agents/learn/agent/approvals) | the agent's permissions or a hook ask before a tool call | `agents.AllowApproval()` or `agents.DenyApproval()` |
-| [Client tool call](/studio/agents/learn/runs/agent-run#client-tools) | the model calls a client tool: a tool answered through a callback, not within the session | the tool's result |
-| [Sign-in](/studio/agents/learn/agent/connectors#sign-in) | the agent needs a connector or MCP server the user has not connected, or must reconnect | `agents.SignInAnswer(connected=[...], denied=[...])` |
+| [Approval](/studio/agents/learn/agent/approvals) | the agent's permissions or a hook ask before a tool call | [`agents.AllowApproval()`](/studio/agents/reference/approvals#allowapproval) or [`agents.DenyApproval()`](/studio/agents/reference/approvals#denyapproval) |
+| [Client tool call](/studio/agents/learn/agent/tools#client-tools) | the model calls a client tool | the tool's result |
+| [Sign-in](/studio/agents/learn/agent/connectors#sign-in) | the agent needs a connector or MCP server the user has not connected, or must reconnect | [`agents.SignInAnswer(connected=[...], denied=[...])`](/studio/agents/reference/approvals#signinanswer) |
 
 How you answer depends on how you drive the session:
 
@@ -16,9 +20,9 @@ How you answer depends on how you drive the session:
 
 Use functions when your program can decide. When a person or another process decides, leave the callback open and answer it by id. The two combine: the functions answer what they can, and `Blocked` returns the rest.
 
-## The example agent
+### The example agent
 
-The examples use an assistant with a client tool and the gmail connector, made available on [Mistral Studio](https://console.mistral.ai/build/connectors) (see [Connectors](/studio/agents/learn/agent/connectors)). Its [permission policy](/studio/agents/learn/agent/approvals#permission-policy) asks before each `get_location` call, so that your program decides. `get_location` declares that it only reads:
+The examples use an assistant with a client tool and the gmail connector, made available on [Mistral Studio](https://console.mistral.ai/build/connectors) (see [Connectors](/studio/agents/learn/agent/connectors)). Its [permission policy](/studio/agents/learn/agent/approvals#which-calls-ask-the-permission-policy) asks before each `get_location` call, so that your program decides. `get_location` declares that it only reads:
 
 ```python
 import asyncio
@@ -54,9 +58,9 @@ assistant = agents.Agent(
 )
 ```
 
-## Answer while a run waits
+### Answer while a run waits
 
-Pass one function per kind to `agent.run()`, `agent.start_session()` or `agent.session(id)`. They answer while `agent.run()`, `session.run()` or `turn.result()` waits. Add to the file of [The example agent](#the-agent):
+Pass one function per kind to `agent.run()`, `agent.start_session()` or `agent.session(id)`. They answer while `agent.run()`, `session.run()` or `turn.result()` waits. Add to the file of [The example agent](#the-example-agent):
 
 ```python
 def approve_reads(
@@ -82,7 +86,9 @@ async def with_run() -> None:
 asyncio.run(with_run())
 ```
 
-```output
+Output:
+
+```txt
 Completed You're in **Lyon, France**.
 
 As for your latest email — I asked you to sign in to Gmail so I could check, but the sign-in was denied, so I wasn't able to read your inbox. If you'd like, I can ask again to enable the Gmail connector and then pull up your most recent email.
@@ -90,9 +96,11 @@ As for your latest email — I asked you to sign in to Gmail so I could check, b
 
 `approve_reads` allowed the `get_location` call, because the tool declares that it only reads. `read_location` answered the call, and `refuse_sign_ins` refused the gmail sign-in.
 
-The functions also answer the callbacks of the session's [subagents](/studio/agents/learn/multiagent/subagents). `on_approval=`, `on_client_tool=` and a client tool's answer can return `agents.KeepCallbackOpen()` to leave the callback to a person. A callback that no function answers stays open, and the run returns `Blocked`.
+`get_location.answer(read_location)` binds `read_location` without the decorator form of [Answer a client tool](/studio/agents/learn/runs/agent-run#answer-a-client-tool), so `read_location` stays a plain function that [Answer by id](#answer-by-id) can pass to `callback.run()`.
 
-## Answer by id
+The functions also answer the callbacks of the session's [subagents](/studio/agents/learn/multiagent). `on_approval=`, `on_client_tool=`, `on_sign_in=` and a client tool's answer can return `agents.KeepCallbackOpen()` to leave the callback to a person. A callback that no function answers stays open, and the run returns `Blocked`.
+
+### Answer by id
 
 `Blocked` lists the open callbacks in `state.callbacks`. Answer each one with `turn.answer(callback.id, answer)`, from this process or, for a deployed agent, from any other process. Match the callback's class to pick the answer. Add to the file:
 
@@ -109,6 +117,8 @@ async def answer_callback(turn: agents.Turn, callback: agents.OpenCallback) -> N
         case _:
             pass  # not ours: leave it open for another client
 ```
+
+`callback.run()` checks the call's arguments against `get_location` in the agent's `tools=`, and `turn.answer()` checks the result. An agent from [`Agent.load_from()`](/studio/agents/reference/agent#agent-load_from) holds none of your tools, so `callback.run()` raises `agents.SdkError` on it and `turn.answer()` sends the result unchecked. To answer its client tool calls from another process, pass `on_client_tool=agents.ClientToolAnswers(get_location.answer(read_location))` to `session(state.session_id)` and wait with `turn.result(after=state)`, as in [Answer while a run waits](#answer-while-a-run-waits). The SDK then checks the arguments against your `get_location`. An app that answers by id calls your function with `callback.call.arguments` instead.
 
 A run without functions returns `Blocked` as soon as the turn waits on a callback. Answer what it lists, then wait for the turn again with `turn.result(after=state)`, until the turn ends. Add to the file:
 
@@ -128,7 +138,9 @@ async def by_id() -> None:
 asyncio.run(by_id())
 ```
 
-```output
+Output:
+
+```txt
 answering: sign_in
 answering: approval
 answering: client_tool
@@ -137,9 +149,9 @@ Completed You're in **Lyon, France**.
 As for your latest email: I asked to connect your Gmail account, but the sign-in was denied, so I wasn't able to access your inbox. If you'd like, I can ask again to authorize Gmail and then tell you what your latest email is about.
 ```
 
-To hand some approvals to a person in this loop, see [Step through a session](/studio/agents/learn/runs/run-stepper#step-through-approvals).
+To hand some approvals to a person in this loop, see [Hand an approval off](/studio/agents/learn/runs/run-stepper#hand-an-approval-off).
 
-## Answer from a session app
+### Answer from a session app
 
 A [session app](/studio/agents/learn/runs/channel) starts a turn with `send_message()` and shows its events. To let the functions answer while the app shows the turn, pass them to the session and wait with `turn.result(on_event=)`. It calls your function with each event as it comes. Add to the file:
 
@@ -167,7 +179,9 @@ async def show_and_answer() -> None:
 asyncio.run(show_and_answer())
 ```
 
-```output
+Output:
+
+```txt
 waiting on: sign_in
 waiting on: approval
 waiting on: client_tool
@@ -194,7 +208,9 @@ async def from_app() -> None:
 asyncio.run(from_app())
 ```
 
-```output
+Output:
+
+```txt
 answering: approval
 answering: client_tool
 answering: sign_in
@@ -205,14 +221,9 @@ Completed
 
 An approval or a client tool call waits one hour for an answer by default: see [Approval timeout](/studio/agents/learn/agent/approvals#approval-timeout).
 
-## Common issues
+### Next
 
-- **`run()` returns `Blocked`.** A callback is open: no function answered it, or `on_approval=`, `on_client_tool=` or a client tool's answer returned `KeepCallbackOpen()`. Answer it by id, or pass a function for its kind.
-- **The functions never run in a session app.** They answer only while `run()` or `turn.result()` waits, not in `iter_events()`. Wait with `turn.result(on_event=)`, or answer each `CallbackOpened` by id.
-- **`turn.answer()` raises `agents.SdkError`.** The answer does not fit the callback: an approval answer for a client tool call, a client tool result that does not match the tool's return type, or a `SignInAnswer` that does not name each source the sign-in asks for. Nothing was sent.
-
-## Next
-
+- [Run modes](/studio/agents/learn/where-it-runs): choose where the agent runs.
 - [Approvals](/studio/agents/learn/agent/approvals): which tool calls ask, and how to answer them.
 - [Build a session app](/studio/agents/learn/runs/channel): show callbacks as buttons a person clicks.
-- API reference: [`OpenCallback`](/studio/agents/reference/turn-records#OpenCallback), [`Turn.answer`](/studio/agents/reference/session-and-turn#Turn.answer) and [`CallbackOpened`](/studio/agents/reference/events-and-entries#CallbackOpened).
+- SDK reference: [`OpenCallback`](/studio/agents/reference/turn-records#opencallback), [`Turn.answer`](/studio/agents/reference/session-and-turn#turn-answer) and [`CallbackOpened`](/studio/agents/reference/events-and-entries#callbackopened).

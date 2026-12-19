@@ -1,12 +1,16 @@
 # Telephony (SIP)
 
+Source: /studio/audio/voice-agents/telephony
+
+> Answer phone calls with your voice agent over SIP. Available to enterprise customers.
+
 Telephony lets your voice agent answer phone calls: the saved agent bound to your number picks up, with its own model, voice, instructions, and tools. You bring the number and the system that carries your calls, and Mistral routes each call to your agent.
 
-:::note
-Telephony is available to enterprise customers, and it isn't self-serve. To enable it, contact your account team, or [reach out to us](https://mistral.ai/contact).
-:::
+> **Note:**
+>
+> Telephony is available to enterprise customers, and it isn't self-serve. To enable it, contact your account team, or [reach out to us](https://mistral.ai/contact).
 
-## How inbound calls reach your agent
+### How inbound calls reach your agent
 
 Every call follows the same path, from the caller to your agent:
 
@@ -14,26 +18,25 @@ Every call follows the same path, from the caller to your agent:
 2. Your SIP system, such as your carrier, an IP PBX, or a contact center platform, forwards the call to your Mistral SIP endpoint.
 3. Mistral starts a session from the saved agent bound to that number, and the agent answers the caller.
 
-<DiagramFrame label="An inbound call">
+**An inbound call**
 
 Read from left to right: the call travels from the caller's phone to your saved agent.
 
-<LinkedDiagram
-  src="/img/audio_telephony_inbound_flow.svg"
-  alt="An inbound phone call: the caller dials your number, your SIP system forwards the call, the Mistral SIP endpoint finds the agent bound to that number, and your saved agent answers."
-  viewBox={[1140, 130]}
-  links={[
-    { href: '/studio/audio/voice-agents/agents', label: 'Create and manage agents', x: 890, y: 20, width: 240, height: 90 },
-  ]}
-/>
+<object
+  data="/images/audio_telephony_inbound_flow.svg"
+  type="image/svg+xml"
+  aria-label="An inbound phone call: the caller dials your number, your SIP system forwards the call, the Mistral SIP endpoint finds the agent bound to that number, and your saved agent answers."
+  className="w-full max-w-full h-auto"
+>
+  ![An inbound phone call: the caller dials your number, your SIP system forwards the call, the Mistral SIP endpoint finds the agent bound to that
+  number, and your saved agent answers.](/images/audio_telephony_inbound_flow.svg)
+</object>
 
-</DiagramFrame>
+> **Info:**
+>
+> Before you request access, create the agent that answers your calls and save it. See [Create and manage agents](/studio/audio/voice-agents/agents). You set up the number and your SIP system with the Mistral team: there's no configuration step to do on your side in the console or the API.
 
-:::info
-Before you request access, create the agent that answers your calls and save it. See [Create and manage agents](/studio/audio/voice-agents/agents). You set up the number and your SIP system with the Mistral team: there's no configuration step to do on your side in the console or the API.
-:::
-
-## Design your agent for the phone
+### Design your agent for the phone
 
 On a phone call, the caller's phone replaces the microphone and the speaker, and no code of yours runs during the call. Plan for these differences when you write the agent:
 
@@ -43,19 +46,19 @@ On a phone call, the caller's phone replaces the microphone and the speaker, and
 | The agent can't transfer the call to a person | Tell the agent in its instructions what to say when a request is out of scope, for example that a colleague will call back, and handle the follow-up in your own systems. |
 | There's no screen: the caller only hears the agent | Keep answers short, and attach [fillers](/studio/audio/voice-agents/tools#fillers) to slow tools so the line doesn't go silent. |
 
-:::tip
-Test the agent with a browser or SDK session before you put it on a phone line, and remove any client-side tool from it first. A tool that works in your test app fails for callers.
-:::
+> **Tip:**
+>
+> Test the agent with a browser or SDK session before you put it on a phone line, and remove any client-side tool from it first. A tool that works in your test app fails for callers.
 
-## What you can build
+### What you can build
 
 Telephony fits phone lines where the questions repeat and the answers live in your systems:
 
-- **First-line support**: answer common questions, check an order, and open a ticket. For example, answer common questions, check an order, and open a ticket.
+- **First-line support**: answer common questions, check an order, and open a ticket.
 - **Appointment booking**: take, move, or cancel a booking through a connector to your scheduling system.
 - **After-hours coverage**: answer the calls your team can't take, and leave a summary for the next morning.
 
-## Security
+### Security
 
 Calls between your SIP system and Mistral are protected at the following levels:
 
@@ -63,7 +66,7 @@ Calls between your SIP system and Mistral are protected at the following levels:
 - **Authentication**:
 - **Network**:
 
-## Current limitations
+### Current limitations
 
 Plan your phone service around these limits:
 
@@ -72,10 +75,4 @@ Plan your phone service around these limits:
 -
 - **No client-side tools.** Only server-side tools run during a call.
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/voice-agents/agents" title="Create and manage agents" />
-  <LinkCard href="/studio/audio/voice-agents/tools" title="Tools" />
-  <LinkCard href="/studio/audio/voice-agents/webhooks" title="Webhooks" />
-</UsefullLinkContainer>
+### Going further

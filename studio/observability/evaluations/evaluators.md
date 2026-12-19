@@ -1,5 +1,9 @@
 # Evaluators
 
+Source: /studio/observability/evaluations/evaluators
+
+> Define evaluators that score each record of a run with a scorer function, an optional description, and a goal.
+
 An evaluator scores each record of a run. It pairs a name with a **scorer** — a function that receives a [`ScorerContext`](/studio/observability/evaluations/advanced-guides/context-objects) and returns a score — plus an optional description and [goal](/studio/observability/evaluations/goals).
 
 ```python
@@ -20,7 +24,7 @@ A scorer can be one of two kinds:
 
 Both are just functions, so a single run can hold any mix of them. See [Multiple evaluators](/studio/observability/evaluations/advanced-guides/multiple-evaluators) to run several at once.
 
-## Rule-based scorers
+### Rule-based scorers
 
 A rule-based scorer returns a number (or a `str`/`bool` for categorical scores) computed directly from the record and output:
 
@@ -33,7 +37,7 @@ def contains_expected(ctx: ScorerContext) -> int:
 
 Numeric scores produce numeric statistics (avg, min, max, std, count); `str`/`bool` scores produce frequency distributions and a mode when `statistics` is omitted. See [Configure statistics](/studio/observability/evaluations/statistics).
 
-## LLM-as-judge scorers
+### LLM-as-judge scorers
 
 To use a model as a judge, call the Mistral API inside your scorer and return a numeric score:
 
@@ -87,7 +91,9 @@ Evaluator(
 )
 ```
 
-## Structured output with Score
+A judge's rationale often quotes the record. When a run keeps fields local with `redaction=` (SDK **0.11.7+**), rationales stay local too unless you pass `rationales=True`. Refer to [Keep some fields local](/studio/observability/evaluations/advanced-guides/local-mode#keep-some-fields-local).
+
+### Structured output with Score
 
 For richer feedback, return a `Score` object with a value and a rationale. The rationale is stored alongside the score in Studio:
 
@@ -119,7 +125,7 @@ async def recall_scorer(ctx: ScorerContext) -> Score:
     return Score(value=judgment.score, rationale=judgment.comment)
 ```
 
-## Reduce judge variance
+### Reduce judge variance
 
 LLM judges can be noisy. Set `num_scores` on the evaluator to score each generation multiple times and average the results:
 
@@ -132,7 +138,74 @@ Evaluator(
 )
 ```
 
-## Write good judge instructions
+### Several criteria in one judge call
+
+A judge often grades several criteria in one answer. With an `EvaluatorGroup`, one scorer call scores several evaluators: the judge runs **once per generation**, and each criterion is still a regular evaluator in Studio, with its own column, statistics, goal, and compare row.
+
+The group's scorer returns a dict keyed by evaluator name. The evaluators of the group have no scorer of their own:
+
+```python
+import os
+
+from pydantic import BaseModel
+from mistralai.evaluations import Evaluator, EvaluatorGroup, Goal, Mistral, Score, ScorerContext
+
+client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+
+class Judgment(BaseModel):
+    correctness: int   # 0-5
+    completeness: int  # 0-5
+    hallucination: bool
+    comment: str
+
+async def quality_judge(ctx: ScorerContext) -> dict[str, Score | bool]:
+    completion = await client.chat.parse_async(
+        model="mistral-medium-latest",
+        messages=[
+            {
+                "role": "user",
+                "content": (
+                    "Grade the answer. correctness and completeness are integers from 0 to 5.\n"
+                    f"Question: {ctx.input_record['question']}\n"
+                    f"Expected: {ctx.input_record['expected']}\n"
+                    f"Answer: {ctx.output}"
+                ),
+            }
+        ],
+        response_format=Judgment,
+        temperature=0,
+    )
+    j = completion.choices[0].message.parsed
+    return {
+        "correctness": Score(value=j.correctness, rationale=j.comment),
+        "completeness": Score(value=j.completeness, rationale=j.comment),
+        "hallucination": j.hallucination,  # a plain value works, as for a single scorer
+    }
+
+evaluators = [
+    EvaluatorGroup(
+        name="quality_judge",
+        scorer=quality_judge,
+        evaluators=[
+            Evaluator(name="correctness", goal=Goal.gte(4), min_value=0, max_value=5),
+            Evaluator(name="completeness", min_value=0, max_value=5),
+            Evaluator(name="hallucination", description="True if the answer invents facts."),
+        ],
+    ),
+    Evaluator(name="exact_match", scorer=exact_match),
+]
+```
+
+- **Errors**: if the scorer raises or doesn't return a dict, every evaluator of the group gets an error score. A missing key gives an error score to that evaluator. A key that matches no evaluator of the group is ignored, with a warning.
+- **`num_scores`** is set on the group: `num_scores=3` calls the judge three times per generation, and each call scores every evaluator of the group.
+- **Rescoring**: pass the whole group to `rescore(evaluators=[...])`. An evaluator of a group has no scorer, so it can't be rescored alone.
+- **Independence**: grading several criteria in one prompt can make them less independent than one call per criterion. A group cuts the cost. Keep a dedicated judge for the criterion that matters most.
+
+> **Info:**
+>
+> `EvaluatorGroup` requires SDK **0.11.0+**. Outside a group, `Evaluator.scorer` is still required: `run()`, `rescore()`, `retry_failed_records()`, and `optimize()` raise a `ValueError` for an evaluator without a scorer.
+
+### Write good judge instructions
 
 Craft your judge prompts with care:
 
@@ -141,20 +214,3 @@ Craft your judge prompts with care:
 - **Use boundary examples**: *"A score of 3 means the response partially answers the question but omits a key detail."*
 - **Keep temperature low** (for example, `temperature=0`) for more deterministic judgments.
 - **Test on a small sample** before using a judge in a large evaluation run. Spot inconsistencies early.
-
-## FAQ
-
-<Faq>
-  <FaqItem question="How do I choose between a rule-based scorer and an LLM judge?">
-  Use rule-based scoring whenever possible: it's deterministic, fast, and cheap. Use an LLM judge when the quality criterion can't be captured with code, such as tone, coherence, or nuanced factual accuracy.
-  </FaqItem>
-  <FaqItem question="My judge gives inconsistent scores on similar inputs">
-  The prompt is probably too vague. Add explicit criteria and concrete boundary examples. Try a stronger model. Run the same input multiple times and set `num_scores` to average out noise.
-  </FaqItem>
-  <FaqItem question="The judge returns parsing errors or out-of-range values">
-  Use structured output (`response_format`) with a Pydantic model to force valid output. Add a try/except around the parsing logic to return a fallback score rather than crashing.
-  </FaqItem>
-  <FaqItem question="Can I reuse the same evaluator across runs?">
-  Yes. An evaluator is a function paired with a name. Reuse it across any number of runs. If you change a judge prompt between runs, scores won't be directly comparable.
-  </FaqItem>
-</Faq>

@@ -1,8 +1,12 @@
 # Quickstart: transcribe speech in realtime
 
+Source: /studio/audio/speech-to-text/quickstarts/transcribe-in-realtime
+
+> Stream live audio and get a transcript with low latency.
+
 Stream live audio to the realtime transcription API and get a transcript with low latency. For offline transcription of prerecorded files, see [Transcribe an audio file](/studio/audio/speech-to-text/quickstarts/transcribe-a-file).
 
-## Get an API key
+### Get an API key
 
 First, you'll need a Mistral API key. If you don't have one, then go to [Studio](https://console.mistral.ai). Navigate to the [API keys section](https://console.mistral.ai/api-keys) and create a new API key.
 
@@ -12,7 +16,7 @@ Store your API key in the `MISTRAL_API_KEY` environment variable:
 export MISTRAL_API_KEY="your-api-key"
 ```
 
-## Install the SDK
+### Install the SDK
 
 The realtime transcription client requires the `realtime` extra.
 
@@ -20,7 +24,7 @@ The realtime transcription client requires the `realtime` extra.
 pip install "mistralai[realtime]"
 ```
 
-## Connect and stream
+### Connect and stream
 
 The realtime API uses a WebSocket connection. The SDK opens the connection, streams audio chunks to the server, and yields transcription events as they arrive. The example below reads a WAV file in 100 ms chunks and streams them at real-time pace, simulating a live microphone. For a real microphone input, replace `read_chunks` with your audio source.
 
@@ -30,8 +34,7 @@ To follow along without a file of your own, download the sample recording:
 curl -O https://docs.mistral.ai/audio/chat.wav
 ```
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 import asyncio
@@ -74,10 +77,7 @@ async def main():
 asyncio.run(main())
 ```
 
-  </TabItem>
-</Tabs>
-
-## You should see
+### You should see
 
 The script prints the transcript as it arrives, then the final transcript:
 
@@ -87,10 +87,4 @@ Transcribe what I'm about to say. Today, on July 15th, 2025, Mistral AI is annou
 Final transcript: Transcribe what I'm about to say. Today, on July 15th, 2025, Mistral AI is announcing the new Voxtral models. Okay, and the transcription there and then write code to give the first n digits of the Fibonacci sequence.
 ```
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/speech-to-text/transcribe-in-realtime" title="Understand the session lifecycle" />
-  <LinkCard href="/studio/audio/speech-to-text/turn-detection" title="Detect when the user finished speaking" />
-  <LinkCard href="/studio/audio/speech-to-text/diarize-speakers" title="Label speakers live" />
-</UsefullLinkContainer>
+### Going further

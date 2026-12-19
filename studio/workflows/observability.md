@@ -1,25 +1,28 @@
 # Workflow observability
 
+Source: /studio/workflows/observability
+
+> Understand how workers export logs, traces, and metrics, fetch workflow traces and logs, and send telemetry to your own OTEL endpoint.
+
 This guide covers how worker telemetry (logs, traces, and metrics) is exported, and how to use OpenTelemetry traces for execution-level diagnostics.
 
-## Telemetry setup
+### Telemetry setup
 
 By default, the worker exports OpenTelemetry **logs, traces, and metrics** to Mistral's hosted observability platform. No setup is required: telemetry is authenticated with your Mistral API key and sent to Mistral's telemetry endpoint. This is what makes your workflow logs and traces visible directly in Studio, on the [execution page](https://console.mistral.ai/build/workflows/executions).
 
 You can also send telemetry to your own observability stack or turn it off. See **Configuring telemetry export** at the end of this page.
 
-## Traces (OpenTelemetry)
+### Traces (OpenTelemetry)
 
 Traces capture execution details (spans, timings, errors) and are optimized for debugging and performance analysis. They are independent from custom task events.
 
-Execution logs are also available in Studio. Open <AppLink href="https://console.mistral.ai/build/workflows/executions" app="studio" path={["Workflows", "Executions"]} /> and select an execution to inspect its logs on the execution page.
+Execution logs are also available in Studio. Open [Studio › Workflows › Executions](https://console.mistral.ai/build/workflows/executions) and select an execution to inspect its logs on the execution page.
 
-### Activity observability
+#### Activity observability
 
 Activities automatically generate spans. Use the `name` parameter to make them more readable:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 @workflows.activity(name="Processing customer emails")
@@ -27,10 +30,7 @@ async def process_emails(params: ActivityParams) -> ActivityResult:
     # Your activity code
 ```
 
-  </TabItem>
-</Tabs>
-
-### Trace sampling
+#### Trace sampling
 
 By default, all traces are exported (the worker samples at a 100% rate). To set the trace ID or control sampling for an execution, pass a `traceparent` in the body of your execute request. The worker uses a parent-based sampler, so it follows your sampling decision.
 
@@ -45,7 +45,7 @@ Our SDKs do this for you. They send the traceparent of the current span on every
 
 **Passing `traceparent` as an HTTP header is deprecated.** It still works for now, but headers can be rewritten in transit, so the value you send may not be the one we receive. Use the body parameter instead.
 
-### Fetching workflow traces
+#### Fetching workflow traces
 
 Three methods are available to retrieve trace data for a given execution:
 
@@ -53,8 +53,7 @@ Three methods are available to retrieve trace data for a given execution:
 - **`get_workflow_execution_trace_summary()`**: Returns a high-level summary of the execution (total duration, activity count, error count). Useful for dashboards and quick status checks.
 - **`get_workflow_execution_trace_events()`**: Returns a chronological list of events in the execution. Set `include_internal_events=False` to filter out platform-internal events and see only your workflow and activity events.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 from mistralai.client import Mistral
@@ -78,18 +77,14 @@ events = client.workflows.executions.get_workflow_execution_trace_events(
 )
 ```
 
-  </TabItem>
-</Tabs>
-
-### Fetching workflow logs
+#### Fetching workflow logs
 
 Execution logs (the same ones shown in Studio) can also be retrieved programmatically:
 
 - **`get_workflow_execution_logs()`**: Returns a page of log records for an execution. Filter with `run_id`, `activity_id`, and a time range (`after`, `before`), choose the first-page sort with `order` (`asc` or `desc`), and paginate with `cursor` and `limit`.
 - **`stream_workflow_execution_logs()`**: Streams log records live over Server-Sent Events (SSE).
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 # Get the first page of execution logs (oldest first)
@@ -107,18 +102,15 @@ if logs.next_cursor:
     )
 ```
 
-  </TabItem>
-</Tabs>
-
-## Configuring telemetry export
+### Configuring telemetry export
 
 By default, every signal is exported to Mistral (see the **Telemetry setup** section above). You can override individual signals to your own OTLP endpoint, route everything to one endpoint, or disable export entirely.
 
-:::warning
-If you redirect the **logs** or **traces** signal to a custom endpoint (or disable it), that data is no longer sent to Mistral. It will not be stored on the Mistral observability platform and will not be visible in Studio.
-:::
+> **Warning:**
+>
+> If you redirect the **logs** or **traces** signal to a custom endpoint (or disable it), that data is no longer sent to Mistral. It will not be stored on the Mistral observability platform and will not be visible in Studio.
 
-### Using your own OTEL endpoint
+#### Using your own OTEL endpoint
 
 To send worker telemetry to your own observability stack, point one or more signals at your own OTLP endpoint. Each signal is routed independently:
 
@@ -139,13 +131,23 @@ OTEL_METRICS_ENDPOINT=https://otel.example.com
 OTEL_EXPORTER_OTLP_METRICS_HEADERS=Authorization=Bearer <your-token>
 ```
 
-:::warning
-Avoid the generic `OTEL_EXPORTER_OTLP_HEADERS` here: it applies to **every** signal, including those still exporting to Mistral. The worker already uses that variable internally to attach your Mistral API key, so setting it yourself can leak your token to a custom endpoint or clobber the Mistral auth. Always scope custom-endpoint headers to the signal you are overriding.
-:::
+> **Warning:**
+>
+> Avoid the generic `OTEL_EXPORTER_OTLP_HEADERS` here: it applies to **every** signal, including those still exporting to Mistral. Those requests carry your custom headers too, so a token in a header other than `Authorization` reaches Mistral. The worker still authenticates them with your Mistral API key. Always scope custom-endpoint headers to the signal you are overriding.
 
-To route **all** signals to a single endpoint, set `OTEL_ENDPOINT`. This sends traces, metrics, and logs to that one endpoint and attaches no Mistral authentication. Use the per-signal variables above when you need different destinations or want to keep some signals in Studio.
+To route **all** signals to a single endpoint, set all three variables to the same URL:
 
-### Disabling telemetry export
+```bash
+OTEL_TRACES_ENDPOINT=https://otel.example.com
+OTEL_METRICS_ENDPOINT=https://otel.example.com
+OTEL_LOGS_ENDPOINT=https://otel.example.com
+```
+
+> **Note:**
+>
+> Workflows SDK v4 removes `OTEL_ENDPOINT`. A v4 worker that still sets it logs a warning and ignores it: every signal without its own endpoint variable is exported to Mistral instead of your endpoint. Replace it with the three variables above.
+
+#### Disabling telemetry export
 
 You can disable export entirely or per signal:
 
@@ -156,6 +158,6 @@ You can disable export entirely or per signal:
 | `MISTRAL_WORKFLOWS_OTEL_METRICS_EXPORT=false` | Disables metrics export only |
 | `MISTRAL_WORKFLOWS_OTEL_LOGS_EXPORT=false` | Disables log export only |
 
-:::info
-Disabling trace export still creates spans in-process for context propagation and log/trace correlation. Only the OTLP export is stopped.
-:::
+> **Info:**
+>
+> Disabling trace export still creates spans in-process for context propagation and log/trace correlation. Only the OTLP export is stopped.

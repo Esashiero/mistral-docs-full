@@ -1,8 +1,12 @@
 # Custom vector stores
 
-:::note
-The [Retrieval](/studio/search/search-toolkit/retrieval), [Retrievers](/studio/search/search-toolkit/retrieval/retrievers), and [Filters](/studio/search/search-toolkit/retrieval/filters) pages are written for a [Mistral Search Index](/studio/search/search-toolkit/search-index/mistral-search-index). On a custom store, filters work only if your `search` method applies `VectorSearchQuery.filter`, and `retrieve` works only if the store implements `RetrievableIndex`.
-:::
+Source: /studio/search/search-toolkit/search-index/custom-vector-stores
+
+> Implement your own storage backend for Search Toolkit.
+
+> **Note:**
+>
+> The [Retrieval](/studio/search/search-toolkit/retrieval), [Retrievers](/studio/search/search-toolkit/retrieval/retrievers), and [Filters](/studio/search/search-toolkit/retrieval/filters) pages are written for a [Mistral Search Index](/studio/search/search-toolkit/search-index/mistral-search-index). On a custom store, filters work only if your `search` method applies `VectorSearchQuery.filter`, and `retrieve` works only if the store implements `RetrievableIndex`.
 
 To implement a custom storage backend, subclass `VectorStoreIndex` (or `KeywordStoreIndex` for keyword search) and implement its three methods. A vector store also exposes an `embedding_model` attribute (an `EmbeddingModel`) that matches the embedder:
 
@@ -30,11 +34,11 @@ class MyVectorStore(VectorStoreIndex):
 
 After the store implements `VectorStoreIndex`, pass it to `Pipeline(stores=...)` for ingestion, and query it with `search`, as with the built-in backends.
 
-## Optional agentic operations
+### Optional agentic operations
 
 Beyond indexing and search, a backend can expose positional navigation by implementing the optional, `@runtime_checkable` `NavigableIndex` protocol. A store that doesn't implement the protocol doesn't advertise the capability, and callers gate access with `isinstance`.
 
-### `NavigableIndex`
+#### `NavigableIndex`
 
 These methods provide positional navigation over a chunk-per-document index. An agent can move to adjacent chunks, read a span, fetch a chunk by ID, and search within a source. In agentic `open` and `navigate` loops, the model keeps only an opaque `chunk_id` from a search result, and the server resolves its position.
 
@@ -70,7 +74,7 @@ if isinstance(store, NavigableIndex):
 
 Offsets follow the `[start, end)` half-open convention used by `DocumentChunk`. `read` and `navigate` raise `SourceNotFoundError` when `source_id` does not match any existing source, and return an empty list when a request reaches a source boundary.
 
-## Optional partial updates
+### Optional partial updates
 
 A backend can also expose partial updates without a full re-index by implementing the optional `PatchableIndex` protocol. This protocol can change metadata values, or one chunk's content or embedding, without chunking and indexing the full document again. Implement `patch_chunk` and `patch_document`:
 
@@ -85,9 +89,9 @@ class MyVectorStore(VectorStoreIndex):  # also implements PatchableIndex
         ...
 ```
 
-`ChunkPatch` and `DocumentPatch` (from `mistralai.search.toolkit.search`) describe the fields to reassign or the metadata keys to merge; a metadata key set to `None` is removed.
+`ChunkPatch` and `DocumentPatch` (from `mistralai.search.toolkit.search`) describe the fields to reassign or the metadata keys to merge. A metadata key set to `None` is removed. Without `metadata`, `patch_document` can return before every chunk shows the new values.
 
-## See also
+### See also
 
 - **[Search index](/studio/search/search-toolkit/search-index)**: the built-in backends.
 - **[Mistral Search Index](/studio/search/search-toolkit/search-index/mistral-search-index)**, **[Vespa](/studio/search/search-toolkit/search-index/vespa)**, and **[Postgres](/studio/search/search-toolkit/search-index/postgres)**: the built-in implementations, useful as a reference for your own.

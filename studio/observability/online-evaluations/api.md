@@ -1,8 +1,12 @@
 # API reference
 
+Source: /studio/observability/online-evaluations/api
+
+> Every endpoint and field for online evaluations.
+
 Base URL: `https://api.mistral.ai/v1/observability`, with `Authorization: Bearer $MISTRAL_API_KEY`. Access is controlled by your workspace role; see [Before you start](/studio/observability/online-evaluations#before-you-start).
 
-## Scorers
+### Scorers
 
 | Method | Path | Notes |
 |---|---|---|
@@ -13,7 +17,7 @@ Base URL: `https://api.mistral.ai/v1/observability`, with `Authorization: Bearer
 
 There is no delete. Body fields are described in [Scorers](/studio/observability/online-evaluations/scorers#anatomy).
 
-## Live evals (pipelines)
+### Live evals (pipelines)
 
 | Method | Path | Notes |
 |---|---|---|
@@ -52,7 +56,7 @@ The response for a live eval:
 }
 ```
 
-## Results
+### Results
 
 All results routes require a workspace role with access to observability traffic and take `from` and `to` as query parameters (default: the last hour, maximum: 750 hours).
 
@@ -67,7 +71,7 @@ All results routes require a workspace role with access to observability traffic
 
 Response shapes are described in [Reading results](/studio/observability/online-evaluations/results).
 
-## Errors
+### Errors
 
 | Status | When |
 |---|---|

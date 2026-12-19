@@ -1,0 +1,52 @@
+# What are AI agents?
+
+Source: /studio/agents/deprecated
+
+> Historical Agents API overview, tools, cookbooks, and model information, preserved for existing integrations.
+
+> **Warning:**
+>
+> **Deprecated Agents documentation**
+>
+> This is the previous Agents API overview, preserved for existing integrations. Its descriptions and model information apply to the older API, not the Agents SDK. Build new agents with the [Agents SDK](/studio/agents). See [Agents & Conversations](/studio/agents/agents-api), [Agent tools](/studio/agents/agent-tools), and [Handoffs](/studio/agents/handoffs) for the corresponding API guides.
+
+AI agents are autonomous systems powered by large language models (LLMs) that, given high-level instructions, can plan, use tools, carry out processing steps, and take actions to achieve specific goals. These agents use advanced natural language processing to understand and execute complex tasks, and can collaborate with each other to achieve more sophisticated outcomes.
+
+![agents_graph](/images/agent_overview.png)
+
+Our Agents and Conversations API allows developers to build such agents, leveraging multiple features such as:
+- Multiple multimodal models available, **text and vision models**.
+- **Persistent state** across conversations.
+- Ability to have conversations with **base models**, **a single agent**, and **multiple agents**.
+- Built-in connector tools for **code execution**, **web search**, **image generation** and **document library** out of the box.
+- **Handoff capability** to use different agents as part of a workflow, allowing agents to call other agents.
+- Features supported via our chat completions endpoint are also supported, such as:
+  - **Structured Outputs**
+  - **Document Understanding**
+  - **Tool Usage**
+  - **Citations**
+
+#### More information
+
+- [Agents & Conversations](/studio/agents/agents-api): Basic explanations and code snippets around our Agents and Conversations API.
+- [Tools](/studio/agents/agent-tools): Make tools accessible to any Agent.
+  - [Websearch](/studio/agents/agent-tools/websearch): In-depth explanation of our web search built-in connector tool.
+  - [Code Interpreter](/studio/agents/agent-tools/code-interpreter): In-depth explanation of our code interpreter for code execution built-in connector tool.
+  - [Image Generation](/studio/agents/agent-tools/image-generation): In-depth explanation of our image generation built-in connector tool.
+  - [Document Library](/studio/search/libraries#connecting-libraries-to-agents): A RAG built-in tool enabling Agents to search through your [Libraries](/studio/search/libraries).
+  - [Function Calling](/studio/agents/agent-tools/function-calling): Use function calling to create custom tools.
+  - [Connectors](/studio/connectors): Register MCP servers as managed Connectors and use them as tools in conversations and Agents.
+- [Handoffs](/studio/agents/handoffs): Relay tasks and use other agents as tools in agentic workflows.
+
+### <span>Cookbooks</span>
+
+For more information and guides on how to use our Agents, we have the following cookbooks:
+- [Github Agent](https://github.com/mistralai/cookbook/tree/main/mistral/agents/agents_api/github_agent)
+- [Linear Tickets](https://github.com/mistralai/cookbook/tree/main/mistral/agents/agents_api/prd_linear_ticket)
+- [Financial Analyst](https://github.com/mistralai/cookbook/tree/main/mistral/agents/agents_api/financial_analyst)
+- [Travel Assistant](https://github.com/mistralai/cookbook/tree/main/mistral/agents/agents_api/travel_assistant)
+- [Food Diet Companion](https://github.com/mistralai/cookbook/tree/main/mistral/agents/agents_api/food_diet_companion)
+
+### Supported models
+
+Only `mistral-medium-latest` and `mistral-large-latest` are supported.

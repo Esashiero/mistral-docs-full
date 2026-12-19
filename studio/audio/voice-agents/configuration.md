@@ -1,17 +1,20 @@
 # Agent configuration
 
+Source: /studio/audio/voice-agents/configuration
+
+> The Mistral client and the audio.sessions.init() options — agent configuration vs session runtime.
+
 This page lists every option you can pass to `client.audio.sessions.init()`. Options come in two scopes. **Agent** options define the agent itself: its models, voice, instructions, tools, and turn-taking. You can save them as a [saved agent](/studio/audio/voice-agents/agents). **Session** options only apply to the session you open, such as which saved agent to start from and which audio interface to use.
 
-:::note
-The tables use the Python names. In TypeScript, the same options are in camelCase: `api_key` becomes `apiKey`, `server_url` becomes `serverUrl`, and `turn.allow_interruptions` becomes `turn.allowInterruptions`.
-:::
+> **Note:**
+>
+> The tables use the Python names. In TypeScript, the same options are in camelCase: `api_key` becomes `apiKey`, `server_url` becomes `serverUrl`, and `turn.allow_interruptions` becomes `turn.allowInterruptions`.
 
-## The client
+### The client
 
 `client.audio.sessions.init()` is a method on the general-purpose `Mistral` client. Construct the client once, then start any number of sessions from it.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 Mistral(
@@ -21,8 +24,7 @@ Mistral(
 )
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 new Mistral({
@@ -32,26 +34,23 @@ new Mistral({
 });
 ```
 
-  </TabItem>
-</Tabs>
-
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `api_key` | `str` | Required | Your Mistral API key. |
 | `server_url` | `str` | `"https://api.mistral.ai"` | API base URL. |
 | `timeout_ms` | `int` | `60000` | Timeout for the requests that create and close sessions. |
 
-## Inline or saved configuration
+### Inline or saved configuration
 
-You can pass the agent options to `init()` every time, which suits quick experiments. Or you can save them once as an agent and start each session with `agent_id`. When you set `agent_id`, the saved configuration is the base, and any agent option you also pass to `init()` overrides it for that session only. The saved agent doesn't change. Session options always apply. For an example, see [Create an agent and start a session](/studio/audio/voice-agents/agents#create-an-agent).
+You can pass the agent options to `init()` every time, which suits quick experiments. Or you can save them once as an agent and start each session with `agent_id`. When you set `agent_id`, the saved configuration is the base, and any agent option you also pass to `init()` overrides it for that session only. The saved agent doesn't change. Session options always apply. For an example, see [Create an agent and start a session](/studio/audio/voice-agents/agents#create-an-agent-and-start-a-session).
 
-:::info
-In the browser, you don't call `init()`: your server creates the session with `client.audio.sessions.create()`, which takes the same options. See the [Browser guide](/studio/audio/voice-agents/browser).
-:::
+> **Info:**
+>
+> In the browser, you don't call `init()`: your server creates the session with `client.audio.sessions.create()`, which takes the same options. See the [Browser guide](/studio/audio/voice-agents/browser).
 
-## init() options
+### init() options
 
-### Agent options
+#### Agent options
 
 These options are part of the agent configuration, and you can save them on an agent.
 
@@ -65,7 +64,7 @@ These options are part of the agent configuration, and you can save them on an a
 | `welcome_message` | `str` | None | Message the agent speaks when the session connects. |
 | `turn` | mapping | `allow_interruptions=True` | Turn-taking settings, including whether the user can interrupt the agent. |
 
-### Session options
+#### Session options
 
 These options only apply to the session you open.
 
@@ -76,7 +75,7 @@ These options only apply to the session you open.
 | `audio_interface` | `AudioInterface` | None | Audio input and output. Leave it out to handle audio yourself, see [Custom audio](/studio/audio/voice-agents/custom-audio). |
 | `http_headers` | mapping of `str` to `str` | None | Extra headers for the request that creates the session. |
 
-## End-of-turn detection
+### End-of-turn detection
 
 Set `stt.turn_detection` to let a Voxtral 3 realtime model decide when the user has finished speaking. Without it, the agent uses the model's default turn detection. Pass `{}` to use the server defaults, or set any of these fields:
 
@@ -101,7 +100,7 @@ session = await client.audio.sessions.init(
 
 For what each threshold does and the faster Aggressive preset, see [Turn detection](/studio/audio/speech-to-text/turn-detection).
 
-## Text-to-speech
+### Text-to-speech
 
 `tts` accepts the following fields:
 
@@ -109,15 +108,14 @@ For what each threshold does and the faster Aggressive preset, see [Turn detecti
 | --- | --- | --- |
 | `model` | All | Text-to-speech model to use. Options are Voxtral TTS 3 (recommended) `voxtral-mini-tts-3` and Voxtral TTS 2 `voxtral-mini-tts-2603`. |
 | `voice_id` | All | Voice to use, depending on the model. See the following lists. |
-| `phoneme_hints` | <Badge variant="outline">Voxtral TTS 3 only</Badge> | [Pronunciation](#pronunciation) of specific words, as a map from each word to its list of IPA phonemes. |
-| `expressiveness` | <Badge variant="outline">Voxtral TTS 3 only</Badge> | Not available yet: this option is disabled for now. Will set how expressive the voice is, from 1.0 to 5.0. |
+| `phoneme_hints` | Voxtral TTS 3 only | [Pronunciation](#pronunciation) of specific words, as a map from each word to its list of IPA phonemes. |
+| `expressiveness` | Voxtral TTS 3 only | Not available yet: this option is disabled for now. Will set how expressive the voice is, from 1.0 to 5.0. |
 
-### Pronunciation
+#### Pronunciation
 
 Use `phoneme_hints` to fix how the agent says names, brands, or acronyms. Each word maps to a list of IPA phonemes. Words are case-sensitive. Only English phonemes are supported, and a phoneme outside that set is rejected when you create the session or save the agent.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 session = await client.audio.sessions.init(
@@ -129,8 +127,7 @@ session = await client.audio.sessions.init(
 )
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const session = await client.audio.sessions.init({
@@ -142,12 +139,9 @@ const session = await client.audio.sessions.init({
 });
 ```
 
-  </TabItem>
-</Tabs>
+#### Voxtral TTS 3 voices
 
-### Voxtral TTS 3 voices
-
-On top of Voxtral TTS 2 voices listed [below](#voxtral-tts-2), here are the additional actor voices supported by Voxtral TTS 3.
+On top of Voxtral TTS 2 voices listed [below](#voxtral-tts-2-voices), here are the additional actor voices supported by Voxtral TTS 3.
 
 | Voice | Language | Gender | `voice_id` |
 | --- | --- | --- | --- |
@@ -188,7 +182,7 @@ On top of Voxtral TTS 2 voices listed [below](#voxtral-tts-2), here are the addi
 | Huong | Vietnamese | Female | `voice_3144` |
 | Mei | Chinese | Female | `voice_3142` |
 
-### Voxtral TTS 2 voices
+#### Voxtral TTS 2 voices
 
 On top of these actor voices, Voxtral TTS 2 supports [instant voice cloning](/studio/audio/text-to-speech/voice-cloning) to create a voice from an audio sample.
 
@@ -199,7 +193,7 @@ On top of these actor voices, Voxtral TTS 2 supports [instant voice cloning](/st
 | Jane | English (UK) | Female | `gb_jane_{neutral,sarcasm,confused,shameful,sad,jealousy,frustrated,curious,confident}` |
 | Marie | French | Female | `fr_marie_{neutral,sad,happy,excited,curious,angry}` |
 
-## Turn-taking
+### Turn-taking
 
 `turn` controls how the agent shares the conversation with the user:
 
@@ -216,8 +210,7 @@ On top of these actor voices, Voxtral TTS 2 supports [instant voice cloning](/st
 | `max_reminders` | `int` | Maximum number of reminders before the session ends. Default: `2`. |
 | `messages` | list of `str` | Messages the agent speaks. Default: `["Are you still there?"]`. |
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 session = await client.audio.sessions.init(
@@ -232,8 +225,7 @@ session = await client.audio.sessions.init(
 )
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const session = await client.audio.sessions.init({
@@ -248,15 +240,6 @@ const session = await client.audio.sessions.init({
 });
 ```
 
-  </TabItem>
-</Tabs>
-
 You can change `instructions`, `tools`, and `turn` on a running session. See [Update a live session](/studio/audio/voice-agents/sessions#update-a-live-session).
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/voice-agents/agents" title="Create and manage agents" />
-  <LinkCard href="/studio/audio/voice-agents/sessions" title="Manage agent sessions" />
-  <LinkCard href="/studio/audio/voice-agents/tools" title="Tools" />
-</UsefullLinkContainer>
+### Going further

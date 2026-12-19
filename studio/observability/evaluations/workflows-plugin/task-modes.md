@@ -1,5 +1,9 @@
 # Task modes
 
+Source: /studio/observability/evaluations/workflows-plugin/task-modes
+
+> Pass a decorated function, a workflow class, or a workflow name as the task, and see how each one fans out the dataset.
+
 The `task` parameter of `evaluation.run()` accepts three kinds of values. Each one fans out the dataset differently.
 
 | Mode | Value | Fan-out | Best for |
@@ -8,7 +12,7 @@ The `task` parameter of `evaluation.run()` accepts three kinds of values. Each o
 | Workflow class | `@workflow.define` class | One child workflow per record | Multi-step tasks in the same codebase |
 | Workflow name | `str` | One child workflow per record | Tasks deployed separately |
 
-## Activity task
+### Activity task
 
 Decorate an async function with `@evaluation.task`. The plugin runs it as a Temporal activity for each record, with the timeout, retries, and concurrency set on the [decorator](/studio/observability/evaluations/workflows-plugin/decorators):
 
@@ -29,7 +33,7 @@ async def summarize(ctx: TaskContext) -> str:
 
 The task can return any JSON-serializable value: strings, dicts, or Pydantic models.
 
-## Workflow class
+### Workflow class
 
 Pass a class decorated with `@workflow.define` when the task is itself a multi-step workflow. The plugin starts it as a child workflow for each record.
 
@@ -54,7 +58,7 @@ result = await evaluation.run(
 )
 ```
 
-## Workflow name
+### Workflow name
 
 Pass the name of a workflow as a string when the task is deployed separately and its class isn't available in your codebase. The target workflow receives the same serialized `TaskContext`:
 
@@ -66,7 +70,7 @@ result = await evaluation.run(
 )
 ```
 
-## Limits of workflow tasks
+### Limits of workflow tasks
 
 Workflow tasks don't go through `@evaluation.task`, so its options don't apply:
 

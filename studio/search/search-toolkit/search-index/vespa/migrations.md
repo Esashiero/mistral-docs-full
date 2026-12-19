@@ -1,8 +1,12 @@
 # Manage schema
 
+Source: /studio/search/search-toolkit/search-index/vespa/migrations
+
+> Define and evolve Vespa schemas with append-only Python migrations, add fields, manage multiple schemas, and deploy the changes.
+
 Manage your Vespa application schemas through Python migrations. For the concepts behind schemas, fields, and ranking, see [Anatomy of a Vespa application](anatomy).
 
-## Create and evolve schemas
+### Create and evolve schemas
 
 Use migrations to define and modify your schemas. Migrations are Python files under `vespa_app/migrations/` that are append-only, ordered by timestamp, and re-run on every deploy.
 
@@ -17,13 +21,12 @@ This creates a timestamped file with a class stub:
 ```python
 from mistralai.search.toolkit.plugins.vespa.migration import VespaMigration
 
-
 class MyMigration(VespaMigration):
     def migrate(self) -> None:
         pass  # Define your changes here
 ```
 
-## Define a schema
+### Define a schema
 
 Use `create_schema` with an explicit `indexing_mode`. `DOCUMENT_PER_CHUNK` is the recommended mode. It indexes one Vespa document per chunk and injects the standard chunk fields (content, embedding, identity, metadata) automatically:
 
@@ -31,7 +34,6 @@ Use `create_schema` with an explicit `indexing_mode`. `DOCUMENT_PER_CHUNK` is th
 from mistralai.search.toolkit.embedding import MistralEmbeddingPreset
 from mistralai.search.toolkit.plugins.vespa.app.schemas.app import FieldDefinition, IndexingMode, SearchMode
 from mistralai.search.toolkit.plugins.vespa.migration import VespaMigration, create_schema, set_app_name
-
 
 class InitialSchema(VespaMigration):
     def migrate(self) -> None:
@@ -50,24 +52,23 @@ class InitialSchema(VespaMigration):
         )
 ```
 
-:::info
-**Application name restrictions:** The name passed to `set_app_name()` must contain only lowercase letters (`a-z`). Numbers, underscores, hyphens, and other special characters are not allowed.
-:::
+> **Info:**
+>
+> **Application name restrictions:** The name passed to `set_app_name()` must contain only lowercase letters (`a-z`). Numbers, underscores, hyphens, and other special characters are not allowed.
 
 This injects the fields the pipeline needs (chunk content, embedding, identity, metadata) and adds your project-specific fields via `fields`.
 
-:::warning
-`create_default_schema(...)` is deprecated. It only produces the legacy `IndexingMode.SINGLE_DOCUMENT` field set and is removed before 1.0.0. Use `create_schema(..., indexing_mode=...)` instead.
-:::
+> **Warning:**
+>
+> `create_default_schema(...)` is deprecated. It only produces the legacy `IndexingMode.SINGLE_DOCUMENT` field set and is removed before 1.0.0. Use `create_schema(..., indexing_mode=...)` instead.
 
-### Add fields to an existing schema
+#### Add fields to an existing schema
 
 Use `add_field` in a new migration to add fields after the initial schema is created:
 
 ```python
 from mistralai.search.toolkit.plugins.vespa.app.schemas.app import FieldDefinition
 from mistralai.search.toolkit.plugins.vespa.migration import VespaMigration, add_field
-
 
 class AddViewCount(VespaMigration):
     def migrate(self) -> None:
@@ -76,11 +77,11 @@ class AddViewCount(VespaMigration):
 
 Set `multi_dimensional=True` for array fields, such as a list of tags. The embedding model is set once in `create_schema(embedding_model=...)`.
 
-### Multiple schemas
+#### Multiple schemas
 
 Call `create_schema()` multiple times to register multiple document types under one application. Each schema produces its own `.sd` file and query profile. Names must be unique.
 
-## Migration helpers
+### Migration helpers
 
 | Helper | Description |
 |---|---|
@@ -90,6 +91,7 @@ Call `create_schema()` multiple times to register multiple document types under 
 | `add_field(schema, field)` | Add a field to an existing schema |
 | `add_custom_functions(schema, functions)` | Add custom ranking functions to an existing schema |
 | `add_query_profiles(...)` | Add or update query profiles |
+| `set_default_ranking_weights(schema, weights)` | Set the default weights of a schema's ranking functions. See [Default ranking weights](query-profiles#default-ranking-weights) |
 | `add_schema_rank_profiles(schema, paths)` | Add custom rank profile files |
 | `add_schema_model_files(schema, paths)` | Add ML model files |
 | `add_schema_custom_document_summary(...)` | Add custom document summaries |
@@ -99,11 +101,11 @@ Call `create_schema()` multiple times to register multiple document types under 
 
 For full signatures and parameters, see the [Migration helpers reference](migration-helpers).
 
-## Deploying
+### Deploying
 
 `mistral-vespa migrate` discovers migrations, runs them in order, builds the app package, and uploads it. For details, see the [Local development](local-development) and [Deploy and operate](operations) guides.
 
-## Optional snapshot
+### Optional snapshot
 
 ```bash
 uv run mistral-vespa generate \
@@ -113,8 +115,4 @@ uv run mistral-vespa generate \
 
 Writes the app package to disk for inspection or CI validation. It is not used for deployment.
 
-## See also
-
-- **[Anatomy of a Vespa application](anatomy)**: concepts: schemas, fields, ranking profiles, migrations
-- **[Local development](local-development)**: full local development loop
-- **[CLI reference](cli)**: full set of CLI flags
+### See also

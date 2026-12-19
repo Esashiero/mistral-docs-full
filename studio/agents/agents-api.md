@@ -1,33 +1,37 @@
 # Agents & Conversations
 
-:::warning
-The Agents API v1 is about to be deprecated. Build new agents with the [Agents SDK](/studio/agents/overview).
-:::
+Source: /studio/agents/agents-api
+
+> Create and manage agents with their own instructions and tools, and keep the history of interactions with them in conversations.
+
+> **Warning:**
+>
+> The Agents API v1 is about to be deprecated. Build new agents with the [Agents SDK](/studio/agents).
 
 Agents is a feature that allows developers to create predefined models with their own system prompts and tools. In the other hand, Conversations is a feature that allows developers to create a history of interactions with an assistant that use Agents or our models directly.
 
-## Objects
+### Objects
 
 We introduce three new main objects that our API makes use of:
 - **Agents**: A set of pre-selected values to augment model abilities, such as tools, instructions, and completion parameters.
 - **Conversation**: A history of interactions, past events and entries with an assistant, such as messages and tool executions, Conversations can be started by an Agent or a Model.
 - **Entry**: An action that can be created by the user or an assistant. It brings a more flexible and expressive representation of interactions between a user and one or multiple assistants. This allows for more control over describing events.
 
-:::tip
-You can create Conversations without creating Agents. These two APIs are independent.
-:::
+> **Tip:**
+>
+> You can create Conversations without creating Agents. These two APIs are independent.
 
-To find all details visit our [Agents](https://docs.mistral.ai/api/#tag/beta.agents) and [Conversations](https://docs.mistral.ai/api/#tag/beta.conversations) API spec.
+To find all details visit our [Agents](/api/endpoint/beta/agents) and [Conversations](/api/endpoint/beta/conversations) API spec.
 
-## Agents
+### Agents
 
-## Agent Creation and Management
+### Agent Creation and Management
 
 Agents are a set of pre-selected values, such as tools, instructions, and completion parameters, that will define the behavior of the model.
 
-<ExplorerTabs id="agents">
-  <ExplorerTab value="agent-creation" label="Agent Creation">
-    When creating an Agent, there are multiple parameters and values that need to be set in advance. These are:
+**Agent Creation**
+
+When creating an Agent, there are multiple parameters and values that need to be set in advance. These are:
 - `model`: The model your agent will use among our available models for chat completion.
 - `description`: The agent description, related to the task it must accomplish or the use case at stake.
 - `name`: The name of your agent.
@@ -40,14 +44,13 @@ Agents are a set of pre-selected values, such as tools, instructions, and comple
   - `document_library`: Our built-in RAG tool for knowledge grounding and search on custom data.
 - `completion_args` *optional*: Standard chat completion sampler arguments. All chat completion arguments are accepted.
 
-### Creating an Agent
+#### Creating an Agent
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-        <TabItem value="v1" label="V1">
+**python**
 
-```py
+**V1**
+
+```python
 import os
 from mistralai import Mistral
 
@@ -61,10 +64,9 @@ simple_agent = client.beta.agents.create(
 )
 ```
 
-        </TabItem>
-        <TabItem value="v2" label="V2" default>
+**V2**
 
-```py
+```python
 import os
 from mistralai.client import Mistral
 
@@ -78,10 +80,8 @@ simple_agent = client.beta.agents.create(
 )
 ```
 
-        </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
+
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
 import * as dotenv from 'dotenv';
@@ -99,9 +99,11 @@ async function main() {
       name: "Simple Agent",
   });
 }
+
+main();
 ```
-  </TabItem>
-  <TabItem value="curl" label="curl">
+
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/agents" \
@@ -114,43 +116,43 @@ curl --location "https://api.mistral.ai/v1/agents" \
     "description": "A simple Agent with persistent state."
   }'
 ```
-  </TabItem>
-  <TabItem value="output" label="output">
-  ```json
-  {
-    "model": "mistral-medium-latest",
-    "name": "Simple Agent",
-    "id": "ag_0684fe0e0b98773e8000323fc71a3986",
-    "version": 0,
-    "created_at": "2025-06-16T09:16:16.726715Z",
-    "updated_at": "2025-06-16T09:16:16.726718Z",
-    "instructions": null,
-    "tools": [],
-    "completion_args": {
-      "stop": null,
-      "presence_penalty": null,
-      "frequency_penalty": null,
-      "temperature": 0.3,
-      "top_p": null,
-      "max_tokens": null,
-      "random_seed": null,
-      "prediction": null,
-      "response_format": null,
-      "tool_choice": "auto"
-    },
-    "description": "A simple Agent with persistent state.",
-    "handoffs": null,
-    "object": "agent"
-  }
-  ```
-  </TabItem>
-</Tabs>
+
+**Output**
+
+```json
+{
+  "model": "mistral-medium-latest",
+  "name": "Simple Agent",
+  "id": "ag_0684fe0e0b98773e8000323fc71a3986",
+  "version": 0,
+  "created_at": "2025-06-16T09:16:16.726715Z",
+  "updated_at": "2025-06-16T09:16:16.726718Z",
+  "instructions": null,
+  "tools": [],
+  "completion_args": {
+    "stop": null,
+    "presence_penalty": null,
+    "frequency_penalty": null,
+    "temperature": 0.3,
+    "top_p": null,
+    "max_tokens": null,
+    "random_seed": null,
+    "prediction": null,
+    "response_format": null,
+    "tool_choice": "auto"
+  },
+  "description": "A simple Agent with persistent state.",
+  "handoffs": null,
+  "object": "agent"
+}
+```
 When creating an agent, you will receive an Agent object with an agent ID. You can then use that ID to have conversations.
 
 Here is an example of a Web Search Agent using our built-in tool:
-<Tabs>  
-  <TabItem value="python" label="python">
-```py
+
+**python**
+
+```python
 websearch_agent = client.beta.agents.create(
     model="mistral-medium-latest",
     description="Agent able to search information over the web, such as news, weather, sport results...",
@@ -163,8 +165,9 @@ websearch_agent = client.beta.agents.create(
     }
 )
 ```
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+
+**typescript**
+
 ```typescript
 let websearchAgent = await client.beta.agents.create({
   model: "mistral-medium-latest",
@@ -174,11 +177,12 @@ let websearchAgent = await client.beta.agents.create({
   tools: [{ type: "web_search" }],
 });
 ```
-  </TabItem>
-  <TabItem value="curl">
+
+**curl**
+
 ```bash
 curl -X POST "https://api.mistral.ai/v1/agents" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Authorization: Bearer $MISTRAL_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "mistral-medium-latest",
@@ -192,8 +196,9 @@ curl -X POST "https://api.mistral.ai/v1/agents" \
     ]
   }'
 ```
-  </TabItem>
-  <TabItem value="output" label="output">
+
+**Output**
+
 ```json
 {
   "instructions": "Use your websearch abilities when answering requests you don't know.",
@@ -225,22 +230,21 @@ curl -X POST "https://api.mistral.ai/v1/agents" \
   "updatedAt": "2025-09-01T14:55:01.417Z"
 }
 ```
-  </TabItem>
-</Tabs>
 
 You can find more information [here](/studio/agents/agent-tools/websearch).
-  </ExplorerTab>
-  <ExplorerTab value="agent-update" label="Agent Update">
-    After creation, you can update the Agent with new settings if needed. The arguments are the same as those used when creating an Agent.  
+
+**Agent Update**
+
+After creation, you can update the Agent with new settings if needed. The arguments are the same as those used when creating an Agent.
 The result is a new `version` of the Agent with the new settings, you can this way have the previous and new versions available.
 
-### Create a new Version
+#### Create a new Version
 
 Create a new `version` of the Agent, will be used by default.
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
 
-```py
+**python**
+
+```python
 simple_agent = client.beta.agents.update(
     agent_id=simple_agent.id, 
     description="An edited simple agent.",
@@ -251,14 +255,12 @@ simple_agent = client.beta.agents.update(
 )
 ```
 
-  </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 websearchAgent = await client.beta.agents.update({
     agentId: websearchAgent.id, 
-    agentUpdateRequest: {
+    updateAgentRequest: {
         completionArgs: {
             temperature: 0.3,
             topP: 0.95,
@@ -267,12 +269,11 @@ websearchAgent = await client.beta.agents.update({
     },
 });
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
-curl --location "https://api.mistral.ai/v1/agents/<agent_id>" \
+curl --location --request PATCH "https://api.mistral.ai/v1/agents/<agent_id>" \
      --header 'Content-Type: application/json' \
      --header 'Accept: application/json' \
      --header "Authorization: Bearer $MISTRAL_API_KEY" \
@@ -285,9 +286,8 @@ curl --location "https://api.mistral.ai/v1/agents/<agent_id>" \
   }'
 ```
 
-  </TabItem>
+**Output**
 
-<TabItem value="output" label="output">
 ```json
 {
   "model": "mistral-medium-latest",
@@ -315,26 +315,21 @@ curl --location "https://api.mistral.ai/v1/agents/<agent_id>" \
   "object": "agent"
 }
 ```
-</TabItem>
-</Tabs>
 
-### Change version
+#### Change version
 
 Change manually the version of the Agent.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
-```py
+```python
 simple_agent = client.beta.agents.update_version(
     agent_id=simple_agent.id, 
     version=0
 )
 ```
 
-  </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 websearchAgent = await client.beta.agents.updateVersion({
@@ -342,77 +337,79 @@ websearchAgent = await client.beta.agents.updateVersion({
     version: 0
 });
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
-curl --location "https://api.mistral.ai/v1/agents/<agent_id>/version" \
-     --header 'Content-Type: application/json' \
+curl --location --request PATCH "https://api.mistral.ai/v1/agents/<agent_id>/version?version=0" \
      --header 'Accept: application/json' \
-     --header "Authorization: Bearer $MISTRAL_API_KEY" \
-     --data '{
-     "version": 0
-  }'
+     --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-  </TabItem>
-<TabItem value="output" label="output">
+**Output**
+
 ```json
 {
-  "model": "mistral-medium-latest",
-  "name": "Simple Agent",
-  "id": "ag_0684fe0e0b98773e8000323fc71a3986",
-  "version": 0,
-  "created_at": "2025-06-16T09:16:16.726715Z",
-  "updated_at": "2025-06-16T09:18:04.624549Z",
   "instructions": null,
   "tools": [],
   "completion_args": {
     "stop": null,
     "presence_penalty": null,
     "frequency_penalty": null,
-    "temperature": 0.3,
+    "temperature": null,
     "top_p": null,
     "max_tokens": null,
     "random_seed": null,
     "prediction": null,
     "response_format": null,
-    "tool_choice": "auto"
+    "tool_choice": "auto",
+    "reasoning_effort": null,
+    "watermarking": null
   },
-  "description": "A simple Agent with persistent state.",
+  "guardrails": [],
+  "model": "mistral-medium-latest",
+  "name": "Simple Agent",
+  "description": "An edited simple agent.",
   "handoffs": null,
-  "object": "agent"
+  "metadata": null,
+  "object": "agent",
+  "id": "ag_0684fe0e0b98773e8000323fc71a3986",
+  "version": 2,
+  "versions": [],
+  "owner_id": "00000000-0000-0000-0000-000000000000",
+  "created_at": "2025-06-16T09:16:16.726715Z",
+  "updated_at": "2025-06-16T09:18:04.624549Z",
+  "deployment_chat": false,
+  "source": "api",
+  "version_message": "Reverted to version 0"
 }
 ```
-</TabItem>
-</Tabs>
-  </ExplorerTab>
-</ExplorerTabs>
 
-## Conversations
+### Conversations
 
-## Conversations
+### Conversations
 
 In the other hand, Conversations are a history of interactions with an assistant. They are more flexible and expressive than the Chat Completion API, allowing for more control over describing events.
 
-:::info[Conversation access]
-The public Conversations API can read and modify only the conversations owned by the creator of the API key used in the request.
-:::
+> **Info:**
+>
+> **Conversation access**
+>
+> The public Conversations API can read and modify only the conversations owned by the creator of the API key used in the request.
 
 Once your agent is created, you can **start** conversations at any point while keeping the same conversation persistent. You first start a conversation by providing:
 - `agent_id`: The ID of the agent, created during the Agent creation.
-- `inputs`: The message to start the conversation with. It can be either a string with the first user message or question, or the history of messages.  
+- `inputs`: The message to start the conversation with. It can be either a string with the first user message or question, or the history of messages.
 
-:::tip
-You can start and continue conversations without creating Agents. These two APIs are independent, in that case you can use the `model` parameter instead of `agent_id`.
-:::
+> **Tip:**
+>
+> You can start and continue conversations without creating Agents. These two APIs are independent, in that case you can use the `model` parameter instead of `agent_id`.
 
 Creating a Conversation will return a conversation ID.
 
 To **continue** the conversation and append the exchanges as you go, you provide two values:
 - `conversation_id`: The ID created during the conversation start or append that maps to the internally stored conversation history.
-- `inputs`: The next message or reply. It can be either a string or a list of messages.  
+- `inputs`: The next message or reply. It can be either a string or a list of messages.
 
 A new Conversation ID is provided at each append.
 
@@ -422,24 +419,23 @@ If the agent has guardrails configured, they are automatically applied to all co
 
 We also provide the parameter `handoff_execution`, which currently has two modes: `server` or `client`.
 - `server`: Runs the handoff as expected internally on our cloud servers; this is the default setting.
-- `client`: When a handoff is triggered, a response is provided directly to the user, enabling them to handle the handoff with control.  
+- `client`: When a handoff is triggered, a response is provided directly to the user, enabling them to handle the handoff with control.
 
 For more information regarding handoffs visit [this section](/studio/agents/handoffs).
 
-### How to manage conversations
+#### How to manage conversations
 
 Below you can find examples of how to create and manage conversations.
 
-<ExplorerTabs id="conversations">
-  <ExplorerTab value="starting" label="Starting">
-    As previously mentioned, you can start a conversation at any given point with your custom Agent or with a specific model of your choice.
+**Starting**
+
+As previously mentioned, you can start a conversation at any given point with your custom Agent or with a specific model of your choice.
 
 To start a conversation with an Agent, you need to provide the Agent ID and the inputs.
 
-<Tabs groupId="code">
-    <TabItem value="python" label="python" default>
+**python**
 
-```py
+```python
 response = client.beta.conversations.start(
     agent_id=simple_agent.id,
     inputs="Who is Albert Einstein?",
@@ -448,20 +444,18 @@ response = client.beta.conversations.start(
 )
 ```
 
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 let conversationMultipleEntries = await client.beta.conversations.start({
     agentId: websearchAgent.id,
-    inputs: "Who is Albert Einstein?,
+    inputs: "Who is Albert Einstein?",
     // inputs: [{role: "user", content:"Who is Albert Einstein?"}] is also valid
     // store: false
 });
 ```
 
-    </TabItem>
-    <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations" \
@@ -482,8 +476,7 @@ curl --location "https://api.mistral.ai/v1/conversations" \
   }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -513,23 +506,18 @@ curl --location "https://api.mistral.ai/v1/conversations" \
 }
 ```
 
-    </TabItem>
-</Tabs>
-
 Without an Agent, querying Conversations would look like so:
 
-<Tabs>
-    <TabItem value="python" label="python">
+**python**
 
-```py
+```python
 response = client.beta.conversations.start(
     model="mistral-medium-latest",
     inputs=[{"role": "user", "content": "Who is Albert Einstein?"}]
 )
 ```
 
-    </TabItem>
-    <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 let response = await client.beta.conversations.start({
@@ -538,8 +526,7 @@ let response = await client.beta.conversations.start({
 });
 ```
 
-    </TabItem>
-    <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations" \
@@ -560,8 +547,7 @@ curl --location "https://api.mistral.ai/v1/conversations" \
   }'
 ```
 
-    </TabItem>
-    <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -591,16 +577,13 @@ curl --location "https://api.mistral.ai/v1/conversations" \
 }
 ```
 
-    </TabItem>
-</Tabs>
-  </ExplorerTab>
-  <ExplorerTab value="continue" label="Continue">
-    Once created, to continue the conversation you will simply provide the next user input, the history of events being stored by default.
+**Continue**
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+Once created, to continue the conversation you will simply provide the next user input, the history of events being stored by default.
 
-```py 
+**python**
+
+```python
 response = client.beta.conversations.append(
     conversation_id=response.conversation_id,
     inputs="Translate to French.",
@@ -611,9 +594,7 @@ response = client.beta.conversations.append(
 )
 ```
 
-  </TabItem>
-
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 conversation = await client.beta.conversations.append({
@@ -628,8 +609,8 @@ conversation = await client.beta.conversations.append({
     }
 });
 ```
-  </TabItem>
-  <TabItem value="curl" label="curl">
+
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations/<conv_id>" \
@@ -644,8 +625,7 @@ curl --location "https://api.mistral.ai/v1/conversations/<conv_id>" \
   }'
 ```
 
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -674,28 +654,23 @@ curl --location "https://api.mistral.ai/v1/conversations/<conv_id>" \
 }
 ```
 
-  </TabItem>
-</Tabs>
-  </ExplorerTab>
-  <ExplorerTab value="retrieve" label="retrieve">
-    You can retrieve conversations; both all available already created and the details of each.
+**retrieve**
 
-### Available conversations
+You can retrieve conversations; both all available already created and the details of each.
+
+#### Available conversations
 
 You can retrieve a list of all available conversations by calling the `list` method.
 
-<Tabs groupId="code">
-<TabItem value="python" label="python" default>
+**python**
 
-```py 
+```python
 conversations_list = client.beta.conversations.list(
     page=0, page_size=100
 )
 ```
 
-</TabItem>
-
-<TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 let conversationList = await client.beta.conversations.list({
@@ -703,9 +678,8 @@ let conversationList = await client.beta.conversations.list({
     pageSize: 100
 });
 ```
-</TabItem>
 
-<TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations?page=0&page_size=100" \
@@ -714,8 +688,8 @@ curl --location "https://api.mistral.ai/v1/conversations?page=0&page_size=100" \
     --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-</TabItem>
-<TabItem value="output" label="output">
+**Output**
+
 ```json
 [
 {
@@ -840,33 +814,28 @@ curl --location "https://api.mistral.ai/v1/conversations?page=0&page_size=100" \
 },
 ]
 ```
-</TabItem>
-</Tabs>
 
-### Details of a Conversation
+#### Details of a Conversation
 
 To retrieve the details of a specific conversation, you can use the `get` method.
 
-<Tabs groupId="code">
-<TabItem value="python" label="python" default>
+**python**
 
-```py 
+```python
 conversation = client.beta.conversations.get(
     conversation_id=response.conversation_id
 )
 ```
-</TabItem>
 
-<TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 let conversation = await client.beta.conversations.get({
     conversationId: conversation.conversationId
 });
 ```
-</TabItem>
 
-<TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations/<conv_id>" \
@@ -875,9 +844,8 @@ curl --location "https://api.mistral.ai/v1/conversations/<conv_id>" \
     --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-</TabItem>
+**Output**
 
-<TabItem value="output" label="output">
 ```json
 {
 "id": "conv_0684fe18cbc57ba6800065acdd2b6c85",
@@ -889,33 +857,28 @@ curl --location "https://api.mistral.ai/v1/conversations/<conv_id>" \
 "object": "conversation"
 }
 ```
-</TabItem>
-</Tabs>
 
-### Retrieve entries and History
+#### Retrieve entries and History
 
 To retrieve the entries and history of a specific conversation, you can use the `get_history` method.
 
-<Tabs groupId="code">
-<TabItem value="python" label="python" default>
+**python**
 
-```py 
+```python
 conversation = client.beta.conversations.get_history(
     conversation_id=response.conversation_id
 )
 ```
-</TabItem>
 
-<TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 let conversationHistory = await client.beta.conversations.getHistory({
     conversationId: conversation.conversationId
 });
 ```
-</TabItem>
 
-<TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations/<conv_id>/history" \
@@ -924,9 +887,8 @@ curl --location "https://api.mistral.ai/v1/conversations/<conv_id>/history" \
     --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-</TabItem>
+**Output**
 
-<TabItem value="output" label="output">
 ```json
 {
 "conversation_id": "conv_0684fe18cbc57ba6800065acdd2b6c85",
@@ -975,33 +937,28 @@ curl --location "https://api.mistral.ai/v1/conversations/<conv_id>/history" \
 "object": "conversation.history"
 }
 ```
-</TabItem>
-</Tabs>
 
-### Retrieve all messages from a specific conversation
+#### Retrieve all messages from a specific conversation
 
 Finally, to retrieve all messages from a specific conversation, you can use the `get_messages` method.
 
-<Tabs groupId="code">
-<TabItem value="python" label="python" default>
+**python**
 
-```py 
+```python
 conversation = client.beta.conversations.get_messages(
     conversation_id=response.conversation_id
 )
 ```
-</TabItem>
 
-<TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 let conversationMessages = await client.beta.conversations.getMessages({
     conversationId: conversation.conversationId,
 });
 ```
-</TabItem>
 
-<TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations/<conv_id>/messages" \
@@ -1010,8 +967,8 @@ curl --location "https://api.mistral.ai/v1/conversations/<conv_id>/messages" \
     --header "Authorization: Bearer $MISTRAL_API_KEY"
 ```
 
-</TabItem>
-<TabItem value="output" label="output">
+**Output**
+
 ```json
 {
 "conversation_id": "conv_0684fe18cbc57ba6800065acdd2b6c85",
@@ -1060,24 +1017,22 @@ curl --location "https://api.mistral.ai/v1/conversations/<conv_id>/messages" \
 "object": "conversation.messages"
 }
 ```
-</TabItem>
-</Tabs>
-  </ExplorerTab>
-  <ExplorerTab value="restart" label="Restart">
-    You can continue a conversation from any given entry from the history of entries:
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
 
-```py 
+**Restart**
+
+You can continue a conversation from any given entry from the history of entries:
+
+**python**
+
+```python
 conversation = client.beta.conversations.restart(
     conversation_id=response.conversation_id,
     from_entry_id="msg_0684fe18d08278058000efa70b28fa5a",
     inputs="Translate to Portuguese."
 )
 ```
-  </TabItem>
 
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 let newConversation = await client.beta.conversations.restart({
@@ -1088,9 +1043,8 @@ let newConversation = await client.beta.conversations.restart({
     }
 });
 ```
-  </TabItem>
 
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations/<conv_id>/restart" \
@@ -1105,8 +1059,9 @@ curl --location "https://api.mistral.ai/v1/conversations/<conv_id>/restart" \
      "handoff_execution": "server"
   }'
 ```
-  </TabItem>
-<TabItem value="output" label="output">
+
+**Output**
+
 ```json
 {
   "conversation_id": "conv_0684fe409c757d4580000514e0c851ad",
@@ -1133,58 +1088,58 @@ curl --location "https://api.mistral.ai/v1/conversations/<conv_id>/restart" \
   "object": "conversation.response"
 }
 ```
-</TabItem>
-</Tabs>
 
-:::note
-You can only restart conversations on which you used the `append()` method at least once.
-:::
-  </ExplorerTab>
-  <ExplorerTab value="streaming" label="Streaming">
-    You can also stream the outputs, both when starting a conversation, continuing or restarting a previous one.
-<Tabs groupId="code">
-<TabItem value="python" label="python" default>
+> **Note:**
+>
+> You can only restart conversations on which you used the `append()` method at least once.
 
-    <Tabs groupId="code">
-    <TabItem value="Start" label="Start" default>
-    ```py
-    response = client.beta.conversations.start_stream(
-        agent_id=websearch_agent.id,
-        inputs="Who is Albert Einstein?"
-    )
-    ```
-    </TabItem>
-    <TabItem value="Continue" label="Continue">
-    ```py
-    response = client.beta.conversations.append_stream(
-        conversation_id=response.conversation_id,
-        inputs="Translate to French."
-    )
-    ```
-    </TabItem>
-    <TabItem value="restart" label="restart">
-    ```py
-    response = client.beta.conversations.restart_stream(
-        conversation_id=response.conversation_id,
-        from_entry_id="msg_0684fe18d08278058000efa70b28fa5a",
-        inputs="Translate to Portuguese."
-    )
-    ```
-    </TabItem>
-    </Tabs>
-</TabItem>
+**Streaming**
 
-<TabItem value="typescript" label="typescript">
-    <Tabs groupId="typescript">
-    <TabItem value="start" label="start">
+You can also stream the outputs, both when starting a conversation, continuing or restarting a previous one.
+
+**python**
+
+**Start**
+
+```python
+response = client.beta.conversations.start_stream(
+    agent_id=websearch_agent.id,
+    inputs="Who is Albert Einstein?"
+)
+```
+
+**Continue**
+
+```python
+response = client.beta.conversations.append_stream(
+    conversation_id=response.conversation_id,
+    inputs="Translate to French."
+)
+```
+
+**restart**
+
+```python
+response = client.beta.conversations.restart_stream(
+    conversation_id=response.conversation_id,
+    from_entry_id="msg_0684fe18d08278058000efa70b28fa5a",
+    inputs="Translate to Portuguese."
+)
+```
+
+**typescript**
+
+**start**
+
 ```typescript
 let stream = await client.beta.conversations.startStream({
     agentId: websearchAgent.id,
     inputs: "Who is albert Enstein?"
 });
 ```
-    </TabItem>
-    <TabItem value="continue" label="continue">
+
+**continue**
+
 ```typescript
 let stream = await client.beta.conversations.appendStream({
     conversationId: conversation.conversationId,
@@ -1193,8 +1148,9 @@ let stream = await client.beta.conversations.appendStream({
     }
 });
 ```
-    </TabItem>
-    <TabItem value="restart" label="restart">
+
+**restart**
+
 ```typescript
 let stream = await client.beta.conversations.restartStream({
     conversationId: conversation.conversationId,
@@ -1204,11 +1160,8 @@ let stream = await client.beta.conversations.restartStream({
     }
 });
 ```
-    </TabItem>
-    </Tabs>
-</TabItem>
 
-<TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/conversations" \
@@ -1221,8 +1174,6 @@ curl --location "https://api.mistral.ai/v1/conversations" \
     "agent_id": "ag_06811008e6e07cb48000fd3f133e1771"
 }'
 ```
-</TabItem>
-</Tabs>
 
 When streaming, you will have specific indexes for specific content types during a stream. These include:
 - `conversation.response.started`: The start of a conversation response.
@@ -1235,7 +1186,7 @@ When streaming, you will have specific indexes for specific content types during
 - `agent.handoff.done`: The handoff was concluded.
 - `function.call.delta`: Chunk of content, usually tokens corresponding to the function tool call.
 
-### Streaming Output Example
+#### Streaming Output Example
 
 ```
 event: conversation.response.started
@@ -1270,5 +1221,3 @@ data: {"type":"message.output.delta","output_index":1,"id":"msg_067f2a9925d674ea
 event: conversation.response.done
 data: {"type":"conversation.response.done","usage":{"prompt_tokens":18709,"total_tokens":18892,"completion_tokens":183}}
 ```
-  </ExplorerTab>
-</ExplorerTabs>

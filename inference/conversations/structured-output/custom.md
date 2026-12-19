@@ -1,19 +1,22 @@
 # Custom Structured Outputs
 
+Source: /inference/conversations/structured-output/custom
+
+> Define a Pydantic, Zod, or JSON schema and make the model return responses that follow that exact JSON structure.
+
 Custom Structured Outputs allow you to ensure the model provides an answer in a very specific JSON format by supplying a clear JSON schema. This approach allows the model to consistently deliver responses with the correct typing and keywords.
 
-## Usage
+### Usage
 
-### Generate and Use custom Structured Outputs
+#### Generate and Use custom Structured Outputs
 
 Here is an example of how to achieve this using the Mistral AI client and Pydantic/Zod/JSON Schemas:
 
-### Define the Data Model
+#### Define the Data Model
 
 First, define the structure of the output using a Pydantic, Zod or a JSON Schema:
 
-<Tabs> 
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 from pydantic import BaseModel
@@ -23,8 +26,7 @@ class Book(BaseModel):
     authors: list[str]
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { z } from 'zod';
@@ -35,8 +37,7 @@ const Book = z.object({
 });
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl json schema">
+**curl json schema**
 
 ```json
 {
@@ -70,17 +71,13 @@ const Book = z.object({
 }
 ```
 
-  </TabItem>
-</Tabs>
-
-### Start the completion
+#### Start the completion
 
 Next, make a request and ensure the response adheres to the defined structure using `response_format` set to the corresponding model:
 
-<Tabs> 
-  <TabItem value="python" label="python" default>
-    <Tabs groupId="sdk-version">
-      <TabItem value="v1" label="V1">
+**python**
+
+**V1**
 
 ```python
 import os
@@ -109,8 +106,7 @@ chat_response = client.chat.parse(
 )
 ```
 
-      </TabItem>
-      <TabItem value="v2" label="V2" default>
+**V2**
 
 ```python
 import os
@@ -139,10 +135,7 @@ chat_response = client.chat.parse(
 )
 ```
 
-      </TabItem>
-    </Tabs>
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from '@mistralai/mistralai';
@@ -169,8 +162,7 @@ const chatResponse = await client.chat.parse({
 });
 ```
 
-  </TabItem>
-  <TabItem value="curl" label="curl">
+**curl**
 
 ```bash
 curl --location "https://api.mistral.ai/v1/chat/completions" \
@@ -220,8 +212,7 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
   }'
 ```
 
-  </TabItem>
-  <TabItem value="output" label="output">
+**Output**
 
 ```json
 {
@@ -248,19 +239,15 @@ curl --location "https://api.mistral.ai/v1/chat/completions" \
 }
 ```
 
-  </TabItem>
-</Tabs>
-
 In this example, the `Book` class defines the structure of the output, ensuring that the model's response adheres to the specified format.
 
 There are two types of possible outputs that are easily accessible via our SDK.
 
-<ExplorerTabs id="output" mode="close">
-  <ExplorerTab value="raw-json-output" label="Raw JSON Output">
-    Corresponds to the raw structured JSON output of the model.
+**Raw JSON Output**
 
-<Tabs> 
-  <TabItem value="python" label="python" default>
+Corresponds to the raw structured JSON output of the model.
+
+**python**
 
 ```python
 # Accessed with `chat_response.choices[0].message.content`:
@@ -271,8 +258,7 @@ print(chat_response.choices[0].message.content)
 # }
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 // Accessed with `chatResponse.choices[0].message.content`:
@@ -283,15 +269,12 @@ console.log(chatResponse.choices[0].message.content);
 // }
 ```
 
-  </TabItem>
-</Tabs>
-  </ExplorerTab>
-  <ExplorerTab value="parsed-output" label="Parsed Output">
-    Corresponds to the parsed json object initialized from the `response_format` parameter and the `content` field of the response.  
+**Parsed Output**
+
+Corresponds to the parsed json object initialized from the `response_format` parameter and the `content` field of the response.
 It corresponds to the same object as the defined pydantic/zod model.
 
-<Tabs> 
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 # converted into a Pydantic object with `chat_response.choices[0].message.parsed`. In this case, it is a `Book` instance:
@@ -299,8 +282,7 @@ print(chat_response.choices[0].message.parsed)
 # name='To Kill a Mockingbird' authors=['Harper Lee']
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 // converted into a TypeScript object with `chatResponse.choices[0].message.parsed`. In this case, it is a `Book` object:
@@ -308,25 +290,12 @@ console.log(chatResponse.choices[0].message.parsed);
 // { name: 'To Kill a Mockingbird', authors: [ 'Harper Lee' ] }
 ```
 
-  </TabItem>
-</Tabs>
-  </ExplorerTab>
-</ExplorerTabs>
-
-:::note
-To better guide the model, the following is being always prepended to the System Prompt when using this method:
-
-```
-Your output should be an instance of a JSON object following this schema: {{ json_schema }}
-```
-
-However, it is recommended to add more explanations and iterate on your system prompt to better clarify the expected schema and behavior.
-:::
-
-## FAQ
-
-<Faq>
-  <FaqItem question="Which models support custom Structured Outputs?">
-    All currently available models except for `codestral-mamba` are supported.
-  </FaqItem>
-</Faq>
+> **Note:**
+>
+> To better guide the model, the following is being always prepended to the System Prompt when using this method:
+>
+> ```
+> Your output should be an instance of a JSON object following this schema: {{ json_schema }}
+> ```
+>
+> However, it is recommended to add more explanations and iterate on your system prompt to better clarify the expected schema and behavior.

@@ -1,15 +1,19 @@
 # Using offline models
 
+Source: /vibe/code/cli/offline-models
+
+> Deploy Devstral or another model behind an OpenAI-compatible API, for example with vLLM, and point the Vibe Code CLI at your local server.
+
 The Vibe Code CLI supports **any model served behind an OpenAI-compatible API**. You can deploy Devstral on your own infrastructure and point the CLI at it. Useful when you need local inference, restricted internet access, or full control over where your code is sent.
 
-## Recommended models
+### Recommended models
 
 We recommend either of these open models for local usage:
 
 - **[Devstral Small 2](https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512)**: dense 24B, tuned for agentic and code tasks. Lighter hardware footprint.
 - **[Mistral Small 4](/models/mistral-small-4-0-26-03)**: 119B mixture-of-experts with 6.5B active parameters. Hybrid reasoning and coding model with a 256k context.
 
-## Hardware
+### Hardware
 
 For decent performance on long contexts, we recommend deploying at **FP8 precision** with a context length of around **128k**:
 
@@ -19,11 +23,11 @@ For decent performance on long contexts, we recommend deploying at **FP8 precisi
 
 Adjust precision and context length based on the model and the hardware you have.
 
-:::note
-The figures above are sized for Devstral Small 2 (24B dense). Mistral Small 4 (119B mixture-of-experts) needs significantly more VRAM to hold the weights: plan on at least one H100 80GB at FP8, more for long contexts.
-:::
+> **Note:**
+>
+> The figures above are sized for Devstral Small 2 (24B dense). Mistral Small 4 (119B mixture-of-experts) needs significantly more VRAM to hold the weights: plan on at least one H100 80GB at FP8, more for long contexts.
 
-## Deploy with vLLM
+### Deploy with vLLM
 
 We recommend [vLLM](https://github.com/vllm-project/vllm) to serve Devstral.
 
@@ -44,7 +48,7 @@ Useful flags:
 - `--dtype` to use a lower precision.
 - `--max-model-len` to reduce the context length.
 
-## Other deployment options
+### Other deployment options
 
 Devstral runs on any inference framework that exposes an OpenAI-compatible API. Some popular choices:
 
@@ -53,7 +57,7 @@ Devstral runs on any inference framework that exposes an OpenAI-compatible API. 
 - **[LM Studio](https://lmstudio.ai/)**
 - **[Ollama](https://ollama.com)**
 
-## Point the CLI at your local server
+### Point the CLI at your local server
 
 Vibe doesn't ship a built-in local model. Once your server is running, add a provider and a model preset for it in `config.toml`. See [API keys and profiles](/vibe/code/cli/api-keys-profiles) and [Configuration](/vibe/code/cli/configuration) for the preset syntax.
 
@@ -82,13 +86,13 @@ Vibe also includes a provider preset named `llamacpp` that points at `http://127
 
 To switch between your local model and hosted models during a session, run `/model`.
 
-## Stay in control
+### Stay in control
 
 - **Validate output quality** on representative tasks before relying on the local model for edits.
 - Keep your local server **on a private network** when possible.
 - **Confirm what data leaves the machine** when you mix local and remote tools (MCP, connectors).
 
-## Run fully offline
+### Run fully offline
 
 If you chose offline models for privacy reasons, you may also want to **disable telemetry and any background network calls**. Set the following in `~/.vibe/config.toml`:
 

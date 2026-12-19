@@ -1,15 +1,20 @@
 # Chunk enrichers
 
+Source: /studio/search/search-toolkit/ingestion/enrichers
+
+> Add custom metadata to chunks during ingestion.
+
 Chunk enrichers add custom metadata to chunks during ingestion. Use them to attach information from external sources, classifications, tags, or any computed metadata.
 
-## Available chunk enrichers
+### Available chunk enrichers
 
 | Enricher | Purpose |
 |----------|---------|
 | **[Summary Enricher](#summary-enricher)** | Generate document summaries using an LLM |
+| **[Spreadsheet Summary Enricher](#spreadsheet-summary-enricher)** | Summarize a workbook, or each of its sheets, using an LLM |
 | **[Custom Enrichers](#creating-custom-enrichers)** | Add custom metadata from any source |
 
-## Summary enricher
+### Summary enricher
 
 `SummaryEnricher` generates a document summary with an LLM and can add it as a chunk, to chunk metadata, and to document metadata. This can improve retrieval by giving each chunk context about the full document.
 
@@ -65,6 +70,8 @@ Controls the LLM request for summary generation.
 | `max_tokens` | `int` | `256` | Maximum tokens in the summary |
 | `max_chars_per_call` | `int \| None` | `32768` | Char budget per LLM call; content above this is truncated or map-reduced (see `overflow_strategy`) |
 | `overflow_strategy` | `OverflowStrategy` | `OverflowStrategy.TRUNCATE` | `TRUNCATE` cuts to `max_chars_per_call`; `MAP_REDUCE` splits into parts, summarizes each, then merges |
+| `map_prompt` | `str` | `"Summarize this section of the document concisely."` | Prompt for each part in the map phase (map-reduce only) |
+| `reduce_prompt` | `str` | `"Merge these section summaries into one coherent document summary."` | Prompt that merges the part summaries (map-reduce only) |
 | `map_concurrency` | `int` | `10` | Max concurrent map-phase LLM calls (map-reduce only) |
 | `temperature` | `float \| None` | `0.6` | LLM temperature |
 
@@ -79,7 +86,74 @@ Controls how the summary is injected into the pipeline output.
 | `populate_document_metadata` | `bool` | `True` | Store the summary in the document's metadata |
 | `fail_on_generation_error` | `bool` | `False` | Raise on summary generation failure instead of logging and continuing |
 
-## Creating custom enrichers
+### Spreadsheet summary enricher
+
+`SpreadsheetSummaryEnricher` summarizes spreadsheets extracted by the [Structured spreadsheet extractor](/studio/search/search-toolkit/ingestion/extractors#structured-spreadsheet-extractor). It builds its LLM prompt from the extracted metadata (sheet names, row counts, column types, formula counts) and a small sample of each table, not from the full content, so LLM calls stay small.
+
+Documents that aren't structured spreadsheets pass through unchanged, without an LLM call, so you can add the enricher to any pipeline. Like `SummaryEnricher`, it's non-breaking by default: if summary generation fails, it logs the failure and returns the original document unchanged.
+
+#### Requirements
+
+- A Mistral API key
+- Documents extracted with `StructuredSpreadsheetExtractor` (install the `extractor-spreadsheet` extra)
+
+#### Usage
+
+```python
+import os
+
+from mistralai.client import Mistral
+from mistralai.search.toolkit.ingestion.enrichment import (
+    SpreadsheetSummaryConfig,
+    SpreadsheetSummaryEnricher,
+    SpreadsheetSummaryMode,
+)
+from mistralai.search.toolkit.llm import MistralChat, LLMConfig
+
+# Create LLM provider
+mistral_client = Mistral(api_key=os.environ.get("MISTRAL_API_KEY", "your-api-key"))
+llm = MistralChat(client=mistral_client, config=LLMConfig(model="mistral-small-latest"))
+
+# Create enricher with default settings (one summary per workbook)
+enricher = SpreadsheetSummaryEnricher(llm_provider=llm)
+
+# Or summarize each sheet, and write each summary into its sheet chunk's metadata
+enricher = SpreadsheetSummaryEnricher(
+    llm_provider=llm,
+    config=SpreadsheetSummaryConfig(
+        mode=SpreadsheetSummaryMode.SHEETS,
+        propagate_to_chunks=True,
+    ),
+)
+```
+
+#### Modes
+
+- **Document mode** (`SpreadsheetSummaryMode.DOCUMENT`, the default) makes one LLM call per workbook. It adds the summary as a `ChunkType.SUMMARY` chunk right after the workbook outline, and writes the summary and the ID of its chunk to the document metadata (`summary` and `summary_chunk_id`).
+- **Sheets mode** (`SpreadsheetSummaryMode.SHEETS`) makes one LLM call per sheet, in parallel up to `concurrency`. Each summary follows its sheet chunk as a dedicated summary chunk (`include_sheet_summary_chunks`), goes into the sheet chunk's `metadata["summary"]` (`propagate_to_chunks`), or both.
+
+#### Parameters
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `llm_provider` | `ChatLLMProvider` | *(required)* | LLM provider for summarization |
+| `config` | `SpreadsheetSummaryConfig \| None` | `None` | Configuration object, defined in the `SpreadsheetSummaryConfig` table |
+
+#### SpreadsheetSummaryConfig
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `request_config` | `SummarizeRequestConfig` | Spreadsheet prompt, `max_chars_per_call=4096` | LLM request settings. See [`SummarizeRequestConfig`](#summary-enricher). Map-reduce doesn't apply: the prompt is already a short brief. |
+| `request_headers` | `dict[str, str]` | `{}` | Extra HTTP headers for LLM calls |
+| `mode` | `SpreadsheetSummaryMode` | `DOCUMENT` | `DOCUMENT`: one summary per workbook. `SHEETS`: one summary per sheet |
+| `include_summary_chunk` | `bool` | `True` | Add a summary chunk after the workbook outline (document mode) |
+| `include_sheet_summary_chunks` | `bool` | `False` | Add a summary chunk after each sheet chunk (sheets mode). Each summary chunk is embedded, so this adds one embedding per sheet |
+| `propagate_to_chunks` | `bool` | `False` | Write each summary into its sheet chunk's `metadata["summary"]` (sheets mode) |
+| `populate_document_metadata` | `bool` | `True` | Store the summary in the document's metadata (document mode) |
+| `fail_on_generation_error` | `bool` | `False` | Raise on summary generation failure instead of logging and continuing |
+| `concurrency` | `int` | `10` | Maximum concurrent LLM calls in sheets mode. Must be at least `1` |
+
+### Creating custom enrichers
 
 Implement the `ChunkEnricher` interface to add custom metadata. `ChunkEnricher` is a `DocumentProcessor`: implement `enrich_chunk` to transform a single chunk, and `process` fans it out over the document's chunks:
 
@@ -113,7 +187,7 @@ for chunk in enriched_document.chunks:
     print(f"Entities: {chunk.metadata.get('entities', [])}")
 ```
 
-### Batch enrichment patterns
+#### Batch enrichment patterns
 
 `ChunkEnricher.process` already fans `enrich_chunk` out over the document's chunks with a bounded worker pool (`concurrency`, default 10). For external API calls, keep that work inside `enrich_chunk`:
 
@@ -144,7 +218,7 @@ class BatchEnricher(ChunkEnricher):
         ...
 ```
 
-## Combine multiple enrichers
+### Combine multiple enrichers
 
 Pass several processors to the `Pipeline`:
 

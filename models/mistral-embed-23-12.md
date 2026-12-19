@@ -1,16 +1,30 @@
 # Mistral Embed
 
-A general-purpose text embedding model that turns sentences and paragraphs into vectors for retrieval, classification, and similarity search.
+Source: /models/mistral-embed-23-12
 
-- API names: `mistral-embed-2312`, `mistral-embed`
-- Status: GA
-- Type: Premier, Specialist
-- Release date: 2023-12-11
-- Version: 23.12
-- Context length: 8k
-- Input: text
-- Output: embeddings
-- Features: embeddings, batching
-- Speed rating: 4/5
-- Performance rating: 2/5
-- Pricing: Input $0.1 /M Tokens
+> State-of-the-art semantic model for extracting representation of text extracts.
+
+## Overview
+
+- **Version:** `v23.12`
+- **Status:** GA
+- **License:** Premier
+- **API model IDs:** `mistral-embed-2312`, `mistral-embed`
+- **Aliases:** `mistral-embed-23-12`, `mistral-embed-2312`
+- **Released:** 2023-12-11
+- **Context window:** 8K tokens
+- **Input modalities:** Text
+- **Output modalities:** Embeddings
+- **Ratings:** Speed: 4/4, Performance: 2/4
+- **Links:** [Blog](https://mistral.ai/news/la-plateforme)
+
+## Pricing
+
+| Type | USD | EUR | Unit |
+| --- | --- | --- | --- |
+| Input | $0.1 | 0.085€ | /M Tokens |
+
+## Features
+
+- Embeddings
+- Batching

@@ -1,10 +1,14 @@
 # Reading results
 
+Source: /studio/observability/online-evaluations/results
+
+> Search, latest-per-span, and aggregation.
+
 Each score is a `gen_ai.evaluation.result` OTLP log event, written to the telemetry platform next to the span it scored. You read them back through four endpoints, the same ones AI Studio uses.
 
 The examples assume `MISTRAL_API_KEY` and `MISTRAL_BASE_URL` (for example `https://api.mistral.ai`) are set, as in the [Quickstart](/studio/observability/online-evaluations/quickstart).
 
-## The result record
+### The result record
 
 | Field | Content |
 |---|---|
@@ -19,7 +23,7 @@ The examples assume `MISTRAL_API_KEY` and `MISTRAL_BASE_URL` (for example `https
 
 To find the `evaluation_name` of a live eval, read `pipeline_configs[].slug` from `GET /v1/observability/pipelines/{id}`.
 
-## Time windows
+### Time windows
 
 Every results endpoint takes the window as **query parameters**, not in the body:
 
@@ -27,7 +31,7 @@ Every results endpoint takes the window as **query parameters**, not in the body
 - `to` defaults to now, and `from` to one hour before `to`.
 - The window is capped at **750 hours** (about 31 days). Longer windows return 422 with the limit in the message.
 
-## Search
+### Search
 
 `POST /v1/observability/spans/evaluations/search` returns every evaluation event, newest first.
 
@@ -40,11 +44,11 @@ curl -s -X POST "$MISTRAL_BASE_URL/v1/observability/spans/evaluations/search?fro
 
 Results are in `span_evaluations.results`. To fetch the next page, follow `span_evaluations.next`, or pass `span_evaluations.cursor` back as `cursor`. `GET /v1/observability/spans/evaluations/fields` lists the fields that `search_expression` accepts, and `…/fields/{field_name}/options` lists the known values of one field.
 
-## Latest per span
+### Latest per span
 
 `POST /v1/observability/spans/evaluations/search/latest` takes the same request and returns at most one result per span and `evaluation_name`: the most recent one. Use it if a span was scored more than once, for example when the same span is sent more than once.
 
-## One row per span
+### One row per span
 
 `POST /v1/observability/pipeline-results/search` pivots results so that each row is one span with all of its scores:
 
@@ -57,7 +61,7 @@ curl -s -X POST "$MISTRAL_BASE_URL/v1/observability/pipeline-results/search?page
 
 Pass pipeline config slugs **without** the `judge:` prefix, at most 100. Each row has `trace_id`, `span_id`, `span_name`, `duration_ns`, `evaluated_at`, and three maps keyed by `evaluation_name`: `judge_scores`, `judge_labels`, and `judge_explanations`. This is the shape behind the results table of a live eval in AI Studio.
 
-## Aggregate
+### Aggregate
 
 `POST /v1/observability/spans/evaluations/aggregate` computes one metric, optionally grouped and bucketed in time.
 
@@ -84,7 +88,7 @@ The response has `data` rows (`time_bucket`, `dimensions`, `metric_name`, `metri
 
 For categorical and boolean scorers, use `"aggregation": "count"` with `"dimensions": ["score_label"]` to get the label distribution.
 
-## In AI Studio
+### In AI Studio
 
 - **Evaluate → Evaluations → Live → (a live eval):** trend, distribution, and coverage charts, plus the per-span results table.
 - **Trace view:** the evaluations of each span appear on the span.

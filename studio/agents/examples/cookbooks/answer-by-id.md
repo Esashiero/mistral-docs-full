@@ -1,5 +1,9 @@
 # Stop, re-run and answer a turn by id from another kernel
 
+Source: /studio/agents/examples/cookbooks/answer-by-id
+
+> A dependency upgrade prepared in a notebook. A stop that leaves the turn running, the same turn back from a re-run cell, the edit's approval answered from another kernel with only its ids, and a report cell run twice.
+
 A release engineer prepares a dependency upgrade in a Jupyter notebook. The service calls
 `httpx.Client(proxies=...)`. One agent reads httpx's release notes on GitHub and lists what can
 break. One pins httpx in `requirements.txt` to the newest release that still has `proxies=`, until
@@ -11,26 +15,25 @@ another, and each must do what you expect:
   the turn. Run the cell again and the same turn comes back, and finishes.
 - **An approval left open can be answered from elsewhere with its ids.** The reviewer approves the
   edit from their own kernel.
-- **A cell run again while its first run still goes does not start the work twice.** It steers the
+- **A cell run again while its first run is still running does not start the work twice.** It steers the
   running report instead.
 
-**Demonstrates:** [one call](/studio/agents/learn/runs/agent-run),
+**Demonstrates:** [running an agent in one call](/studio/agents/learn/runs/agent-run),
 [stopping a wait](/studio/agents/learn/sessions/turns#wait-with-a-timeout),
-[steer and cancel](/studio/agents/learn/runs/channel#put-it-together),
+[steer](/studio/agents/reference/session-and-turn#turn-steer) and [cancel](/studio/agents/reference/session-and-turn#session-cancel),
 [approvals](/studio/agents/learn/agent/approvals) answered by id,
 [turns](/studio/agents/learn/sessions/turns) (`Busy`, idempotency keys),
-[the local runtime](/studio/agents/learn/where-it-runs/local-runtime).
+[running an agent in your process](/studio/agents/learn/where-it-runs/local-runtime).
 
 **Run**: put the code blocks in one file, `notebook.py`, and run `python notebook.py` in a scratch
 folder: it overwrites any `requirements.txt` there ([setup](/studio/agents/examples#run-an-example)).
 
 The local runtime keeps its sessions in its event loop, so this program runs both kernels in one
-process, one after the other. Once you deploy the agents with Studio,
-[self-hosted](/studio/agents/learn/where-it-runs/serve) or [Mistral-managed](/studio/agents/learn/where-it-runs/deploy),
-the kernels can be separate processes: each one uses the ids the other printed. `pin` then edits
+process, one after the other. Once you deploy the agents with Studio ([self-hosted](/studio/agents/learn/where-it-runs/serve) or
+[Mistral-managed](/studio/agents/learn/where-it-runs/deploy)), the kernels can be separate processes: each one uses the ids the other printed. `pin` then edits
 the `requirements.txt` of the machine that runs the agent's tools.
 
-## The notebook's agents
+### The notebook's agents
 
 ```python title="notebook.py"
 import asyncio
@@ -138,11 +141,11 @@ reporter = agents.Agent(
 The tools call GitHub's and PyPI's public APIs and edit `requirements.txt`. GitHub rate-limits
 calls without a token: if `release_notes` fails with 403, set `GITHUB_TOKEN`. `pin` writes only a
 package name and a version, and leaves a line with extras, markers or a range to a person. It
-refuses with [`agents.ToolError`](/studio/agents/learn/agent/tools#tool-errors), so the model reads why:
+refuses with [`agents.ToolError`](/studio/agents/reference/tools#toolerror), so the model reads why:
 it can call `pin` again with other arguments, or say why in its answer. The upgrader's policy lets
 it list versions, and makes the edit wait for an approval.
 
-## Kernel 1: a stop that does not stop the turn, and a pin from what the reader found
+### Kernel 1: a stop that does not stop the turn, and a pin from what the reader found
 
 ```python title="notebook.py"
 async def kernel_1() -> tuple[str, str]:
@@ -153,7 +156,9 @@ async def kernel_1() -> tuple[str, str]:
     try:
         await call
     except asyncio.CancelledError as error:
-        print(f"CancelledError, note: {error.__notes__[0]}")  # the ids, and how to stop the turn
+        # The note: the ids, and how to stop the turn. A stop while the session is starting gets
+        # another one: the session may have started, and the same key returns it.
+        print("CancelledError, note:", *getattr(error, "__notes__", ["none"]))
 
     # The sessions running in this process: the stopped call's session is still one of them.
     print([info.id async for info in agents.list_sessions(host="local", status="running")])
@@ -184,7 +189,7 @@ replaces it. So the upgrader gets that list and the service's use of `proxies=`,
 newest release that still has it, until the code moves to `proxy=`. The
 engineer leaves the decision to the reviewer: with no `on_approval`, the call returns `Blocked`.
 
-## Kernel 2: only the pasted ids
+### Kernel 2: only the pasted ids
 
 ```python title="notebook.py"
 async def report_cell(session: agents.Session) -> agents.Turn:
@@ -234,10 +239,10 @@ a real notebook, the reviewer reads the request first. Then the report cell runs
 running report instead of starting another. `main` writes the service's pins, runs the two kernels in
 one process, prints the ids to paste, and prints `requirements.txt` at the end.
 
-## Output
+### Output
 
-```output
-CancelledError, note: Stopped waiting for turn a463f88e-9ebc-4e62-a1d9-99079d00fbc6 of session d1a8c10b-fd92-4e7c-b5ff-80f4817b56d4. The cancel does not stop the turn. To stop it: await agent.session('d1a8c10b-fd92-4e7c-b5ff-80f4817b56d4').turn('a463f88e-9ebc-4e62-a1d9-99079d00fbc6').interrupt()
+```txt
+CancelledError, note: Turn a463f88e-9ebc-4e62-a1d9-99079d00fbc6 of session d1a8c10b-fd92-4e7c-b5ff-80f4817b56d4 already started; cancelling this call does not stop it. To stop it: await agent.session('d1a8c10b-fd92-4e7c-b5ff-80f4817b56d4').turn('a463f88e-9ebc-4e62-a1d9-99079d00fbc6').interrupt()
 ['d1a8c10b-fd92-4e7c-b5ff-80f4817b56d4']
 same key: Completed, turn a463f88e-9ebc-4e62-a1d9-99079d00fbc6:
 - 0.28.0 — `proxies=` argument removed (hard error); use `proxy=` or `mounts=` instead.
@@ -267,10 +272,4 @@ The pin follows from the release notes: 0.28.0 removed `proxies=`, so `requireme
 0.27.2 until the code moves to `proxy=`, and the report shows it behind 0.28.1. The steer reached the
 running report: it ends with the number of pins behind.
 
-## Next steps
-
-- [Wait with a timeout](/studio/agents/learn/sessions/turns#wait-with-a-timeout): what stops a wait, and
-  what stops a turn.
-- [Build a session app](/studio/agents/learn/runs/channel#put-it-together): steer, interrupt or cancel a running
-  turn.
-- [Turns](/studio/agents/learn/sessions/turns): `Busy`, and the same turn back with an idempotency key.
+### Next

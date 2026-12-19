@@ -1,10 +1,14 @@
 # Explore traces
 
+Source: /studio/observability/traces/explorer
+
+> Search, filter, and inspect traces and spans in the Trace Explorer, and turn spans into dataset records.
+
 The Trace Explorer is where you search, filter, and inspect every trace flowing through your AI applications. It's available in Studio at [Observability → Traces](https://console.mistral.ai/observability/traces).
 
 Before you can explore traces, your application needs to be instrumented. See [Send traces](./send-traces) for setup instructions.
 
-## What traces contain
+### What traces contain
 
 Every trace is a tree of spans. Each span represents one operation in the execution chain.
 
@@ -20,13 +24,13 @@ Every trace is a tree of spans. Each span represents one operation in the execut
 
 Click any trace in the list to open the span tree. Expand individual spans to inspect inputs, outputs, latency, and token usage at each step.
 
-## Search and filter
+### Search and filter
 
 Explorer accepts a **search expression language**: write conditions on trace fields and combine them with `AND`, `OR`, and `NOT`.
 
 Explorer has two views. **Traces** searches the trace-level fields listed in [Available fields](#available-fields). **Spans** searches individual spans, including any span attribute.
 
-### Operators
+#### Operators
 
 | Category | Operators | Example |
 |----------|-----------|---------|
@@ -39,7 +43,7 @@ Explorer has two views. **Traces** searches the trace-level fields listed in [Av
 | Null check | `EXISTS`, `NOT EXISTS` | `conversation_id EXISTS` |
 | Boolean | `AND`, `OR`, `NOT`, `()` | `status_code = 'Error' AND duration_ns > 1000000` |
 
-### Available fields
+#### Available fields
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -50,7 +54,7 @@ Explorer has two views. **Traces** searches the trace-level fields listed in [Av
 | `start_time` | timestamp | When the trace started (ISO 8601) |
 | `models_used` | array | Models called within the trace |
 
-### Span attribute queries
+#### Span attribute queries
 
 To filter on any OpenTelemetry span attribute, switch the Explorer from **Traces** to **Spans** and use bracket syntax:
 
@@ -60,7 +64,7 @@ span_attributes['gen_ai.operation.name'] = 'chat'
 span_attributes['custom.tag'] EXISTS
 ```
 
-### Array fields
+#### Array fields
 
 For array fields like `models_used`:
 
@@ -71,7 +75,7 @@ For array fields like `models_used`:
 | `hasany(field, [values])` | `hasany(models_used, ['mistral-large-latest', 'mistral-small-latest'])` |
 | `hasall(field, [values])` | `hasall(models_used, ['mistral-large-latest', 'mistral-small-latest'])` |
 
-### Common examples
+#### Common examples
 
 ```
 # All failed traces from a specific service
@@ -84,15 +88,17 @@ duration_ns > 5000000000
 has(models_used, 'mistral-large-latest')
 ```
 
-## Add spans to a dataset
+If a search returns no results, remove all conditions except a time range, then add filters back one at a time: the filter that empties the results is the one to change. A common cause is a `status_code = 'Error'` condition, because most traces are successful.
 
-Turn production spans into evaluation records. Use the resulting [Studio dataset](/studio/observability/evaluations/datasets#studio-datasets) to drive an offline evaluation.
+### Add spans to a dataset
 
-:::info
-Adding spans to a dataset is part of offline evaluations, available to **Enterprise-tier organizations** only.
-:::
+Turn production spans into evaluation records. Use the resulting [Studio dataset](/studio/observability/evaluations/datasets#use-a-studio-dataset) to drive an offline evaluation.
 
-### Add a single span
+> **Info:**
+>
+> Adding spans to a dataset is part of offline evaluations, available to **Enterprise-tier organizations** only.
+
+#### Add a single span
 
 1. Open a trace and select a span in the span tree.
 2. Open the span actions menu (**⋯**) and click **Add span to dataset**.
@@ -103,7 +109,7 @@ Adding spans to a dataset is part of offline evaluations, available to **Enterpr
 
 The payload must be a valid JSON object. After the record is created, click **View record** in the confirmation to open it in the dataset.
 
-### Add multiple spans
+#### Add multiple spans
 
 1. In Explorer, switch the view from **Traces** to **Spans**, then filter to the spans you want.
 2. Select spans with the row checkboxes. You can select up to 500 spans at once.
@@ -113,7 +119,7 @@ The payload must be a valid JSON object. After the record is created, click **Vi
 
 Each selected span becomes one record that contains only the mapped fields. Spans with no value for any mapping are skipped. The import runs in the background. A notification tracks its progress and links to the dataset when it completes.
 
-## Managed Agents traces
+### Managed Agents traces
 
 Each turn of a Managed Agents session is one trace. The root span is `invoke_agent <agent name>`, with the turn's model calls (`chat`) and tool calls (`execute_tool`) under it. Tool calls made by a `run_typescript` program are nested under that program's span.
 
@@ -146,27 +152,10 @@ To find the trace of one turn, filter on both the session and turn IDs:
 span_attributes['gen_ai.conversation.id'] = '<session_id>' AND span_attributes['mistral.turn.id'] = '<turn_id>'
 ```
 
-## Query traces programmatically
+### Query traces programmatically
 
 All trace data is accessible via the REST API. The endpoints are documented in the API reference:
 
-- [Traces](/api/endpoint/beta/observability/traces): search and aggregate traces, get a trace with its spans, list fields and field options.
-- [Spans](/api/endpoint/beta/observability/spans): search and aggregate spans across traces, query span evaluations.
-
-## Access
+### Access
 
 Reading traces requires an Enterprise organization and the Org Admin, Workspace Admin, or Observability Viewer role. For what each role can read, see [Access](/studio/observability#access).
-
-## FAQ
-
-<Faq>
-  <FaqItem question="I enabled the SDK but don't see any traces">
-  Make sure you called `configure_telemetry(client)` before making any API calls. Make at least one request, then wait a few seconds. Check that your workspace has Observability enabled and that you have one of the required roles.
-  </FaqItem>
-  <FaqItem question="My search returns no results">
-  Start by removing all conditions except a time range, then add filters one at a time. A common mistake is filtering on `status_code = 'Error'` when most traces are successful. Try removing that condition first.
-  </FaqItem>
-  <FaqItem question="I can't see the Trace Explorer in Studio">
-  Explorer requires the Org Admin, Workspace Admin, or Observability Viewer role in an Enterprise organization. Check with your workspace admin if you don't have access.
-  </FaqItem>
-</Faq>

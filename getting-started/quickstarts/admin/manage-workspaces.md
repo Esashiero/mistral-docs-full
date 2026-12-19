@@ -1,12 +1,8 @@
-Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from '@/components/ui/table';
-
 # Manage workspaces and API keys
+
+Source: /getting-started/quickstarts/admin/manage-workspaces
+
+> Create isolated workspaces, generate API keys, and set usage limits for your team. ~10 minutes.
 
 Organize your Mistral account with workspaces, API keys, and spending controls.
 
@@ -16,16 +12,15 @@ Organize your Mistral account with workspaces, API keys, and spending controls.
 
 **Time to complete:** ~10 minutes
 
-## Prerequisites
+### Prerequisites
 
 - Admin role in your Mistral organization
-- Billing activated (API keys are inactive until a payment method is on file)
 
-## Step 1: Create a workspace
+### Step 1: Create a workspace
 
-Workspaces isolate API keys, usage metrics, and billing. Use them to separate development from production, or to track usage by team.
+Workspaces separate API keys, usage metrics, and spending limits. Use them to separate development from production, or to track usage by team. All workspaces are billed together on your Organization's invoices.
 
-1. Open <AppLink href="https://admin.mistral.ai/organization/workspaces" app="admin">Manage › Workspaces</AppLink>.
+1. Open [Admin Panel › Administration › Workspaces](https://admin.mistral.ai/organization/workspaces).
 2. Click **Create workspace**.
 3. Enter a name: for example, `Production` or `ML Research`.
 4. Optionally add an icon and description for easy identification.
@@ -33,7 +28,7 @@ Workspaces isolate API keys, usage metrics, and billing. Use them to separate de
 
 Create at least two workspaces (development and production) so test traffic doesn't consume production quotas.
 
-## Step 2: Add members to the workspace
+### Step 2: Add members to the workspace
 
 Control who has access to each workspace independently.
 
@@ -42,32 +37,18 @@ Control who has access to each workspace independently.
 3. Select team members from your organization.
 4. Assign their workspace role:
 
-<Table className="mt-4 mb-6">
-  <TableHeader>
-    <TableRow>
-      <TableHead>Role</TableHead>
-      <TableHead>Permissions</TableHead>
-    </TableRow>
-  </TableHeader>
-  <TableBody>
-    <TableRow>
-      <TableCell>**Admin**</TableCell>
-      <TableCell>Full workspace control: manage members, keys, settings, view usage</TableCell>
-    </TableRow>
-    <TableRow>
-      <TableCell>**Member**</TableCell>
-      <TableCell>Use API keys</TableCell>
-    </TableRow>
-  </TableBody>
-</Table>
+| Role | Permissions |
+| --- | --- |
+| **Admin** | Full workspace control: manage members, keys, settings, view usage |
+| **Member** | Use API keys |
 
 5. Click **Confirm**.
 
-## Step 3: Generate API keys
+### Step 3: Generate API keys
 
-Each workspace has its own API keys. We track and bill usage per workspace.
+Each workspace has its own API keys. Usage is tracked per workspace and billed to the Organization.
 
-1. Open <AppLink href="https://console.mistral.ai/api-keys" app="studio">API keys</AppLink>.
+1. Open [Studio › API keys](https://console.mistral.ai/api-keys).
 2. Select the target workspace from the workspace dropdown.
 3. Click **Create new key**.
 4. Name the key descriptively: for example, `prod-backend` or `staging-chatbot`.
@@ -78,29 +59,29 @@ Each workspace has its own API keys. We track and bill usage per workspace.
 export MISTRAL_API_KEY="your-key-here"
 ```
 
-:::warning
-Never commit API keys to source control. Use environment variables or a secrets manager to store them.
-:::
+> **Warning:**
+>
+> Never commit API keys to source control. Use environment variables or a secrets manager to store them.
 
-## Step 4: Set usage limits
+### Step 4: Set a spending limit
 
-Prevent unexpected costs by setting monthly spending limits per workspace.
+Prevent unexpected costs by setting a spending limit per workspace.
 
-1. Open <AppLink href="https://admin.mistral.ai/organization/billing" app="admin" path={["Subscriptions", "Billing"]} />.
-2. Under the workspace, click **Set limit**.
-3. Enter a monthly budget in USD: for example, `$500`.
-4. When the workspace hits the limit, API requests return `429 Too Many Requests` until the next billing cycle.
+1. Open [Admin Panel › Administration › Workspaces](https://admin.mistral.ai/organization/workspaces) and select the workspace.
+2. Open the **Limits** tab and click **Add workspace limit**.
+3. Keep the window at 1 month and enter an amount in your Organization's billing currency: for example, `500`.
+4. Click **Save**. When the workspace reaches the limit, its requests return `402` until the limit resets on the 1st of the month or an admin raises it.
 
-Monitor real-time usage from the billing dashboard to spot trends before hitting limits.
+To limit each user or API key too, see [Limits](/admin/billing-usage/limits).
 
-## Verify
+### Verify
 
 Your workspace setup is complete if:
 
-- The workspace appears in the workspace dropdown in <AppLink href="https://console.mistral.ai">Studio</AppLink>
+- The workspace appears in the workspace dropdown in [Studio](https://console.mistral.ai)
 - Team members added to the workspace can see it in their console
 - API keys generated for the workspace return successful responses
-- Usage appears under the correct workspace in the billing dashboard
+- Usage appears under the correct workspace in [Admin Panel › API › Usage](https://admin.mistral.ai/organization/usage)
 
 Test a key with a quick API call:
 
@@ -111,8 +92,8 @@ curl https://api.mistral.ai/v1/models \
 
 A successful response returns a JSON list of available models.
 
-## What's next
+## Next quickstarts
 
-<UsefullLinkContainer>
-  <LinkCard href="/#quickstarts" title="All admin quickstarts" />
-</UsefullLinkContainer>
+Keep going with the next step.
+
+### Going further

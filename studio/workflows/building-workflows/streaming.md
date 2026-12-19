@@ -1,17 +1,20 @@
 # Streaming Events
 
+Source: /studio/workflows/building-workflows/streaming
+
+> Publish real-time events from workflows and activities to drive live UIs, progress updates, and token-by-token LLM output.
+
 Stream events in real-time from your workflows and activities to power live UIs, progress indicators, and token-by-token LLM responses.
 
-This page covers how to **publish** streaming events from workflow code. To **consume** them from a client, see [Consuming Streaming Events](/studio/workflows/building-workflows/consuming_events).
+This page covers how to **publish** streaming events from workflow code. To **consume** them from a client, see [Consuming Streaming Events](/studio/workflows/building-workflows/consuming-events).
 
-## Quick start
+### Quick start
 
-### 1. Publish from an Activity
+#### 1. Publish from an Activity
 
 Inside an activity, use the `Task` context manager to publish events. A `Task` represents a named stream of state updates that external consumers can subscribe to. The `type` parameter is a topic name you choose (e.g., `"token-stream"`), and `state` is the initial payload. Each call to `update_state()` publishes the new state as an event to all subscribers in real time.
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 import mistralai.workflows as workflows
@@ -31,25 +34,21 @@ async def chat_activity(messages: list) -> dict:
     return {"response": "".join(task.state["tokens"])}
 ```
 
-  </TabItem>
-</Tabs>
+> **Tip:**
+>
+> **Terminal event on exit**: when the `async with` block exits, the task is automatically marked complete and a terminal event is published to all subscribers. There is no need to call a `close()` or `complete()` method explicitly.
 
-:::tip
-**Terminal event on exit**: when the `async with` block exits, the task is automatically marked complete and a terminal event is published to all subscribers. There is no need to call a `close()` or `complete()` method explicitly.
-:::
+#### 2. Consume Events
 
-### 2. Consume Events
+See [Consuming Streaming Events](/studio/workflows/building-workflows/consuming-events) for details on subscribing to events.
 
-See [Consuming Streaming Events](/studio/workflows/building-workflows/consuming_events) for details on subscribing to events.
+### Publishing Patterns
 
-## Publishing Patterns
-
-### Token Streaming (LLM)
+#### Token Streaming (LLM)
 
 The most common pattern: stream tokens as they're generated:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 @workflows.activity()
@@ -66,15 +65,11 @@ async def chat_activity(messages: list) -> dict:
     return {"response": "".join(task.state["tokens"])}
 ```
 
-  </TabItem>
-</Tabs>
-
-### Progress Updates
+#### Progress Updates
 
 Report progress during long operations:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 @workflows.activity(name="Processing text with explicit control")
@@ -101,10 +96,7 @@ async def streaming_tokens_with_progress_activity(text: str) -> dict:
     return {"processed_text": " ".join(final_state["processed_words"]), "token_count": len(words)}
 ```
 
-  </TabItem>
-</Tabs>
-
-## Task Type Names
+### Task Type Names
 
 The `type` parameter is a topic name you define. Pick names that describe the **content** of the stream so consumers can subscribe by intent.
 
@@ -118,12 +110,11 @@ The `type` parameter is a topic name you define. Pick names that describe the **
 - Keep names short and descriptive
 - Use consistent naming across your app
 
-## Payload Limits
+### Payload Limits
 
 Streaming event messages have a **1MB cap**, separate from the 2MB activity input/output limit. For larger payloads:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 # Bad: Don't stream large payloads
@@ -134,15 +125,11 @@ url = await storage.upload(large_document)
 await task.update_state({"url": url, "size": len(large_document)})
 ```
 
-  </TabItem>
-</Tabs>
-
-## Event Schema
+### Event Schema
 
 Each published event is wrapped with context:
 
-<Tabs>
-  <TabItem value="python" label="Python">
+**Python**
 
 ```python
 {
@@ -168,10 +155,7 @@ Each published event is wrapped with context:
 }
 ```
 
-  </TabItem>
-</Tabs>
-
-## Sequence Guarantee
+### Sequence Guarantee
 
 `broker_sequence` is a hard guarantee you can build on:
 
@@ -180,8 +164,8 @@ Each published event is wrapped with context:
 - **Resume-safe**: reconnecting with `start_seq=N` picks up exactly from sequence N. No event is skipped, no event is re-delivered from before N.
 - **Durable**: the guarantee holds across service restarts and reconnects. If the stream was interrupted mid-execution, historical events are replayed in the correct order before live events resume.
 
-Use `event.broker_sequence + 1` as the `start_seq` on reconnect — see [Consuming Streaming Events](/studio/workflows/building-workflows/consuming_events) for the full resume pattern.
+Use `event.broker_sequence + 1` as the `start_seq` on reconnect — see [Consuming Streaming Events](/studio/workflows/building-workflows/consuming-events) for the full resume pattern.
 
-## What's next
+### What's next
 
-→ [Consume events from a client](/studio/workflows/building-workflows/consuming_events): subscribe to the stream you just published, with the SDK or the raw HTTP endpoint.
+→ [Consume events from a client](/studio/workflows/building-workflows/consuming-events): subscribe to the stream you just published, with the SDK or the raw HTTP endpoint.

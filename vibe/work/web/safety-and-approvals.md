@@ -1,10 +1,14 @@
 # Safety and approvals
 
+Source: /vibe/work/web/safety-and-approvals
+
+> Supervise Work with action approvals, per-function Connector permissions, todos, reasoning summaries, and Organization controls.
+
 Work is built for **delegation with supervision**. You see what the agent intends to do, follow its progress in real time, and approve sensitive steps before they happen. Nothing important happens in a connected tool **without you signing off** on it.
 
 This page covers every control surface Work gives you, starting with the approval flow you'll encounter most often, then the broader supervision features (todos, reasoning, tool transparency), and finally the admin/org perimeter.
 
-## Approving sensitive actions
+### Approving sensitive actions
 
 Before Work performs an action that touches an external system, it **stops and asks for your approval**. This applies to anything that creates, modifies, sends, posts, or deletes. For example:
 
@@ -22,17 +26,17 @@ When Work asks, you get three options:
 | **Always allow** | Pre-authorize this function for the session so Work won't ask again. |
 | **Decline** | Cancel the action. Work either skips the step or asks how to proceed. |
 
-:::caution
-**Read what Work is about to do** before clicking `Continue`. Verify recipients, subject, content, and destination (especially for emails, messages, and anything that modifies shared data).
+> **Warning:**
+>
+> **Read what Work is about to do** before clicking `Continue`. Verify recipients, subject, content, and destination (especially for emails, messages, and anything that modifies shared data).
+>
+> You can still try to interrupt a running action with the **stop** button (the black square), but there's no guarantee. If the action already reached the external system, consider it as done.
 
-You can still try to interrupt a running action with the **stop** button (the black square), but there's no guarantee. If the action already reached the external system, consider it as done.
-:::
-
-## Per-function Connector permissions
+### Per-function Connector permissions
 
 Each [Connector](/vibe/work/web/connectors) exposes many individual **functions** (a Connector for Linear, for example, exposes dozens of them). You can control which ones Work can run without asking, and which always require approval.
 
-### Accessing the functions tab
+#### Accessing the functions tab
 
 1. Open the `Connectors` page from the sidebar.
 2. Select `My Connectors`.
@@ -41,7 +45,7 @@ Each [Connector](/vibe/work/web/connectors) exposes many individual **functions*
 
 Click `Refresh tools` to reload the function list (useful after a Connector update).
 
-### Interactive vs. Read-only tools
+#### Interactive vs. Read-only tools
 
 Functions are split into two groups:
 
@@ -55,7 +59,7 @@ For example, the Linear Connector exposes:
 | **Interactive** | `Save Issue`, `Save Comment`, `Delete Customer`, `Save Project`, `Create Attachment`, `Save Status Update`... |
 | **Read-only** | `Get Issue`, `List Comments`, `List Projects`, `Get Diff`, `List Users`, `Search Documentation`... |
 
-### How the Always allow toggle helps
+#### How the Always allow toggle helps
 
 Toggling `Always allow` on a function tells Work it can call that function without stopping for approval. Use this to reduce friction on actions you trust:
 
@@ -63,11 +67,11 @@ Toggling `Always allow` on a function tells Work it can call that function witho
 - **Keep interactive functions on manual approval** until you're confident, especially deletes (`Delete Attachment`, `Delete Comment`) and broad writes (`Save Issue` with no filter scope).
 - **Revisit periodically**: if a function turns out to be safer (or riskier) than expected, flip the toggle.
 
-:::note
-Per-function permissions are **per-user**. Your `Always allow` choices don't affect your teammates.
-:::
+> **Note:**
+>
+> Per-function permissions are **per-user**. Your `Always allow` choices don't affect your teammates.
 
-## Clarifying questions before Work commits
+### Clarifying questions before Work commits
 
 For non-trivial tasks, Work often asks **follow-up questions** before doing anything. This is how Work catches missing context early (e.g., the wrong audience, the wrong scope, the wrong source) instead of going off on a tangent.
 
@@ -79,11 +83,11 @@ Typical clarifications:
 
 Select one of the provided answers in the chat and Work continues. You can also redirect Work at any time by rewriting the prompt.
 
-:::tip
-Treat clarifying questions as a feature, not friction. Two seconds of clarification beats a 30-second task that solves the wrong problem.
-:::
+> **Tip:**
+>
+> Treat clarifying questions as a feature, not friction. Two seconds of clarification beats a 30-second task that solves the wrong problem.
 
-## Todos panel
+### Todos panel
 
 For longer or multi-step tasks, Work displays its **todos** in the **right-hand panel** as it works, a live checklist of steps it has completed or is about to do. There is no upfront plan to approve: Work starts immediately, and you watch the steps appear and complete in real time.
 
@@ -93,11 +97,11 @@ You stay in control by:
 - **Stopping early** with the **stop** button (the black square) if Work goes the wrong direction. You can then redirect with a follow-up message.
 - **Asking Work to course-correct** in chat (skip a step, do something differently next). Work picks up the change on the following steps.
 
-:::note
-Not every task gets a todos panel. Quick one-shot tasks (a summary, a translation, a single lookup) respond directly.
-:::
+> **Note:**
+>
+> Not every task gets a todos panel. Quick one-shot tasks (a summary, a translation, a single lookup) respond directly.
 
-## See Work's reasoning summary in real time
+### See Work's reasoning summary in real time
 
 While Work executes, it shows a **reasoning summary** for each step. You see what Work is reading, comparing, deciding, and ruling out.
 
@@ -107,11 +111,11 @@ This serves three purposes:
 2. **Early correction**: if the reasoning veers off-course, you can interrupt before the output is wrong.
 3. **Learning**: seeing how Work approaches a problem is often useful in itself, especially for tasks you'll want to repeat or save as a [Skill](/vibe/work/web/skills).
 
-:::tip
-For pure reasoning tasks inside a chat (no tools, no actions), [Think mode](/vibe/chat-legacy/think-mode) in Chat is the dedicated surface. Work shows its reasoning as part of a broader execution, not as the main output.
-:::
+> **Tip:**
+>
+> For pure reasoning tasks inside a chat (no tools, no actions), [Think mode](/vibe/chat-legacy/think-mode) in Chat is the dedicated surface. Work shows its reasoning as part of a broader execution, not as the main output.
 
-## Tool-call transparency
+### Tool-call transparency
 
 Every tool Work calls (such as a web search, a file read, a Connector function or an image generation) is shown in the chat with:
 
@@ -126,7 +130,7 @@ You can expand any tool call to inspect the details. Use this to verify:
 - Work queried the right Project, repository, or workspace.
 - The data Work used to draft an output actually matches what you asked for.
 
-## Organization and workspace controls
+### Organization and workspace controls
 
 Beyond what you control as a user, your organization sets the outer perimeter:
 
@@ -135,7 +139,7 @@ Beyond what you control as a user, your organization sets the outer perimeter:
 
 If a tool you expect isn't available, ask your workspace admin: it may be disabled at the organization or workspace level.
 
-## Control checklist before sharing output
+### Control checklist before sharing output
 
 Before you use, send, or share an output Work produced, run through:
 
@@ -144,6 +148,6 @@ Before you use, send, or share an output Work produced, run through:
 - Are the facts, names, dates, numbers, and citations accurate against the source?
 - For anything that goes to a customer, teammate, or external party, did I read it end-to-end?
 
-:::tip
-When in doubt, ask Work to revise. A second pass with sharper instructions is almost always cheaper than fixing a mistake downstream.
-:::
+> **Tip:**
+>
+> When in doubt, ask Work to revise. A second pass with sharper instructions is almost always cheaper than fixing a mistake downstream.

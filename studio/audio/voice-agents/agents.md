@@ -1,20 +1,23 @@
 # Create and manage agents
 
+Source: /studio/audio/voice-agents/agents
+
+> Save and version agent configurations, then start sessions from them.
+
 An agent is a saved, versioned configuration: its instructions, the model for each stage, the voice, the tools, the welcome message, and how it handles interruptions. You create it once, then start as many sessions from it as you need, from the SDK, a browser, or a phone line. Saving the configuration as an agent also keeps the behavior consistent: the saved interruption settings apply to phone calls attached to the agent, too.
 
-## Create an agent and start a session
+### Create an agent and start a session
 
 Create the agent with `client.audio.agents.create`, then start a session from it with `agent_id`. Any agent option you also pass to `init()` overrides the saved configuration for that session only: here, a different voice. The saved agent doesn't change.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 from mistralai.client import Mistral
 from mistralai.extra.voice_agents import DefaultAudioInterface
 
 async with Mistral(api_key="...") as client:
-    agent = await client.audio.agents.create(
+    agent = await client.audio.agents.create_async(
         name="Support bot",
         description="French-speaking support assistant",
         configuration={
@@ -33,8 +36,7 @@ async with Mistral(api_key="...") as client:
     )
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import { Mistral } from "@mistralai/mistralai";
@@ -61,18 +63,14 @@ const session = await client.audio.sessions.init({
 });
 ```
 
-  </TabItem>
-</Tabs>
-
-## Versions
+### Versions
 
 Each configuration change creates a new version of the agent. Sessions start from the latest version by default. To keep a session on a known configuration, pin a version with `agent_version`. In this example, `update` saves a new version that switches the model to Mistral Medium:
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
-agent = await client.audio.agents.update(
+agent = await client.audio.agents.update_async(
     agent_id=agent.id,
     name="Support bot",
     configuration={
@@ -85,8 +83,7 @@ agent = await client.audio.agents.update(
 session = await client.audio.sessions.init(agent_id=agent.id, agent_version=agent.version)
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const agent = await client.audio.agents.update({
@@ -105,10 +102,7 @@ const session = await client.audio.sessions.init({
 });
 ```
 
-  </TabItem>
-</Tabs>
-
-## Manage agents
+### Manage agents
 
 Manage agents with the methods of `client.audio.agents`. In TypeScript, the method names are in camelCase, for example `listVersions` and `listSessions`.
 
@@ -122,14 +116,8 @@ Manage agents with the methods of `client.audio.agents`. In TypeScript, the meth
 | `list_versions(agent_id, page_size=10, page_token=None)` | Lists the configuration versions of an agent, with cursor pagination. |
 | `list_sessions(agent_id, page_size=10, page_token=None)` | Lists the sessions started from an agent, with cursor pagination. |
 
-## Client tools on agents
+### Client tools on agents
 
-An agent can save client-side tools, but only their declaration: the name, the description, and the parameters. The handler stays in your code, so pass the tool to `init()` again when you start a session. If the model calls a client tool that has no handler, the session emits an `unhandled_tool` event. For details, see [Save client tools on an agent](/studio/audio/voice-agents/tools#save-client-tools).
+An agent can save client-side tools, but only their declaration: the name, the description, and the parameters. The handler stays in your code, so pass the tool to `init()` again when you start a session. If the model calls a client tool that has no handler, the session emits an `unhandled_tool` event. For details, see [Save client tools on an agent](/studio/audio/voice-agents/tools#save-client-tools-on-an-agent).
 
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/voice-agents/configuration" title="Agent configuration" />
-  <LinkCard href="/studio/audio/voice-agents/tools" title="Tools" />
-  <LinkCard href="/studio/audio/voice-agents/webhooks" title="Webhooks" />
-</UsefullLinkContainer>
+### Going further

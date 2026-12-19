@@ -1,10 +1,14 @@
 # Audio interface
 
+Source: /studio/audio/voice-agents/audio-interface
+
+> How a voice agent captures and plays audio in Python and Node.js, how to tune the default audio interface, write your own, or send and receive raw audio.
+
 The audio interface connects a session to the sound on your side. It captures the user's audio and hands it to the SDK, and it plays the audio the agent sends back. The SDK only moves audio between your interface and Mistral: transcription, the model, and speech all run at Mistral.
 
 This page applies to Python and Node.js. In the browser, the SDK captures and plays audio for you, see [Browser](/studio/audio/voice-agents/browser#audio-tracks).
 
-## How audio flows
+### How audio flows
 
 You pass an interface with `audio_interface` (`audioInterface` in TypeScript) when you create the session. From then on, the SDK drives it:
 
@@ -23,21 +27,21 @@ Audio uses the same format in both directions:
 | Sample rate | 48 kHz |
 | Frame size | The default interface captures 20 ms frames: 960 samples, or 1,920 bytes |
 
-:::warning
-The SDK doesn't resample or convert audio. If your source uses another format, such as 8 kHz telephony audio or stereo, convert it to 48 kHz mono PCM before you yield it.
-:::
+> **Warning:**
+>
+> The SDK doesn't resample or convert audio. If your source uses another format, such as 8 kHz telephony audio or stereo, convert it to 48 kHz mono PCM before you yield it.
 
-## Choose an integration
+### Choose an integration
 
 | You want | Use |
 | --- | --- |
-| The computer's microphone and speakers | The [default interface](#default-interface). |
-| Audio from another source, such as a WebSocket, a phone bridge, or a file, with the SDK still running the exchange | A [custom interface](#custom-interface). |
-| To push audio and receive the agent's audio yourself, for example in a test harness | [Manual audio](#manual-audio), with no interface. |
+| The computer's microphone and speakers | The [default interface](#the-default-interface). |
+| Audio from another source, such as a WebSocket, a phone bridge, or a file, with the SDK still running the exchange | A [custom interface](#implement-a-custom-interface). |
+| To push audio and receive the agent's audio yourself, for example in a test harness | [Manual audio](#handle-audio-manually), with no interface. |
 
-## The default interface
+### The default interface
 
-`DefaultAudioInterface` records from the system's default microphone and plays to the default speakers. In Python, it uses [PyAudio](https://pypi.org/project/PyAudio/), which needs PortAudio. In Node.js, it uses [SoX](https://sox.sourceforge.net/). See [Install the SDK](/studio/audio/voice-agents/quickstarts/build-a-voice-agent#install-the-sdk).
+`DefaultAudioInterface` records from the system's default microphone and plays to the default speakers. In Python, it uses [PyAudio](https://pypi.org/project/PyAudio/), which needs PortAudio. In Node.js, it uses [SoX](https://sox.sourceforge.net/). See [Install the SDK](/studio/audio/voice-agents/quickstarts#install-audio-tools-and-the-sdk).
 
 Before sending the microphone audio, it cleans it up: it removes the agent's own voice picked up by the microphone (echo cancellation), reduces background noise, and evens out the volume. On the way out, it buffers the agent's audio and plays it at a steady pace. If the agent's audio arrives faster than it plays and the buffer fills up, the oldest audio is dropped.
 
@@ -64,7 +68,7 @@ audio_interface = DefaultAudioInterface(
 )
 ```
 
-## Implement a custom interface
+### Implement a custom interface
 
 To use another audio source or destination, subclass `AudioInterface` (implement it in TypeScript) and pass an instance with `audio_interface`. It has four methods:
 
@@ -75,8 +79,7 @@ To use another audio source or destination, subclass `AudioInterface` (implement
 | `output_audio(audio)` | For each chunk of the agent's audio | Play or forward the chunk. Return quickly: the session waits for it before it handles the next event. |
 | `stop()` | When the session closes | Release your resources. |
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 from collections.abc import AsyncIterator
@@ -106,8 +109,7 @@ session = await client.audio.sessions.init(
 )
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 import type { AudioInterface } from "@mistralai/mistralai/extra/voiceAgents";
@@ -136,19 +138,15 @@ const session = await client.audio.sessions.init({
 });
 ```
 
-  </TabItem>
-</Tabs>
-
 In Python, you can also override `preflight()`. The SDK calls it before creating the session, so a missing device fails early instead of after the session is allocated. To change only part of the default behavior, subclass the default interface instead of starting from scratch.
 
 If `start()`, `input_audio()`, or `output_audio()` raises an error, the session closes with the `start_failed`, `audio_input_error`, or `audio_output_error` [disconnect reason](/studio/audio/voice-agents/sessions#disconnect-reasons). If `stop()` fails, the session emits a non-fatal `error` event and still closes.
 
-## Handle audio manually
+### Handle audio manually
 
 If you don't pass an audio interface, the session neither records nor plays anything. Send audio to the agent with `send_audio()` (`sendAudio()` in TypeScript), in the [same format](#how-audio-flows), once the session is connected. Receive the agent's audio from the `audio` event.
 
-<Tabs groupId="code">
-  <TabItem value="python" label="python" default>
+**python**
 
 ```python
 session = await client.audio.sessions.init(
@@ -165,8 +163,7 @@ async with session:
     await session.wait()
 ```
 
-  </TabItem>
-  <TabItem value="typescript" label="typescript">
+**typescript**
 
 ```typescript
 const session = await client.audio.sessions.init({
@@ -180,12 +177,4 @@ session.on("audio", (audio: Uint8Array) => {
 await session.sendAudio(audioBytes); // 16-bit PCM, mono, 48 kHz
 ```
 
-  </TabItem>
-</Tabs>
-
-## Going further
-
-<UsefullLinkContainer>
-  <LinkCard href="/studio/audio/voice-agents/sessions" title="Sessions" />
-  <LinkCard href="/studio/audio/voice-agents/browser" title="Browser" />
-</UsefullLinkContainer>
+### Going further
